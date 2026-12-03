@@ -97,7 +97,7 @@
       "i": 1,
       "line": 8,
       "marker": "peel",
-      "note": "The last digit went onto the front of rev: rev is 1 and 4 digits are left in x. The pointer sits on the digit that comes off next.",
+      "note": "The last digit went onto the front of rev: rev is 1 and 4 digits left in x. The pointer sits on the digit that comes off next.",
       "vars": {
         "digits": {
           "t": "arr",
@@ -191,7 +191,7 @@
       "i": 2,
       "line": 8,
       "marker": "peel",
-      "note": "The last digit went onto the front of rev: rev is 12 and 3 digits are left in x. The pointer sits on the digit that comes off next.",
+      "note": "The last digit went onto the front of rev: rev is 12 and 3 digits left in x. The pointer sits on the digit that comes off next.",
       "vars": {
         "digits": {
           "t": "arr",
@@ -289,7 +289,7 @@
       "i": 3,
       "line": 8,
       "marker": "peel",
-      "note": "The last digit went onto the front of rev: rev is 123 and 2 digits are left in x. The pointer sits on the digit that comes off next.",
+      "note": "The last digit went onto the front of rev: rev is 123 and 2 digits left in x. The pointer sits on the digit that comes off next.",
       "vars": {
         "digits": {
           "t": "arr",

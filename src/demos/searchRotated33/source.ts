@@ -18,12 +18,15 @@ export const SOURCE = `function search(nums, target) {
       return mid;
     }
     const leftSorted = nums[lo] <= nums[mid];
+    const inside = leftSorted
+      ? target >= nums[lo] && target < nums[mid]
+      : target > nums[mid] && target <= nums[hi];
     // @step half
     if (leftSorted) {
-      if (target >= nums[lo] && target < nums[mid]) hi = mid - 1;
+      if (inside) hi = mid - 1;
       else lo = mid + 1;
     } else {
-      if (target > nums[mid] && target <= nums[hi]) lo = mid + 1;
+      if (inside) lo = mid + 1;
       else hi = mid - 1;
     }
     // @step shrink
@@ -51,14 +54,6 @@ const TONES = `(() => {
   });
 })()`;
 
-/** Does the target lie in the half that is in order? */
-const INSIDE = `(() => {
-  if (typeof leftSorted === 'undefined') return false;
-  return leftSorted
-    ? target >= nums[lo] && target < nums[mid]
-    : target > nums[mid] && target <= nums[hi];
-})()`;
-
 export const WATCH: WatchEntry[] = [
   "nums",
   { name: "lo", expr: "lo" },
@@ -75,7 +70,11 @@ export const WATCH: WatchEntry[] = [
   },
   {
     name: "where",
-    expr: "typeof leftSorted === 'undefined' ? 'none' : " + INSIDE + " ? 'inside' : 'not inside'",
+    expr: "typeof inside === 'undefined' ? 'none' : inside ? 'inside' : 'not inside'",
+  },
+  {
+    name: "verdict",
+    expr: "typeof inside === 'undefined' ? 'none' : inside ? 'the answer can only be in that half' : 'the answer is on the other side'",
   },
   { name: "at", expr: "typeof mid === 'undefined' ? 'none' : String(mid)" },
   {
@@ -87,7 +86,7 @@ export const WATCH: WatchEntry[] = [
 /** One sentence per beat; `{name}` is filled from the captured values. */
 export const NOTES: Record<string, string> = {
   open: "lo = 0, hi = {hi}: the array is sorted and then rotated, so one half of every range is still in order.",
-  half: "The {halfName} half is the one still in order, and {target} is {where} it, so the answer is on the other side.",
+  half: "The {halfName} half is the one still in order, and {target} is {where} it, so {verdict}.",
   shrink: "Half the range is gone: lo = {lo}, hi = {hi}.",
   found: "{target} is at index {at}.",
   none: "The range is empty, so {target} is not in the array: the answer is -1.",

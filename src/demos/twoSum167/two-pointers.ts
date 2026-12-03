@@ -57,11 +57,14 @@ export const WATCH: WatchEntry[] = [
     name: "answer",
     expr: "sum === target && l < r && numbers[l] + numbers[r] === target ? [l + 1, r + 1] : []",
   },
-  { name: "a", expr: "numbers[l]" },
-  { name: "b", expr: "numbers[r]" },
-  { name: "i1", expr: "l + 1" },
-  { name: "i2", expr: "r + 1" },
-  { name: "side", expr: 'sum < target ? "less than" : "more than"' },
+  { name: "a", expr: "beat === 'init' ? undefined : numbers[l]" },
+  { name: "b", expr: "beat === 'init' ? undefined : numbers[r]" },
+  { name: "i1", expr: "beat === 'init' ? undefined : l + 1" },
+  { name: "i2", expr: "beat === 'init' ? undefined : r + 1" },
+  {
+    name: "side",
+    expr: 'beat === "init" ? undefined : sum === target ? "equal to" : sum < target ? "less than" : "more than"',
+  },
 ];
 
 /** One sentence per beat; `{name}` is filled from the captured values. */

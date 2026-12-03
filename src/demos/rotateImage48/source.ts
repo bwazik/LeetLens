@@ -97,6 +97,6 @@ export const WATCH: WatchEntry[] = [
 export const NOTES: Record<string, string> = {
   open: "n = {n}: four cells trade places in every beat, and no cell ever moves to a new array.",
   swap: "Ring {ring}: {cells} trade values in one beat, swap {swaps} of {total}.",
-  ring: "Ring {ring} is turned: that frame is final now, {swaps} of {total} swaps done.",
-  done: "Rotated: {swaps} of {total} swaps, and the matrix never left its own array.",
+  ring: "Ring {ring} is turned: that frame is final now, {swaps} of {total|swap} done.",
+  done: "Rotated: {swaps} of {total|swap}, and the matrix never left its own array.",
 };

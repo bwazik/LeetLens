@@ -37,8 +37,6 @@ export function parseWords(raw: string): string[][] {
     );
   }
   const words = parts.map((part) => letters(part, "word"));
-  const seen = new Set(words.map((word) => word.join("")));
-  if (seen.size !== words.length) throw new Error("The same word is typed twice.");
   return words;
 }
 

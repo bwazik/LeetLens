@@ -26,7 +26,7 @@ export const SOURCE = `function hasPathSum(root, targetSum) {
     // @step return
     return found;
   }
-  const result = go(root, targetSum);
+  const result = root === null ? false : go(root, targetSum);
   // @step done
   return result;
 }`;
@@ -38,7 +38,7 @@ export const ENTRY = "hasPathSum";
 const FRAME = "typeof me === 'undefined' ? 0 : me";
 
 export const WATCH: WatchEntry[] = [
-  { name: "target", expr: "target" },
+  { name: "target", expr: "targetSum" },
   { name: "calls", expr: "calls" },
   { name: "frames", expr: "stackAt(" + FRAME + ", beat)" },
   { name: "depth", expr: "stackAt(" + FRAME + ", beat).length" },
@@ -61,15 +61,15 @@ export const WATCH: WatchEntry[] = [
   { name: "childLeft", expr: "childLeft" },
   { name: "childRight", expr: "childRight" },
   { name: "rootIndex", expr: "rootIndex" },
-  { name: "statuses", expr: "statusAt(" + FRAME + ", beat)" },
+  { name: "statuses", expr: "statusAt(" + FRAME + ", beat, calls)" },
 ];
 
 /** One sentence per beat; `{name}` is filled from the captured values. */
 export const NOTES: Record<string, string> = {
-  open: "hasPathSum with {target} to find, over a tree of {cells} cells. Each call carries what is still needed, and a leaf answers with whether its remainder is 0. The stack starts empty.",
+  open: "hasPathSum looks for {target} over a tree of {cells|cell}. Each call carries what is still needed, and a leaf answers with whether its remainder is 0. The stack starts empty.",
   enter:
     "{at} goes on the stack with {remaining} still needed, and the path so far is {path}. When it comes off it goes back to {returnsTo}, and {needs}.",
   leaf: "{at} is a leaf: its own value takes the remainder to {left}, and only 0 would be a path, so it hands {value} back to {returnsTo}. {needs}.",
   return: "{at} comes off the stack with {value} and lands in {returnsTo}; {needs}.",
-  done: "The stack is empty again: the answer is {answer}, in {calls} calls.",
+  done: "The stack is empty again: the answer is {answer}, in {calls|call}.",
 };

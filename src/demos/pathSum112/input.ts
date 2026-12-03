@@ -7,11 +7,12 @@ export const MAX_NODES = 7;
 
 /** A level-order row: numbers, and # for a missing child. */
 export function parseTree(raw: string): Array<number | null> {
+  if (/^\s*\[\s*\]\s*$/.test(raw)) return [];
   const parts = raw
     .replace(/[[\]]/g, " ")
     .split(/[,\s]+/)
     .filter(Boolean);
-  if (parts.length === 0) throw new Error("Type the tree in level order, like 5,4,8,11,#,#,#,7,2.");
+  if (parts.length === 0) throw new Error("Type the tree in level order, like 5,4,8,11,#,#,#,7,2, or [] for an empty tree.");
   const values = parts.map((part) => {
     if (part === "#" || part.toLowerCase() === "null") return null;
     const value = Number(part);
@@ -42,7 +43,7 @@ export function parseTarget(raw: string): number {
 }
 
 export function showTree(values: Array<number | null>): string {
-  return values.map((value) => (value === null ? "#" : String(value))).join(",");
+  return values.length === 0 ? "[]" : values.map((value) => (value === null ? "#" : String(value))).join(",");
 }
 
 /** A small tree with a few leaves, so the descent and the unwind both show. */

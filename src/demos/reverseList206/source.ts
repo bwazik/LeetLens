@@ -19,8 +19,8 @@ export const SOURCE = `function reverseList(head) {
     curr.next = prev;
     // @step flip
     prev = curr;
-    // @step move
     curr = upcoming;
+    // @step move
   }
   // @step done
   return prev;
@@ -53,6 +53,6 @@ export const NOTES: Record<string, string> = {
   init: "Start with prev on null and curr on the head: nothing has been reversed yet.",
   save: "Remember the rest of the list in upcoming, so the chain is not lost when curr points back.",
   flip: "Point curr.next at prev. The node has not moved; only its arrow changed.",
-  move: "Step forward: prev takes curr's place, and curr takes the node saved in upcoming.",
+  move: "Step forward: prev takes curr's place, and curr takes the node saved in upcoming. Both have moved one node along.",
   done: "curr has run off the end, so prev is the new head: the list now reads {prevValue} first.",
 };

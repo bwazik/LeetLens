@@ -115,9 +115,9 @@
     },
     {
       "i": 2,
-      "line": 12,
+      "line": 13,
       "marker": "count",
-      "note": "The queue holds 1, so 1 pings fall inside [-2999, 1].",
+      "note": "The queue holds 1, so the answer is 1: every ping inside [-2999, 1] counts.",
       "vars": {
         "pings": {
           "t": "arr",
@@ -158,7 +158,12 @@
         "counts": {
           "t": "arr",
           "id": "counts",
-          "items": []
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
         },
         "window": {
           "t": "num",
@@ -238,9 +243,9 @@
     },
     {
       "i": 4,
-      "line": 12,
+      "line": 13,
       "marker": "count",
-      "note": "The queue holds 2, so 2 pings fall inside [-2900, 100].",
+      "note": "The queue holds 2, so the answer is 2: every ping inside [-2900, 100] counts.",
       "vars": {
         "pings": {
           "t": "arr",
@@ -289,6 +294,10 @@
             {
               "t": "num",
               "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
             }
           ]
         },
@@ -448,9 +457,9 @@
     },
     {
       "i": 7,
-      "line": 12,
+      "line": 13,
       "marker": "count",
-      "note": "The queue holds 2, so 2 pings fall inside [2, 3002].",
+      "note": "The queue holds 2, so the answer is 2: every ping inside [2, 3002] counts.",
       "vars": {
         "pings": {
           "t": "arr",
@@ -499,6 +508,10 @@
             {
               "t": "num",
               "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
             },
             {
               "t": "num",

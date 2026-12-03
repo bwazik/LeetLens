@@ -23,8 +23,8 @@ export const SOURCE = `function recentCalls(pings) {
     }
     // @step expire if q.length < k + 1
     count = q.length;
-    // @step count
     counts.push(count);
+    // @step count
   }
   // @step done
   return counts;
@@ -50,6 +50,6 @@ export const NOTES: Record<string, string> = {
   arrive: "A ping at {t} joins at the back of the queue.",
   expire:
     "Anything older than {window} has left from the front, so the queue now starts at {front}.",
-  count: "The queue holds {count}, so {count} pings fall inside [{window}, {t}].",
+  count: "The queue holds {count}, so the answer is {count}: every ping inside [{window}, {t}] counts.",
   done: "Every ping has its answer: {counts}.",
 };

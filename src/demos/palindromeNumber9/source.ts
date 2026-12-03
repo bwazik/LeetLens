@@ -59,7 +59,7 @@ export const WATCH: WatchEntry[] = [
 
 export const NOTES: Record<string, string> = {
   open: "x = {rest}. The loop stops as soon as rev catches up with what is left of x, so only half the digits are ever reversed.",
-  peel: "The last digit went onto the front of rev: rev is {rev} and {left} digits are left in x. {next}",
+  peel: "The last digit went onto the front of rev: rev is {rev} and {left|digit} left in x. {next}",
   compare:
     "{verdict}: rev is {rev} against {rest} left over, and for an odd count the middle digit is the one that gets dropped.",
   reject: "A negative number, or one ending in 0, cannot read the same backwards.",

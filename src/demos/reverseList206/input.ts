@@ -11,14 +11,15 @@ export const MAX_VALUE = 10000;
 export function parseNumbers(raw: string): number[] {
   const text = raw.trim().replace(/^\[/, "").replace(/\]$/, "");
   const parts = text.split(/[,\s]+/).filter(Boolean);
-  if (parts.length === 0) throw new Error("Type at least two values, like 1, 2, 3.");
+  // The problem allows an empty list, typed as [].
+  if (parts.length === 0 && /^\s*\[\s*\]\s*$/.test(raw)) return [];
+  if (parts.length === 0) throw new Error("Type the values, like 1, 2, 3, or [] for an empty list.");
   if (parts.length > MAX_NUMBERS) {
     throw new Error(
       "That is " + String(parts.length) + " values; the limit is " + String(MAX_NUMBERS) + ".",
     );
   }
   const numbers = parts.map((part) => wholeNumber(part, "values", MAX_VALUE));
-  if (numbers.length < 2) throw new Error("Reversing a list needs at least two values.");
   return numbers;
 }
 

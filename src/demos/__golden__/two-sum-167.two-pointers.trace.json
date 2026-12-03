@@ -92,24 +92,19 @@
           "items": []
         },
         "a": {
-          "t": "num",
-          "v": 1
+          "t": "undef"
         },
         "b": {
-          "t": "num",
-          "v": 15
+          "t": "undef"
         },
         "i1": {
-          "t": "num",
-          "v": 1
+          "t": "undef"
         },
         "i2": {
-          "t": "num",
-          "v": 6
+          "t": "undef"
         },
         "side": {
-          "t": "str",
-          "v": "less than"
+          "t": "undef"
         }
       }
     },
@@ -1099,7 +1094,7 @@
         },
         "side": {
           "t": "str",
-          "v": "more than"
+          "v": "equal to"
         }
       }
     },
@@ -1217,7 +1212,7 @@
         },
         "side": {
           "t": "str",
-          "v": "more than"
+          "v": "equal to"
         }
       }
     }

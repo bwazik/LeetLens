@@ -15,14 +15,13 @@ export const MAX_VALUE = 100000;
 export function parsePings(raw: string): number[] {
   const text = raw.trim().replace(/^\[/, "").replace(/\]$/, "");
   const parts = text.split(/[,\s]+/).filter(Boolean);
-  if (parts.length === 0) throw new Error("Type at least two pings, like 1, 100, 3002.");
+  if (parts.length === 0) throw new Error("Type the pings, like 1, 100, 3002.");
   if (parts.length > MAX_PINGS) {
     throw new Error(
       "That is " + String(parts.length) + " pings; the limit is " + String(MAX_PINGS) + ".",
     );
   }
   const pings = parts.map((part) => wholeNumber(part, "pings", MAX_VALUE));
-  if (pings.length < 2) throw new Error("Recent Calls needs at least two pings.");
   for (let i = 1; i < pings.length; i += 1) {
     if (pings[i] <= pings[i - 1]) {
       throw new Error(

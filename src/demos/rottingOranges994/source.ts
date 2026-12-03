@@ -73,8 +73,8 @@ export const WATCH: WatchEntry[] = [
 /** One sentence per beat; `{name}` is filled from the captured values. */
 export const NOTES: Record<string, string> = {
   start:
-    "{fresh} fresh oranges and {front} rotten ones spreading, over {cells} cells. Each beat is one minute, and the queue holds what spreads next minute.",
+    "{fresh|fresh orange} and {front} rotten ones spreading, over {cells|cell}. Each beat is one minute, and the queue holds what spreads next minute.",
   minute:
     "Minute {minutes}: every fresh neighbour of a rotten orange rotted at once, leaving {fresh} fresh. The queue now holds {front} for the next beat.",
-  done: "{fresh} fresh left after {minutes} minutes. With none left the answer is the minute count; with any left they were never reachable, so it is -1.",
+  done: "{fresh} fresh left after {minutes|minute}. With none left the answer is the minute count; with any left they were never reachable, so it is -1.",
 };

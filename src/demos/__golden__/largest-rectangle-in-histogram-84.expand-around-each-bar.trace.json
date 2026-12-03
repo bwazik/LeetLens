@@ -813,6 +813,60 @@
           "v": 5
         }
       }
+    },
+    {
+      "i": 15,
+      "line": 3,
+      "marker": "done",
+      "note": "Every bar has been tried as the height, so the largest rectangle is 10.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 10
+        },
+        "barIndex": {
+          "t": "num",
+          "v": -1
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": -1
+        },
+        "rightEdge": {
+          "t": "num",
+          "v": -1
+        }
+      }
     }
   ]
 }

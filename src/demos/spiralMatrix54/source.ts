@@ -69,7 +69,7 @@ export const WATCH: WatchEntry[] = [
 ];
 
 export const NOTES: Record<string, string> = {
-  open: "{total} cells, and the cursor starts at the top left heading right. Every cell is taken once, so there are {total} beats.",
+  open: "{total|cell}, and the cursor starts at the top left heading right. Every cell is taken once, so there are {total|beat}.",
   visit:
     "({row},{col}) holds {cell}, and it goes into the answer. The cursor heads {heading} now: when the next cell is off the grid or already taken, it turns right instead.",
   done: "Every cell taken once, in spiral order: {out}.",

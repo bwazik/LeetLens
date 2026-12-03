@@ -35,6 +35,16 @@ export function parseOps(raw: string): string[] {
     }
     return "push " + String(value);
   });
+  // The problem only calls pop and min on a stack that has a value in it.
+  let depth = 0;
+  ops.forEach((op, index) => {
+    if (op.startsWith("push")) depth += 1;
+    else if (depth === 0) {
+      throw new Error(
+        "Call " + String(index + 1) + " is " + op + " on an empty stack; the problem only calls it when a value is there.",
+      );
+    } else if (op === "pop") depth -= 1;
+  });
   return ops;
 }
 

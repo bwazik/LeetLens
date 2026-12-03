@@ -65,7 +65,7 @@ export const NOTES: Record<string, string> = {
   init: "Start at the first pair: i = 0, j = 1, so {a} + {b} comes first.",
   compare: "Try {a} + {b} = {sum}.",
   found: "{sum} is {target}.",
-  done: "Return the 1-based positions {i1} and {i2}, after {tried} pairs.",
+  done: "Return the 1-based positions {i1} and {i2}, after {tried|pair}.",
   none: "Every pair has been tried and none adds to {target}.",
 };
 

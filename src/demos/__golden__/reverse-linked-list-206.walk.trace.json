@@ -252,9 +252,9 @@
     },
     {
       "i": 3,
-      "line": 8,
+      "line": 9,
       "marker": "move",
-      "note": "Step forward: prev takes curr's place, and curr takes the node saved in upcoming.",
+      "note": "Step forward: prev takes curr's place, and curr takes the node saved in upcoming. Both have moved one node along.",
       "vars": {
         "values": {
           "t": "arr",
@@ -298,7 +298,7 @@
         },
         "currIndex": {
           "t": "num",
-          "v": 0
+          "v": 1
         },
         "upcomingIndex": {
           "t": "num",
@@ -310,7 +310,7 @@
         },
         "currValue": {
           "t": "num",
-          "v": 1
+          "v": 2
         },
         "states": {
           "t": "arr",
@@ -318,11 +318,11 @@
           "items": [
             {
               "t": "str",
-              "v": "current"
+              "v": "done"
             },
             {
               "t": "str",
-              "v": ""
+              "v": "current"
             },
             {
               "t": "str",
@@ -498,9 +498,9 @@
     },
     {
       "i": 6,
-      "line": 8,
+      "line": 9,
       "marker": "move",
-      "note": "Step forward: prev takes curr's place, and curr takes the node saved in upcoming.",
+      "note": "Step forward: prev takes curr's place, and curr takes the node saved in upcoming. Both have moved one node along.",
       "vars": {
         "values": {
           "t": "arr",
@@ -544,7 +544,7 @@
         },
         "currIndex": {
           "t": "num",
-          "v": 1
+          "v": 2
         },
         "upcomingIndex": {
           "t": "num",
@@ -556,7 +556,7 @@
         },
         "currValue": {
           "t": "num",
-          "v": 2
+          "v": 3
         },
         "states": {
           "t": "arr",
@@ -568,11 +568,11 @@
             },
             {
               "t": "str",
-              "v": "current"
+              "v": "done"
             },
             {
               "t": "str",
-              "v": ""
+              "v": "current"
             }
           ]
         }
@@ -744,9 +744,9 @@
     },
     {
       "i": 9,
-      "line": 8,
+      "line": 9,
       "marker": "move",
-      "note": "Step forward: prev takes curr's place, and curr takes the node saved in upcoming.",
+      "note": "Step forward: prev takes curr's place, and curr takes the node saved in upcoming. Both have moved one node along.",
       "vars": {
         "values": {
           "t": "arr",
@@ -790,7 +790,7 @@
         },
         "currIndex": {
           "t": "num",
-          "v": 2
+          "v": -1
         },
         "upcomingIndex": {
           "t": "num",
@@ -801,8 +801,8 @@
           "v": 3
         },
         "currValue": {
-          "t": "num",
-          "v": 3
+          "t": "str",
+          "v": "null"
         },
         "states": {
           "t": "arr",
@@ -818,7 +818,7 @@
             },
             {
               "t": "str",
-              "v": "current"
+              "v": "done"
             }
           ]
         }

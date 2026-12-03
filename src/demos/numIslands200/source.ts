@@ -1,6 +1,6 @@
 /**
  * 200, the one approach: scan the grid, and every time land turns up that no
- * island has reached, flood it and count it.
+ * island has reached, flood it and count it. A cell is flooded when it is popped, not when it is queued.
  *
  * The beat is one cell of flood, so the picture shows an island being covered
  * rather than a number going up.
@@ -12,6 +12,8 @@ export const SOURCE = `function numIslands(grid) {
   const cols = grid[0].length;
   const seen = [];
   for (let r = 0; r < rows; r += 1) seen.push(new Array(cols).fill(false));
+  const flooded = [];
+  for (let r = 0; r < rows; r += 1) flooded.push(new Array(cols).fill(false));
   const stack = [];
   let islands = 0;
   // @step start
@@ -24,6 +26,7 @@ export const SOURCE = `function numIslands(grid) {
         seen[r][c] = true;
         while (stack.length > 0) {
           const [row, col] = stack.pop();
+          flooded[row][col] = true;
           // @step flood
           for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
             const nr = row + dr;
@@ -58,7 +61,7 @@ export const WATCH: WatchEntry[] = [
   { name: "at", expr: AT },
   {
     name: "open",
-    expr: "grid.flat().filter((value, index) => value === '1' && !seen[Math.floor(index / cols)][index % cols]).length",
+    expr: "grid.flat().filter((value, index) => value === '1' && !flooded[Math.floor(index / cols)][index % cols]).length",
   },
   {
     name: "states",
@@ -69,7 +72,7 @@ export const WATCH: WatchEntry[] = [
         const c = index % cols;
         if (value !== '1') return 'water';
         if (r + ',' + c === here) return 'current';
-        return seen[r][c] ? 'flooded' : 'land';
+        return flooded[r][c] ? 'flooded' : 'land';
       });
     })()`,
   },
@@ -81,5 +84,5 @@ export const NOTES: Record<string, string> = {
     "A cell is land (1) or water (0). An island is land joined up, down, left and right: corners do not count.",
   found: "Land at {at} that no island has reached yet, so island {islands} starts here.",
   flood: "Flood {at} into island {islands}. Land still unflooded: {open}.",
-  count: "The whole grid has been read, so the answer is {islands} islands.",
+  count: "The whole grid has been read, so the answer is {islands|island}.",
 };

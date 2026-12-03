@@ -11,13 +11,17 @@ export const SOURCE = `function twoSum(nums, target) {
   const seen = new Map();
   let i = 0;
   let need = 0;
+  let found = false;
+  let answer = [];
   // @step init
   while (i < nums.length) {
     need = target - nums[i];
     // @step look
     if (seen.has(need)) {
+      found = true;
+      answer = [seen.get(need), i];
       // @step found
-      return [seen.get(need), i];
+      return answer;
     }
     seen.set(nums[i], i);
     // @step add
@@ -42,12 +46,12 @@ export const WATCH: WatchEntry[] = [
   "target",
   "seen",
   { name: "at", expr: "nums[i]" },
-  { name: "hit", expr: "seen.has(need) ? seen.get(need) : -1" },
+  { name: "hit", expr: "found ? seen.get(need) : -1" },
   {
     name: "states",
-    expr: "[...seen.keys()].map((k) => (seen.has(need) && k === need ? 'hit' : ''))",
+    expr: "[...seen.keys()].map((k) => (found && k === need ? 'hit' : ''))",
   },
-  { name: "answer", expr: "seen.has(need) ? [seen.get(need), i] : []" },
+  "answer",
 ];
 
 /** One sentence per beat; `{name}` is filled from the captured values. */

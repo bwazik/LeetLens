@@ -122,11 +122,11 @@ export const WATCH: WatchEntry[] = [
 /** One sentence per beat; `{name}` is filled from the captured values. */
 export const NOTES: Record<string, string> = {
   "count-start": 'First pass, from the right: i = {i}, so start at "{ch}".',
-  "count-group": "This block repeats {num} times over {blockLen} characters.",
-  "count-total": "The answer needs exactly {total} characters, so the buffer can be that size.",
-  "build-start": "Second pass, left to right: an empty buffer of {total} cells, and write = 0.",
+  "count-group": "This block repeats {num|time} over {blockLen|character}.",
+  "count-total": "The answer needs exactly {total|character}, so the buffer can be that size.",
+  "build-start": "Second pass, left to right: an empty buffer of {total|cell}, and write = 0.",
   "build-open": "A group of {num}: its copies start at cell {write}.",
-  "build-repeat": "Repeat ×{count}: {size} cells copied, so write moves to {write}.",
+  "build-repeat": "Repeat ×{count}: {size|cell} copied, so write moves to {write}.",
   done: 'Done: "{result}".',
 };
 

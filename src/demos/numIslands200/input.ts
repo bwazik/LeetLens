@@ -1,7 +1,7 @@
 /** Typed input for 200: the grid, as rows of 1 (land) and 0 (water). */
 export const INPUT_GRID = "1100 1001 0011 0100";
 
-/** Caps that keep a typed grid, and its walk, short enough to watch. */
+/** Caps that keep a typed grid drawable. Land is not capped: any grid that fits may be typed. */
 export const MAX_ROWS = 4;
 export const MAX_COLS = 4;
 export const MAX_LAND = 7;
@@ -24,27 +24,15 @@ export function parseGrid(raw: string): string[][] {
       "That row is " + String(cols) + " wide; the picture holds " + String(MAX_COLS) + ".",
     );
   }
-  let land = 0;
   const grid = rows.map((row) => {
     if (row.length !== cols) throw new Error("Every row has to be the same width.");
     for (const char of row) {
       if (char !== "0" && char !== "1") {
         throw new Error('A cell is "1" for land or "0" for water; "' + char + '" is neither.');
       }
-      if (char === "1") land += 1;
     }
     return row.split("");
   });
-  if (land === 0) throw new Error("Every cell is water, so there is nothing to count.");
-  if (land > MAX_LAND) {
-    throw new Error(
-      "That is " +
-        String(land) +
-        " land cells; keep it to " +
-        String(MAX_LAND) +
-        " so the walk stays short.",
-    );
-  }
   return grid;
 }
 

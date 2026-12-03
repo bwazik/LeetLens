@@ -27,6 +27,7 @@ export const SOURCE = `function largestRectangle(heights) {
     indexStack.push(i);
     // @step push if i < heights.length
   }
+  // @step done
   return best;
 }`;
 
@@ -37,7 +38,7 @@ export const WATCH: WatchEntry[] = [
   { name: "heights", expr: "heights" },
   { name: "indexStack", expr: "indexStack" },
   { name: "best", expr: "best" },
-  { name: "barIndex", expr: "i" },
+  { name: "barIndex", expr: "typeof i === 'undefined' ? -1 : i" },
   // The bar that just came off the stack, and the height it was: -1 and 0 at a beat
   // where no bar popped, so the pointer simply is not drawn.
   { name: "poppedAt", expr: "typeof top === 'undefined' ? -1 : top" },
@@ -52,6 +53,7 @@ export const NOTES: Record<string, string> = {
     "Bar {barIndex} is lower than bar {poppedAt}, the top of the stack, so bar {poppedAt} is finished: {poppedHeight} tall and {span} wide, starting at bar {leftEdge}. That is {poppedHeight} × {span} = {area}; best so far {best}.",
   flush:
     "The row is finished, so the bars still waiting come off the stack: bar {poppedAt} is {poppedHeight} tall and {span} wide, starting at bar {leftEdge}, area {area}. Best so far {best}.",
+  done: "Every bar has been pushed and popped, so the largest rectangle is {best}.",
   push: "Bar {barIndex} goes on the stack, now {indexStack}, since bars to its right may still reach back to it. Best so far {best}.",
 };
 

@@ -8,10 +8,11 @@
       "i": 0,
       "line": 2,
       "marker": "open",
-      "note": "hasPathSum with undefined to find, over a tree of 6 cells. Each call carries what is still needed, and a leaf answers with whether its remainder is 0. The stack starts empty.",
+      "note": "hasPathSum looks for 22 over a tree of 6 cells. Each call carries what is still needed, and a leaf answers with whether its remainder is 0. The stack starts empty.",
       "vars": {
         "target": {
-          "t": "undef"
+          "t": "num",
+          "v": 22
         },
         "calls": {
           "t": "num",
@@ -195,7 +196,8 @@
       "note": "go(5, 22) goes on the stack with 22 still needed, and the path so far is 5. When it comes off it goes back to the caller, and nothing above it is waiting.",
       "vars": {
         "target": {
-          "t": "undef"
+          "t": "num",
+          "v": 22
         },
         "calls": {
           "t": "num",
@@ -384,7 +386,8 @@
       "note": "go(4, 17) goes on the stack with 17 still needed, and the path so far is 5 → 4. When it comes off it goes back to go(5, 22), and the frame it lands in still needs its right child.",
       "vars": {
         "target": {
-          "t": "undef"
+          "t": "num",
+          "v": 22
         },
         "calls": {
           "t": "num",
@@ -577,7 +580,8 @@
       "note": "go(11, 13) goes on the stack with 13 still needed, and the path so far is 5 → 4 → 11. When it comes off it goes back to go(4, 17), and the frame it lands in needs nothing more.",
       "vars": {
         "target": {
-          "t": "undef"
+          "t": "num",
+          "v": 22
         },
         "calls": {
           "t": "num",
@@ -774,7 +778,8 @@
       "note": "go(7, 2) goes on the stack with 2 still needed, and the path so far is 5 → 4 → 11 → 7. When it comes off it goes back to go(11, 13), and the frame it lands in still needs its right child.",
       "vars": {
         "target": {
-          "t": "undef"
+          "t": "num",
+          "v": 22
         },
         "calls": {
           "t": "num",
@@ -975,7 +980,8 @@
       "note": "go(7, 2) is a leaf: its own value takes the remainder to -5, and only 0 would be a path, so it hands false back to go(11, 13). the frame it lands in still needs its right child.",
       "vars": {
         "target": {
-          "t": "undef"
+          "t": "num",
+          "v": 22
         },
         "calls": {
           "t": "num",
@@ -1176,7 +1182,8 @@
       "note": "go(2, 2) goes on the stack with 2 still needed, and the path so far is 5 → 4 → 11 → 2. When it comes off it goes back to go(11, 13), and the frame it lands in needs nothing more.",
       "vars": {
         "target": {
-          "t": "undef"
+          "t": "num",
+          "v": 22
         },
         "calls": {
           "t": "num",
@@ -1377,7 +1384,8 @@
       "note": "go(2, 2) is a leaf: its own value takes the remainder to 0, and only 0 would be a path, so it hands true back to go(11, 13). the frame it lands in needs nothing more.",
       "vars": {
         "target": {
-          "t": "undef"
+          "t": "num",
+          "v": 22
         },
         "calls": {
           "t": "num",
@@ -1578,7 +1586,8 @@
       "note": "go(11, 13) comes off the stack with true and lands in go(4, 17); the frame it lands in needs nothing more.",
       "vars": {
         "target": {
-          "t": "undef"
+          "t": "num",
+          "v": 22
         },
         "calls": {
           "t": "num",
@@ -1758,11 +1767,11 @@
             },
             {
               "t": "str",
-              "v": "unvisited"
+              "v": "visited"
             },
             {
               "t": "str",
-              "v": "unvisited"
+              "v": "visited"
             }
           ]
         }
@@ -1775,7 +1784,8 @@
       "note": "go(4, 17) comes off the stack with true and lands in go(5, 22); the frame it lands in still needs its right child.",
       "vars": {
         "target": {
-          "t": "undef"
+          "t": "num",
+          "v": 22
         },
         "calls": {
           "t": "num",
@@ -1947,15 +1957,15 @@
             },
             {
               "t": "str",
-              "v": "unvisited"
+              "v": "visited"
             },
             {
               "t": "str",
-              "v": "unvisited"
+              "v": "visited"
             },
             {
               "t": "str",
-              "v": "unvisited"
+              "v": "visited"
             }
           ]
         }
@@ -1968,7 +1978,8 @@
       "note": "go(5, 22) comes off the stack with true and lands in the caller; nothing above it is waiting.",
       "vars": {
         "target": {
-          "t": "undef"
+          "t": "num",
+          "v": 22
         },
         "calls": {
           "t": "num",
@@ -2128,7 +2139,7 @@
             },
             {
               "t": "str",
-              "v": "unvisited"
+              "v": "visited"
             },
             {
               "t": "str",
@@ -2136,15 +2147,15 @@
             },
             {
               "t": "str",
-              "v": "unvisited"
+              "v": "visited"
             },
             {
               "t": "str",
-              "v": "unvisited"
+              "v": "visited"
             },
             {
               "t": "str",
-              "v": "unvisited"
+              "v": "visited"
             }
           ]
         }
@@ -2157,7 +2168,8 @@
       "note": "The stack is empty again: the answer is true, in 5 calls.",
       "vars": {
         "target": {
-          "t": "undef"
+          "t": "num",
+          "v": 22
         },
         "calls": {
           "t": "num",
@@ -2308,7 +2320,11 @@
           "items": [
             {
               "t": "str",
-              "v": "unvisited"
+              "v": "visited"
+            },
+            {
+              "t": "str",
+              "v": "visited"
             },
             {
               "t": "str",
@@ -2316,19 +2332,15 @@
             },
             {
               "t": "str",
-              "v": "unvisited"
+              "v": "visited"
             },
             {
               "t": "str",
-              "v": "unvisited"
+              "v": "visited"
             },
             {
               "t": "str",
-              "v": "unvisited"
-            },
-            {
-              "t": "str",
-              "v": "unvisited"
+              "v": "visited"
             }
           ]
         }

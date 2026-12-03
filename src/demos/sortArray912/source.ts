@@ -113,6 +113,6 @@ export const WATCH: WatchEntry[] = [
 export const NOTES: Record<string, string> = {
   open: "Merge sort from the bottom: runs of {width} cell are merged in pairs, and the runs double each round.",
   merge:
-    "Two runs that are each already in order merge into one run of {size} cells, through the scratch array.",
+    "Two runs that are each already in order merge into one run of {size|cell}, through the scratch array.",
   done: "One run covers the whole array after {merges} merges.",
 };

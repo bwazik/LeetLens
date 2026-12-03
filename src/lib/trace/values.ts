@@ -75,11 +75,18 @@ export function renderValue(v: TaggedValue): string {
   }
 }
 
-/** Replace {name} with the measured value of that variable. */
+/**
+ * Replace {name} with the measured value of that variable. {name|word} adds the
+ * word after the value and pluralises it with an s unless the value is 1, so a
+ * note never says "1 islands".
+ */
 export function fillNote(template: string, vars: Record<string, TaggedValue>): string {
-  return template.replace(/\{(\w+)\}/g, (whole, name: string) =>
-    Object.prototype.hasOwnProperty.call(vars, name) ? renderValue(vars[name]) : whole,
-  );
+  return template.replace(/\{(\w+)(?:\|([^{}|]+))?\}/g, (whole, name: string, word?: string) => {
+    if (!Object.prototype.hasOwnProperty.call(vars, name)) return whole;
+    const text = renderValue(vars[name]);
+    if (word === undefined) return text;
+    return text + " " + (text === "1" ? word : word + "s");
+  });
 }
 
 export interface ViewItem {

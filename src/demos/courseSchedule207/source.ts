@@ -98,12 +98,12 @@ export const WATCH: WatchEntry[] = [
 
 /** One sentence per beat; `{name}` is filled from the captured values. */
 export const NOTES: Record<string, string> = {
-  counts: "Count what each course still waits on: {edgeCount} pairs over {total} courses.",
+  counts: "Count what each course still waits on: {edgeCount|pair} over {total|course}.",
   seed: "The courses that wait on nobody start in the frontier: {frontier}.",
   take: "Take {at} off the front. Every course that needs it loses one.",
   release: "The arrow {at} -> {to} is used up, but {to} still waits on {needs} more.",
   free: "{to} waits on nobody now, so it joins the back of the frontier.",
-  verdict: "All {total} courses came out in order, so the answer is true.",
+  verdict: "All {total|course} came out in order, so the answer is true.",
   stuck:
-    "{drained} of {total} courses came out. {stuck} still wait on each other: a cycle, so false.",
+    "{drained} of {total|course} came out. {stuck} still wait on each other: a cycle, so false.",
 };

@@ -28,6 +28,7 @@ export const SOURCE = `function largestRectangle(heights) {
     best = Math.max(best, heights[i] * (right - left + 1));
     // @step bar
   }
+  // @step done
   return best;
 }`;
 
@@ -37,15 +38,16 @@ export const ENTRY = "largestRectangle";
 export const WATCH: WatchEntry[] = [
   { name: "heights", expr: "heights" },
   { name: "best", expr: "best" },
-  { name: "barIndex", expr: "i" },
-  { name: "leftEdge", expr: "left" },
-  { name: "rightEdge", expr: "right" },
+  { name: "barIndex", expr: "typeof i === 'undefined' ? -1 : i" },
+  { name: "leftEdge", expr: "typeof left === 'undefined' ? -1 : left" },
+  { name: "rightEdge", expr: "typeof right === 'undefined' ? -1 : right" },
 ];
 
 export const NOTES: Record<string, string> = {
   "grow-left":
     "Bar {barIndex} keeps reaching left: the left edge is now {leftEdge}, and every bar there is at least as tall.",
   "grow-right": "Bar {barIndex} keeps reaching right: the right edge is now {rightEdge}.",
+  done: "Every bar has been tried as the height, so the largest rectangle is {best}.",
   bar: "Bar {barIndex} as the height spans {leftEdge} to {rightEdge}. The best area so far is {best}.",
 };
 

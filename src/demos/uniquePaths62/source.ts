@@ -94,9 +94,9 @@ export const WATCH: WatchEntry[] = [
 /** One sentence per beat; `{name}` is filled from the captured values. */
 export const NOTES: Record<string, string> = {
   table:
-    "{rows} by {cols}, {cells} cells of zeros. Each cell will hold the number of paths into it, and this table is the only memory the walk needs.",
+    "{rows} by {cols}, {cells|cell} of zeros. Each cell will hold the number of paths into it, and this table is the only memory the walk needs.",
   edge: "{cell} is on the top row or the left column, so it has exactly one way in: 1.",
   fill: "{cell} = {from} = {paths}: the ways into the cell above it, plus the ways into the cell on its left.",
   answer:
-    "{paths} paths from the top left corner to the bottom right, and every cell was written once.",
+    "{paths|path} from the top left corner to the bottom right, and every cell was written once.",
 };

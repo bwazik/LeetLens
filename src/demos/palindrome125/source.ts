@@ -76,7 +76,7 @@ export const WATCH: WatchEntry[] = [
 
 /** One sentence per beat; `{name}` is filled from the captured values. */
 export const NOTES: Record<string, string> = {
-  open: "One pointer at each end: {letters} cells to walk through, and anything that is not a letter or a digit is stepped over.",
+  open: "One pointer at each end: {letters|cell} to walk through, and anything that is not a letter or a digit is stepped over.",
   skip: "Not a letter or a digit, so the pointer walks past it. Nothing is copied out.",
   differ: "{pair} differ, so this is not a palindrome.",
   same: "{pair} match, so both pointers move in.",

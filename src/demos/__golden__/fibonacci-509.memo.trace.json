@@ -62,7 +62,7 @@
       "i": 1,
       "line": 6,
       "marker": "enter",
-      "note": "fib(4) goes on the stack: 1 frames live, and when it comes off it goes back to the caller.",
+      "note": "fib(4) goes on the stack: 1 frame live, and when it comes off it goes back to the caller.",
       "vars": {
         "n": {
           "t": "num",

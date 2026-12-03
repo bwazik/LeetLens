@@ -106,6 +106,10 @@
           "t": "str",
           "v": "none"
         },
+        "verdict": {
+          "t": "str",
+          "v": "none"
+        },
         "at": {
           "t": "str",
           "v": "none"
@@ -118,7 +122,7 @@
     },
     {
       "i": 1,
-      "line": 9,
+      "line": 10,
       "marker": "half",
       "note": "The left half is the one still in order, and 0 is not inside it, so the answer is on the other side.",
       "vars": {
@@ -218,6 +222,10 @@
           "t": "str",
           "v": "not inside"
         },
+        "verdict": {
+          "t": "str",
+          "v": "the answer is on the other side"
+        },
         "at": {
           "t": "str",
           "v": "3"
@@ -230,7 +238,7 @@
     },
     {
       "i": 2,
-      "line": 10,
+      "line": 13,
       "marker": "shrink",
       "note": "Half the range is gone: lo = 4, hi = 6.",
       "vars": {
@@ -328,7 +336,11 @@
         },
         "where": {
           "t": "str",
-          "v": "inside"
+          "v": "not inside"
+        },
+        "verdict": {
+          "t": "str",
+          "v": "the answer is on the other side"
         },
         "at": {
           "t": "str",
@@ -342,9 +354,9 @@
     },
     {
       "i": 3,
-      "line": 9,
+      "line": 10,
       "marker": "half",
-      "note": "The left half is the one still in order, and 0 is inside it, so the answer is on the other side.",
+      "note": "The left half is the one still in order, and 0 is inside it, so the answer can only be in that half.",
       "vars": {
         "nums": {
           "t": "arr",
@@ -442,6 +454,10 @@
           "t": "str",
           "v": "inside"
         },
+        "verdict": {
+          "t": "str",
+          "v": "the answer can only be in that half"
+        },
         "at": {
           "t": "str",
           "v": "5"
@@ -454,7 +470,7 @@
     },
     {
       "i": 4,
-      "line": 10,
+      "line": 13,
       "marker": "shrink",
       "note": "Half the range is gone: lo = 4, hi = 4.",
       "vars": {
@@ -553,6 +569,10 @@
         "where": {
           "t": "str",
           "v": "inside"
+        },
+        "verdict": {
+          "t": "str",
+          "v": "the answer can only be in that half"
         },
         "at": {
           "t": "str",
@@ -662,6 +682,9 @@
           "t": "undef"
         },
         "where": {
+          "t": "undef"
+        },
+        "verdict": {
           "t": "undef"
         },
         "at": {

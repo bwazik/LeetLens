@@ -92,7 +92,7 @@ export const WATCH: WatchEntry[] = [
 
 /** One sentence per beat; `{name}` is filled from the captured values. */
 export const NOTES: Record<string, string> = {
-  open: "{n} nodes and {n} edges, so one edge must close a loop. Each node starts in its own set: {sets} sets.",
+  open: "{n|node} and {n|edge}, so one edge must close a loop. Each node starts in its own set: {sets|set}.",
   union:
     "Edge {edge}: its ends are in different sets, so the two sets become one. Sets left: {sets}.",
   cycle:

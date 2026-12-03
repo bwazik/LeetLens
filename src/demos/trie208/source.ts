@@ -88,6 +88,6 @@ export const WATCH: WatchEntry[] = [
 /** One sentence per beat; `{name}` is filled from the captured values. */
 export const NOTES: Record<string, string> = {
   letter: "{word}: letter {letter}{where}.",
-  word: "{word} is in the trie: {fresh} new nodes, {shared} letters reused.",
+  word: "{word} is in the trie: {fresh|new node}, {shared|letter} reused.",
   search: 'Search "{asked}": {wordy}, so {answer}.',
 };

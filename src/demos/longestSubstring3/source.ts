@@ -71,5 +71,5 @@ export const NOTES: Record<string, string> = {
   shrink:
     "'{at}' was last seen at {before}, which is still inside the window, so the left edge jumps past it to {l}.",
   grow: "Window is {window} long and best is {best}. '{at}' is at {pr}.",
-  done: "The longest window was {best} characters.",
+  done: "The longest window was {best|character}.",
 };

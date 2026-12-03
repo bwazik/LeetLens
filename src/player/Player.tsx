@@ -156,9 +156,41 @@ export default function Player({ plan }: PlayerProps) {
     );
   };
 
-  // Every variable the tracer recorded, in recorded order, named by its view's label when it has one.
-  const names = Object.keys(plan.steps[0]?.vars ?? {});
-  const labelOf = (source: string) => plan.views.find((view) => view.source === source)?.label ?? source;
+  // The variables a reader can follow: everything the tracer recorded except the helper
+  // arrays that only drive a drawing (tones, states, child indexes, edge lists) and
+  // pointer copies of a variable that is already a column. A variable that is
+  // undefined at every step has nothing to say. Columns are named by their view's
+  // label, or by the pointer's name for a pointer index, and two columns that end up
+  // with the same name keep their variable name in brackets.
+  const recorded = Object.keys(plan.steps[0]?.vars ?? {});
+  const helpers = new Set<string>();
+  const pointerName = new Map<string, string>();
+  for (const view of plan.views as Array<Record<string, unknown>>) {
+    for (const [key, value] of Object.entries(view)) {
+      if (key.endsWith("Source") && key !== "source" && typeof value === "string") helpers.add(value);
+    }
+    const pointers = (view.pointers ?? []) as Array<{ name: string; indexSource: string }>;
+    for (const pointer of pointers) {
+      pointerName.set(pointer.indexSource, pointer.name);
+      if (pointer.name !== pointer.indexSource && recorded.includes(pointer.name)) {
+        helpers.add(pointer.indexSource);
+      }
+    }
+  }
+  const primary = new Set(plan.views.map((view) => view.source));
+  const names = recorded.filter(
+    (name) =>
+      (!helpers.has(name) || primary.has(name)) &&
+      plan.steps.some((row) => row.vars[name] && row.vars[name].t !== "undef"),
+  );
+  const baseLabel = (source: string) =>
+    plan.views.find((view) => view.source === source)?.label ?? pointerName.get(source) ?? source;
+  const labelCount = new Map<string, number>();
+  for (const name of names) labelCount.set(baseLabel(name), (labelCount.get(baseLabel(name)) ?? 0) + 1);
+  const labelOf = (source: string) =>
+    (labelCount.get(baseLabel(source)) ?? 0) > 1 && baseLabel(source) !== source
+      ? baseLabel(source) + " (" + source + ")"
+      : baseLabel(source);
 
   return (
     <section className="player flex flex-col gap-5">
@@ -249,7 +281,7 @@ export default function Player({ plan }: PlayerProps) {
                   <td>{rowIndex + 1}</td>
                   {names.map((name) => {
                     const value = row.vars[name];
-                    const text = value ? renderValue(value) : "";
+                    const text = value && value.t !== "undef" ? renderValue(value) : "";
                     const before = rowIndex > 0 ? plan.steps[rowIndex - 1].vars[name] : undefined;
                     const moved = rowIndex > 0 && JSON.stringify(before) !== JSON.stringify(value);
                     return (

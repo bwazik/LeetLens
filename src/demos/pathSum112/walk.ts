@@ -19,7 +19,7 @@ export interface Walk {
   /** How many calls the whole walk makes. */
   calls: number;
   answer: boolean;
-  statusAt: (call: number, beat: string) => string[];
+  statusAt: (call: number, beat: string, entered: number) => string[];
   stackAt: (call: number, beat: string) => string[];
   callerOf: (call: number, beat: string) => string;
   needsOf: (call: number, beat: string) => string;
@@ -95,7 +95,7 @@ export function buildWalk(row: Array<number | null>, target: number): Walk {
     return found;
   };
 
-  const answer = go(0, target, 0);
+  const answer = values.length === 0 ? false : go(0, target, 0);
 
   /** A call is live at every beat but the two that stand outside the walk. */
   const live = (call: number, beat: string): boolean =>
@@ -103,11 +103,12 @@ export function buildWalk(row: Array<number | null>, target: number): Walk {
 
   /**
    * One state per node: the one being visited, the frames still on the stack, the
-   * ones already returned, and the ones the walk has not reached. A node counts as
-   * returned only when its call was entered before this beat - the replay knows the
-   * whole walk, so its call numbers alone cannot tell "not yet" from "already".
+   * ones already returned, and the ones the walk has not reached. `entered` is how
+   * many calls have been made by this beat: a node whose call number is within it
+   * and is not on the stack has already returned, so it stays visited after the
+   * walk climbs back up past it.
    */
-  const statusAt = (call: number, beat: string): string[] => {
+  const statusAt = (call: number, beat: string, entered: number): string[] => {
     const onStack = new Set<number>();
     if (live(call, beat)) {
       let walk = call;
@@ -118,7 +119,7 @@ export function buildWalk(row: Array<number | null>, target: number): Walk {
     }
     return values.map((_value, id) => {
       if (onStack.has(id)) return nodeAt[call] === id ? "current" : "queued";
-      if (enteredAt[id] !== 0 && enteredAt[id] < call) return "visited";
+      if (enteredAt[id] !== 0 && enteredAt[id] <= entered) return "visited";
       return "unvisited";
     });
   };
@@ -181,7 +182,7 @@ export function buildWalk(row: Array<number | null>, target: number): Walk {
     values,
     left,
     right,
-    root: 0,
+    root: values.length === 0 ? -1 : 0,
     calls,
     answer,
     statusAt,

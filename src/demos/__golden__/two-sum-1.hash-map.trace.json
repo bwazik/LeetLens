@@ -6,7 +6,7 @@
   "steps": [
     {
       "i": 0,
-      "line": 4,
+      "line": 6,
       "marker": "init",
       "note": "Start with an empty map: it will hold each value and the index it came from.",
       "vars": {
@@ -71,7 +71,7 @@
     },
     {
       "i": 1,
-      "line": 6,
+      "line": 8,
       "marker": "look",
       "note": "At index 0 the value is 2, so its partner has to be 7. Ask the map.",
       "vars": {
@@ -136,7 +136,7 @@
     },
     {
       "i": 2,
-      "line": 10,
+      "line": 14,
       "marker": "add",
       "note": "Not in the map yet, so remember 2 at index 0 and move on.",
       "vars": {
@@ -217,7 +217,7 @@
     },
     {
       "i": 3,
-      "line": 6,
+      "line": 8,
       "marker": "look",
       "note": "At index 1 the value is 11, so its partner has to be -2. Ask the map.",
       "vars": {
@@ -298,7 +298,7 @@
     },
     {
       "i": 4,
-      "line": 10,
+      "line": 14,
       "marker": "add",
       "note": "Not in the map yet, so remember 11 at index 1 and move on.",
       "vars": {
@@ -393,7 +393,7 @@
     },
     {
       "i": 5,
-      "line": 6,
+      "line": 8,
       "marker": "look",
       "note": "At index 2 the value is 15, so its partner has to be -6. Ask the map.",
       "vars": {
@@ -488,7 +488,7 @@
     },
     {
       "i": 6,
-      "line": 10,
+      "line": 14,
       "marker": "add",
       "note": "Not in the map yet, so remember 15 at index 2 and move on.",
       "vars": {
@@ -597,7 +597,7 @@
     },
     {
       "i": 7,
-      "line": 6,
+      "line": 8,
       "marker": "look",
       "note": "At index 3 the value is 7, so its partner has to be 2. Ask the map.",
       "vars": {
@@ -677,7 +677,7 @@
         },
         "hit": {
           "t": "num",
-          "v": 0
+          "v": -1
         },
         "states": {
           "t": "arr",
@@ -685,7 +685,7 @@
           "items": [
             {
               "t": "str",
-              "v": "hit"
+              "v": ""
             },
             {
               "t": "str",
@@ -700,22 +700,13 @@
         "answer": {
           "t": "arr",
           "id": "answer",
-          "items": [
-            {
-              "t": "num",
-              "v": 0
-            },
-            {
-              "t": "num",
-              "v": 3
-            }
-          ]
+          "items": []
         }
       }
     },
     {
       "i": 8,
-      "line": 7,
+      "line": 11,
       "marker": "found",
       "note": "The map already had 2 at index 0, so the answer is [0, 3].",
       "vars": {

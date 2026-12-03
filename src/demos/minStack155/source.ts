@@ -50,6 +50,6 @@ export const NOTES: Record<string, string> = {
   open: "Two stacks start empty: the values, and the smallest value in the stack so far. Every call below keeps them in step.",
   push: "{pushed} goes on both stacks, and the minimum stack gets {min} - the smaller of {pushed} and what was under it, so nothing has to be searched later.",
   pop: "The top comes off both stacks, so min() is {min} again straight away - nothing is searched.",
-  min: "min() reads the top of the second stack: {min}, in one step, with {depth} values on the stack.",
+  min: "min() reads the top of the second stack: {min}, in one step, with {depth|value} on the stack.",
   done: "The minimums that were asked for: {answers}.",
 };
