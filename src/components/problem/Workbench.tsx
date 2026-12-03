@@ -3,6 +3,28 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ThemeToggle } from "@/components/site/ThemeToggle";
+
+const ICON = {
+  description: (
+    <>
+      <rect x="4" y="2" width="16" height="20" rx="3" />
+      <path d="M9 8h6M9 12h6M9 16h3" />
+    </>
+  ),
+  editorial: (
+    <>
+      <path d="M12 7v14" />
+      <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+    </>
+  ),
+  solutions: (
+    <>
+      <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" />
+      <path d="M8.5 2h7" />
+    </>
+  ),
+} as const;
 
 export interface WorkbenchTab {
   segment: string;
@@ -73,6 +95,16 @@ export function Workbench({
   return (
     <div className="work" data-cases={caseTrace.map((ok) => (ok ? 1 : 0)).join("")}>
       <div className="work__bar">
+        <Link href="/" className="work__logo" aria-label="LeetLens home">
+          <svg viewBox="1 -1 41 41" width="24" height="24" aria-hidden="true">
+            <circle cx="20" cy="18" r="14" fill="none" stroke="currentColor" strokeWidth="3.2" />
+            <rect x="10.2" y="14.8" width="6.2" height="6.4" rx="1.4" fill="none" stroke="currentColor" strokeWidth="1.7" />
+            <rect x="16.9" y="14.8" width="6.2" height="6.4" rx="1.4" fill="var(--accent)" stroke="var(--accent)" strokeWidth="1.7" />
+            <rect x="23.6" y="14.8" width="6.2" height="6.4" rx="1.4" fill="none" stroke="currentColor" strokeWidth="1.7" />
+            <path d="M30 28 38.5 36.5" stroke="var(--accent)" strokeWidth="3.8" strokeLinecap="round" />
+          </svg>
+        </Link>
+        <span className="work__sep" aria-hidden="true" />
         <Link href="/" className="work__list">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
             <path d="M4 6h16M4 12h16M4 18h10" />
@@ -123,6 +155,7 @@ export function Workbench({
             AI
           </button>
         ) : null}
+        <ThemeToggle />
       </div>
 
       <div
@@ -132,18 +165,26 @@ export function Workbench({
       >
         <section className="work__left">
           <nav className="work__tabs" aria-label="Problem sections">
-            {tabs.map((tab) => {
+            {tabs.map((tab, index) => {
               const href = `/problems/${slug}/${tab.segment}`;
               const on = pathname === href;
+              const icon = ICON[tab.segment as keyof typeof ICON];
               return (
-                <Link
-                  key={tab.segment}
-                  href={href}
-                  className={on ? "work__tab work__tab--on" : "work__tab"}
-                  aria-current={on ? "page" : undefined}
-                >
-                  {tab.label}
-                </Link>
+                <span key={tab.segment} className="work__tabwrap">
+                  {index > 0 ? <span className="work__tabsep" aria-hidden="true" /> : null}
+                  <Link
+                    href={href}
+                    className={on ? "work__tab work__tab--on" : "work__tab"}
+                    aria-current={on ? "page" : undefined}
+                  >
+                    {icon ? (
+                      <svg className={`work__tabicon work__tabicon--${tab.segment}`} viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        {icon}
+                      </svg>
+                    ) : null}
+                    {tab.label}
+                  </Link>
+                </span>
               );
             })}
           </nav>
@@ -159,6 +200,14 @@ export function Workbench({
         />
 
         <section className="work__right" data-cases={caseTrace.map((ok) => (ok ? 1 : 0)).join("")}>
+          <div className="work__tabs work__tabs--solo">
+            <span className="work__tab work__tab--on">
+              <svg className="work__tabicon work__tabicon--viz" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16" />
+              </svg>
+              Visualization
+            </span>
+          </div>
           {right}
         </section>
       </div>

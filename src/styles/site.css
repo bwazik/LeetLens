@@ -1576,3 +1576,104 @@ html.dark .work {
 .work__scroll .example__io {
   margin: 0;
 }
+
+/* ------------------------------------------- problem page, whole-page shell
+   From leetcode.com's own stylesheet: dark layer-bg #0f0f0f, layer-01 #262626,
+   layer-02 #323232, layer-03 #3a3a3a, muted #383838, border white 10%, input
+   white 14%, accent white 8%, text #f5f5f5, easy #46c6c2, medium #fac31d,
+   hard #f8615c. Light: page #f0f0f0, cards white, border black 8%.
+   The site header is not drawn here; one 48px bar carries the page like theirs.
+   ----------------------------------------------------------------------- */
+body:has(.work) .site-header {
+  display: none;
+}
+.work {
+  height: 100vh;
+  height: 100dvh;
+}
+.work__bar {
+  height: 48px;
+  padding: 0 24px;
+  gap: 0;
+  background: transparent;
+}
+.work__logo {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-strong);
+}
+.work__sep {
+  width: 1px;
+  height: 16px;
+  margin: 0 19px 0 24px;
+  background: var(--header-border);
+}
+.work__list {
+  gap: 8px;
+  padding: 0 4px;
+  font-weight: 500;
+  margin-right: 8px;
+}
+.work__bar .site-header__theme {
+  margin-left: 0;
+}
+.work__tabwrap {
+  display: inline-flex;
+  align-items: center;
+}
+.work__tabsep {
+  width: 1px;
+  height: 14px;
+  margin: 0 2px;
+  background: var(--border-strong);
+}
+.work__tab {
+  gap: 4px;
+  padding: 0 10px;
+}
+.work__tabs--solo {
+  border-radius: 8px 8px 0 0;
+}
+.work__tabs--solo .work__tab {
+  cursor: default;
+}
+.work__tabicon {
+  flex: 0 0 auto;
+}
+.work__tabicon--description,
+.work__tabicon--solutions {
+  color: #007bff;
+}
+.work__tabicon--editorial {
+  color: #ffb700;
+}
+.work__tabicon--viz {
+  color: var(--good);
+}
+html.dark .work {
+  --bg: #262626;
+  --bg-subtle: #262626;
+  --surface: #262626;
+  --surface-2: #323232;
+  --surface-3: #3a3a3a;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --header-border: rgba(255, 255, 255, 0.1);
+  --text: #f5f5f5;
+  --text-strong: #f5f5f5;
+  --text-muted: rgba(255, 255, 255, 0.6);
+  --nav-inactive: rgba(255, 255, 255, 0.6);
+  --fill: rgba(255, 255, 255, 0.06);
+  --fill-strong: rgba(255, 255, 255, 0.08);
+  --row-hover: rgba(255, 255, 255, 0.08);
+  --easy: #46c6c2;
+  --medium: #fac31d;
+  --hard: #f8615c;
+  color-scheme: dark;
+}
+html.dark .work * {
+  scrollbar-color: rgba(100, 100, 100, 0.4) transparent;
+}
+html.dark .work__bar {
+  background: transparent;
+}
