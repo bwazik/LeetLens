@@ -1567,3 +1567,6 @@ html.dark .work {
   margin-top: auto;
   flex: 0 0 auto;
 }
+.work__pill {
+  text-transform: capitalize;
+}
