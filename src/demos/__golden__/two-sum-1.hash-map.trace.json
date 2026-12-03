@@ -1,0 +1,835 @@
+{
+  "schema": 2,
+  "demo": "two-sum-1",
+  "input": "[2, 11, 15, 7], target = 9",
+  "result": "[0, 3]",
+  "steps": [
+    {
+      "i": 0,
+      "line": 4,
+      "marker": "init",
+      "note": "Start with an empty map: it will hold each value and the index it came from.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 0
+        },
+        "need": {
+          "t": "num",
+          "v": 0
+        },
+        "target": {
+          "t": "num",
+          "v": 9
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": []
+        },
+        "at": {
+          "t": "num",
+          "v": 2
+        },
+        "hit": {
+          "t": "num",
+          "v": -1
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": []
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 6,
+      "marker": "look",
+      "note": "At index 0 the value is 2, so its partner has to be 7. Ask the map.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 0
+        },
+        "need": {
+          "t": "num",
+          "v": 7
+        },
+        "target": {
+          "t": "num",
+          "v": 9
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": []
+        },
+        "at": {
+          "t": "num",
+          "v": 2
+        },
+        "hit": {
+          "t": "num",
+          "v": -1
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": []
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 10,
+      "marker": "add",
+      "note": "Not in the map yet, so remember 2 at index 0 and move on.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 0
+        },
+        "need": {
+          "t": "num",
+          "v": 7
+        },
+        "target": {
+          "t": "num",
+          "v": 9
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "num",
+                "v": 2
+              },
+              {
+                "t": "num",
+                "v": 0
+              }
+            ]
+          ]
+        },
+        "at": {
+          "t": "num",
+          "v": 2
+        },
+        "hit": {
+          "t": "num",
+          "v": -1
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 6,
+      "marker": "look",
+      "note": "At index 1 the value is 11, so its partner has to be -2. Ask the map.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 1
+        },
+        "need": {
+          "t": "num",
+          "v": -2
+        },
+        "target": {
+          "t": "num",
+          "v": 9
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "num",
+                "v": 2
+              },
+              {
+                "t": "num",
+                "v": 0
+              }
+            ]
+          ]
+        },
+        "at": {
+          "t": "num",
+          "v": 11
+        },
+        "hit": {
+          "t": "num",
+          "v": -1
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 10,
+      "marker": "add",
+      "note": "Not in the map yet, so remember 11 at index 1 and move on.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 1
+        },
+        "need": {
+          "t": "num",
+          "v": -2
+        },
+        "target": {
+          "t": "num",
+          "v": 9
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "num",
+                "v": 2
+              },
+              {
+                "t": "num",
+                "v": 0
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 11
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ]
+          ]
+        },
+        "at": {
+          "t": "num",
+          "v": 11
+        },
+        "hit": {
+          "t": "num",
+          "v": -1
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 6,
+      "marker": "look",
+      "note": "At index 2 the value is 15, so its partner has to be -6. Ask the map.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 2
+        },
+        "need": {
+          "t": "num",
+          "v": -6
+        },
+        "target": {
+          "t": "num",
+          "v": 9
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "num",
+                "v": 2
+              },
+              {
+                "t": "num",
+                "v": 0
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 11
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ]
+          ]
+        },
+        "at": {
+          "t": "num",
+          "v": 15
+        },
+        "hit": {
+          "t": "num",
+          "v": -1
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        }
+      }
+    },
+    {
+      "i": 6,
+      "line": 10,
+      "marker": "add",
+      "note": "Not in the map yet, so remember 15 at index 2 and move on.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 2
+        },
+        "need": {
+          "t": "num",
+          "v": -6
+        },
+        "target": {
+          "t": "num",
+          "v": 9
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "num",
+                "v": 2
+              },
+              {
+                "t": "num",
+                "v": 0
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 11
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 15
+              },
+              {
+                "t": "num",
+                "v": 2
+              }
+            ]
+          ]
+        },
+        "at": {
+          "t": "num",
+          "v": 15
+        },
+        "hit": {
+          "t": "num",
+          "v": -1
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        }
+      }
+    },
+    {
+      "i": 7,
+      "line": 6,
+      "marker": "look",
+      "note": "At index 3 the value is 7, so its partner has to be 2. Ask the map.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 3
+        },
+        "need": {
+          "t": "num",
+          "v": 2
+        },
+        "target": {
+          "t": "num",
+          "v": 9
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "num",
+                "v": 2
+              },
+              {
+                "t": "num",
+                "v": 0
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 11
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 15
+              },
+              {
+                "t": "num",
+                "v": 2
+              }
+            ]
+          ]
+        },
+        "at": {
+          "t": "num",
+          "v": 7
+        },
+        "hit": {
+          "t": "num",
+          "v": 0
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "hit"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 8,
+      "line": 7,
+      "marker": "found",
+      "note": "The map already had 2 at index 0, so the answer is [0, 3].",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 3
+        },
+        "need": {
+          "t": "num",
+          "v": 2
+        },
+        "target": {
+          "t": "num",
+          "v": 9
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "num",
+                "v": 2
+              },
+              {
+                "t": "num",
+                "v": 0
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 11
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 15
+              },
+              {
+                "t": "num",
+                "v": 2
+              }
+            ]
+          ]
+        },
+        "at": {
+          "t": "num",
+          "v": 7
+        },
+        "hit": {
+          "t": "num",
+          "v": 0
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "hit"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

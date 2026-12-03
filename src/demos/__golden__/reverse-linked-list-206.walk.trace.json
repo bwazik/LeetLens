@@ -1,0 +1,910 @@
+{
+  "schema": 2,
+  "demo": "reverse-linked-list-206",
+  "input": "[1, 2, 3]",
+  "result": "[3, 2, 1]",
+  "steps": [
+    {
+      "i": 0,
+      "line": 4,
+      "marker": "init",
+      "note": "Start with prev on null and curr on the head: nothing has been reversed yet.",
+      "vars": {
+        "values": {
+          "t": "arr",
+          "id": "values",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "nexts": {
+          "t": "arr",
+          "id": "nexts",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": -1
+            }
+          ]
+        },
+        "prevIndex": {
+          "t": "num",
+          "v": -1
+        },
+        "currIndex": {
+          "t": "num",
+          "v": 0
+        },
+        "upcomingIndex": {
+          "t": "num",
+          "v": -1
+        },
+        "prevValue": {
+          "t": "str",
+          "v": "null"
+        },
+        "currValue": {
+          "t": "num",
+          "v": 1
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 6,
+      "marker": "save",
+      "note": "Remember the rest of the list in upcoming, so the chain is not lost when curr points back.",
+      "vars": {
+        "values": {
+          "t": "arr",
+          "id": "values",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "nexts": {
+          "t": "arr",
+          "id": "nexts",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": -1
+            }
+          ]
+        },
+        "prevIndex": {
+          "t": "num",
+          "v": -1
+        },
+        "currIndex": {
+          "t": "num",
+          "v": 0
+        },
+        "upcomingIndex": {
+          "t": "num",
+          "v": 1
+        },
+        "prevValue": {
+          "t": "str",
+          "v": "null"
+        },
+        "currValue": {
+          "t": "num",
+          "v": 1
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 7,
+      "marker": "flip",
+      "note": "Point curr.next at prev. The node has not moved; only its arrow changed.",
+      "vars": {
+        "values": {
+          "t": "arr",
+          "id": "values",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "nexts": {
+          "t": "arr",
+          "id": "nexts",
+          "items": [
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": -1
+            }
+          ]
+        },
+        "prevIndex": {
+          "t": "num",
+          "v": -1
+        },
+        "currIndex": {
+          "t": "num",
+          "v": 0
+        },
+        "upcomingIndex": {
+          "t": "num",
+          "v": 1
+        },
+        "prevValue": {
+          "t": "str",
+          "v": "null"
+        },
+        "currValue": {
+          "t": "num",
+          "v": 1
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 8,
+      "marker": "move",
+      "note": "Step forward: prev takes curr's place, and curr takes the node saved in upcoming.",
+      "vars": {
+        "values": {
+          "t": "arr",
+          "id": "values",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "nexts": {
+          "t": "arr",
+          "id": "nexts",
+          "items": [
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": -1
+            }
+          ]
+        },
+        "prevIndex": {
+          "t": "num",
+          "v": 0
+        },
+        "currIndex": {
+          "t": "num",
+          "v": 0
+        },
+        "upcomingIndex": {
+          "t": "num",
+          "v": 1
+        },
+        "prevValue": {
+          "t": "num",
+          "v": 1
+        },
+        "currValue": {
+          "t": "num",
+          "v": 1
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 6,
+      "marker": "save",
+      "note": "Remember the rest of the list in upcoming, so the chain is not lost when curr points back.",
+      "vars": {
+        "values": {
+          "t": "arr",
+          "id": "values",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "nexts": {
+          "t": "arr",
+          "id": "nexts",
+          "items": [
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": -1
+            }
+          ]
+        },
+        "prevIndex": {
+          "t": "num",
+          "v": 0
+        },
+        "currIndex": {
+          "t": "num",
+          "v": 1
+        },
+        "upcomingIndex": {
+          "t": "num",
+          "v": 2
+        },
+        "prevValue": {
+          "t": "num",
+          "v": 1
+        },
+        "currValue": {
+          "t": "num",
+          "v": 2
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "done"
+            },
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 7,
+      "marker": "flip",
+      "note": "Point curr.next at prev. The node has not moved; only its arrow changed.",
+      "vars": {
+        "values": {
+          "t": "arr",
+          "id": "values",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "nexts": {
+          "t": "arr",
+          "id": "nexts",
+          "items": [
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": -1
+            }
+          ]
+        },
+        "prevIndex": {
+          "t": "num",
+          "v": 0
+        },
+        "currIndex": {
+          "t": "num",
+          "v": 1
+        },
+        "upcomingIndex": {
+          "t": "num",
+          "v": 2
+        },
+        "prevValue": {
+          "t": "num",
+          "v": 1
+        },
+        "currValue": {
+          "t": "num",
+          "v": 2
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "done"
+            },
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 6,
+      "line": 8,
+      "marker": "move",
+      "note": "Step forward: prev takes curr's place, and curr takes the node saved in upcoming.",
+      "vars": {
+        "values": {
+          "t": "arr",
+          "id": "values",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "nexts": {
+          "t": "arr",
+          "id": "nexts",
+          "items": [
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": -1
+            }
+          ]
+        },
+        "prevIndex": {
+          "t": "num",
+          "v": 1
+        },
+        "currIndex": {
+          "t": "num",
+          "v": 1
+        },
+        "upcomingIndex": {
+          "t": "num",
+          "v": 2
+        },
+        "prevValue": {
+          "t": "num",
+          "v": 2
+        },
+        "currValue": {
+          "t": "num",
+          "v": 2
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 7,
+      "line": 6,
+      "marker": "save",
+      "note": "Remember the rest of the list in upcoming, so the chain is not lost when curr points back.",
+      "vars": {
+        "values": {
+          "t": "arr",
+          "id": "values",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "nexts": {
+          "t": "arr",
+          "id": "nexts",
+          "items": [
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": -1
+            }
+          ]
+        },
+        "prevIndex": {
+          "t": "num",
+          "v": 1
+        },
+        "currIndex": {
+          "t": "num",
+          "v": 2
+        },
+        "upcomingIndex": {
+          "t": "num",
+          "v": -1
+        },
+        "prevValue": {
+          "t": "num",
+          "v": 2
+        },
+        "currValue": {
+          "t": "num",
+          "v": 3
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "done"
+            },
+            {
+              "t": "str",
+              "v": "current"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 8,
+      "line": 7,
+      "marker": "flip",
+      "note": "Point curr.next at prev. The node has not moved; only its arrow changed.",
+      "vars": {
+        "values": {
+          "t": "arr",
+          "id": "values",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "nexts": {
+          "t": "arr",
+          "id": "nexts",
+          "items": [
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "prevIndex": {
+          "t": "num",
+          "v": 1
+        },
+        "currIndex": {
+          "t": "num",
+          "v": 2
+        },
+        "upcomingIndex": {
+          "t": "num",
+          "v": -1
+        },
+        "prevValue": {
+          "t": "num",
+          "v": 2
+        },
+        "currValue": {
+          "t": "num",
+          "v": 3
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "done"
+            },
+            {
+              "t": "str",
+              "v": "current"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 9,
+      "line": 8,
+      "marker": "move",
+      "note": "Step forward: prev takes curr's place, and curr takes the node saved in upcoming.",
+      "vars": {
+        "values": {
+          "t": "arr",
+          "id": "values",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "nexts": {
+          "t": "arr",
+          "id": "nexts",
+          "items": [
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "prevIndex": {
+          "t": "num",
+          "v": 2
+        },
+        "currIndex": {
+          "t": "num",
+          "v": 2
+        },
+        "upcomingIndex": {
+          "t": "num",
+          "v": -1
+        },
+        "prevValue": {
+          "t": "num",
+          "v": 3
+        },
+        "currValue": {
+          "t": "num",
+          "v": 3
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "current"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 10,
+      "line": 5,
+      "marker": "done",
+      "note": "curr has run off the end, so prev is the new head: the list now reads 3 first.",
+      "vars": {
+        "values": {
+          "t": "arr",
+          "id": "values",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "nexts": {
+          "t": "arr",
+          "id": "nexts",
+          "items": [
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "prevIndex": {
+          "t": "num",
+          "v": 2
+        },
+        "currIndex": {
+          "t": "num",
+          "v": -1
+        },
+        "upcomingIndex": {
+          "t": "num",
+          "v": -1
+        },
+        "prevValue": {
+          "t": "num",
+          "v": 3
+        },
+        "currValue": {
+          "t": "str",
+          "v": "null"
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "done"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

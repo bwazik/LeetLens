@@ -1,0 +1,1843 @@
+{
+  "schema": 2,
+  "demo": "two-sum-167",
+  "input": "[1, 3, 5, 8, 11, 15], target = 19",
+  "result": "[4, 5]",
+  "steps": [
+    {
+      "i": 0,
+      "line": 5,
+      "marker": "init",
+      "note": "Start at the first pair: i = 0, j = 1, so 1 + 3 comes first.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 0
+        },
+        "j": {
+          "t": "num",
+          "v": 1
+        },
+        "sum": {
+          "t": "num",
+          "v": 0
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "done": {
+          "t": "arr",
+          "id": "done",
+          "items": [
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 1
+        },
+        "b": {
+          "t": "num",
+          "v": 3
+        },
+        "i1": {
+          "t": "num",
+          "v": 1
+        },
+        "i2": {
+          "t": "num",
+          "v": 2
+        },
+        "tried": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 9,
+      "marker": "compare",
+      "note": "Try 1 + 3 = 4.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 0
+        },
+        "j": {
+          "t": "num",
+          "v": 1
+        },
+        "sum": {
+          "t": "num",
+          "v": 4
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "done": {
+          "t": "arr",
+          "id": "done",
+          "items": [
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 1
+        },
+        "b": {
+          "t": "num",
+          "v": 3
+        },
+        "i1": {
+          "t": "num",
+          "v": 1
+        },
+        "i2": {
+          "t": "num",
+          "v": 2
+        },
+        "tried": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 9,
+      "marker": "compare",
+      "note": "Try 1 + 5 = 6.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 0
+        },
+        "j": {
+          "t": "num",
+          "v": 2
+        },
+        "sum": {
+          "t": "num",
+          "v": 6
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "done": {
+          "t": "arr",
+          "id": "done",
+          "items": [
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 1
+        },
+        "b": {
+          "t": "num",
+          "v": 5
+        },
+        "i1": {
+          "t": "num",
+          "v": 1
+        },
+        "i2": {
+          "t": "num",
+          "v": 3
+        },
+        "tried": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 9,
+      "marker": "compare",
+      "note": "Try 1 + 8 = 9.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 0
+        },
+        "j": {
+          "t": "num",
+          "v": 3
+        },
+        "sum": {
+          "t": "num",
+          "v": 9
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "done": {
+          "t": "arr",
+          "id": "done",
+          "items": [
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 1
+        },
+        "b": {
+          "t": "num",
+          "v": 8
+        },
+        "i1": {
+          "t": "num",
+          "v": 1
+        },
+        "i2": {
+          "t": "num",
+          "v": 4
+        },
+        "tried": {
+          "t": "num",
+          "v": 2
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 9,
+      "marker": "compare",
+      "note": "Try 1 + 11 = 12.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 0
+        },
+        "j": {
+          "t": "num",
+          "v": 4
+        },
+        "sum": {
+          "t": "num",
+          "v": 12
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "done": {
+          "t": "arr",
+          "id": "done",
+          "items": [
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 1
+        },
+        "b": {
+          "t": "num",
+          "v": 11
+        },
+        "i1": {
+          "t": "num",
+          "v": 1
+        },
+        "i2": {
+          "t": "num",
+          "v": 5
+        },
+        "tried": {
+          "t": "num",
+          "v": 3
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 9,
+      "marker": "compare",
+      "note": "Try 1 + 15 = 16.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 0
+        },
+        "j": {
+          "t": "num",
+          "v": 5
+        },
+        "sum": {
+          "t": "num",
+          "v": 16
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "done": {
+          "t": "arr",
+          "id": "done",
+          "items": [
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 1
+        },
+        "b": {
+          "t": "num",
+          "v": 15
+        },
+        "i1": {
+          "t": "num",
+          "v": 1
+        },
+        "i2": {
+          "t": "num",
+          "v": 6
+        },
+        "tried": {
+          "t": "num",
+          "v": 4
+        }
+      }
+    },
+    {
+      "i": 6,
+      "line": 9,
+      "marker": "compare",
+      "note": "Try 3 + 5 = 8.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 1
+        },
+        "j": {
+          "t": "num",
+          "v": 2
+        },
+        "sum": {
+          "t": "num",
+          "v": 8
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "done": {
+          "t": "arr",
+          "id": "done",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 3
+        },
+        "b": {
+          "t": "num",
+          "v": 5
+        },
+        "i1": {
+          "t": "num",
+          "v": 2
+        },
+        "i2": {
+          "t": "num",
+          "v": 3
+        },
+        "tried": {
+          "t": "num",
+          "v": 5
+        }
+      }
+    },
+    {
+      "i": 7,
+      "line": 9,
+      "marker": "compare",
+      "note": "Try 3 + 8 = 11.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 1
+        },
+        "j": {
+          "t": "num",
+          "v": 3
+        },
+        "sum": {
+          "t": "num",
+          "v": 11
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "done": {
+          "t": "arr",
+          "id": "done",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 3
+        },
+        "b": {
+          "t": "num",
+          "v": 8
+        },
+        "i1": {
+          "t": "num",
+          "v": 2
+        },
+        "i2": {
+          "t": "num",
+          "v": 4
+        },
+        "tried": {
+          "t": "num",
+          "v": 6
+        }
+      }
+    },
+    {
+      "i": 8,
+      "line": 9,
+      "marker": "compare",
+      "note": "Try 3 + 11 = 14.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 1
+        },
+        "j": {
+          "t": "num",
+          "v": 4
+        },
+        "sum": {
+          "t": "num",
+          "v": 14
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "done": {
+          "t": "arr",
+          "id": "done",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 3
+        },
+        "b": {
+          "t": "num",
+          "v": 11
+        },
+        "i1": {
+          "t": "num",
+          "v": 2
+        },
+        "i2": {
+          "t": "num",
+          "v": 5
+        },
+        "tried": {
+          "t": "num",
+          "v": 7
+        }
+      }
+    },
+    {
+      "i": 9,
+      "line": 9,
+      "marker": "compare",
+      "note": "Try 3 + 15 = 18.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 1
+        },
+        "j": {
+          "t": "num",
+          "v": 5
+        },
+        "sum": {
+          "t": "num",
+          "v": 18
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "done": {
+          "t": "arr",
+          "id": "done",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 3
+        },
+        "b": {
+          "t": "num",
+          "v": 15
+        },
+        "i1": {
+          "t": "num",
+          "v": 2
+        },
+        "i2": {
+          "t": "num",
+          "v": 6
+        },
+        "tried": {
+          "t": "num",
+          "v": 8
+        }
+      }
+    },
+    {
+      "i": 10,
+      "line": 9,
+      "marker": "compare",
+      "note": "Try 5 + 8 = 13.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 2
+        },
+        "j": {
+          "t": "num",
+          "v": 3
+        },
+        "sum": {
+          "t": "num",
+          "v": 13
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "done": {
+          "t": "arr",
+          "id": "done",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 5
+        },
+        "b": {
+          "t": "num",
+          "v": 8
+        },
+        "i1": {
+          "t": "num",
+          "v": 3
+        },
+        "i2": {
+          "t": "num",
+          "v": 4
+        },
+        "tried": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    },
+    {
+      "i": 11,
+      "line": 9,
+      "marker": "compare",
+      "note": "Try 5 + 11 = 16.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 2
+        },
+        "j": {
+          "t": "num",
+          "v": 4
+        },
+        "sum": {
+          "t": "num",
+          "v": 16
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "done": {
+          "t": "arr",
+          "id": "done",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 5
+        },
+        "b": {
+          "t": "num",
+          "v": 11
+        },
+        "i1": {
+          "t": "num",
+          "v": 3
+        },
+        "i2": {
+          "t": "num",
+          "v": 5
+        },
+        "tried": {
+          "t": "num",
+          "v": 10
+        }
+      }
+    },
+    {
+      "i": 12,
+      "line": 9,
+      "marker": "compare",
+      "note": "Try 5 + 15 = 20.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 2
+        },
+        "j": {
+          "t": "num",
+          "v": 5
+        },
+        "sum": {
+          "t": "num",
+          "v": 20
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "done": {
+          "t": "arr",
+          "id": "done",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 5
+        },
+        "b": {
+          "t": "num",
+          "v": 15
+        },
+        "i1": {
+          "t": "num",
+          "v": 3
+        },
+        "i2": {
+          "t": "num",
+          "v": 6
+        },
+        "tried": {
+          "t": "num",
+          "v": 11
+        }
+      }
+    },
+    {
+      "i": 13,
+      "line": 9,
+      "marker": "compare",
+      "note": "Try 8 + 11 = 19.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 3
+        },
+        "j": {
+          "t": "num",
+          "v": 4
+        },
+        "sum": {
+          "t": "num",
+          "v": 19
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "done": {
+          "t": "arr",
+          "id": "done",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 5
+            }
+          ]
+        },
+        "a": {
+          "t": "num",
+          "v": 8
+        },
+        "b": {
+          "t": "num",
+          "v": 11
+        },
+        "i1": {
+          "t": "num",
+          "v": 4
+        },
+        "i2": {
+          "t": "num",
+          "v": 5
+        },
+        "tried": {
+          "t": "num",
+          "v": 12
+        }
+      }
+    },
+    {
+      "i": 14,
+      "line": 10,
+      "marker": "found",
+      "note": "19 is 19.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 3
+        },
+        "j": {
+          "t": "num",
+          "v": 4
+        },
+        "sum": {
+          "t": "num",
+          "v": 19
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "done": {
+          "t": "arr",
+          "id": "done",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 5
+            }
+          ]
+        },
+        "a": {
+          "t": "num",
+          "v": 8
+        },
+        "b": {
+          "t": "num",
+          "v": 11
+        },
+        "i1": {
+          "t": "num",
+          "v": 4
+        },
+        "i2": {
+          "t": "num",
+          "v": 5
+        },
+        "tried": {
+          "t": "num",
+          "v": 12
+        }
+      }
+    },
+    {
+      "i": 15,
+      "line": 10,
+      "marker": "done",
+      "note": "Return the 1-based positions 4 and 5, after 12 pairs.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 3
+        },
+        "j": {
+          "t": "num",
+          "v": 4
+        },
+        "sum": {
+          "t": "num",
+          "v": 19
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "done": {
+          "t": "arr",
+          "id": "done",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": "pair"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 5
+            }
+          ]
+        },
+        "a": {
+          "t": "num",
+          "v": 8
+        },
+        "b": {
+          "t": "num",
+          "v": 11
+        },
+        "i1": {
+          "t": "num",
+          "v": 4
+        },
+        "i2": {
+          "t": "num",
+          "v": 5
+        },
+        "tried": {
+          "t": "num",
+          "v": 12
+        }
+      }
+    }
+  ]
+}

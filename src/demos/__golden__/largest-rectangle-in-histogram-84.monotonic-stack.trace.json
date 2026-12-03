@@ -1,0 +1,942 @@
+{
+  "schema": 2,
+  "demo": "largest-rectangle-in-histogram-84",
+  "input": "2, 1, 5, 6, 2, 3",
+  "result": "10",
+  "steps": [
+    {
+      "i": 0,
+      "line": 11,
+      "marker": "push",
+      "note": "Bar 0 goes on the stack, now [0], since bars to its right may still reach back to it. Best so far 0.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "indexStack": {
+          "t": "arr",
+          "id": "indexStack",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 0
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 0
+        },
+        "poppedAt": {
+          "t": "num",
+          "v": -1
+        },
+        "poppedHeight": {
+          "t": "num",
+          "v": 0
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 0
+        },
+        "span": {
+          "t": "num",
+          "v": 0
+        },
+        "area": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 9,
+      "marker": "pop-area",
+      "note": "Bar 1 is lower than bar 0, the top of the stack, so bar 0 is finished: 2 tall and 1 wide, starting at bar 0. That is 2 × 1 = 2; best so far 2.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "indexStack": {
+          "t": "arr",
+          "id": "indexStack",
+          "items": []
+        },
+        "best": {
+          "t": "num",
+          "v": 2
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 1
+        },
+        "poppedAt": {
+          "t": "num",
+          "v": 0
+        },
+        "poppedHeight": {
+          "t": "num",
+          "v": 2
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 0
+        },
+        "span": {
+          "t": "num",
+          "v": 1
+        },
+        "area": {
+          "t": "num",
+          "v": 2
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 11,
+      "marker": "push",
+      "note": "Bar 1 goes on the stack, now [1], since bars to its right may still reach back to it. Best so far 2.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "indexStack": {
+          "t": "arr",
+          "id": "indexStack",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 2
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 1
+        },
+        "poppedAt": {
+          "t": "num",
+          "v": -1
+        },
+        "poppedHeight": {
+          "t": "num",
+          "v": 0
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 0
+        },
+        "span": {
+          "t": "num",
+          "v": 0
+        },
+        "area": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 11,
+      "marker": "push",
+      "note": "Bar 2 goes on the stack, now [1, 2], since bars to its right may still reach back to it. Best so far 2.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "indexStack": {
+          "t": "arr",
+          "id": "indexStack",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 2
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 2
+        },
+        "poppedAt": {
+          "t": "num",
+          "v": -1
+        },
+        "poppedHeight": {
+          "t": "num",
+          "v": 0
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 0
+        },
+        "span": {
+          "t": "num",
+          "v": 0
+        },
+        "area": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 11,
+      "marker": "push",
+      "note": "Bar 3 goes on the stack, now [1, 2, 3], since bars to its right may still reach back to it. Best so far 2.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "indexStack": {
+          "t": "arr",
+          "id": "indexStack",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 2
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 3
+        },
+        "poppedAt": {
+          "t": "num",
+          "v": -1
+        },
+        "poppedHeight": {
+          "t": "num",
+          "v": 0
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 0
+        },
+        "span": {
+          "t": "num",
+          "v": 0
+        },
+        "area": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 9,
+      "marker": "pop-area",
+      "note": "Bar 4 is lower than bar 3, the top of the stack, so bar 3 is finished: 6 tall and 1 wide, starting at bar 3. That is 6 × 1 = 6; best so far 6.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "indexStack": {
+          "t": "arr",
+          "id": "indexStack",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 6
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 4
+        },
+        "poppedAt": {
+          "t": "num",
+          "v": 3
+        },
+        "poppedHeight": {
+          "t": "num",
+          "v": 6
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 3
+        },
+        "span": {
+          "t": "num",
+          "v": 1
+        },
+        "area": {
+          "t": "num",
+          "v": 6
+        }
+      }
+    },
+    {
+      "i": 6,
+      "line": 9,
+      "marker": "pop-area",
+      "note": "Bar 4 is lower than bar 2, the top of the stack, so bar 2 is finished: 5 tall and 2 wide, starting at bar 2. That is 5 × 2 = 10; best so far 10.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "indexStack": {
+          "t": "arr",
+          "id": "indexStack",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 10
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 4
+        },
+        "poppedAt": {
+          "t": "num",
+          "v": 2
+        },
+        "poppedHeight": {
+          "t": "num",
+          "v": 5
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 2
+        },
+        "span": {
+          "t": "num",
+          "v": 2
+        },
+        "area": {
+          "t": "num",
+          "v": 10
+        }
+      }
+    },
+    {
+      "i": 7,
+      "line": 11,
+      "marker": "push",
+      "note": "Bar 4 goes on the stack, now [1, 4], since bars to its right may still reach back to it. Best so far 10.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "indexStack": {
+          "t": "arr",
+          "id": "indexStack",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 10
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 4
+        },
+        "poppedAt": {
+          "t": "num",
+          "v": -1
+        },
+        "poppedHeight": {
+          "t": "num",
+          "v": 0
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 0
+        },
+        "span": {
+          "t": "num",
+          "v": 0
+        },
+        "area": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 8,
+      "line": 11,
+      "marker": "push",
+      "note": "Bar 5 goes on the stack, now [1, 4, 5], since bars to its right may still reach back to it. Best so far 10.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "indexStack": {
+          "t": "arr",
+          "id": "indexStack",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 5
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 10
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 5
+        },
+        "poppedAt": {
+          "t": "num",
+          "v": -1
+        },
+        "poppedHeight": {
+          "t": "num",
+          "v": 0
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 0
+        },
+        "span": {
+          "t": "num",
+          "v": 0
+        },
+        "area": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 9,
+      "line": 9,
+      "marker": "flush",
+      "note": "The row is finished, so the bars still waiting come off the stack: bar 5 is 3 tall and 1 wide, starting at bar 5, area 3. Best so far 10.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "indexStack": {
+          "t": "arr",
+          "id": "indexStack",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 10
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 6
+        },
+        "poppedAt": {
+          "t": "num",
+          "v": 5
+        },
+        "poppedHeight": {
+          "t": "num",
+          "v": 3
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 5
+        },
+        "span": {
+          "t": "num",
+          "v": 1
+        },
+        "area": {
+          "t": "num",
+          "v": 3
+        }
+      }
+    },
+    {
+      "i": 10,
+      "line": 9,
+      "marker": "flush",
+      "note": "The row is finished, so the bars still waiting come off the stack: bar 4 is 2 tall and 4 wide, starting at bar 2, area 8. Best so far 10.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "indexStack": {
+          "t": "arr",
+          "id": "indexStack",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 10
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 6
+        },
+        "poppedAt": {
+          "t": "num",
+          "v": 4
+        },
+        "poppedHeight": {
+          "t": "num",
+          "v": 2
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 2
+        },
+        "span": {
+          "t": "num",
+          "v": 4
+        },
+        "area": {
+          "t": "num",
+          "v": 8
+        }
+      }
+    },
+    {
+      "i": 11,
+      "line": 9,
+      "marker": "flush",
+      "note": "The row is finished, so the bars still waiting come off the stack: bar 1 is 1 tall and 6 wide, starting at bar 0, area 6. Best so far 10.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "indexStack": {
+          "t": "arr",
+          "id": "indexStack",
+          "items": []
+        },
+        "best": {
+          "t": "num",
+          "v": 10
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 6
+        },
+        "poppedAt": {
+          "t": "num",
+          "v": 1
+        },
+        "poppedHeight": {
+          "t": "num",
+          "v": 1
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 0
+        },
+        "span": {
+          "t": "num",
+          "v": 6
+        },
+        "area": {
+          "t": "num",
+          "v": 6
+        }
+      }
+    }
+  ]
+}

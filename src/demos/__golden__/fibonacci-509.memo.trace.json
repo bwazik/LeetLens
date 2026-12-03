@@ -1,0 +1,1189 @@
+{
+  "schema": 2,
+  "demo": "fibonacci-509",
+  "input": "n = 4",
+  "result": "3",
+  "steps": [
+    {
+      "i": 0,
+      "line": 3,
+      "marker": "open",
+      "note": "fib(4). Without the memo this takes 9 calls, because fib(2) and its neighbours get worked out more than once. The stack starts empty.",
+      "vars": {
+        "n": {
+          "t": "num",
+          "v": 4
+        },
+        "calls": {
+          "t": "num",
+          "v": 0
+        },
+        "memo": {
+          "t": "map",
+          "id": "memo",
+          "entries": []
+        },
+        "frames": {
+          "t": "arr",
+          "id": "frames",
+          "items": []
+        },
+        "depth": {
+          "t": "num",
+          "v": 0
+        },
+        "returnsTo": {
+          "t": "str",
+          "v": "none"
+        },
+        "needs": {
+          "t": "str",
+          "v": "nothing"
+        },
+        "at": {
+          "t": "str",
+          "v": "none"
+        },
+        "value": {
+          "t": "num",
+          "v": 0
+        },
+        "answer": {
+          "t": "str",
+          "v": "so far"
+        },
+        "nodes": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 6,
+      "marker": "enter",
+      "note": "fib(4) goes on the stack: 1 frames live, and when it comes off it goes back to the caller.",
+      "vars": {
+        "n": {
+          "t": "num",
+          "v": 4
+        },
+        "calls": {
+          "t": "num",
+          "v": 1
+        },
+        "memo": {
+          "t": "map",
+          "id": "memo",
+          "entries": []
+        },
+        "frames": {
+          "t": "arr",
+          "id": "frames",
+          "items": [
+            {
+              "t": "str",
+              "v": "fib(4)"
+            }
+          ]
+        },
+        "depth": {
+          "t": "num",
+          "v": 1
+        },
+        "returnsTo": {
+          "t": "str",
+          "v": "the caller"
+        },
+        "needs": {
+          "t": "str",
+          "v": "nothing"
+        },
+        "at": {
+          "t": "str",
+          "v": "fib(4)"
+        },
+        "value": {
+          "t": "num",
+          "v": 0
+        },
+        "answer": {
+          "t": "str",
+          "v": "so far"
+        },
+        "nodes": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 6,
+      "marker": "enter",
+      "note": "fib(3) goes on the stack: 2 frames live, and when it comes off it goes back to fib(4).",
+      "vars": {
+        "n": {
+          "t": "num",
+          "v": 4
+        },
+        "calls": {
+          "t": "num",
+          "v": 2
+        },
+        "memo": {
+          "t": "map",
+          "id": "memo",
+          "entries": []
+        },
+        "frames": {
+          "t": "arr",
+          "id": "frames",
+          "items": [
+            {
+              "t": "str",
+              "v": "fib(4)"
+            },
+            {
+              "t": "str",
+              "v": "fib(3)"
+            }
+          ]
+        },
+        "depth": {
+          "t": "num",
+          "v": 2
+        },
+        "returnsTo": {
+          "t": "str",
+          "v": "fib(4)"
+        },
+        "needs": {
+          "t": "str",
+          "v": "fib(2)"
+        },
+        "at": {
+          "t": "str",
+          "v": "fib(3)"
+        },
+        "value": {
+          "t": "num",
+          "v": 0
+        },
+        "answer": {
+          "t": "str",
+          "v": "so far"
+        },
+        "nodes": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 6,
+      "marker": "enter",
+      "note": "fib(2) goes on the stack: 3 frames live, and when it comes off it goes back to fib(3).",
+      "vars": {
+        "n": {
+          "t": "num",
+          "v": 4
+        },
+        "calls": {
+          "t": "num",
+          "v": 3
+        },
+        "memo": {
+          "t": "map",
+          "id": "memo",
+          "entries": []
+        },
+        "frames": {
+          "t": "arr",
+          "id": "frames",
+          "items": [
+            {
+              "t": "str",
+              "v": "fib(4)"
+            },
+            {
+              "t": "str",
+              "v": "fib(3)"
+            },
+            {
+              "t": "str",
+              "v": "fib(2)"
+            }
+          ]
+        },
+        "depth": {
+          "t": "num",
+          "v": 3
+        },
+        "returnsTo": {
+          "t": "str",
+          "v": "fib(3)"
+        },
+        "needs": {
+          "t": "str",
+          "v": "fib(1)"
+        },
+        "at": {
+          "t": "str",
+          "v": "fib(2)"
+        },
+        "value": {
+          "t": "num",
+          "v": 0
+        },
+        "answer": {
+          "t": "str",
+          "v": "so far"
+        },
+        "nodes": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 6,
+      "marker": "enter",
+      "note": "fib(1) goes on the stack: 4 frames live, and when it comes off it goes back to fib(2).",
+      "vars": {
+        "n": {
+          "t": "num",
+          "v": 4
+        },
+        "calls": {
+          "t": "num",
+          "v": 4
+        },
+        "memo": {
+          "t": "map",
+          "id": "memo",
+          "entries": []
+        },
+        "frames": {
+          "t": "arr",
+          "id": "frames",
+          "items": [
+            {
+              "t": "str",
+              "v": "fib(4)"
+            },
+            {
+              "t": "str",
+              "v": "fib(3)"
+            },
+            {
+              "t": "str",
+              "v": "fib(2)"
+            },
+            {
+              "t": "str",
+              "v": "fib(1)"
+            }
+          ]
+        },
+        "depth": {
+          "t": "num",
+          "v": 4
+        },
+        "returnsTo": {
+          "t": "str",
+          "v": "fib(2)"
+        },
+        "needs": {
+          "t": "str",
+          "v": "fib(0)"
+        },
+        "at": {
+          "t": "str",
+          "v": "fib(1)"
+        },
+        "value": {
+          "t": "num",
+          "v": 0
+        },
+        "answer": {
+          "t": "str",
+          "v": "so far"
+        },
+        "nodes": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 13,
+      "marker": "return",
+      "note": "fib(1) comes off the stack with 1 and lands in fib(2), which was waiting for it. fib(2) still needs fib(0).",
+      "vars": {
+        "n": {
+          "t": "num",
+          "v": 4
+        },
+        "calls": {
+          "t": "num",
+          "v": 4
+        },
+        "memo": {
+          "t": "map",
+          "id": "memo",
+          "entries": [
+            [
+              {
+                "t": "num",
+                "v": 1
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ]
+          ]
+        },
+        "frames": {
+          "t": "arr",
+          "id": "frames",
+          "items": [
+            {
+              "t": "str",
+              "v": "fib(4)"
+            },
+            {
+              "t": "str",
+              "v": "fib(3)"
+            },
+            {
+              "t": "str",
+              "v": "fib(2)"
+            },
+            {
+              "t": "str",
+              "v": "fib(1)"
+            }
+          ]
+        },
+        "depth": {
+          "t": "num",
+          "v": 4
+        },
+        "returnsTo": {
+          "t": "str",
+          "v": "fib(2)"
+        },
+        "needs": {
+          "t": "str",
+          "v": "fib(0)"
+        },
+        "at": {
+          "t": "str",
+          "v": "fib(1)"
+        },
+        "value": {
+          "t": "num",
+          "v": 1
+        },
+        "answer": {
+          "t": "str",
+          "v": "so far"
+        },
+        "nodes": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    },
+    {
+      "i": 6,
+      "line": 6,
+      "marker": "enter",
+      "note": "fib(0) goes on the stack: 4 frames live, and when it comes off it goes back to fib(2).",
+      "vars": {
+        "n": {
+          "t": "num",
+          "v": 4
+        },
+        "calls": {
+          "t": "num",
+          "v": 5
+        },
+        "memo": {
+          "t": "map",
+          "id": "memo",
+          "entries": [
+            [
+              {
+                "t": "num",
+                "v": 1
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ]
+          ]
+        },
+        "frames": {
+          "t": "arr",
+          "id": "frames",
+          "items": [
+            {
+              "t": "str",
+              "v": "fib(4)"
+            },
+            {
+              "t": "str",
+              "v": "fib(3)"
+            },
+            {
+              "t": "str",
+              "v": "fib(2)"
+            },
+            {
+              "t": "str",
+              "v": "fib(0)"
+            }
+          ]
+        },
+        "depth": {
+          "t": "num",
+          "v": 4
+        },
+        "returnsTo": {
+          "t": "str",
+          "v": "fib(2)"
+        },
+        "needs": {
+          "t": "str",
+          "v": "nothing"
+        },
+        "at": {
+          "t": "str",
+          "v": "fib(0)"
+        },
+        "value": {
+          "t": "num",
+          "v": 0
+        },
+        "answer": {
+          "t": "str",
+          "v": "so far"
+        },
+        "nodes": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    },
+    {
+      "i": 7,
+      "line": 13,
+      "marker": "return",
+      "note": "fib(0) comes off the stack with 0 and lands in fib(2), which was waiting for it. fib(2) still needs nothing.",
+      "vars": {
+        "n": {
+          "t": "num",
+          "v": 4
+        },
+        "calls": {
+          "t": "num",
+          "v": 5
+        },
+        "memo": {
+          "t": "map",
+          "id": "memo",
+          "entries": [
+            [
+              {
+                "t": "num",
+                "v": 1
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 0
+              },
+              {
+                "t": "num",
+                "v": 0
+              }
+            ]
+          ]
+        },
+        "frames": {
+          "t": "arr",
+          "id": "frames",
+          "items": [
+            {
+              "t": "str",
+              "v": "fib(4)"
+            },
+            {
+              "t": "str",
+              "v": "fib(3)"
+            },
+            {
+              "t": "str",
+              "v": "fib(2)"
+            },
+            {
+              "t": "str",
+              "v": "fib(0)"
+            }
+          ]
+        },
+        "depth": {
+          "t": "num",
+          "v": 4
+        },
+        "returnsTo": {
+          "t": "str",
+          "v": "fib(2)"
+        },
+        "needs": {
+          "t": "str",
+          "v": "nothing"
+        },
+        "at": {
+          "t": "str",
+          "v": "fib(0)"
+        },
+        "value": {
+          "t": "num",
+          "v": 0
+        },
+        "answer": {
+          "t": "str",
+          "v": "so far"
+        },
+        "nodes": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    },
+    {
+      "i": 8,
+      "line": 13,
+      "marker": "return",
+      "note": "fib(2) comes off the stack with 1 and lands in fib(3), which was waiting for it. fib(3) still needs fib(1).",
+      "vars": {
+        "n": {
+          "t": "num",
+          "v": 4
+        },
+        "calls": {
+          "t": "num",
+          "v": 5
+        },
+        "memo": {
+          "t": "map",
+          "id": "memo",
+          "entries": [
+            [
+              {
+                "t": "num",
+                "v": 1
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 0
+              },
+              {
+                "t": "num",
+                "v": 0
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 2
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ]
+          ]
+        },
+        "frames": {
+          "t": "arr",
+          "id": "frames",
+          "items": [
+            {
+              "t": "str",
+              "v": "fib(4)"
+            },
+            {
+              "t": "str",
+              "v": "fib(3)"
+            },
+            {
+              "t": "str",
+              "v": "fib(2)"
+            }
+          ]
+        },
+        "depth": {
+          "t": "num",
+          "v": 3
+        },
+        "returnsTo": {
+          "t": "str",
+          "v": "fib(3)"
+        },
+        "needs": {
+          "t": "str",
+          "v": "fib(1)"
+        },
+        "at": {
+          "t": "str",
+          "v": "fib(2)"
+        },
+        "value": {
+          "t": "num",
+          "v": 1
+        },
+        "answer": {
+          "t": "str",
+          "v": "so far"
+        },
+        "nodes": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    },
+    {
+      "i": 9,
+      "line": 6,
+      "marker": "hit",
+      "note": "The memo already has fib(1) = 1, so no frame goes on: the answer lands straight in fib(3), which still needs nothing.",
+      "vars": {
+        "n": {
+          "t": "num",
+          "v": 4
+        },
+        "calls": {
+          "t": "num",
+          "v": 6
+        },
+        "memo": {
+          "t": "map",
+          "id": "memo",
+          "entries": [
+            [
+              {
+                "t": "num",
+                "v": 1
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 0
+              },
+              {
+                "t": "num",
+                "v": 0
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 2
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ]
+          ]
+        },
+        "frames": {
+          "t": "arr",
+          "id": "frames",
+          "items": [
+            {
+              "t": "str",
+              "v": "fib(4)"
+            },
+            {
+              "t": "str",
+              "v": "fib(3)"
+            }
+          ]
+        },
+        "depth": {
+          "t": "num",
+          "v": 2
+        },
+        "returnsTo": {
+          "t": "str",
+          "v": "fib(3)"
+        },
+        "needs": {
+          "t": "str",
+          "v": "nothing"
+        },
+        "at": {
+          "t": "str",
+          "v": "fib(1)"
+        },
+        "value": {
+          "t": "num",
+          "v": 1
+        },
+        "answer": {
+          "t": "str",
+          "v": "so far"
+        },
+        "nodes": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    },
+    {
+      "i": 10,
+      "line": 13,
+      "marker": "return",
+      "note": "fib(3) comes off the stack with 2 and lands in fib(4), which was waiting for it. fib(4) still needs fib(2).",
+      "vars": {
+        "n": {
+          "t": "num",
+          "v": 4
+        },
+        "calls": {
+          "t": "num",
+          "v": 6
+        },
+        "memo": {
+          "t": "map",
+          "id": "memo",
+          "entries": [
+            [
+              {
+                "t": "num",
+                "v": 1
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 0
+              },
+              {
+                "t": "num",
+                "v": 0
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 2
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 3
+              },
+              {
+                "t": "num",
+                "v": 2
+              }
+            ]
+          ]
+        },
+        "frames": {
+          "t": "arr",
+          "id": "frames",
+          "items": [
+            {
+              "t": "str",
+              "v": "fib(4)"
+            },
+            {
+              "t": "str",
+              "v": "fib(3)"
+            }
+          ]
+        },
+        "depth": {
+          "t": "num",
+          "v": 2
+        },
+        "returnsTo": {
+          "t": "str",
+          "v": "fib(4)"
+        },
+        "needs": {
+          "t": "str",
+          "v": "fib(2)"
+        },
+        "at": {
+          "t": "str",
+          "v": "fib(3)"
+        },
+        "value": {
+          "t": "num",
+          "v": 2
+        },
+        "answer": {
+          "t": "str",
+          "v": "so far"
+        },
+        "nodes": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    },
+    {
+      "i": 11,
+      "line": 6,
+      "marker": "hit",
+      "note": "The memo already has fib(2) = 1, so no frame goes on: the answer lands straight in fib(4), which still needs nothing.",
+      "vars": {
+        "n": {
+          "t": "num",
+          "v": 4
+        },
+        "calls": {
+          "t": "num",
+          "v": 7
+        },
+        "memo": {
+          "t": "map",
+          "id": "memo",
+          "entries": [
+            [
+              {
+                "t": "num",
+                "v": 1
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 0
+              },
+              {
+                "t": "num",
+                "v": 0
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 2
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 3
+              },
+              {
+                "t": "num",
+                "v": 2
+              }
+            ]
+          ]
+        },
+        "frames": {
+          "t": "arr",
+          "id": "frames",
+          "items": [
+            {
+              "t": "str",
+              "v": "fib(4)"
+            }
+          ]
+        },
+        "depth": {
+          "t": "num",
+          "v": 1
+        },
+        "returnsTo": {
+          "t": "str",
+          "v": "fib(4)"
+        },
+        "needs": {
+          "t": "str",
+          "v": "nothing"
+        },
+        "at": {
+          "t": "str",
+          "v": "fib(2)"
+        },
+        "value": {
+          "t": "num",
+          "v": 1
+        },
+        "answer": {
+          "t": "str",
+          "v": "so far"
+        },
+        "nodes": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    },
+    {
+      "i": 12,
+      "line": 13,
+      "marker": "return",
+      "note": "fib(4) comes off the stack with 3 and lands in the caller, which was waiting for it. the caller still needs nothing.",
+      "vars": {
+        "n": {
+          "t": "num",
+          "v": 4
+        },
+        "calls": {
+          "t": "num",
+          "v": 7
+        },
+        "memo": {
+          "t": "map",
+          "id": "memo",
+          "entries": [
+            [
+              {
+                "t": "num",
+                "v": 1
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 0
+              },
+              {
+                "t": "num",
+                "v": 0
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 2
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 3
+              },
+              {
+                "t": "num",
+                "v": 2
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 4
+              },
+              {
+                "t": "num",
+                "v": 3
+              }
+            ]
+          ]
+        },
+        "frames": {
+          "t": "arr",
+          "id": "frames",
+          "items": [
+            {
+              "t": "str",
+              "v": "fib(4)"
+            }
+          ]
+        },
+        "depth": {
+          "t": "num",
+          "v": 1
+        },
+        "returnsTo": {
+          "t": "str",
+          "v": "the caller"
+        },
+        "needs": {
+          "t": "str",
+          "v": "nothing"
+        },
+        "at": {
+          "t": "str",
+          "v": "fib(4)"
+        },
+        "value": {
+          "t": "num",
+          "v": 3
+        },
+        "answer": {
+          "t": "num",
+          "v": 3
+        },
+        "nodes": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    },
+    {
+      "i": 13,
+      "line": 16,
+      "marker": "done",
+      "note": "The stack is empty again: fib(4) = 3, in 7 calls instead of 9.",
+      "vars": {
+        "n": {
+          "t": "num",
+          "v": 4
+        },
+        "calls": {
+          "t": "num",
+          "v": 7
+        },
+        "memo": {
+          "t": "map",
+          "id": "memo",
+          "entries": [
+            [
+              {
+                "t": "num",
+                "v": 1
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 0
+              },
+              {
+                "t": "num",
+                "v": 0
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 2
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 3
+              },
+              {
+                "t": "num",
+                "v": 2
+              }
+            ],
+            [
+              {
+                "t": "num",
+                "v": 4
+              },
+              {
+                "t": "num",
+                "v": 3
+              }
+            ]
+          ]
+        },
+        "frames": {
+          "t": "arr",
+          "id": "frames",
+          "items": []
+        },
+        "depth": {
+          "t": "num",
+          "v": 0
+        },
+        "returnsTo": {
+          "t": "str",
+          "v": "none"
+        },
+        "needs": {
+          "t": "str",
+          "v": "nothing"
+        },
+        "at": {
+          "t": "str",
+          "v": "none"
+        },
+        "value": {
+          "t": "num",
+          "v": 0
+        },
+        "answer": {
+          "t": "num",
+          "v": 3
+        },
+        "nodes": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    }
+  ]
+}
