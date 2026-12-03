@@ -4,8 +4,16 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { ProblemSummary } from "@/lib/problems/queries";
 
+const LEVELS = ["all", "easy", "medium", "hard"] as const;
+type Level = (typeof LEVELS)[number];
 
-/** Small stroke icons for the rail, drawn inline so the page loads no icon font. */
+const BANNERS = [
+  { title: "33 problems", body: "every one plays a measured trace" },
+  { title: "Measured, not narrated", body: "the state the code actually holds" },
+  { title: "Read the run", body: "array, map, pointers, answer" },
+  { title: "Open source", body: "the repo is public on GitHub" },
+];
+
 function RailIcon({ kind }: { kind: "list" | "home" | "code" }) {
   const paths: Record<string, string> = {
     list: "M4 6h16M4 12h16M4 18h10",
@@ -30,18 +38,14 @@ function RailIcon({ kind }: { kind: "list" | "home" | "code" }) {
   );
 }
 
-const LEVELS = ["all", "easy", "medium", "hard"] as const;
-type Level = (typeof LEVELS)[number];
-
 /**
- * The problemset, shaped like LeetCode's: topic chips across the top, a search
- * and difficulty bar under them, then dense rows carrying the number, the title
- * with its topics, and the difficulty in its colour.
+ * The problemset, built to LeetCode's measured proportions: a 240px icon rail, a
+ * 135px banner band of four cards, a topic row, the category pills, the search
+ * bar with the count on the right, then 44px rows on a zebra fill.
  *
- * Every number on this page is ours: the chip counts are how many problems carry
- * that topic, and the total is how many problems are published. There is no
- * solved counter because the app keeps no per-user progress, and nothing here
- * invents one.
+ * Every number on the page is ours: the topic counts are how many problems carry
+ * that topic, and the total is how many are published. There is no solved
+ * counter because the app keeps no per-user progress.
  */
 export default function Problemset({ problems }: { problems: ProblemSummary[] }) {
   const [level, setLevel] = useState<Level>("all");
@@ -99,18 +103,19 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
       </nav>
 
       <div className="problemset__main">
-        <section className="problemset__banner">
-          <h2 className="problemset__banner-title">Read the algorithm, not a description of it.</h2>
-          <p className="problemset__banner-body">
-            Every problem here plays the state the code actually holds at each step: the array, the
-            map, the pointers, the answer.
-          </p>
-        </section>
+        <div className="problemset__band">
+          {BANNERS.map((banner, index) => (
+            <div key={banner.title} className={`problemset__card problemset__card--${index + 1}`}>
+              <p className="problemset__card-title">{banner.title}</p>
+              <p className="problemset__card-body">{banner.body}</p>
+            </div>
+          ))}
+        </div>
 
-        <div className="problemset__topics" role="group" aria-label="Topics">
+        <div className="problemset__topics">
           <button
             type="button"
-            className={topic === null ? "chip chip--button chip--on" : "chip chip--button"}
+            className={topic === null ? "problemset__topic problemset__topic--on" : "problemset__topic"}
             aria-pressed={topic === null}
             onClick={() => setTopic(null)}
           >
@@ -120,40 +125,70 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
             <button
               key={name}
               type="button"
-              className={topic === name ? "chip chip--button chip--on" : "chip chip--button"}
+              className={topic === name ? "problemset__topic problemset__topic--on" : "problemset__topic"}
               aria-pressed={topic === name}
               onClick={() => setTopic(topic === name ? null : name)}
             >
-              {name} <span className="problemset__count">{count}</span>
+              {name} <span className="problemset__topic-count">{count}</span>
             </button>
           ))}
         </div>
 
+        <div className="problemset__tabs" role="group" aria-label="Category">
+          <button
+            type="button"
+            className="problemset__tab problemset__tab--on"
+            aria-pressed={true}
+            onClick={() => setTopic(null)}
+          >
+            <span className="problemset__tab-dot" aria-hidden="true" />
+            All Topics
+          </button>
+          <span className="problemset__tab problemset__tab--off">
+            <span className="problemset__tab-dot" aria-hidden="true" />
+            Algorithms <span className="problemset__topic-count">{problems.length}</span>
+          </span>
+        </div>
+
         <div className="problemset__bar">
-          <input
-            className="problemset__search"
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search questions"
-            aria-label="Search problems"
-          />
+          <div className="problemset__searchwrap">
+            <svg
+              className="problemset__searchicon"
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="6" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+            <input
+              className="problemset__search"
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search questions"
+              aria-label="Search problems"
+            />
+          </div>
           <div className="problemset__levels" role="group" aria-label="Difficulty">
             {LEVELS.map((item) => (
               <button
                 key={item}
                 type="button"
-                className={item === level ? "chip chip--button chip--on" : "chip chip--button"}
+                className={item === level ? "problemset__level problemset__level--on" : "problemset__level"}
                 aria-pressed={item === level}
                 onClick={() => setLevel(item)}
               >
-                {item === "all" ? "All" : item}{" "}
-                <span className="problemset__count">{counts[item]}</span>
+                {item === "all" ? "All" : item} <span className="problemset__topic-count">{counts[item]}</span>
               </button>
             ))}
           </div>
           <span className="problemset__total">
-            {problems.length} problem{problems.length === 1 ? "" : "s"}
+            {shown.length}/{problems.length} shown
           </span>
         </div>
 
@@ -162,16 +197,12 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
             {shown.map((problem) => (
               <li key={problem.slug} className="problemset__row">
                 <Link href={`/problems/${problem.slug}/description`} className="problemset__link">
-                  <span className="problemset__index">{problem.number}.</span>
                   <span className="problemset__title">
-                    {problem.title}
-                    {problem.tags.length > 0 ? (
-                      <span className="problemset__tags">{problem.tags.join(" · ")}</span>
-                    ) : null}
+                    {problem.number}. {problem.title}
                   </span>
                   {problem.difficulty ? (
                     <span className={`problemset__diff problemset__diff--${problem.difficulty}`}>
-                      {problem.difficulty}
+                      {problem.difficulty === "medium" ? "Med." : problem.difficulty}
                     </span>
                   ) : (
                     <span className="problemset__diff">-</span>
@@ -183,12 +214,6 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
         ) : (
           <p className="problemset__empty">Nothing matches that search.</p>
         )}
-
-        {shown.length !== problems.length ? (
-          <p className="problemset__empty">
-            Showing {shown.length} of {problems.length}.
-          </p>
-        ) : null}
       </div>
     </div>
   );

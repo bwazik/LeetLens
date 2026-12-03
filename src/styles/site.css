@@ -501,14 +501,36 @@
   color: var(--accent);
 }
 
-/* --------------------------------------------------------------- problemset */
+/* --------------------------------------------------------------- problemset
+   Measured off leetcode.com/problemset at 1920 wide: rail 240px with 24/16/16
+   padding and a 4px gap, banner band 135px with 270x135 cards at an 8px radius
+   and a 24px gap, rows 44px at an 8px radius on a 2% zebra fill, title 14px/500
+   #1a1a1a, difficulty 14px/400 in #1cbaba / #ffb700 / #f63737, muted #737373.
+   ------------------------------------------------------------------------- */
 .problemset {
+  --ps-text: #262626;
+  --ps-strong: #1a1a1a;
+  --ps-muted: #737373;
+  --ps-line: rgba(0, 0, 0, 0.08);
+  --ps-fill: rgba(0, 0, 0, 0.02);
+  --ps-fill-strong: rgba(0, 0, 0, 0.04);
+  --ps-easy: #1cbaba;
+  --ps-medium: #ffb700;
+  --ps-hard: #f63737;
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-columns: 240px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
+  color: var(--ps-text);
+  background: #fff;
+  padding-bottom: 24px;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  font-size: 14px;
+  line-height: 21px;
 }
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .problemset {
     grid-template-columns: 1fr;
   }
@@ -521,9 +543,10 @@
 .problemset__rail {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
+  padding: 24px 16px 16px;
   position: sticky;
-  top: 76px;
+  top: 56px;
 }
 .problemset__rail-link {
   display: flex;
@@ -532,152 +555,256 @@
   height: 40px;
   padding: 0 12px;
   border-radius: 8px;
-  color: var(--text-muted);
-  font-size: 14px;
+  color: var(--ps-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
   text-decoration: none;
 }
-.problemset__rail-link:hover {
-  background: var(--surface);
-  color: var(--text);
-}
+.problemset__rail-link:hover,
 .problemset__rail-link--on {
-  background: var(--surface);
-  color: var(--text);
-  font-weight: 600;
+  background: var(--ps-fill-strong);
 }
 .problemset__icon {
   flex: 0 0 16px;
-  opacity: 0.85;
+  opacity: 0.8;
 }
 .problemset__main {
   min-width: 0;
+  padding-top: 8px;
 }
-.problemset__banner {
+
+/* the banner band: four cards, LeetCode's 135px height and 24px gap */
+.problemset__band {
+  display: flex;
+  gap: 24px;
+  height: 135px;
+  margin: 0 0 24px;
+  overflow: hidden;
+}
+.problemset__card {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 135px;
+  padding: 18px 16px;
+  border-radius: 8px;
+  color: #fff;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 8px;
-  height: 132px;
-  margin: 0 0 16px;
-  padding: 0 26px;
-  border-radius: 10px;
-  color: #fff;
-  background:
-    radial-gradient(120% 140% at 12% 10%, rgba(255, 255, 255, 0.16), transparent 60%),
-    linear-gradient(115deg, #1b2a4a 0%, #24406e 48%, #2f6f8f 100%);
+  gap: 6px;
 }
-.problemset__banner-title {
+.problemset__card--1 {
+  background: linear-gradient(135deg, #1f2b46 0%, #2f4f7f 100%);
+}
+.problemset__card--2 {
+  background: linear-gradient(135deg, #0f3b33 0%, #1f7a5c 100%);
+}
+.problemset__card--3 {
+  background: linear-gradient(135deg, #3a1f5c 0%, #6b3fa0 100%);
+}
+.problemset__card--4 {
+  background: linear-gradient(135deg, #1b3a8c 0%, #2f6fe0 100%);
+}
+.problemset__card-title {
   margin: 0;
-  font-size: 20px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font-size: 16px;
+  font-weight: 600;
   line-height: 1.3;
 }
-.problemset__banner-body {
+.problemset__card-body {
   margin: 0;
-  max-width: 62ch;
   font-size: 13px;
-  line-height: 1.55;
+  line-height: 1.45;
   color: rgba(255, 255, 255, 0.82);
 }
+
+/* the topic row: plain text and counts, a hairline under it */
 .problemset__topics {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 0 0 12px;
+  gap: 8px 24px;
+  padding: 0 0 16px;
+  margin: 0 0 24px;
+  border-bottom: 1px solid var(--ps-line);
 }
+.problemset__topic {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ps-text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 21px;
+  cursor: pointer;
+}
+.problemset__topic:hover {
+  color: var(--ps-strong);
+}
+.problemset__topic--on {
+  font-weight: 600;
+  color: var(--ps-strong);
+}
+.problemset__topic-count {
+  color: var(--ps-muted);
+  font-size: 13px;
+}
+
+/* the category pills: 40px, full radius, 16px text, 16px apart */
+.problemset__tabs {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 24px;
+  overflow-x: auto;
+}
+.problemset__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  border: 1px solid var(--ps-line);
+  font-size: 16px;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.problemset__tab--on {
+  background: #262626;
+  border-color: #262626;
+  color: #fff;
+}
+.problemset__tab--off {
+  background: #fff;
+  color: var(--ps-text);
+}
+.problemset__tab-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+/* the bar: 248x32 rounded search, difficulty pills, the count on the right */
 .problemset__bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
   align-items: center;
-  margin: 0 0 14px;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+.problemset__searchwrap {
+  position: relative;
+  flex: 0 1 248px;
+  min-width: 180px;
+}
+.problemset__searchicon {
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  color: var(--ps-muted);
+  pointer-events: none;
 }
 .problemset__search {
-  flex: 1 1 240px;
-  min-width: 180px;
-  height: 34px;
-  padding: 0 12px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
+  width: 100%;
+  height: 32px;
+  padding: 6px 12px 6px 34px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--ps-fill-strong);
+  color: var(--ps-strong);
   font: inherit;
   font-size: 14px;
+  line-height: 20px;
+}
+.problemset__search::placeholder {
+  color: var(--ps-muted);
 }
 .problemset__levels {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
-.problemset__count {
-  opacity: 0.6;
+.problemset__level {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--ps-line);
+  background: #fff;
+  color: var(--ps-text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+.problemset__level--on {
+  background: #262626;
+  border-color: #262626;
+  color: #fff;
+}
+.problemset__level--on .problemset__topic-count {
+  color: rgba(255, 255, 255, 0.75);
 }
 .problemset__total {
   margin-left: auto;
-  color: var(--text-muted);
-  font-size: 13px;
+  color: var(--ps-muted);
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+/* the rows: 44px, 8px radius, zebra fill, hover a shade darker */
 .problemset__rows {
   list-style: none;
   margin: 0;
-  padding: 4px 0;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-  overflow: hidden;
+  padding: 0;
 }
-.problemset__row + .problemset__row {
-  border-top: 1px solid var(--border);
+.problemset__row {
+  border-radius: 8px;
+}
+.problemset__row:nth-child(odd) {
+  background: var(--ps-fill);
 }
 .problemset__link {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr) 66px;
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) 80px;
   align-items: center;
-  height: 46px;
-  padding: 0 16px;
-  color: var(--text);
+  height: 44px;
+  padding: 0 12px 0 44px;
+  color: var(--ps-strong);
   text-decoration: none;
 }
-.problemset__link:hover {
-  background: rgba(0, 0, 0, 0.035);
-}
-.problemset__index {
-  color: var(--text-muted);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
+.problemset__row:hover {
+  background: rgba(0, 0, 0, 0.06);
 }
 .problemset__title {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
   font-size: 14px;
-  line-height: 1.35;
-}
-.problemset__tags {
-  color: var(--text-muted);
-  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .problemset__diff {
-  font-size: 13px;
+  font-size: 14px;
+  line-height: 21px;
   text-align: right;
   text-transform: capitalize;
 }
 .problemset__diff--easy {
-  color: var(--good);
+  color: var(--ps-easy);
 }
 .problemset__diff--medium {
-  color: var(--tone-digit, var(--text-muted));
+  color: var(--ps-medium);
 }
 .problemset__diff--hard {
-  color: var(--bad, var(--text));
+  color: var(--ps-hard);
 }
 .problemset__empty {
   margin: 12px 0 0;
-  color: var(--text-muted);
-  font-size: 13px;
+  color: var(--ps-muted);
+  font-size: 14px;
 }
