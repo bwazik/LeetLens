@@ -1,0 +1,594 @@
+{
+  "schema": 2,
+  "demo": "number-of-recent-calls-933",
+  "input": "1, 100, 3002",
+  "result": "[1, 2, 2]",
+  "steps": [
+    {
+      "i": 0,
+      "line": 5,
+      "marker": "init",
+      "note": "Nothing has been pinged yet, so the queue is empty.",
+      "vars": {
+        "pings": {
+          "t": "arr",
+          "id": "pings",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 100
+            },
+            {
+              "t": "num",
+              "v": 3002
+            }
+          ]
+        },
+        "t": {
+          "t": "num",
+          "v": 0
+        },
+        "count": {
+          "t": "num",
+          "v": 0
+        },
+        "q": {
+          "t": "arr",
+          "id": "q",
+          "items": []
+        },
+        "counts": {
+          "t": "arr",
+          "id": "counts",
+          "items": []
+        },
+        "window": {
+          "t": "num",
+          "v": -3000
+        },
+        "front": {
+          "t": "str",
+          "v": "none"
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 8,
+      "marker": "arrive",
+      "note": "A ping at 1 joins at the back of the queue.",
+      "vars": {
+        "pings": {
+          "t": "arr",
+          "id": "pings",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 100
+            },
+            {
+              "t": "num",
+              "v": 3002
+            }
+          ]
+        },
+        "t": {
+          "t": "num",
+          "v": 1
+        },
+        "count": {
+          "t": "num",
+          "v": 0
+        },
+        "q": {
+          "t": "arr",
+          "id": "q",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "counts": {
+          "t": "arr",
+          "id": "counts",
+          "items": []
+        },
+        "window": {
+          "t": "num",
+          "v": -2999
+        },
+        "front": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 12,
+      "marker": "count",
+      "note": "The queue holds 1, so 1 pings fall inside [-2999, 1].",
+      "vars": {
+        "pings": {
+          "t": "arr",
+          "id": "pings",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 100
+            },
+            {
+              "t": "num",
+              "v": 3002
+            }
+          ]
+        },
+        "t": {
+          "t": "num",
+          "v": 1
+        },
+        "count": {
+          "t": "num",
+          "v": 1
+        },
+        "q": {
+          "t": "arr",
+          "id": "q",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "counts": {
+          "t": "arr",
+          "id": "counts",
+          "items": []
+        },
+        "window": {
+          "t": "num",
+          "v": -2999
+        },
+        "front": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 8,
+      "marker": "arrive",
+      "note": "A ping at 100 joins at the back of the queue.",
+      "vars": {
+        "pings": {
+          "t": "arr",
+          "id": "pings",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 100
+            },
+            {
+              "t": "num",
+              "v": 3002
+            }
+          ]
+        },
+        "t": {
+          "t": "num",
+          "v": 100
+        },
+        "count": {
+          "t": "num",
+          "v": 1
+        },
+        "q": {
+          "t": "arr",
+          "id": "q",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 100
+            }
+          ]
+        },
+        "counts": {
+          "t": "arr",
+          "id": "counts",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "window": {
+          "t": "num",
+          "v": -2900
+        },
+        "front": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 12,
+      "marker": "count",
+      "note": "The queue holds 2, so 2 pings fall inside [-2900, 100].",
+      "vars": {
+        "pings": {
+          "t": "arr",
+          "id": "pings",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 100
+            },
+            {
+              "t": "num",
+              "v": 3002
+            }
+          ]
+        },
+        "t": {
+          "t": "num",
+          "v": 100
+        },
+        "count": {
+          "t": "num",
+          "v": 2
+        },
+        "q": {
+          "t": "arr",
+          "id": "q",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 100
+            }
+          ]
+        },
+        "counts": {
+          "t": "arr",
+          "id": "counts",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "window": {
+          "t": "num",
+          "v": -2900
+        },
+        "front": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 8,
+      "marker": "arrive",
+      "note": "A ping at 3002 joins at the back of the queue.",
+      "vars": {
+        "pings": {
+          "t": "arr",
+          "id": "pings",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 100
+            },
+            {
+              "t": "num",
+              "v": 3002
+            }
+          ]
+        },
+        "t": {
+          "t": "num",
+          "v": 3002
+        },
+        "count": {
+          "t": "num",
+          "v": 2
+        },
+        "q": {
+          "t": "arr",
+          "id": "q",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 100
+            },
+            {
+              "t": "num",
+              "v": 3002
+            }
+          ]
+        },
+        "counts": {
+          "t": "arr",
+          "id": "counts",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "window": {
+          "t": "num",
+          "v": 2
+        },
+        "front": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    },
+    {
+      "i": 6,
+      "line": 9,
+      "marker": "expire",
+      "note": "Anything older than 2 has left from the front, so the queue now starts at 100.",
+      "vars": {
+        "pings": {
+          "t": "arr",
+          "id": "pings",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 100
+            },
+            {
+              "t": "num",
+              "v": 3002
+            }
+          ]
+        },
+        "t": {
+          "t": "num",
+          "v": 3002
+        },
+        "count": {
+          "t": "num",
+          "v": 2
+        },
+        "q": {
+          "t": "arr",
+          "id": "q",
+          "items": [
+            {
+              "t": "num",
+              "v": 100
+            },
+            {
+              "t": "num",
+              "v": 3002
+            }
+          ]
+        },
+        "counts": {
+          "t": "arr",
+          "id": "counts",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "window": {
+          "t": "num",
+          "v": 2
+        },
+        "front": {
+          "t": "num",
+          "v": 100
+        }
+      }
+    },
+    {
+      "i": 7,
+      "line": 12,
+      "marker": "count",
+      "note": "The queue holds 2, so 2 pings fall inside [2, 3002].",
+      "vars": {
+        "pings": {
+          "t": "arr",
+          "id": "pings",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 100
+            },
+            {
+              "t": "num",
+              "v": 3002
+            }
+          ]
+        },
+        "t": {
+          "t": "num",
+          "v": 3002
+        },
+        "count": {
+          "t": "num",
+          "v": 2
+        },
+        "q": {
+          "t": "arr",
+          "id": "q",
+          "items": [
+            {
+              "t": "num",
+              "v": 100
+            },
+            {
+              "t": "num",
+              "v": 3002
+            }
+          ]
+        },
+        "counts": {
+          "t": "arr",
+          "id": "counts",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "window": {
+          "t": "num",
+          "v": 2
+        },
+        "front": {
+          "t": "num",
+          "v": 100
+        }
+      }
+    },
+    {
+      "i": 8,
+      "line": 6,
+      "marker": "done",
+      "note": "Every ping has its answer: [1, 2, 2].",
+      "vars": {
+        "pings": {
+          "t": "arr",
+          "id": "pings",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 100
+            },
+            {
+              "t": "num",
+              "v": 3002
+            }
+          ]
+        },
+        "t": {
+          "t": "num",
+          "v": 3002
+        },
+        "count": {
+          "t": "num",
+          "v": 2
+        },
+        "q": {
+          "t": "arr",
+          "id": "q",
+          "items": [
+            {
+              "t": "num",
+              "v": 100
+            },
+            {
+              "t": "num",
+              "v": 3002
+            }
+          ]
+        },
+        "counts": {
+          "t": "arr",
+          "id": "counts",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "window": {
+          "t": "num",
+          "v": 2
+        },
+        "front": {
+          "t": "num",
+          "v": 100
+        }
+      }
+    }
+  ]
+}

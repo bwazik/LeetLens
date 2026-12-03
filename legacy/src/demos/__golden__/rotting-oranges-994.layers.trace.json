@@ -1,0 +1,815 @@
+{
+  "schema": 2,
+  "demo": "rotting-oranges-994",
+  "input": "2,1,1 1,1,0 0,1,1",
+  "result": "4",
+  "steps": [
+    {
+      "i": 0,
+      "line": 6,
+      "marker": "start",
+      "note": "6 fresh oranges and 1 rotten ones spreading, over 9 cells. Each beat is one minute, and the queue holds what spreads next minute.",
+      "vars": {
+        "values": {
+          "t": "arr",
+          "id": "values",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "cols": {
+          "t": "num",
+          "v": 3
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "water"
+            },
+            {
+              "t": "str",
+              "v": "water"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            }
+          ]
+        },
+        "queueItems": {
+          "t": "arr",
+          "id": "queueItems",
+          "items": [
+            {
+              "t": "str",
+              "v": "(0,0)"
+            }
+          ]
+        },
+        "queueIds": {
+          "t": "arr",
+          "id": "queueIds",
+          "items": [
+            {
+              "t": "str",
+              "v": "0:0"
+            }
+          ]
+        },
+        "front": {
+          "t": "num",
+          "v": 1
+        },
+        "fresh": {
+          "t": "num",
+          "v": 6
+        },
+        "minutes": {
+          "t": "undef"
+        },
+        "cells": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 16,
+      "marker": "minute",
+      "note": "Minute 1: every fresh neighbour of a rotten orange rotted at once, leaving 4 fresh. The queue now holds 2 for the next beat.",
+      "vars": {
+        "values": {
+          "t": "arr",
+          "id": "values",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "cols": {
+          "t": "num",
+          "v": 3
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "water"
+            },
+            {
+              "t": "str",
+              "v": "water"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            }
+          ]
+        },
+        "queueItems": {
+          "t": "arr",
+          "id": "queueItems",
+          "items": [
+            {
+              "t": "str",
+              "v": "(1,0)"
+            },
+            {
+              "t": "str",
+              "v": "(0,1)"
+            }
+          ]
+        },
+        "queueIds": {
+          "t": "arr",
+          "id": "queueIds",
+          "items": [
+            {
+              "t": "str",
+              "v": "1:0"
+            },
+            {
+              "t": "str",
+              "v": "0:1"
+            }
+          ]
+        },
+        "front": {
+          "t": "num",
+          "v": 2
+        },
+        "fresh": {
+          "t": "num",
+          "v": 4
+        },
+        "minutes": {
+          "t": "num",
+          "v": 1
+        },
+        "cells": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 16,
+      "marker": "minute",
+      "note": "Minute 2: every fresh neighbour of a rotten orange rotted at once, leaving 2 fresh. The queue now holds 2 for the next beat.",
+      "vars": {
+        "values": {
+          "t": "arr",
+          "id": "values",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "cols": {
+          "t": "num",
+          "v": 3
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": "water"
+            },
+            {
+              "t": "str",
+              "v": "water"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            }
+          ]
+        },
+        "queueItems": {
+          "t": "arr",
+          "id": "queueItems",
+          "items": [
+            {
+              "t": "str",
+              "v": "(1,1)"
+            },
+            {
+              "t": "str",
+              "v": "(0,2)"
+            }
+          ]
+        },
+        "queueIds": {
+          "t": "arr",
+          "id": "queueIds",
+          "items": [
+            {
+              "t": "str",
+              "v": "1:1"
+            },
+            {
+              "t": "str",
+              "v": "0:2"
+            }
+          ]
+        },
+        "front": {
+          "t": "num",
+          "v": 2
+        },
+        "fresh": {
+          "t": "num",
+          "v": 2
+        },
+        "minutes": {
+          "t": "num",
+          "v": 2
+        },
+        "cells": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 16,
+      "marker": "minute",
+      "note": "Minute 3: every fresh neighbour of a rotten orange rotted at once, leaving 1 fresh. The queue now holds 1 for the next beat.",
+      "vars": {
+        "values": {
+          "t": "arr",
+          "id": "values",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "cols": {
+          "t": "num",
+          "v": 3
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "water"
+            },
+            {
+              "t": "str",
+              "v": "water"
+            },
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            }
+          ]
+        },
+        "queueItems": {
+          "t": "arr",
+          "id": "queueItems",
+          "items": [
+            {
+              "t": "str",
+              "v": "(2,1)"
+            }
+          ]
+        },
+        "queueIds": {
+          "t": "arr",
+          "id": "queueIds",
+          "items": [
+            {
+              "t": "str",
+              "v": "2:1"
+            }
+          ]
+        },
+        "front": {
+          "t": "num",
+          "v": 1
+        },
+        "fresh": {
+          "t": "num",
+          "v": 1
+        },
+        "minutes": {
+          "t": "num",
+          "v": 3
+        },
+        "cells": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 16,
+      "marker": "minute",
+      "note": "Minute 4: every fresh neighbour of a rotten orange rotted at once, leaving 0 fresh. The queue now holds 1 for the next beat.",
+      "vars": {
+        "values": {
+          "t": "arr",
+          "id": "values",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "cols": {
+          "t": "num",
+          "v": 3
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "water"
+            },
+            {
+              "t": "str",
+              "v": "water"
+            },
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "current"
+            }
+          ]
+        },
+        "queueItems": {
+          "t": "arr",
+          "id": "queueItems",
+          "items": [
+            {
+              "t": "str",
+              "v": "(2,2)"
+            }
+          ]
+        },
+        "queueIds": {
+          "t": "arr",
+          "id": "queueIds",
+          "items": [
+            {
+              "t": "str",
+              "v": "2:2"
+            }
+          ]
+        },
+        "front": {
+          "t": "num",
+          "v": 1
+        },
+        "fresh": {
+          "t": "num",
+          "v": 0
+        },
+        "minutes": {
+          "t": "num",
+          "v": 4
+        },
+        "cells": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 13,
+      "marker": "done",
+      "note": "0 fresh left after 4 minutes. With none left the answer is the minute count; with any left they were never reachable, so it is -1.",
+      "vars": {
+        "values": {
+          "t": "arr",
+          "id": "values",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "cols": {
+          "t": "num",
+          "v": 3
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "water"
+            },
+            {
+              "t": "str",
+              "v": "water"
+            },
+            {
+              "t": "str",
+              "v": "flooded"
+            },
+            {
+              "t": "str",
+              "v": "current"
+            }
+          ]
+        },
+        "queueItems": {
+          "t": "arr",
+          "id": "queueItems",
+          "items": [
+            {
+              "t": "str",
+              "v": "(2,2)"
+            }
+          ]
+        },
+        "queueIds": {
+          "t": "arr",
+          "id": "queueIds",
+          "items": [
+            {
+              "t": "str",
+              "v": "2:2"
+            }
+          ]
+        },
+        "front": {
+          "t": "num",
+          "v": 1
+        },
+        "fresh": {
+          "t": "num",
+          "v": 0
+        },
+        "minutes": {
+          "t": "num",
+          "v": 4
+        },
+        "cells": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2437 @@
+{
+  "schema": 2,
+  "demo": "longest-substring-3",
+  "input": "\"abcabcbb\"",
+  "result": "3",
+  "steps": [
+    {
+      "i": 0,
+      "line": 4,
+      "marker": "open",
+      "note": "A window with two edges. Grow it at the right, and when a character repeats inside it, jump the left edge past the repeat.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": []
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 0
+        },
+        "pl": {
+          "t": "num",
+          "v": 0
+        },
+        "pr": {
+          "t": "num",
+          "v": -1
+        },
+        "at": {
+          "t": "str",
+          "v": "none"
+        },
+        "window": {
+          "t": "num",
+          "v": 0
+        },
+        "best": {
+          "t": "num",
+          "v": 0
+        },
+        "before": {
+          "t": "str",
+          "v": "never"
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 11,
+      "marker": "grow",
+      "note": "Window is 1 long and best is 1. 'a' is at 0.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "str",
+                "v": "a"
+              },
+              {
+                "t": "num",
+                "v": 0
+              }
+            ]
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "hit"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 0
+        },
+        "pl": {
+          "t": "num",
+          "v": 0
+        },
+        "pr": {
+          "t": "num",
+          "v": 0
+        },
+        "at": {
+          "t": "str",
+          "v": "a"
+        },
+        "window": {
+          "t": "num",
+          "v": 1
+        },
+        "best": {
+          "t": "num",
+          "v": 1
+        },
+        "before": {
+          "t": "str",
+          "v": "0"
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 11,
+      "marker": "grow",
+      "note": "Window is 2 long and best is 2. 'b' is at 1.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "str",
+                "v": "a"
+              },
+              {
+                "t": "num",
+                "v": 0
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "b"
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ]
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "hit"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 0
+        },
+        "pl": {
+          "t": "num",
+          "v": 0
+        },
+        "pr": {
+          "t": "num",
+          "v": 1
+        },
+        "at": {
+          "t": "str",
+          "v": "b"
+        },
+        "window": {
+          "t": "num",
+          "v": 2
+        },
+        "best": {
+          "t": "num",
+          "v": 2
+        },
+        "before": {
+          "t": "str",
+          "v": "1"
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 11,
+      "marker": "grow",
+      "note": "Window is 3 long and best is 3. 'c' is at 2.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "str",
+                "v": "a"
+              },
+              {
+                "t": "num",
+                "v": 0
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "b"
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "c"
+              },
+              {
+                "t": "num",
+                "v": 2
+              }
+            ]
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "hit"
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 0
+        },
+        "pl": {
+          "t": "num",
+          "v": 0
+        },
+        "pr": {
+          "t": "num",
+          "v": 2
+        },
+        "at": {
+          "t": "str",
+          "v": "c"
+        },
+        "window": {
+          "t": "num",
+          "v": 3
+        },
+        "best": {
+          "t": "num",
+          "v": 3
+        },
+        "before": {
+          "t": "str",
+          "v": "2"
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 8,
+      "marker": "shrink",
+      "note": "'a' was last seen at 0, which is still inside the window, so the left edge jumps past it to 1.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "str",
+                "v": "a"
+              },
+              {
+                "t": "num",
+                "v": 0
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "b"
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "c"
+              },
+              {
+                "t": "num",
+                "v": 2
+              }
+            ]
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "hit"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 1
+        },
+        "pl": {
+          "t": "num",
+          "v": 1
+        },
+        "pr": {
+          "t": "num",
+          "v": 3
+        },
+        "at": {
+          "t": "str",
+          "v": "a"
+        },
+        "window": {
+          "t": "num",
+          "v": 3
+        },
+        "best": {
+          "t": "num",
+          "v": 3
+        },
+        "before": {
+          "t": "str",
+          "v": "0"
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 11,
+      "marker": "grow",
+      "note": "Window is 3 long and best is 3. 'a' is at 3.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "str",
+                "v": "a"
+              },
+              {
+                "t": "num",
+                "v": 3
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "b"
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "c"
+              },
+              {
+                "t": "num",
+                "v": 2
+              }
+            ]
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "hit"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 1
+        },
+        "pl": {
+          "t": "num",
+          "v": 1
+        },
+        "pr": {
+          "t": "num",
+          "v": 3
+        },
+        "at": {
+          "t": "str",
+          "v": "a"
+        },
+        "window": {
+          "t": "num",
+          "v": 3
+        },
+        "best": {
+          "t": "num",
+          "v": 3
+        },
+        "before": {
+          "t": "str",
+          "v": "3"
+        }
+      }
+    },
+    {
+      "i": 6,
+      "line": 8,
+      "marker": "shrink",
+      "note": "'b' was last seen at 1, which is still inside the window, so the left edge jumps past it to 2.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "str",
+                "v": "a"
+              },
+              {
+                "t": "num",
+                "v": 3
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "b"
+              },
+              {
+                "t": "num",
+                "v": 1
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "c"
+              },
+              {
+                "t": "num",
+                "v": 2
+              }
+            ]
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "hit"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 2
+        },
+        "pl": {
+          "t": "num",
+          "v": 2
+        },
+        "pr": {
+          "t": "num",
+          "v": 4
+        },
+        "at": {
+          "t": "str",
+          "v": "b"
+        },
+        "window": {
+          "t": "num",
+          "v": 3
+        },
+        "best": {
+          "t": "num",
+          "v": 3
+        },
+        "before": {
+          "t": "str",
+          "v": "1"
+        }
+      }
+    },
+    {
+      "i": 7,
+      "line": 11,
+      "marker": "grow",
+      "note": "Window is 3 long and best is 3. 'b' is at 4.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "str",
+                "v": "a"
+              },
+              {
+                "t": "num",
+                "v": 3
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "b"
+              },
+              {
+                "t": "num",
+                "v": 4
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "c"
+              },
+              {
+                "t": "num",
+                "v": 2
+              }
+            ]
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "hit"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 2
+        },
+        "pl": {
+          "t": "num",
+          "v": 2
+        },
+        "pr": {
+          "t": "num",
+          "v": 4
+        },
+        "at": {
+          "t": "str",
+          "v": "b"
+        },
+        "window": {
+          "t": "num",
+          "v": 3
+        },
+        "best": {
+          "t": "num",
+          "v": 3
+        },
+        "before": {
+          "t": "str",
+          "v": "4"
+        }
+      }
+    },
+    {
+      "i": 8,
+      "line": 8,
+      "marker": "shrink",
+      "note": "'c' was last seen at 2, which is still inside the window, so the left edge jumps past it to 3.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "str",
+                "v": "a"
+              },
+              {
+                "t": "num",
+                "v": 3
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "b"
+              },
+              {
+                "t": "num",
+                "v": 4
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "c"
+              },
+              {
+                "t": "num",
+                "v": 2
+              }
+            ]
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "hit"
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 3
+        },
+        "pl": {
+          "t": "num",
+          "v": 3
+        },
+        "pr": {
+          "t": "num",
+          "v": 5
+        },
+        "at": {
+          "t": "str",
+          "v": "c"
+        },
+        "window": {
+          "t": "num",
+          "v": 3
+        },
+        "best": {
+          "t": "num",
+          "v": 3
+        },
+        "before": {
+          "t": "str",
+          "v": "2"
+        }
+      }
+    },
+    {
+      "i": 9,
+      "line": 11,
+      "marker": "grow",
+      "note": "Window is 3 long and best is 3. 'c' is at 5.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "str",
+                "v": "a"
+              },
+              {
+                "t": "num",
+                "v": 3
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "b"
+              },
+              {
+                "t": "num",
+                "v": 4
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "c"
+              },
+              {
+                "t": "num",
+                "v": 5
+              }
+            ]
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "hit"
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 3
+        },
+        "pl": {
+          "t": "num",
+          "v": 3
+        },
+        "pr": {
+          "t": "num",
+          "v": 5
+        },
+        "at": {
+          "t": "str",
+          "v": "c"
+        },
+        "window": {
+          "t": "num",
+          "v": 3
+        },
+        "best": {
+          "t": "num",
+          "v": 3
+        },
+        "before": {
+          "t": "str",
+          "v": "5"
+        }
+      }
+    },
+    {
+      "i": 10,
+      "line": 8,
+      "marker": "shrink",
+      "note": "'b' was last seen at 4, which is still inside the window, so the left edge jumps past it to 5.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "str",
+                "v": "a"
+              },
+              {
+                "t": "num",
+                "v": 3
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "b"
+              },
+              {
+                "t": "num",
+                "v": 4
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "c"
+              },
+              {
+                "t": "num",
+                "v": 5
+              }
+            ]
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "hit"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 5
+        },
+        "pl": {
+          "t": "num",
+          "v": 5
+        },
+        "pr": {
+          "t": "num",
+          "v": 6
+        },
+        "at": {
+          "t": "str",
+          "v": "b"
+        },
+        "window": {
+          "t": "num",
+          "v": 2
+        },
+        "best": {
+          "t": "num",
+          "v": 3
+        },
+        "before": {
+          "t": "str",
+          "v": "4"
+        }
+      }
+    },
+    {
+      "i": 11,
+      "line": 11,
+      "marker": "grow",
+      "note": "Window is 2 long and best is 3. 'b' is at 6.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "str",
+                "v": "a"
+              },
+              {
+                "t": "num",
+                "v": 3
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "b"
+              },
+              {
+                "t": "num",
+                "v": 6
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "c"
+              },
+              {
+                "t": "num",
+                "v": 5
+              }
+            ]
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "hit"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 5
+        },
+        "pl": {
+          "t": "num",
+          "v": 5
+        },
+        "pr": {
+          "t": "num",
+          "v": 6
+        },
+        "at": {
+          "t": "str",
+          "v": "b"
+        },
+        "window": {
+          "t": "num",
+          "v": 2
+        },
+        "best": {
+          "t": "num",
+          "v": 3
+        },
+        "before": {
+          "t": "str",
+          "v": "6"
+        }
+      }
+    },
+    {
+      "i": 12,
+      "line": 8,
+      "marker": "shrink",
+      "note": "'b' was last seen at 6, which is still inside the window, so the left edge jumps past it to 7.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            }
+          ]
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "str",
+                "v": "a"
+              },
+              {
+                "t": "num",
+                "v": 3
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "b"
+              },
+              {
+                "t": "num",
+                "v": 6
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "c"
+              },
+              {
+                "t": "num",
+                "v": 5
+              }
+            ]
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "hit"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 7
+        },
+        "pl": {
+          "t": "num",
+          "v": 7
+        },
+        "pr": {
+          "t": "num",
+          "v": 7
+        },
+        "at": {
+          "t": "str",
+          "v": "b"
+        },
+        "window": {
+          "t": "num",
+          "v": 1
+        },
+        "best": {
+          "t": "num",
+          "v": 3
+        },
+        "before": {
+          "t": "str",
+          "v": "6"
+        }
+      }
+    },
+    {
+      "i": 13,
+      "line": 11,
+      "marker": "grow",
+      "note": "Window is 1 long and best is 3. 'b' is at 7.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            }
+          ]
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "str",
+                "v": "a"
+              },
+              {
+                "t": "num",
+                "v": 3
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "b"
+              },
+              {
+                "t": "num",
+                "v": 7
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "c"
+              },
+              {
+                "t": "num",
+                "v": 5
+              }
+            ]
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "hit"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 7
+        },
+        "pl": {
+          "t": "num",
+          "v": 7
+        },
+        "pr": {
+          "t": "num",
+          "v": 7
+        },
+        "at": {
+          "t": "str",
+          "v": "b"
+        },
+        "window": {
+          "t": "num",
+          "v": 1
+        },
+        "best": {
+          "t": "num",
+          "v": 3
+        },
+        "before": {
+          "t": "str",
+          "v": "7"
+        }
+      }
+    },
+    {
+      "i": 14,
+      "line": 5,
+      "marker": "done",
+      "note": "The longest window was 3 characters.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "seen": {
+          "t": "map",
+          "id": "seen",
+          "entries": [
+            [
+              {
+                "t": "str",
+                "v": "a"
+              },
+              {
+                "t": "num",
+                "v": 3
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "b"
+              },
+              {
+                "t": "num",
+                "v": 7
+              }
+            ],
+            [
+              {
+                "t": "str",
+                "v": "c"
+              },
+              {
+                "t": "num",
+                "v": 5
+              }
+            ]
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 7
+        },
+        "pl": {
+          "t": "num",
+          "v": 7
+        },
+        "pr": {
+          "t": "num",
+          "v": -1
+        },
+        "at": {
+          "t": "str",
+          "v": "none"
+        },
+        "window": {
+          "t": "num",
+          "v": 0
+        },
+        "best": {
+          "t": "num",
+          "v": 3
+        },
+        "before": {
+          "t": "str",
+          "v": "never"
+        }
+      }
+    }
+  ]
+}

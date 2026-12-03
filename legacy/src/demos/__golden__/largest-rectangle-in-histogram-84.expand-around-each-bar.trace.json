@@ -1,0 +1,818 @@
+{
+  "schema": 2,
+  "demo": "largest-rectangle-in-histogram-84",
+  "input": "2, 1, 5, 6, 2, 3",
+  "result": "10",
+  "steps": [
+    {
+      "i": 0,
+      "line": 12,
+      "marker": "bar",
+      "note": "Bar 0 as the height spans 0 to 0. The best area so far is 2.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 2
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 0
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 0
+        },
+        "rightEdge": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 7,
+      "marker": "grow-left",
+      "note": "Bar 1 keeps reaching left: the left edge is now 0, and every bar there is at least as tall.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 2
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 1
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 0
+        },
+        "rightEdge": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 10,
+      "marker": "grow-right",
+      "note": "Bar 1 keeps reaching right: the right edge is now 2.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 2
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 1
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 0
+        },
+        "rightEdge": {
+          "t": "num",
+          "v": 2
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 10,
+      "marker": "grow-right",
+      "note": "Bar 1 keeps reaching right: the right edge is now 3.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 2
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 1
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 0
+        },
+        "rightEdge": {
+          "t": "num",
+          "v": 3
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 10,
+      "marker": "grow-right",
+      "note": "Bar 1 keeps reaching right: the right edge is now 4.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 2
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 1
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 0
+        },
+        "rightEdge": {
+          "t": "num",
+          "v": 4
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 10,
+      "marker": "grow-right",
+      "note": "Bar 1 keeps reaching right: the right edge is now 5.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 2
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 1
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 0
+        },
+        "rightEdge": {
+          "t": "num",
+          "v": 5
+        }
+      }
+    },
+    {
+      "i": 6,
+      "line": 12,
+      "marker": "bar",
+      "note": "Bar 1 as the height spans 0 to 5. The best area so far is 6.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 6
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 1
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 0
+        },
+        "rightEdge": {
+          "t": "num",
+          "v": 5
+        }
+      }
+    },
+    {
+      "i": 7,
+      "line": 10,
+      "marker": "grow-right",
+      "note": "Bar 2 keeps reaching right: the right edge is now 3.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 6
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 2
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 2
+        },
+        "rightEdge": {
+          "t": "num",
+          "v": 3
+        }
+      }
+    },
+    {
+      "i": 8,
+      "line": 12,
+      "marker": "bar",
+      "note": "Bar 2 as the height spans 2 to 3. The best area so far is 10.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 10
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 2
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 2
+        },
+        "rightEdge": {
+          "t": "num",
+          "v": 3
+        }
+      }
+    },
+    {
+      "i": 9,
+      "line": 12,
+      "marker": "bar",
+      "note": "Bar 3 as the height spans 3 to 3. The best area so far is 10.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 10
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 3
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 3
+        },
+        "rightEdge": {
+          "t": "num",
+          "v": 3
+        }
+      }
+    },
+    {
+      "i": 10,
+      "line": 7,
+      "marker": "grow-left",
+      "note": "Bar 4 keeps reaching left: the left edge is now 3, and every bar there is at least as tall.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 10
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 4
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 3
+        },
+        "rightEdge": {
+          "t": "num",
+          "v": 4
+        }
+      }
+    },
+    {
+      "i": 11,
+      "line": 7,
+      "marker": "grow-left",
+      "note": "Bar 4 keeps reaching left: the left edge is now 2, and every bar there is at least as tall.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 10
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 4
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 2
+        },
+        "rightEdge": {
+          "t": "num",
+          "v": 4
+        }
+      }
+    },
+    {
+      "i": 12,
+      "line": 10,
+      "marker": "grow-right",
+      "note": "Bar 4 keeps reaching right: the right edge is now 5.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 10
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 4
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 2
+        },
+        "rightEdge": {
+          "t": "num",
+          "v": 5
+        }
+      }
+    },
+    {
+      "i": 13,
+      "line": 12,
+      "marker": "bar",
+      "note": "Bar 4 as the height spans 2 to 5. The best area so far is 10.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 10
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 4
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 2
+        },
+        "rightEdge": {
+          "t": "num",
+          "v": 5
+        }
+      }
+    },
+    {
+      "i": 14,
+      "line": 12,
+      "marker": "bar",
+      "note": "Bar 5 as the height spans 5 to 5. The best area so far is 10.",
+      "vars": {
+        "heights": {
+          "t": "arr",
+          "id": "heights",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 10
+        },
+        "barIndex": {
+          "t": "num",
+          "v": 5
+        },
+        "leftEdge": {
+          "t": "num",
+          "v": 5
+        },
+        "rightEdge": {
+          "t": "num",
+          "v": 5
+        }
+      }
+    }
+  ]
+}

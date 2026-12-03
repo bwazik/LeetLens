@@ -1,0 +1,18 @@
+static int[] TwoSum(int[] numbers, int target) { // @js:1
+    var n = numbers.Length; // @js:2
+    var i = 0; // @js:3
+    var j = 1; // @js:4
+    var sum = 0; // @js:5
+    while (i < n) { // @js:6
+        j = i + 1; // @js:7
+        while (j < n) { // @js:8
+            sum = numbers[i] + numbers[j]; // @js:9
+            if (sum == target) { // @js:10
+                return new[] { i + 1, j + 1 }; // @js:11
+            } // @js:12
+            j = j + 1; // @js:13
+        } // @js:14
+        i = i + 1; // @js:15
+    } // @js:16
+    return new int[0]; // @js:17
+} // @js:18

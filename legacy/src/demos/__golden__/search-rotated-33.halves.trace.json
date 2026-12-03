@@ -1,0 +1,678 @@
+{
+  "schema": 2,
+  "demo": "search-rotated-33",
+  "input": "4, 5, 6, 7, 0, 1, 2; target 0",
+  "result": "4",
+  "steps": [
+    {
+      "i": 0,
+      "line": 3,
+      "marker": "open",
+      "note": "lo = 0, hi = 6: the array is sorted and then rotated, so one half of every range is still in order.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "lo": {
+          "t": "num",
+          "v": 0
+        },
+        "hi": {
+          "t": "num",
+          "v": 6
+        },
+        "mid": {
+          "t": "num",
+          "v": -1
+        },
+        "pmid": {
+          "t": "num",
+          "v": -1
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "target": {
+          "t": "num",
+          "v": 0
+        },
+        "halfName": {
+          "t": "str",
+          "v": "none"
+        },
+        "where": {
+          "t": "str",
+          "v": "none"
+        },
+        "at": {
+          "t": "str",
+          "v": "none"
+        },
+        "answer": {
+          "t": "str",
+          "v": "so far"
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 9,
+      "marker": "half",
+      "note": "The left half is the one still in order, and 0 is not inside it, so the answer is on the other side.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "lo": {
+          "t": "num",
+          "v": 0
+        },
+        "hi": {
+          "t": "num",
+          "v": 6
+        },
+        "mid": {
+          "t": "num",
+          "v": 3
+        },
+        "pmid": {
+          "t": "num",
+          "v": 3
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "hot"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "target": {
+          "t": "num",
+          "v": 0
+        },
+        "halfName": {
+          "t": "str",
+          "v": "left"
+        },
+        "where": {
+          "t": "str",
+          "v": "not inside"
+        },
+        "at": {
+          "t": "str",
+          "v": "3"
+        },
+        "answer": {
+          "t": "str",
+          "v": "so far"
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 10,
+      "marker": "shrink",
+      "note": "Half the range is gone: lo = 4, hi = 6.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "lo": {
+          "t": "num",
+          "v": 4
+        },
+        "hi": {
+          "t": "num",
+          "v": 6
+        },
+        "mid": {
+          "t": "num",
+          "v": 3
+        },
+        "pmid": {
+          "t": "num",
+          "v": -1
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "target": {
+          "t": "num",
+          "v": 0
+        },
+        "halfName": {
+          "t": "str",
+          "v": "left"
+        },
+        "where": {
+          "t": "str",
+          "v": "inside"
+        },
+        "at": {
+          "t": "str",
+          "v": "3"
+        },
+        "answer": {
+          "t": "str",
+          "v": "so far"
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 9,
+      "marker": "half",
+      "note": "The left half is the one still in order, and 0 is inside it, so the answer is on the other side.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "lo": {
+          "t": "num",
+          "v": 4
+        },
+        "hi": {
+          "t": "num",
+          "v": 6
+        },
+        "mid": {
+          "t": "num",
+          "v": 5
+        },
+        "pmid": {
+          "t": "num",
+          "v": 5
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "hot"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "target": {
+          "t": "num",
+          "v": 0
+        },
+        "halfName": {
+          "t": "str",
+          "v": "left"
+        },
+        "where": {
+          "t": "str",
+          "v": "inside"
+        },
+        "at": {
+          "t": "str",
+          "v": "5"
+        },
+        "answer": {
+          "t": "str",
+          "v": "so far"
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 10,
+      "marker": "shrink",
+      "note": "Half the range is gone: lo = 4, hi = 4.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "lo": {
+          "t": "num",
+          "v": 4
+        },
+        "hi": {
+          "t": "num",
+          "v": 4
+        },
+        "mid": {
+          "t": "num",
+          "v": 5
+        },
+        "pmid": {
+          "t": "num",
+          "v": -1
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "target": {
+          "t": "num",
+          "v": 0
+        },
+        "halfName": {
+          "t": "str",
+          "v": "left"
+        },
+        "where": {
+          "t": "str",
+          "v": "inside"
+        },
+        "at": {
+          "t": "str",
+          "v": "5"
+        },
+        "answer": {
+          "t": "str",
+          "v": "so far"
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 6,
+      "marker": "found",
+      "note": "0 is at index 4.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "lo": {
+          "t": "num",
+          "v": 4
+        },
+        "hi": {
+          "t": "num",
+          "v": 4
+        },
+        "mid": {
+          "t": "num",
+          "v": 4
+        },
+        "pmid": {
+          "t": "num",
+          "v": 4
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "hot"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "target": {
+          "t": "num",
+          "v": 0
+        },
+        "halfName": {
+          "t": "undef"
+        },
+        "where": {
+          "t": "undef"
+        },
+        "at": {
+          "t": "str",
+          "v": "4"
+        },
+        "answer": {
+          "t": "str",
+          "v": "4"
+        }
+      }
+    }
+  ]
+}

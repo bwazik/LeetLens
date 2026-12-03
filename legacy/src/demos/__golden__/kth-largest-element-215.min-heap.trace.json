@@ -1,0 +1,594 @@
+{
+  "schema": 2,
+  "demo": "kth-largest-element-215",
+  "input": "[3, 2, 1, 5], k = 3",
+  "result": "2",
+  "steps": [
+    {
+      "i": 0,
+      "line": 5,
+      "marker": "init",
+      "note": "Start with an empty heap. It keeps the k largest values seen so far, smallest at the root.",
+      "vars": {
+        "h": {
+          "t": "arr",
+          "id": "h",
+          "items": []
+        },
+        "k": {
+          "t": "num",
+          "v": 3
+        },
+        "size": {
+          "t": "num",
+          "v": 0
+        },
+        "at": {
+          "t": "undef"
+        },
+        "child": {
+          "t": "undef"
+        },
+        "root": {
+          "t": "str",
+          "v": "none"
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": []
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 7,
+      "marker": "push",
+      "note": "3 goes in at the end of the array, which is the next free leaf.",
+      "vars": {
+        "h": {
+          "t": "arr",
+          "id": "h",
+          "items": [
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "k": {
+          "t": "num",
+          "v": 3
+        },
+        "size": {
+          "t": "num",
+          "v": 1
+        },
+        "at": {
+          "t": "num",
+          "v": 3
+        },
+        "child": {
+          "t": "num",
+          "v": 3
+        },
+        "root": {
+          "t": "num",
+          "v": 3
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "compare"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 7,
+      "marker": "push",
+      "note": "2 goes in at the end of the array, which is the next free leaf.",
+      "vars": {
+        "h": {
+          "t": "arr",
+          "id": "h",
+          "items": [
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "k": {
+          "t": "num",
+          "v": 3
+        },
+        "size": {
+          "t": "num",
+          "v": 2
+        },
+        "at": {
+          "t": "num",
+          "v": 2
+        },
+        "child": {
+          "t": "num",
+          "v": 3
+        },
+        "root": {
+          "t": "num",
+          "v": 3
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "compare"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 15,
+      "marker": "swap",
+      "note": "2 is smaller than its parent, so the two trade places: the smaller value climbs.",
+      "vars": {
+        "h": {
+          "t": "arr",
+          "id": "h",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "k": {
+          "t": "num",
+          "v": 3
+        },
+        "size": {
+          "t": "num",
+          "v": 2
+        },
+        "at": {
+          "t": "num",
+          "v": 2
+        },
+        "child": {
+          "t": "num",
+          "v": 2
+        },
+        "root": {
+          "t": "num",
+          "v": 2
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "compare"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 7,
+      "marker": "push",
+      "note": "1 goes in at the end of the array, which is the next free leaf.",
+      "vars": {
+        "h": {
+          "t": "arr",
+          "id": "h",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "k": {
+          "t": "num",
+          "v": 3
+        },
+        "size": {
+          "t": "num",
+          "v": 3
+        },
+        "at": {
+          "t": "num",
+          "v": 1
+        },
+        "child": {
+          "t": "num",
+          "v": 2
+        },
+        "root": {
+          "t": "num",
+          "v": 2
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "compare"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 15,
+      "marker": "swap",
+      "note": "1 is smaller than its parent, so the two trade places: the smaller value climbs.",
+      "vars": {
+        "h": {
+          "t": "arr",
+          "id": "h",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "k": {
+          "t": "num",
+          "v": 3
+        },
+        "size": {
+          "t": "num",
+          "v": 3
+        },
+        "at": {
+          "t": "num",
+          "v": 1
+        },
+        "child": {
+          "t": "num",
+          "v": 1
+        },
+        "root": {
+          "t": "num",
+          "v": 1
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "compare"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 6,
+      "line": 7,
+      "marker": "push",
+      "note": "5 goes in at the end of the array, which is the next free leaf.",
+      "vars": {
+        "h": {
+          "t": "arr",
+          "id": "h",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 5
+            }
+          ]
+        },
+        "k": {
+          "t": "num",
+          "v": 3
+        },
+        "size": {
+          "t": "num",
+          "v": 4
+        },
+        "at": {
+          "t": "num",
+          "v": 5
+        },
+        "child": {
+          "t": "num",
+          "v": 1
+        },
+        "root": {
+          "t": "num",
+          "v": 1
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "compare"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 7,
+      "line": 18,
+      "marker": "pop",
+      "note": "The heap is now longer than k, so the root leaves and the last value takes its place.",
+      "vars": {
+        "h": {
+          "t": "arr",
+          "id": "h",
+          "items": [
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "k": {
+          "t": "num",
+          "v": 3
+        },
+        "size": {
+          "t": "num",
+          "v": 3
+        },
+        "at": {
+          "t": "num",
+          "v": 5
+        },
+        "child": {
+          "t": "undef"
+        },
+        "root": {
+          "t": "num",
+          "v": 5
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "compare"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 8,
+      "line": 30,
+      "marker": "down",
+      "note": "The value at the root is bigger than a child, so it sinks and the smaller child rises.",
+      "vars": {
+        "h": {
+          "t": "arr",
+          "id": "h",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            }
+          ]
+        },
+        "k": {
+          "t": "num",
+          "v": 3
+        },
+        "size": {
+          "t": "num",
+          "v": 3
+        },
+        "at": {
+          "t": "num",
+          "v": 5
+        },
+        "child": {
+          "t": "num",
+          "v": 5
+        },
+        "root": {
+          "t": "num",
+          "v": 2
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "compare"
+            },
+            {
+              "t": "str",
+              "v": "compare"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "i": 9,
+      "line": 6,
+      "marker": "answer",
+      "note": "The heap holds the k largest, and its root is the smallest of them: 2.",
+      "vars": {
+        "h": {
+          "t": "arr",
+          "id": "h",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            }
+          ]
+        },
+        "k": {
+          "t": "num",
+          "v": 3
+        },
+        "size": {
+          "t": "num",
+          "v": 3
+        },
+        "at": {
+          "t": "undef"
+        },
+        "child": {
+          "t": "num",
+          "v": 5
+        },
+        "root": {
+          "t": "num",
+          "v": 2
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "compare"
+            },
+            {
+              "t": "str",
+              "v": "compare"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

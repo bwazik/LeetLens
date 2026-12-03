@@ -1,0 +1,16 @@
+static int LargestRectangle(int[] heights) { // @js:1
+    var best = 0; // @js:2
+    var indexStack = new Stack<int>(); // @js:3
+    for (var i = 0; i <= heights.Length; i += 1) { // @js:4
+        var current = i == heights.Length ? 0 : heights[i]; // @js:5
+        while (indexStack.Count > 0 && heights[indexStack.Peek()] >= current) { // @js:6
+            var top = indexStack.Pop(); // @js:7
+            var left = indexStack.Count == 0 ? 0 : indexStack.Peek() + 1; // @js:8
+            best = Math.Max(best, heights[top] * (i - left)); // @js:9
+            // @js:10
+        } // @js:11
+        indexStack.Push(i); // @js:12
+        // @js:13
+    } // @js:14
+    return best; // @js:15
+} // @js:16

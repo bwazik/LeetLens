@@ -1,0 +1,1128 @@
+{
+  "schema": 2,
+  "demo": "redundant-connection-684",
+  "input": "1-2, 3-4, 2-3, 5-6, 4-5, 6-1",
+  "result": "[6,1]",
+  "steps": [
+    {
+      "i": 0,
+      "line": 4,
+      "marker": "open",
+      "note": "6 nodes and 6 edges, so one edge must close a loop. Each node starts in its own set: 6 sets.",
+      "vars": {
+        "labels": {
+          "t": "arr",
+          "id": "labels",
+          "items": [
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "5"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "roots": {
+          "t": "arr",
+          "id": "roots",
+          "items": [
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "5"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            }
+          ]
+        },
+        "parents": {
+          "t": "arr",
+          "id": "parents",
+          "items": [
+            {
+              "t": "str",
+              "v": "0"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "5"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "edge": {
+          "t": "str",
+          "v": "none"
+        },
+        "sets": {
+          "t": "num",
+          "v": 6
+        },
+        "setsLeft": {
+          "t": "str",
+          "v": "6 sets left"
+        },
+        "set": {
+          "t": "str",
+          "v": "none"
+        },
+        "at": {
+          "t": "num",
+          "v": 0
+        },
+        "bt": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 17,
+      "marker": "union",
+      "note": "Edge 1-2: its ends are in different sets, so the two sets become one. Sets left: 5.",
+      "vars": {
+        "labels": {
+          "t": "arr",
+          "id": "labels",
+          "items": [
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "5"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "roots": {
+          "t": "arr",
+          "id": "roots",
+          "items": [
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "5"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            }
+          ]
+        },
+        "parents": {
+          "t": "arr",
+          "id": "parents",
+          "items": [
+            {
+              "t": "str",
+              "v": "0"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "5"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "edge": {
+          "t": "str",
+          "v": "1-2"
+        },
+        "sets": {
+          "t": "num",
+          "v": 5
+        },
+        "setsLeft": {
+          "t": "str",
+          "v": "5 sets left"
+        },
+        "set": {
+          "t": "num",
+          "v": 1
+        },
+        "at": {
+          "t": "num",
+          "v": 1
+        },
+        "bt": {
+          "t": "num",
+          "v": 2
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 17,
+      "marker": "union",
+      "note": "Edge 3-4: its ends are in different sets, so the two sets become one. Sets left: 4.",
+      "vars": {
+        "labels": {
+          "t": "arr",
+          "id": "labels",
+          "items": [
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "5"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "roots": {
+          "t": "arr",
+          "id": "roots",
+          "items": [
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "5"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            }
+          ]
+        },
+        "parents": {
+          "t": "arr",
+          "id": "parents",
+          "items": [
+            {
+              "t": "str",
+              "v": "0"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "5"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "edge": {
+          "t": "str",
+          "v": "3-4"
+        },
+        "sets": {
+          "t": "num",
+          "v": 4
+        },
+        "setsLeft": {
+          "t": "str",
+          "v": "4 sets left"
+        },
+        "set": {
+          "t": "num",
+          "v": 3
+        },
+        "at": {
+          "t": "num",
+          "v": 3
+        },
+        "bt": {
+          "t": "num",
+          "v": 4
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 17,
+      "marker": "union",
+      "note": "Edge 2-3: its ends are in different sets, so the two sets become one. Sets left: 3.",
+      "vars": {
+        "labels": {
+          "t": "arr",
+          "id": "labels",
+          "items": [
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "5"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "roots": {
+          "t": "arr",
+          "id": "roots",
+          "items": [
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "5"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            }
+          ]
+        },
+        "parents": {
+          "t": "arr",
+          "id": "parents",
+          "items": [
+            {
+              "t": "str",
+              "v": "0"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "5"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "edge": {
+          "t": "str",
+          "v": "2-3"
+        },
+        "sets": {
+          "t": "num",
+          "v": 3
+        },
+        "setsLeft": {
+          "t": "str",
+          "v": "3 sets left"
+        },
+        "set": {
+          "t": "num",
+          "v": 2
+        },
+        "at": {
+          "t": "num",
+          "v": 2
+        },
+        "bt": {
+          "t": "num",
+          "v": 3
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 17,
+      "marker": "union",
+      "note": "Edge 5-6: its ends are in different sets, so the two sets become one. Sets left: 2.",
+      "vars": {
+        "labels": {
+          "t": "arr",
+          "id": "labels",
+          "items": [
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "5"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "roots": {
+          "t": "arr",
+          "id": "roots",
+          "items": [
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": "current"
+            }
+          ]
+        },
+        "parents": {
+          "t": "arr",
+          "id": "parents",
+          "items": [
+            {
+              "t": "str",
+              "v": "0"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "edge": {
+          "t": "str",
+          "v": "5-6"
+        },
+        "sets": {
+          "t": "num",
+          "v": 2
+        },
+        "setsLeft": {
+          "t": "str",
+          "v": "2 sets left"
+        },
+        "set": {
+          "t": "num",
+          "v": 5
+        },
+        "at": {
+          "t": "num",
+          "v": 5
+        },
+        "bt": {
+          "t": "num",
+          "v": 6
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 17,
+      "marker": "union",
+      "note": "Edge 4-5: its ends are in different sets, so the two sets become one. Sets left: 1.",
+      "vars": {
+        "labels": {
+          "t": "arr",
+          "id": "labels",
+          "items": [
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "5"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "roots": {
+          "t": "arr",
+          "id": "roots",
+          "items": [
+            {
+              "t": "str",
+              "v": "6"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": "current"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            }
+          ]
+        },
+        "parents": {
+          "t": "arr",
+          "id": "parents",
+          "items": [
+            {
+              "t": "str",
+              "v": "0"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "edge": {
+          "t": "str",
+          "v": "4-5"
+        },
+        "sets": {
+          "t": "num",
+          "v": 1
+        },
+        "setsLeft": {
+          "t": "str",
+          "v": "1 set left"
+        },
+        "set": {
+          "t": "num",
+          "v": 4
+        },
+        "at": {
+          "t": "num",
+          "v": 4
+        },
+        "bt": {
+          "t": "num",
+          "v": 5
+        }
+      }
+    },
+    {
+      "i": 6,
+      "line": 14,
+      "marker": "cycle",
+      "note": "Edge 6-1: both ends are already in set 6, so this edge closes a loop - it is the answer.",
+      "vars": {
+        "labels": {
+          "t": "arr",
+          "id": "labels",
+          "items": [
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "5"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "roots": {
+          "t": "arr",
+          "id": "roots",
+          "items": [
+            {
+              "t": "str",
+              "v": "6"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "cycle"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "member"
+            },
+            {
+              "t": "str",
+              "v": "cycle"
+            }
+          ]
+        },
+        "parents": {
+          "t": "arr",
+          "id": "parents",
+          "items": [
+            {
+              "t": "str",
+              "v": "0"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "4"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            },
+            {
+              "t": "str",
+              "v": "6"
+            }
+          ]
+        },
+        "n": {
+          "t": "num",
+          "v": 6
+        },
+        "edge": {
+          "t": "str",
+          "v": "6-1"
+        },
+        "sets": {
+          "t": "num",
+          "v": 1
+        },
+        "setsLeft": {
+          "t": "str",
+          "v": "1 set left"
+        },
+        "set": {
+          "t": "num",
+          "v": 6
+        },
+        "at": {
+          "t": "num",
+          "v": 6
+        },
+        "bt": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    }
+  ]
+}

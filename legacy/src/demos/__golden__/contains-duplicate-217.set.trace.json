@@ -1,0 +1,610 @@
+{
+  "schema": 2,
+  "demo": "contains-duplicate-217",
+  "input": "[1, 2, 3, 1]",
+  "result": "true",
+  "steps": [
+    {
+      "i": 0,
+      "line": 4,
+      "marker": "init",
+      "note": "Start with an empty set: it will hold every value seen so far, each one once.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 0
+        },
+        "at": {
+          "t": "num",
+          "v": 0
+        },
+        "seen": {
+          "t": "set",
+          "id": "seen",
+          "items": []
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": []
+        },
+        "answer": {
+          "t": "bool",
+          "v": false
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 6,
+      "marker": "look",
+      "note": "At index 0 the value is 1. Ask the set whether it already holds 1.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 0
+        },
+        "at": {
+          "t": "num",
+          "v": 1
+        },
+        "seen": {
+          "t": "set",
+          "id": "seen",
+          "items": []
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": []
+        },
+        "answer": {
+          "t": "bool",
+          "v": false
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 10,
+      "marker": "add",
+      "note": "1 was not in the set, so put it in and move on.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 0
+        },
+        "at": {
+          "t": "num",
+          "v": 1
+        },
+        "seen": {
+          "t": "set",
+          "id": "seen",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "bool",
+          "v": true
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 6,
+      "marker": "look",
+      "note": "At index 1 the value is 2. Ask the set whether it already holds 2.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 1
+        },
+        "at": {
+          "t": "num",
+          "v": 2
+        },
+        "seen": {
+          "t": "set",
+          "id": "seen",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "bool",
+          "v": false
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 10,
+      "marker": "add",
+      "note": "2 was not in the set, so put it in and move on.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 1
+        },
+        "at": {
+          "t": "num",
+          "v": 2
+        },
+        "seen": {
+          "t": "set",
+          "id": "seen",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "bool",
+          "v": true
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 6,
+      "marker": "look",
+      "note": "At index 2 the value is 3. Ask the set whether it already holds 3.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 2
+        },
+        "at": {
+          "t": "num",
+          "v": 3
+        },
+        "seen": {
+          "t": "set",
+          "id": "seen",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "bool",
+          "v": false
+        }
+      }
+    },
+    {
+      "i": 6,
+      "line": 10,
+      "marker": "add",
+      "note": "3 was not in the set, so put it in and move on.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 2
+        },
+        "at": {
+          "t": "num",
+          "v": 3
+        },
+        "seen": {
+          "t": "set",
+          "id": "seen",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "bool",
+          "v": true
+        }
+      }
+    },
+    {
+      "i": 7,
+      "line": 6,
+      "marker": "look",
+      "note": "At index 3 the value is 1. Ask the set whether it already holds 1.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 3
+        },
+        "at": {
+          "t": "num",
+          "v": 1
+        },
+        "seen": {
+          "t": "set",
+          "id": "seen",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "hit"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "bool",
+          "v": true
+        }
+      }
+    },
+    {
+      "i": 8,
+      "line": 7,
+      "marker": "found",
+      "note": "The set already held 1, so a value repeats and the answer is true.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 3
+        },
+        "at": {
+          "t": "num",
+          "v": 1
+        },
+        "seen": {
+          "t": "set",
+          "id": "seen",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "states": {
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "hit"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "bool",
+          "v": true
+        }
+      }
+    }
+  ]
+}

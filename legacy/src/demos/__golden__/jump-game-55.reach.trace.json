@@ -1,0 +1,596 @@
+{
+  "schema": 2,
+  "demo": "jump-game-55",
+  "input": "[2,3,1,1,4]",
+  "result": "true",
+  "steps": [
+    {
+      "i": 0,
+      "line": 2,
+      "marker": "open",
+      "note": "reach = 0. From the first cell the walk can only count on getting as far as index 0, and every cell past that is a hope until a jump proves it.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            }
+          ]
+        },
+        "at": {
+          "t": "num",
+          "v": -1
+        },
+        "atText": {
+          "t": "str",
+          "v": "done"
+        },
+        "reachAt": {
+          "t": "num",
+          "v": 0
+        },
+        "reach": {
+          "t": "num",
+          "v": 0
+        },
+        "last": {
+          "t": "num",
+          "v": 4
+        },
+        "jump": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 7,
+      "marker": "step",
+      "note": "0 jumps 2, so the furthest index the walk can count on is 2.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            }
+          ]
+        },
+        "at": {
+          "t": "num",
+          "v": 0
+        },
+        "atText": {
+          "t": "num",
+          "v": 0
+        },
+        "reachAt": {
+          "t": "num",
+          "v": 2
+        },
+        "reach": {
+          "t": "num",
+          "v": 2
+        },
+        "last": {
+          "t": "num",
+          "v": 4
+        },
+        "jump": {
+          "t": "num",
+          "v": 2
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 7,
+      "marker": "step",
+      "note": "1 jumps 3, so the furthest index the walk can count on is 4.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            }
+          ]
+        },
+        "at": {
+          "t": "num",
+          "v": 1
+        },
+        "atText": {
+          "t": "num",
+          "v": 1
+        },
+        "reachAt": {
+          "t": "num",
+          "v": 4
+        },
+        "reach": {
+          "t": "num",
+          "v": 4
+        },
+        "last": {
+          "t": "num",
+          "v": 4
+        },
+        "jump": {
+          "t": "num",
+          "v": 3
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 7,
+      "marker": "step",
+      "note": "2 jumps 1, so the furthest index the walk can count on is 4.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            }
+          ]
+        },
+        "at": {
+          "t": "num",
+          "v": 2
+        },
+        "atText": {
+          "t": "num",
+          "v": 2
+        },
+        "reachAt": {
+          "t": "num",
+          "v": 4
+        },
+        "reach": {
+          "t": "num",
+          "v": 4
+        },
+        "last": {
+          "t": "num",
+          "v": 4
+        },
+        "jump": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 7,
+      "marker": "step",
+      "note": "3 jumps 1, so the furthest index the walk can count on is 4.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            }
+          ]
+        },
+        "at": {
+          "t": "num",
+          "v": 3
+        },
+        "atText": {
+          "t": "num",
+          "v": 3
+        },
+        "reachAt": {
+          "t": "num",
+          "v": 4
+        },
+        "reach": {
+          "t": "num",
+          "v": 4
+        },
+        "last": {
+          "t": "num",
+          "v": 4
+        },
+        "jump": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 7,
+      "marker": "step",
+      "note": "4 jumps 4, so the furthest index the walk can count on is 8.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            }
+          ]
+        },
+        "at": {
+          "t": "num",
+          "v": 4
+        },
+        "atText": {
+          "t": "num",
+          "v": 4
+        },
+        "reachAt": {
+          "t": "num",
+          "v": 4
+        },
+        "reach": {
+          "t": "num",
+          "v": 8
+        },
+        "last": {
+          "t": "num",
+          "v": 4
+        },
+        "jump": {
+          "t": "num",
+          "v": 4
+        }
+      }
+    },
+    {
+      "i": 6,
+      "line": 3,
+      "marker": "done",
+      "note": "The furthest reach (8) is at or past the last index (4), so the end is reachable.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            }
+          ]
+        },
+        "at": {
+          "t": "num",
+          "v": -1
+        },
+        "atText": {
+          "t": "str",
+          "v": "done"
+        },
+        "reachAt": {
+          "t": "num",
+          "v": 4
+        },
+        "reach": {
+          "t": "num",
+          "v": 8
+        },
+        "last": {
+          "t": "num",
+          "v": 4
+        },
+        "jump": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    }
+  ]
+}
