@@ -110,7 +110,6 @@ export function writeRules(input: {
     "C# listing",
     "- Every beat's line (every line a `// @step` marker follows) must be mirrored by a C# line carrying `// @js:<that line>`, exactly one C# line per beat line.",
     "- A view object takes only the fields its kind lists in the view notes above, no other properties (TypeScript rejects extra ones, and `npm run typecheck` runs on your files).",
-    "- Each approach has a C# mirror: `const CSHARP = [ ... ];` holding exactly one static method, one C# line per JavaScript line, each ending in a `// @js:<line>` marker naming the JavaScript line it mirrors.",
   ];
 }
 

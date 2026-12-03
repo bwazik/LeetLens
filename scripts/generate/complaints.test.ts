@@ -394,7 +394,7 @@ describe("the write prompt states every rule the checks enforce", () => {
     ["list answers", "`formatList`"],
     ["the reference comparison", "`sameAnswer(result, expectedText)`"],
     ["the mutation check", "mutation check"],
-    ["the C# listing", "`// @js:<line>`"],
+    ["the C# listing", "`// @js:<that line>`"],
     ["imports", "../../lib/"],
     ["file limits", "At most 12 files"],
     ["list fields arrive as strings", "plain STRING in `values`"],
