@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { SolutionView, type SolutionData } from "@/components/problem/SolutionView";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 
 const ICON = {
@@ -26,6 +27,31 @@ const ICON = {
   ),
 } as const;
 
+/** The right column: a picked solution (?solution=id on the Solutions tab) or the visualization. */
+function RightPane({
+  slug,
+  solutions,
+  right,
+}: {
+  slug: string;
+  solutions: SolutionData[];
+  right: React.ReactNode;
+}) {
+  const pathname = usePathname();
+  const picked = useSearchParams().get("solution");
+  const solution = pathname.endsWith("/solutions")
+    ? solutions.find((item) => item.id === picked)
+    : undefined;
+  return (
+    <>
+      {solution ? <SolutionView slug={slug} solution={solution} /> : null}
+      <div className="work__stack" hidden={Boolean(solution)}>
+        {right}
+      </div>
+    </>
+  );
+}
+
 export interface WorkbenchTab {
   segment: string;
   label: string;
@@ -47,6 +73,7 @@ export function Workbench({
   left,
   right,
   caseTrace,
+  solutions,
 }: {
   slug: string;
   tabs: readonly WorkbenchTab[];
@@ -56,6 +83,7 @@ export function Workbench({
   left: React.ReactNode;
   right: React.ReactNode;
   caseTrace: boolean[];
+  solutions: SolutionData[];
 }) {
   const pathname = usePathname();
   const split = useRef<HTMLDivElement | null>(null);
@@ -200,15 +228,9 @@ export function Workbench({
         />
 
         <section className="work__right" data-cases={caseTrace.map((ok) => (ok ? 1 : 0)).join("")}>
-          <div className="work__tabs work__tabs--solo">
-            <span className="work__tab work__tab--on">
-              <svg className="work__tabicon work__tabicon--viz" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16" />
-              </svg>
-              Visualization
-            </span>
-          </div>
-          {right}
+          <Suspense fallback={<div className="work__stack">{right}</div>}>
+            <RightPane slug={slug} solutions={solutions} right={right} />
+          </Suspense>
         </section>
       </div>
     </div>

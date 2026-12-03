@@ -1815,3 +1815,211 @@ html.dark .work__bar {
 html.dark .sol-empty__text {
   color: #ffffff;
 }
+
+/* Right side: two cards like LeetCode's editor column (top card, then the case card). */
+.work__right {
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+  gap: 8px;
+}
+.work__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+}
+.work__stack[hidden] {
+  display: none;
+}
+.work__card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--card);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.work__card--top {
+  flex: 1;
+}
+.work__panel {
+  flex: 0 0 auto;
+  border-top: 0;
+}
+.work__panel-tabs {
+  gap: 0;
+  height: 36px;
+  padding: 0 4px;
+  background: var(--fill);
+  border-bottom: 0;
+}
+.work__panel-tab {
+  height: 28px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-weight: 400;
+}
+.work__panel-tab:hover {
+  background: var(--fill-strong);
+}
+.work__panel-tab--on {
+  font-weight: 500;
+}
+
+/* Solution view */
+.sv {
+  --tk-plain: #000;
+  --tk-keyword: #0000ff;
+  --tk-type: #267f99;
+  --tk-function: #795e26;
+  --tk-variable: #001080;
+  --tk-string: #a31515;
+  --tk-comment: #008000;
+  --tk-number: #098658;
+  --sv-gutter: #6e7681;
+}
+html.dark .sv {
+  --tk-plain: #d4d4d4;
+  --tk-keyword: #569cd6;
+  --tk-type: #4ec9b0;
+  --tk-function: #dcdcaa;
+  --tk-variable: #9cdcfe;
+  --tk-string: #ce9178;
+  --tk-comment: #6a9955;
+  --tk-number: #b5cea8;
+  --sv-gutter: #858585;
+}
+.sv__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 20px 20px;
+}
+.sv__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+.sv__back:hover {
+  color: var(--text-strong);
+}
+.sv__title {
+  margin: 8px 0 0;
+  font-size: 22px;
+  line-height: 32px;
+  font-weight: 500;
+  color: var(--text-strong);
+}
+.sv__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--text-strong);
+}
+.sv__author {
+  font-size: 14px;
+  font-weight: 500;
+}
+.sv__text {
+  margin: 16px 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text);
+}
+.sv__editor {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--card);
+}
+.sv__toolbar {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 4px 4px 4px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.sv__spacer {
+  flex: 1;
+}
+.sv__lang {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+}
+.sv__lang select {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.sv__copy {
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.sv__copy:hover {
+  background: var(--fill);
+  color: var(--text-strong);
+}
+.sv__code {
+  display: flex;
+  padding: 8px 0;
+  overflow-x: auto;
+  font-family: "Droid Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 18px;
+}
+.sv__gutter {
+  flex: 0 0 51px;
+  padding-right: 18px;
+  text-align: right;
+  color: var(--sv-gutter);
+  user-select: none;
+}
+.sv__pre {
+  margin: 0;
+  color: var(--tk-plain);
+  font: inherit;
+  tab-size: 4;
+}
+.sv__pre code {
+  font: inherit;
+}
+.tk--keyword { color: var(--tk-keyword); }
+.tk--type { color: var(--tk-type); }
+.tk--function { color: var(--tk-function); }
+.tk--variable { color: var(--tk-variable); }
+.tk--string { color: var(--tk-string); }
+.tk--comment { color: var(--tk-comment); }
+.tk--number { color: var(--tk-number); }
+.sv__status {
+  display: flex;
+  justify-content: space-between;
+  height: 36px;
+  padding: 8px 12px;
+  color: var(--text-faint);
+  font-size: 12px;
+  line-height: 20px;
+}

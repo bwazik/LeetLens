@@ -98,6 +98,15 @@ export function CaseWorkbench({
 
   return (
     <>
+      <div className="work__card work__card--top">
+      <div className="work__tabs work__tabs--solo">
+        <span className="work__tab work__tab--on">
+          <svg className="work__tabicon work__tabicon--viz" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16" />
+          </svg>
+          Visualization
+        </span>
+      </div>
       <div className="work__viz">
         {isCustom ? (
           custom ? (
@@ -125,9 +134,10 @@ export function CaseWorkbench({
           </p>
         )}
       </div>
+      </div>
 
       {cases.length > 0 || fields ? (
-        <div className="work__panel">
+        <div className="work__card work__panel">
           <div className="work__panel-tabs" role="tablist" aria-label="Cases">
             {cases.map((item, position) => (
               <button

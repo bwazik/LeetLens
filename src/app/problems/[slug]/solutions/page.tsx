@@ -28,7 +28,7 @@ export default async function SolutionsTab({
       {approaches.map((approach) => (
         <Link
           key={approach.id}
-          href={`/problems/${problem.slug}/visualization`}
+          href={`/problems/${problem.slug}/solutions?solution=${approach.id}`}
           className="sol-row"
         >
           <span className="sol-row__avatar" aria-hidden="true">
@@ -46,7 +46,7 @@ export default async function SolutionsTab({
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M6 4v16l14-8z" />
               </svg>
-              Open the visualization
+              View solution
             </span>
           </span>
         </Link>
