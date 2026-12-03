@@ -2023,3 +2023,12 @@ html.dark .sv {
   font-size: 12px;
   line-height: 20px;
 }
+
+/* The Solutions tab already shows the approach's title and summary on the left, so the right shows only the code or the trace. */
+.work[data-tab="solutions"] .visualization__head,
+.work[data-tab="solutions"] .visualization__summary {
+  display: none;
+}
+.sv__scroll {
+  padding-top: 12px;
+}

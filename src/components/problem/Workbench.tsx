@@ -44,7 +44,7 @@ function RightPane({
     : undefined;
   return (
     <>
-      {solution ? <SolutionView slug={slug} solution={solution} /> : null}
+      {solution ? <SolutionView solution={solution} /> : null}
       <div className="work__stack" hidden={Boolean(solution)}>
         {right}
       </div>
@@ -121,7 +121,7 @@ export function Workbench({
   }, []);
 
   return (
-    <div className="work" data-cases={caseTrace.map((ok) => (ok ? 1 : 0)).join("")}>
+    <div className="work" data-tab={pathname.split("/").pop()} data-cases={caseTrace.map((ok) => (ok ? 1 : 0)).join("")}>
       <div className="work__bar">
         <Link href="/" className="work__logo" aria-label="LeetLens home">
           <svg viewBox="1 -1 41 41" width="24" height="24" aria-hidden="true">

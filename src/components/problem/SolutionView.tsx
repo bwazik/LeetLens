@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { displaySource, tokenize } from "@/lib/highlight";
 
@@ -18,7 +17,7 @@ export interface SolutionData {
  * 13px/18px monospace). Only real things are drawn: the language is the one the
  * source is written in, and the footer counts the lines it shows.
  */
-export function SolutionView({ slug, solution }: { slug: string; solution: SolutionData }) {
+export function SolutionView({ solution }: { solution: SolutionData }) {
   const [copied, setCopied] = useState(false);
   const code = displaySource(solution.source);
   const lines = code.split("\n");
@@ -46,25 +45,6 @@ export function SolutionView({ slug, solution }: { slug: string; solution: Solut
         </span>
       </div>
       <div className="sv__scroll">
-        <Link href={`/problems/${slug}/solutions`} className="sv__back">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M19 12H5M12 5l-7 7 7 7" />
-          </svg>
-          All Solutions
-        </Link>
-        <h1 className="sv__title">{solution.label}</h1>
-        <div className="sv__meta">
-          <span className="sv__avatar" aria-hidden="true">
-            <svg viewBox="1 -1 41 41" width="20" height="20">
-              <circle cx="20" cy="18" r="14" fill="none" stroke="currentColor" strokeWidth="3.2" />
-              <rect x="16.9" y="14.8" width="6.2" height="6.4" rx="1.4" fill="var(--accent)" stroke="var(--accent)" strokeWidth="1.7" />
-              <path d="M30 28 38.5 36.5" stroke="var(--accent)" strokeWidth="3.8" strokeLinecap="round" />
-            </svg>
-          </span>
-          <span className="sv__author">LeetLens</span>
-        </div>
-        <p className="sv__text">{solution.summary}</p>
-
         <div className="sv__editor">
           <div className="sv__toolbar">
             <label className="sv__lang">
