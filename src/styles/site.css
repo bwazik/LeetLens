@@ -2372,3 +2372,23 @@ html.dark .sv {
   left: 50%;
   transform: translateX(-50%);
 }
+
+/* Debug open: give the trace the room. The summary goes, the table is shorter, and the rail labels stay on one line. */
+.work__viz:has(.debug) .visualization__summary {
+  display: none;
+}
+.work .debug {
+  max-height: clamp(130px, 24cqh, 200px);
+}
+.debug__table th,
+.debug__table td {
+  max-width: 180px;
+}
+.work .rail .stack-view > div:first-child {
+  flex-wrap: wrap;
+  column-gap: 8px;
+  row-gap: 0;
+}
+.work .rail .stack-view > div:first-child > span {
+  white-space: nowrap;
+}
