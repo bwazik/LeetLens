@@ -1318,3 +1318,24 @@ body:has(.work) .site-footer {
   background: var(--fill-strong);
   color: var(--text);
 }
+
+.work__custom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.work__custom-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.work__custom-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.work__custom-error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--danger);
+}

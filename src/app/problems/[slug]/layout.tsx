@@ -67,6 +67,7 @@ export default async function ProblemLayout({
       output: example.output,
       approaches,
       initialId: approaches.length > 0 && demo ? approachOf(demo, demo.defaultApproach).id : null,
+      values,
     };
   });
 
@@ -87,10 +88,12 @@ export default async function ProblemLayout({
       right={
         shown.some((item) => item.approaches.length > 0) || fallback.length > 0 ? (
           <CaseWorkbench
+            slug={problem.slug}
+            fields={demo ? demo.fields : null}
             cases={
               shown.length > 0
                 ? shown
-                : [{ input: "", output: "", approaches: fallback, initialId: fallbackId }]
+                : [{ input: "", output: "", approaches: fallback, initialId: fallbackId, values: defaults }]
             }
           />
         ) : (
