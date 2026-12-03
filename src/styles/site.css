@@ -2171,10 +2171,10 @@ html.dark .sv {
 }
 /* A variable card is the same size whether or not the demo marked it: size never carries meaning. */
 .work .card--lg {
-  min-width: 0;
-  padding: inherit;
-  font-size: inherit;
-  font-weight: inherit;
+  min-width: 64px;
+  padding: 10px 16px;
+  font-size: var(--text-md);
+  font-weight: 400;
 }
 .work .note-bar {
   flex: 0 0 auto;
@@ -2207,14 +2207,17 @@ html.dark .sv {
 }
 .debug__table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-family: var(--font-mono);
   font-size: 12px;
 }
 .debug__table th {
   position: sticky;
   top: 0;
-  background: var(--fill);
+  z-index: 1;
+  background-color: var(--card);
+  background-image: linear-gradient(var(--fill), var(--fill));
   color: var(--text-muted);
   font-weight: 500;
   text-align: left;
@@ -2271,4 +2274,17 @@ html.dark .sv {
   .work .visualization__summary {
     display: none;
   }
+}
+
+/* Arrowheads are drawn triangles whose tip is the path's end point. */
+.list__head {
+  fill: var(--text-faint);
+  stroke: none;
+}
+.list__head--current {
+  fill: var(--accent);
+}
+.list__head--done {
+  fill: var(--accent);
+  opacity: 0.55;
 }

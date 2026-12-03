@@ -76,7 +76,7 @@ export function LinkedView({
     return pointers.some((p) => p.name !== actorName && p.index === index) ? "done" : "";
   };
 
-  const arrow = (from: number): string => {
+  const arrowGeom = (from: number): { d: string; end: [number, number]; tan: [number, number] } => {
     const to = next[from] ?? -1;
     const top = ARC;
     const bottom = ARC + NODE_H;
@@ -87,7 +87,10 @@ export function LinkedView({
       const rank = nullRank.get(from) ?? 0;
       const stubCx = stubLeft + 10 + rank * 14;
       const depth = bottom + ARC * 0.6 + rank * 16;
-      return (
+      return {
+        end: [stubCx, bottom + 4],
+        tan: [0, -1],
+        d:
         "M " +
         String(cx1) +
         " " +
@@ -103,8 +106,8 @@ export function LinkedView({
         ", " +
         String(stubCx) +
         " " +
-        String(bottom + 4)
-      );
+        String(bottom + 4),
+      };
     }
     const cx2 = to * STEP + NODE_W / 2;
     // Forward: along the row into the target's left edge. Backward: over the top
@@ -112,7 +115,10 @@ export function LinkedView({
     if (to > from) {
       const sx = from * STEP + NODE_W;
       const ex = to * STEP - 3;
-      return (
+      return {
+        end: [ex, midY],
+        tan: [1, 0],
+        d:
         "M " +
         String(sx) +
         " " +
@@ -128,10 +134,13 @@ export function LinkedView({
         ", " +
         String(ex) +
         " " +
-        String(midY)
-      );
+        String(midY),
+      };
     }
-    return (
+    return {
+      end: [cx2, top - 2],
+      tan: [0, 1],
+      d:
       "M " +
       String(cx1) +
       " " +
@@ -147,8 +156,23 @@ export function LinkedView({
       ", " +
       String(cx2) +
       " " +
-      String(top - 2)
-    );
+      String(top - 2),
+    };
+  };
+  const arrow = (from: number): string => arrowGeom(from).d;
+  /** The head is its own triangle: tip on the path's end, base back along the end tangent. */
+  const HEAD_L = 9;
+  const HEAD_W = 9;
+  const head = (from: number): string => {
+    const { end, tan } = arrowGeom(from);
+    const [ex, ey] = end;
+    const [tx, ty] = tan;
+    const bx = ex - tx * HEAD_L;
+    const by = ey - ty * HEAD_L;
+    const nx = -ty * (HEAD_W / 2);
+    const ny = tx * (HEAD_W / 2);
+    const f = (n: number) => String(Math.round(n * 100) / 100);
+    return "M " + f(ex) + " " + f(ey) + " L " + f(bx + nx) + " " + f(by + ny) + " L " + f(bx - nx) + " " + f(by - ny) + " Z";
   };
 
   return (
@@ -163,18 +187,6 @@ export function LinkedView({
         ) : (
           <>
             <svg className="list__arrows" width={width} height={height} aria-hidden="true">
-              <defs>
-                <marker
-                  id={"head-" + viewId}
-                  markerWidth="8"
-                  markerHeight="8"
-                  refX="7"
-                  refY="4"
-                  orient="auto"
-                >
-                  <path d="M 0 0 L 8 4 L 0 8 z" className="list__head-fill" />
-                </marker>
-              </defs>
               <AnimatePresence initial={false}>
                 {nodes.map((node, i) => (
                   <motion.path
@@ -192,7 +204,25 @@ export function LinkedView({
                     animate={{ opacity: 1, d: arrow(i) }}
                     exit={{ opacity: 0 }}
                     transition={spring}
-                    markerEnd={"url(#head-" + viewId + ")"}
+                  />
+                ))}
+              </AnimatePresence>
+              <AnimatePresence initial={false}>
+                {nodes.map((node, i) => (
+                  <motion.path
+                    key={"head-" + node.id}
+                    className={
+                      stateOf(i) === "done"
+                        ? "list__head list__head--done"
+                        : stateOf(i) === "current"
+                          ? "list__head list__head--current"
+                          : "list__head"
+                    }
+                    data-testid={"head-" + node.id}
+                    initial={{ opacity: 0, d: head(i) }}
+                    animate={{ opacity: 1, d: head(i) }}
+                    exit={{ opacity: 0 }}
+                    transition={spring}
                   />
                 ))}
               </AnimatePresence>
