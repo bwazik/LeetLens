@@ -1443,6 +1443,16 @@ html.dark .work {
 .work__split {
   padding: 0 10px 10px;
 }
+/* On a wide screen the variables column is the one that earns the extra width,
+   so the problem text and the drawing give it up. */
+.work__split {
+  --work-split: 50%;
+}
+@media (min-width: 1800px) {
+  .work__split {
+    --work-split: 38%;
+  }
+}
 .work__left,
 .work__right {
   background: var(--card);
@@ -2228,6 +2238,12 @@ html.dark .sv {
     grid-template-columns: minmax(0, 1fr) 240px;
     grid-template-rows: minmax(0, 1fr);
     align-content: stretch;
+  }
+}
+/* A wide pane spends the extra width on the variables column, not on the drawing. */
+@container (min-width: 900px) {
+  .work .player__main {
+    grid-template-columns: minmax(0, 1fr) 320px;
   }
 }
 /* A variable card is the same size whether or not the demo marked it: size never carries meaning. */

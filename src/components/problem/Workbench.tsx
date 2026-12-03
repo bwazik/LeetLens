@@ -81,7 +81,10 @@ export function Workbench({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [full]);
-  const [leftPct, setLeftPct] = useState(50);
+  // The split stays at the stylesheet's share until the reader drags the divider:
+  // a wide screen hands more width to the variables column, and the CSS owns that
+  // number so the first paint is already right.
+  const [leftPct, setLeftPct] = useState<number | null>(null);
   const drag = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
     const box = split.current?.getBoundingClientRect();
     if (!box) return;
@@ -164,7 +167,7 @@ export function Workbench({
       <div
         className="work__split"
         ref={split}
-        style={{ gridTemplateColumns: `${leftPct}% 9px minmax(0, 1fr)` }}
+        style={{ gridTemplateColumns: `${leftPct === null ? "var(--work-split, 50%)" : `${leftPct}%`} 9px minmax(0, 1fr)` }}
       >
         <section className="work__left">
           <nav className="work__tabs" aria-label="Problem sections">
