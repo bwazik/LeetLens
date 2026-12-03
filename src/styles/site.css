@@ -1677,3 +1677,64 @@ html.dark .work * {
 html.dark .work__bar {
   background: transparent;
 }
+
+/* Topics chip and the Topics row, from leetcode.com: chip 24px, 4px 8px, gap 4,
+   12px/16, 14px tag icon; the row is a 1px top rule, 12px above and below, a
+   24px header (14px icon, 14px label at +28), tags 8px under it at 4px gaps,
+   12px/16 chips on 6% fill in 55% text. */
+.work__pill--topics {
+  border: 0;
+  gap: 4px;
+  color: var(--text-strong);
+  font-family: inherit;
+  cursor: pointer;
+}
+.work__topics {
+  margin: 8px 0 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  flex: 0 0 auto;
+}
+.work__topics-head {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.work__topics-icon {
+  display: inline-flex;
+  width: 28px;
+}
+.work__topics-label {
+  flex: 1;
+  text-align: left;
+}
+.work__topics-chev {
+  color: var(--text-faint);
+  transition: transform 0.15s;
+}
+.work__topics-chev--open {
+  transform: rotate(180deg);
+}
+.work__topics-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding: 0 0 0 28px;
+  list-style: none;
+}
+.work__tag--muted {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  color: var(--nav-inactive);
+}

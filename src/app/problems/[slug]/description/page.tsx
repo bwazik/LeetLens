@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { TopicsChip, TopicsSection } from "@/components/problem/Topics";
 import { ShareRow } from "@/components/problem/ShareRow";
 import { getProblem } from "@/lib/problems/queries";
 
@@ -22,15 +23,7 @@ export default async function DescriptionTab({
           {problem.difficulty ? (
             <span className={`pill pill--${problem.difficulty} work__pill`}>{problem.difficulty}</span>
           ) : null}
-          {problem.tags.length > 0 ? (
-            <ul className="work__tags">
-              {problem.tags.map((tag) => (
-                <li key={tag} className="work__tag">
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          {problem.tags.length > 0 ? <TopicsChip /> : null}
         </div>
       </div>
       {content.statement.map((paragraph) => (
@@ -70,6 +63,8 @@ export default async function DescriptionTab({
           </ul>
         </>
       ) : null}
+
+      <TopicsSection tags={problem.tags} />
 
       <ShareRow url={problem.leetcodeUrl} />
     </article>
