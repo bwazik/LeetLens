@@ -2197,7 +2197,7 @@ html.dark .sv {
   padding: 12px 14px;
   gap: 14px;
 }
-@container (min-width: 760px) {
+@container (min-width: 560px) {
   .work .rail {
     flex-direction: column;
     flex-wrap: nowrap;
