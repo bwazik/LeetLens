@@ -40,23 +40,27 @@ export default async function DescriptionTab({
       {content.examples.map((example, index) => (
         <div key={index} className="example">
           <p className="example__label">Example {index + 1}:</p>
-          <pre className="example__io">
-            <span className="example__key">Input:</span> {example.input}
-            {"\n"}
-            <span className="example__key">Output:</span> {example.output}
+          <div className="example__io">
+            <div>
+              <strong>Input:</strong> <code>{example.input}</code>
+            </div>
+            <div>
+              <strong>Output:</strong> <code>{example.output}</code>
+            </div>
             {example.explanation ? (
-              <>
-                {"\n"}
-                <span className="example__key">Explanation:</span> {example.explanation}
-              </>
+              <div>
+                <strong>Explanation:</strong> {example.explanation}
+              </div>
             ) : null}
-          </pre>
+          </div>
         </div>
       ))}
 
       {content.constraints.length > 0 ? (
         <>
-          <p className="prose-block__label">Constraints:</p>
+          <p className="prose-block__label">
+            <strong>Constraints:</strong>
+          </p>
           <ul className="constraints">
             {content.constraints.map((constraint) => (
               <li key={constraint}>

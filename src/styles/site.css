@@ -1377,3 +1377,193 @@ body:has(.work) .site-footer {
   font-size: 13px;
   color: var(--danger);
 }
+
+/* ------------------------------------------------- problem page, left card
+   Matched to leetcode.com/problems/two-sum at 1920x1080 (light and dark): grey
+   page, two white cards 8px apart, 8px radius. Left card = 36px tab bar on a
+   2%/6% fill, 28px tabs radius 5, then a 16px padded scroll, then a 36px footer.
+   ----------------------------------------------------------------------- */
+.work {
+  --card: #ffffff;
+  --card-page: #f0f0f0;
+  --chip: rgba(0, 0, 0, 0.06);
+  --code-bg: rgba(0, 10, 32, 0.03);
+  --code-border: rgba(0, 0, 0, 0.05);
+  --code-text: rgba(38, 38, 38, 0.75);
+  --body: #262626;
+  background: var(--card-page);
+}
+html.dark .work {
+  --card: #262626;
+  --card-page: #0f0f0f;
+  --chip: rgba(255, 255, 255, 0.1);
+  --code-bg: rgba(255, 255, 255, 0.07);
+  --code-border: rgba(247, 250, 255, 0.12);
+  --code-text: rgba(239, 241, 246, 0.75);
+  --body: #ffffff;
+}
+.work__bar {
+  border-bottom: 0;
+}
+.work__split {
+  padding: 0 10px 10px;
+}
+.work__left,
+.work__right {
+  background: var(--card);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.work__divider::after {
+  display: none;
+}
+.work__tabs {
+  align-items: center;
+  gap: 0;
+  height: 36px;
+  padding: 0 4px;
+  background: var(--fill);
+  border-bottom: 0;
+}
+.work__tab {
+  height: 28px;
+  padding: 0 8px;
+  margin: 0;
+  border: 0;
+  border-radius: 5px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--nav-inactive);
+}
+.work__tab:hover {
+  color: var(--text-strong);
+}
+.work__tab--on,
+.work__tab--on:hover {
+  color: var(--text-strong);
+  border: 0;
+}
+.work__scroll {
+  padding: 0 16px;
+}
+.work__scroll .prose-block {
+  display: flow-root;
+  padding-top: 22px;
+}
+.work__head {
+  margin: 0 0 16px;
+}
+.work__title {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+.work__metarow {
+  margin-top: 14px;
+  gap: 4px;
+}
+.work__tags {
+  gap: 4px;
+}
+.work__pill,
+.work__tag {
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  background: var(--chip);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  text-transform: none;
+}
+.work__tag {
+  color: var(--text-strong);
+}
+.work__pill.pill--easy {
+  color: var(--easy);
+}
+.work__pill.pill--medium {
+  color: var(--medium);
+}
+.work__pill.pill--hard {
+  color: var(--hard);
+}
+.work__scroll .prose-block > p {
+  margin: 0 0 16px;
+  color: var(--body);
+}
+.work__scroll .prose-block__label {
+  margin: 0 0 16px;
+  font-weight: 400;
+}
+.work__scroll .prose-block strong {
+  font-weight: 700;
+}
+.work__scroll .example {
+  margin: 0;
+}
+.work__scroll .example__label {
+  margin: 0 0 16px;
+  color: var(--body);
+}
+.work__scroll .example__io {
+  margin: 0 0 16px;
+  color: var(--body);
+  white-space: normal;
+}
+.work__scroll code,
+.work__scroll .constraints code {
+  padding: 2px;
+  border: 1px solid var(--code-border);
+  border-radius: 5px;
+  background: var(--code-bg);
+  color: var(--code-text);
+  font-family: Menlo, Monaco, Consolas, "Courier New", var(--font-mono), monospace;
+  font-size: 12px;
+  line-height: 16px;
+}
+.work__scroll .constraints {
+  margin: 0 16px 16px;
+  padding-left: 0;
+  list-style: disc;
+  color: var(--body);
+}
+.work__scroll .constraints li {
+  margin: 0 0 12px;
+}
+.work__share {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  margin: 0 -16px;
+  padding: 4px;
+  background: var(--card);
+}
+.work__share-btn {
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--chip);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--nav-inactive);
+}
+.work__scroll .prose-block {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+.work__share {
+  margin-top: auto;
+  flex: 0 0 auto;
+}
