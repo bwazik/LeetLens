@@ -136,6 +136,7 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
   const [topic, setTopic] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [showLevels, setShowLevels] = useState(false);
+  const [topicsOpen, setTopicsOpen] = useState(false);
 
   const topics = useMemo(() => {
     const tally = new Map<string, number>();
@@ -212,7 +213,7 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
             >
               All topics
             </button>
-            {topics.map(([name, count]) => (
+            {(topicsOpen ? topics : topics.slice(0, 9)).map(([name, count]) => (
               <button
                 key={name}
                 type="button"
@@ -225,6 +226,27 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
                 {name} <span className="problemset__topic-count">{count}</span>
               </button>
             ))}
+            {topics.length > 9 ? (
+              <button
+                type="button"
+                className="problemset__topic problemset__topic-more"
+                aria-expanded={topicsOpen}
+                onClick={() => setTopicsOpen(!topicsOpen)}
+              >
+                {topicsOpen ? "Collapse" : "Expand"}
+                <svg
+                  viewBox="0 0 24 24"
+                  width="12"
+                  height="12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d={topicsOpen ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"} />
+                </svg>
+              </button>
+            ) : null}
           </div>
 
           <div className="problemset__tabs" role="group" aria-label="Category">

@@ -45,6 +45,9 @@
   font-size: 16px;
 }
 .site-header__nav-link {
+  display: flex;
+  align-items: center;
+  height: 50px;
   color: rgba(0, 0, 0, 0.55);
   text-decoration: none;
   line-height: 22px;
@@ -52,6 +55,9 @@
 .site-header__nav-link:hover,
 .site-header__nav-link--on {
   color: #1a1a1a;
+}
+.site-header__nav-link--on {
+  box-shadow: inset 0 -2px 0 #262626;
 }
 
 .site-main {
@@ -517,11 +523,16 @@
    #1a1a1a, difficulty 14px/400 in #1cbaba / #ffb700 / #f63737, muted #737373.
    ------------------------------------------------------------------------- */
 .problemset-page {
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  margin-top: -20px;
+  margin: 0;
   background: #fff;
   min-height: 100vh;
+}
+/* the problemset runs edge to edge like leetcode.com: its own grid owns the
+   full width, so the shared 1280px column and its padding step aside */
+body:has(.problemset-page) .site-main {
+  max-width: none;
+  margin: 0;
+  padding: 0;
 }
 .problemset {
   --ps-text: #262626;
@@ -593,7 +604,7 @@
 }
 .problemset__main {
   min-width: 0;
-  padding-top: 8px;
+  padding-top: 55px;
 }
 
 /* the banner band: four cards, LeetCode's 135px height and 24px gap */
@@ -683,13 +694,18 @@
   color: var(--ps-muted);
   font-size: 13px;
 }
+.problemset__topic-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
 
 /* the category pills: 40px, full radius, 16px text, 16px apart */
 .problemset__tabs {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin: 0 0 24px;
+  margin: 0 0 32px;
   overflow-x: auto;
 }
 .problemset__tab {
@@ -724,13 +740,14 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  margin: 0 0 12px;
+  margin: 0 0 16px;
 }
 .problemset__searchwrap {
   position: relative;
-  flex: 1 1 420px;
-  max-width: 640px;
-  min-width: 200px;
+  flex: 0 0 244px;
+  width: 244px;
+  max-width: 244px;
+  min-width: 0;
 }
 .problemset__iconbtn {
   display: inline-flex;
@@ -738,9 +755,9 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border: 1px solid var(--ps-line);
+  border: 0;
   border-radius: 6px;
-  background: #fff;
+  background: transparent;
   color: var(--ps-text);
   cursor: pointer;
 }
