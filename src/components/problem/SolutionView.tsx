@@ -1,5 +1,6 @@
 "use client";
 
+import { FullscreenButton } from "@/components/problem/Fullscreen";
 import { useState } from "react";
 import { displaySource, tokenize } from "@/lib/highlight";
 
@@ -43,6 +44,7 @@ export function SolutionView({ solution }: { solution: SolutionData }) {
           </svg>
           Solution
         </span>
+        <FullscreenButton />
       </div>
       <div className="sv__scroll">
         <div className="sv__editor">

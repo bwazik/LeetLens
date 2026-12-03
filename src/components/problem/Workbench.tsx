@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
+import { FullscreenContext } from "@/components/problem/Fullscreen";
 import { SolutionView, type SolutionData } from "@/components/problem/SolutionView";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
@@ -87,6 +88,15 @@ export function Workbench({
 }) {
   const pathname = usePathname();
   const split = useRef<HTMLDivElement | null>(null);
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    if (!full) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setFull(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [full]);
   const [leftPct, setLeftPct] = useState(50);
   // Admin-only controls stay out of the markup until the session says otherwise.
   const [isAdmin, setIsAdmin] = useState(false);
@@ -121,7 +131,8 @@ export function Workbench({
   }, []);
 
   return (
-    <div className="work" data-tab={pathname.split("/").pop()} data-cases={caseTrace.map((ok) => (ok ? 1 : 0)).join("")}>
+    <FullscreenContext.Provider value={{ full, toggle: () => setFull((v) => !v) }}>
+    <div className={full ? "work work--full" : "work"} data-tab={pathname.split("/").pop()} data-cases={caseTrace.map((ok) => (ok ? 1 : 0)).join("")}>
       <div className="work__bar">
         <Link href="/" className="work__logo" aria-label="LeetLens home">
           <svg viewBox="1 -1 41 41" width="24" height="24" aria-hidden="true">
@@ -234,5 +245,6 @@ export function Workbench({
         </section>
       </div>
     </div>
+    </FullscreenContext.Provider>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { FullscreenButton } from "@/components/problem/Fullscreen";
 import { useEffect, useRef, useState } from "react";
 import ApproachViewer, { type ApproachOption } from "@/app/problems/[slug]/visualization/ApproachViewer";
 import type { DemoField } from "@/lib/demo";
@@ -106,6 +107,7 @@ export function CaseWorkbench({
           </svg>
           Visualization
         </span>
+        <FullscreenButton />
       </div>
       <div className="work__viz">
         {isCustom ? (

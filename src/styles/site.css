@@ -2032,3 +2032,32 @@ html.dark .sv {
 .sv__scroll {
   padding-top: 12px;
 }
+
+/* Expand control, measured on leetcode.com: 24px square, 5px radius, icon 14px, 55% text colour. */
+.work__tabs--solo {
+  justify-content: space-between;
+}
+.work__expand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--nav-inactive);
+  cursor: pointer;
+}
+.work__expand:hover {
+  background: var(--fill-strong);
+  color: var(--text-strong);
+}
+.work--full .work__split {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+.work--full .work__left,
+.work--full .work__divider {
+  display: none;
+}
