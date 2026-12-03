@@ -2252,20 +2252,6 @@ html.dark .sv {
     align-content: stretch;
   }
 }
-/* Short screens: the variables column scrolls as one list instead of each panel
-   hiding its own content behind a separate scrollbar. */
-@media (max-height: 740px) {
-  .work .rail {
-    overflow-y: auto;
-    overflow-x: hidden;
-  }
-  .work .rail__panel {
-    flex: 0 0 auto;
-    min-height: auto;
-    overflow: visible;
-  }
-}
-
 /* A wide pane spends the extra width on the variables column, not on the drawing. */
 @container (min-width: 900px) {
   .work .player__main {
