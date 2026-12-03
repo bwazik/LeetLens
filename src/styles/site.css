@@ -293,3 +293,57 @@
   font-size: 13px;
   color: var(--text-faint);
 }
+
+/* ------------------------------------------------------------- admin */
+.admin {
+  max-width: 520px;
+  padding: 32px 0;
+}
+.admin-login__title,
+.admin-home__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+.admin-login__note,
+.admin-home__note {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.admin-login__form {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.admin-login__label {
+  font-size: 13px;
+  color: var(--text-faint);
+}
+.admin-login__input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+}
+.admin-login__submit {
+  margin-top: 6px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+  cursor: pointer;
+}
+.admin-login__submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.admin-login__error {
+  font-size: 13px;
+  color: var(--danger);
+}

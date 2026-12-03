@@ -49,7 +49,6 @@ export function buildPlan(courses: number = INPUT_COURSES, pairsText: string = I
     layout: LAYOUT,
     legend: LEGEND,
     legendLabel: "courses",
-    display: { language: "C#", code: CSHARP, declaration: "export const CSHARP = [" },
     quote: false,
   });
 }

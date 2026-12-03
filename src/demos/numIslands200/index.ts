@@ -35,7 +35,6 @@ export function buildPlan(gridText: string = INPUT_GRID): Plan {
     layout: LAYOUT,
     legend: LEGEND,
     legendLabel: "cells",
-    display: { language: "C#", code: CSHARP, declaration: "export const CSHARP = [" },
     quote: false,
   });
 }

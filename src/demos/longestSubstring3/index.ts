@@ -45,7 +45,6 @@ export function buildPlan(text: string = INPUT_TEXT): Plan {
     layout: LAYOUT,
     legend: LEGEND,
     legendLabel: "cells",
-    display: { language: "C#", code: CSHARP, declaration: "export const CSHARP = [" },
     quote: false,
   });
 }

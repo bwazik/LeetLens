@@ -36,7 +36,6 @@ export function buildPlan(xText: string = INPUT_X): Plan {
     id: "palindrome-number-9",
     views: VIEWS,
     layout: LAYOUT,
-    display: { language: "C#", code: CSHARP, declaration: "export const CSHARP = [" },
     quote: false,
   });
 }

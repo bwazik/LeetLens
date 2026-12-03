@@ -119,7 +119,6 @@ export function buildPlan(tokensText: string = INPUT_TOKENS): Plan {
     id: "evaluate-reverse-polish-notation-150",
     views: CELLS_VIEWS,
     layout: CELLS_LAYOUT,
-    display: { language: "C#", code: CSHARP, declaration: "const CSHARP = [" },
     quote: false,
   });
 }

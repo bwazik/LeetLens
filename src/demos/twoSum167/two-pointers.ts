@@ -132,7 +132,6 @@ export function buildPlan(numbers: number[] = INPUT_NUMBERS, target: number = IN
     id: "two-sum-167",
     views: VIEWS,
     layout: { canvas: "numbers", panels: [{ id: "scalars", views: ["sum", "target", "answer"] }] },
-    display: { language: "C#", code: CSHARP, declaration: "const CSHARP = [" },
     quote: false,
   });
 }

@@ -94,7 +94,6 @@ export function buildPlan(temperaturesText: string = INPUT_TEMPERATURES): Plan {
     id: "daily-temperatures-739",
     views: SCAN_VIEWS,
     layout: SCAN_LAYOUT,
-    display: { language: "C#", code: CSHARP, declaration: "const CSHARP = [" },
     quote: false,
   });
 }

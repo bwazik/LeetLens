@@ -41,7 +41,6 @@ export function buildPlan(matrixText: string = INPUT_MATRIX): Plan {
     layout: LAYOUT,
     legend: LEGEND,
     legendLabel: "cells",
-    display: { language: "C#", code: CSHARP, declaration: "export const CSHARP = [" },
     quote: false,
   });
 }

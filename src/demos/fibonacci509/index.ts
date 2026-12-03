@@ -47,7 +47,6 @@ export function buildPlan(nText: string = INPUT_TEXT): Plan {
     id: "fibonacci-509",
     views: VIEWS,
     layout: LAYOUT,
-    display: { language: "C#", code: CSHARP, declaration: "export const CSHARP = [" },
     quote: false,
   });
 }

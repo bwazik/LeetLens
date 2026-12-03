@@ -32,7 +32,6 @@ export function buildPlan(nums: number[] = INPUT_NUMBERS): Plan {
     id: "contains-duplicate-217",
     views: VIEWS,
     layout: LAYOUT,
-    display: { language: "C#", code: CSHARP, declaration: "export const CSHARP = [" },
     quote: false,
   });
 }

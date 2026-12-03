@@ -45,7 +45,6 @@ export function buildPlan(tokens: Array<number | null> = parseTree(INPUT)): Plan
     legend: LEGEND,
     legendLabel: "nodes",
     layout: LAYOUT,
-    display: { language: "C#", code: CSHARP, declaration: "export const CSHARP = [" },
     quote: false,
   });
 }

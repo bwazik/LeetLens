@@ -60,7 +60,6 @@ export function buildPlan(
     id: "loud-and-rich-851",
     views: VIEWS,
     layout: LAYOUT,
-    display: { language: "C#", code: CSHARP, declaration: "export const CSHARP = [" },
     quote: false,
   });
 }

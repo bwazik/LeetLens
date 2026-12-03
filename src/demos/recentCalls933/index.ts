@@ -32,7 +32,6 @@ export function buildPlan(pings: number[] = INPUT_PINGS): Plan {
     id: "number-of-recent-calls-933",
     views: VIEWS,
     layout: LAYOUT,
-    display: { language: "C#", code: CSHARP, declaration: "export const CSHARP = [" },
     quote: false,
   });
 }

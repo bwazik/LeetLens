@@ -201,10 +201,6 @@ export interface Plan {
   quote?: boolean;
   /** The code that actually ran; step.line indexes into this. */
   code: string[];
-  /** What to show in the code panel, if it differs from `code`. `declaration`
-   *  is the line the demo file opens the listing with, so a copy of the panel
-   *  can be pasted back without editing. */
-  display?: { language: string; code: string[]; declaration?: string };
   /** Colour key shown next to the drawing. Tone names map to CSS classes. */
   legend?: Array<{ label: string; tone: string }>;
   /** Word before the legend entries. Default "tokens". */
@@ -220,7 +216,6 @@ export function toPlan(
   opts: {
     id: string;
     views: ViewSpec[];
-    display?: Plan["display"];
     legend?: Plan["legend"];
     legendLabel?: string;
     layout?: PlanLayout;
@@ -235,7 +230,6 @@ export function toPlan(
     result: trace.meta.result,
     quote: opts.quote,
     code: trace.code,
-    display: opts.display,
     legend: opts.legend,
     legendLabel: opts.legendLabel,
     layout: opts.layout,

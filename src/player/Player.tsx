@@ -5,7 +5,6 @@ import { changedSources, type Plan, type ViewSpec } from "../lib/plan";
 import { ViewSpecRenderer } from "../components/ViewSpecRenderer";
 import { EmptyState } from "../components/states/EmptyState";
 import { Controls } from "./Controls";
-import { ListingPanel } from "../components/ListingPanel";
 
 /** Values inside a note get a quiet highlight; the words stay readable. */
 function emphasize(note: string) {
@@ -31,11 +30,9 @@ function emphasize(note: string) {
  */
 export interface PlayerProps {
   plan: Plan;
-  /** The listing's scratch edit, held above the player so a rebuild keeps it. */
-  listing?: { draft: string[] | null; onDraft: (lines: string[] | null) => void };
 }
 
-export default function Player({ plan, listing }: PlayerProps) {
+export default function Player({ plan }: PlayerProps) {
   const total = plan.steps.length;
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -161,7 +158,6 @@ export default function Player({ plan, listing }: PlayerProps) {
     <section className="flex flex-col gap-5">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="t-lg strong">{plan.title}</h2>
           <p className="t-sm mono muted mt-1 break-words" data-testid="plan-meta">
             {plan.quote === false ? (
               <>
@@ -225,13 +221,6 @@ export default function Player({ plan, listing }: PlayerProps) {
         onTogglePlay={togglePlay}
         onSpeed={setSpeed}
         onReset={reset}
-      />
-
-      <ListingPanel
-        plan={plan}
-        step={step}
-        draft={listing ? listing.draft : undefined}
-        onDraft={listing ? listing.onDraft : undefined}
       />
     </section>
   );

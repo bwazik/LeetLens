@@ -59,7 +59,6 @@ export function buildPlan(values: number[] = INPUT_VALUES, target: number = INPU
     id: "search-in-a-bst-700",
     views: VIEWS,
     layout: LAYOUT,
-    display: { language: "C#", code: CSHARP, declaration: "export const CSHARP = [" },
     quote: false,
   });
 }

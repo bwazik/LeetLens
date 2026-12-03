@@ -47,7 +47,6 @@ export function buildPlan(
     id: "implement-trie-208",
     views: VIEWS,
     layout: LAYOUT,
-    display: { language: "C#", code: CSHARP, declaration: "export const CSHARP = [" },
     quote: false,
   });
 }

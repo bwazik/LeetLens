@@ -85,7 +85,6 @@ export function buildPlan(nText: string = INPUT_N): Plan {
     id: "number-of-1-bits-191",
     views: VIEWS,
     layout: LAYOUT,
-    display: { language: "C#", code: CSHARP, declaration: "const CSHARP = [" },
     quote: false,
   });
 }

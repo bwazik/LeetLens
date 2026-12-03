@@ -34,7 +34,6 @@ export function buildPlan(opsText: string = INPUT_OPS): Plan {
     id: "min-stack-155",
     views: VIEWS,
     layout: LAYOUT,
-    display: { language: "C#", code: CSHARP, declaration: "export const CSHARP = [" },
     quote: false,
   });
 }

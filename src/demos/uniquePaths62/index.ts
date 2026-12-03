@@ -65,7 +65,6 @@ export function buildPlan(mText: string = INPUT_M, nText: string = INPUT_N): Pla
     layout: LAYOUT,
     legend: LEGEND,
     legendLabel: "cells",
-    display: { language: "C#", code: CSHARP, declaration: "export const CSHARP = [" },
     quote: false,
   });
 }

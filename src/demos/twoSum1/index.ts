@@ -33,7 +33,6 @@ export function buildPlan(nums: number[] = INPUT_NUMBERS, target: number = INPUT
     id: "two-sum-1",
     views: VIEWS,
     layout: LAYOUT,
-    display: { language: "C#", code: CSHARP, declaration: "export const CSHARP = [" },
     quote: false,
   });
 }

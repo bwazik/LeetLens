@@ -117,7 +117,6 @@ export function buildPlan(heightsText: string = INPUT_HEIGHTS): Plan {
     id: "largest-rectangle-in-histogram-84",
     views: VIEWS,
     layout: LAYOUT,
-    display: { language: "C#", code: CSHARP, declaration: "const CSHARP = [" },
     quote: false,
   });
 }

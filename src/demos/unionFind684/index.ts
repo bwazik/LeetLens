@@ -40,7 +40,6 @@ export function buildPlan(edgesText: string = INPUT_EDGES): Plan {
     layout: LAYOUT,
     legend: LEGEND,
     legendLabel: "nodes",
-    display: { language: "C#", code: CSHARP, declaration: "export const CSHARP = [" },
     quote: false,
   });
 }

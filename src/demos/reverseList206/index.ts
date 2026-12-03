@@ -43,7 +43,6 @@ export function buildPlan(nums: number[] = INPUT_NUMBERS): Plan {
     id: "reverse-linked-list-206",
     views: VIEWS,
     layout: LAYOUT,
-    display: { language: "C#", code: CSHARP, declaration: "export const CSHARP = [" },
     quote: false,
   });
 }

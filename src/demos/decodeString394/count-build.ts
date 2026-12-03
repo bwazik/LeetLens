@@ -264,7 +264,6 @@ export function buildPlan(s: string = INPUT): Plan {
       ],
     },
     legend: LEGEND,
-    display: { language: "C#", code: CSHARP, declaration: "const CSHARP = [" },
   });
 }
 

@@ -32,7 +32,6 @@ export function buildPlan(nums: number[] = INPUT_NUMBERS, k: number = INPUT_K): 
     id: "kth-largest-element-215",
     views: VIEWS,
     layout: LAYOUT,
-    display: { language: "C#", code: CSHARP, declaration: "export const CSHARP = [" },
     quote: false,
   });
 }

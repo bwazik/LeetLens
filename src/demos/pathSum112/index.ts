@@ -76,7 +76,6 @@ export function buildPlan(treeText: string = INPUT_TREE, targetText: string = IN
     id: "path-sum-112",
     views: VIEWS,
     layout: LAYOUT,
-    display: { language: "C#", code: CSHARP, declaration: "export const CSHARP = [" },
     quote: false,
   });
 }
