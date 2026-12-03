@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { PickedApproachContext } from "@/components/problem/Fullscreen";
 import Player from "@/player/Player";
 import type { Plan } from "@/lib/plan";
 
@@ -26,8 +27,22 @@ export default function ApproachViewer({
   approaches: ApproachOption[];
   initialId: string;
 }) {
-  const [id, setId] = useState(initialId);
+  const picked = useContext(PickedApproachContext);
+  // A chip click wins only until the Solutions tab picks another approach.
+  const [chosen, setChosen] = useState<{ forPick: string | null; id: string } | null>(null);
+  const missing = picked !== null && !approaches.some((item) => item.id === picked);
+  const startId = picked !== null && !missing ? picked : initialId;
+  const id = chosen && chosen.forPick === picked ? chosen.id : startId;
+  const setId = (next: string) => setChosen({ forPick: picked, id: next });
   const active = approaches.find((item) => item.id === id) ?? approaches[0];
+
+  if (missing) {
+    return (
+      <p className="work__note">
+        This approach has no trace for this input yet, so nothing is drawn.
+      </p>
+    );
+  }
 
   return (
     <>

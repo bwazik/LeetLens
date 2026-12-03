@@ -106,17 +106,6 @@ export default async function ProblemLayout({
       nextSlug={nextSlug}
       randomSlug={randomSlug}
       left={children}
-      solutions={
-        demo
-          ? demo.approaches.map((approach) => ({
-              id: approach.id,
-              label: approach.label,
-              summary: approach.summary,
-              source: approach.run.source,
-              language: "JavaScript",
-            }))
-          : []
-      }
       caseTrace={shown.map((item) => item.approaches.length > 0)}
       right={
         shown.some((item) => item.approaches.length > 0) || fallback.length > 0 ? (

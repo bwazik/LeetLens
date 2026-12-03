@@ -2,6 +2,9 @@
 
 import { createContext, useContext } from "react";
 
+/** The approach picked on the Solutions tab (?solution=id), or null. */
+export const PickedApproachContext = createContext<string | null>(null);
+
 export const FullscreenContext = createContext<{ full: boolean; toggle: () => void }>({
   full: false,
   toggle: () => {},

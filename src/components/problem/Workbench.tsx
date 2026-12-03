@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { FullscreenContext } from "@/components/problem/Fullscreen";
-import { SolutionView, type SolutionData } from "@/components/problem/SolutionView";
+import { FullscreenContext, PickedApproachContext } from "@/components/problem/Fullscreen";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 
@@ -28,28 +27,14 @@ const ICON = {
   ),
 } as const;
 
-/** The right column: a picked solution (?solution=id on the Solutions tab) or the visualization. */
-function RightPane({
-  slug,
-  solutions,
-  right,
-}: {
-  slug: string;
-  solutions: SolutionData[];
-  right: React.ReactNode;
-}) {
+/** The right column: the trace, switched to the approach picked on the Solutions tab (?solution=id). */
+function RightPane({ right }: { right: React.ReactNode }) {
   const pathname = usePathname();
   const picked = useSearchParams().get("solution");
-  const solution = pathname.endsWith("/solutions")
-    ? solutions.find((item) => item.id === picked)
-    : undefined;
   return (
-    <>
-      {solution ? <SolutionView solution={solution} /> : null}
-      <div className="work__stack" hidden={Boolean(solution)}>
-        {right}
-      </div>
-    </>
+    <PickedApproachContext.Provider value={pathname.endsWith("/solutions") ? picked : null}>
+      <div className="work__stack">{right}</div>
+    </PickedApproachContext.Provider>
   );
 }
 
@@ -74,7 +59,6 @@ export function Workbench({
   left,
   right,
   caseTrace,
-  solutions,
 }: {
   slug: string;
   tabs: readonly WorkbenchTab[];
@@ -84,7 +68,6 @@ export function Workbench({
   left: React.ReactNode;
   right: React.ReactNode;
   caseTrace: boolean[];
-  solutions: SolutionData[];
 }) {
   const pathname = usePathname();
   const split = useRef<HTMLDivElement | null>(null);
@@ -240,7 +223,7 @@ export function Workbench({
 
         <section className="work__right" data-cases={caseTrace.map((ok) => (ok ? 1 : 0)).join("")}>
           <Suspense fallback={<div className="work__stack">{right}</div>}>
-            <RightPane slug={slug} solutions={solutions} right={right} />
+            <RightPane right={right} />
           </Suspense>
         </section>
       </div>
