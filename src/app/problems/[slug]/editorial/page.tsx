@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { EmptyState } from "@/components/states/EmptyState";
 import { getProblem } from "@/lib/problems/queries";
 
@@ -20,9 +22,11 @@ export default async function EditorialTab({
     );
   }
 
+  // The editorial arrives as markdown: headings, lists, code blocks and inline
+  // code are rendered as written, never as one paragraph of raw text.
   return (
-    <article className="prose-block">
-      <p>{problem.editorial}</p>
+    <article className="prose-block markdown">
+      <Markdown remarkPlugins={[remarkGfm]}>{problem.editorial}</Markdown>
     </article>
   );
 }
