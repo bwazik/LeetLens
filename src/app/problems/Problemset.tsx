@@ -8,10 +8,10 @@ const LEVELS = ["all", "easy", "medium", "hard"] as const;
 type Level = (typeof LEVELS)[number];
 
 const BANNERS: Array<{ title: string; body: string; art: "cells" | "stack" | "pointer" | "code" }> = [
-  { title: "33 problems", body: "every one plays a measured trace", art: "cells" },
-  { title: "Measured, not narrated", body: "the state the code actually holds", art: "stack" },
-  { title: "Read the run", body: "array, map, pointers, answer", art: "pointer" },
-  { title: "Open source", body: "the repo is public on GitHub", art: "code" },
+  { title: "problems", body: "each one has a measured trace", art: "cells" },
+  { title: "Step through a run", body: "the array, the map, the pointers", art: "stack" },
+  { title: "Editorials in markdown", body: "the reasoning, not just the code", art: "pointer" },
+  { title: "Open source", body: "the code is public on GitHub", art: "code" },
 ];
 
 /** The graphic inside a banner card, drawn inline so the page loads no images. */
@@ -154,6 +154,14 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
     return tally;
   }, [problems]);
 
+  const banners = useMemo(
+    () =>
+      BANNERS.map((banner, index) =>
+        index === 0 ? { ...banner, title: `${problems.length} problems` } : banner,
+      ),
+    [problems.length],
+  );
+
   const shown = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return problems.filter((problem) => {
@@ -187,7 +195,7 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
 
         <div className="problemset__main">
           <div className="problemset__band">
-            {BANNERS.map((banner, index) => (
+            {banners.map((banner, index) => (
               <div key={banner.title} className={`problemset__card problemset__card--${index + 1}`}>
                 <div className="problemset__card-text">
                   <p className="problemset__card-title">{banner.title}</p>
