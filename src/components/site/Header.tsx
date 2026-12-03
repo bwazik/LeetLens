@@ -8,7 +8,7 @@ export function Header() {
           Leet<span className="site-header__brand-accent">Lens</span>
         </Link>
         <nav className="site-header__nav">
-          <Link href="/problems/two-sum/description">Problems</Link>
+          <Link href="/problems">Problems</Link>
           <a href="https://github.com/bwazik/LeetLens" rel="noreferrer">
             GitHub
           </a>

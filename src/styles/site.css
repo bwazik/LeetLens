@@ -500,3 +500,39 @@
 .markdown a {
   color: var(--accent);
 }
+
+/* --------------------------------------------------------------- problemset */
+.problemset__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 0 0 10px;
+}
+.problemset__search {
+  flex: 1 1 240px;
+  min-width: 200px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+.problemset__levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.problemset__count {
+  opacity: 0.65;
+}
+.problemset__meta {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.problemset__empty {
+  color: var(--text-muted);
+}
