@@ -155,7 +155,9 @@ export function Workbench({
           ) : null}
         </div>
         <span className="work__spacer" />
-        <AiButton />
+        <span className="work__center">
+          <AiButton variant="icon" />
+        </span>
         <ThemeToggle />
       </div>
 

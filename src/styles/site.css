@@ -2323,3 +2323,52 @@ html.dark .sv {
   fill: var(--accent);
   opacity: 0.55;
 }
+
+/* Problem bar AI button: LeetCode's control, a 32px square with a gradient sparkle, centered in the bar. */
+.work__bar {
+  position: relative;
+}
+.work__center {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+}
+.ai__icon {
+  --ai-hover: rgba(0, 0, 0, 0.02);
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--fill-strong);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ai__icon svg {
+  margin-right: 8px;
+}
+.ai__label {
+  background: linear-gradient(90deg, #af52de, #007aff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ai__icon:hover {
+  background-image: linear-gradient(var(--ai-hover), var(--ai-hover));
+}
+.dark .ai__icon {
+  --ai-hover: rgba(255, 255, 255, 0.06);
+}
+.ai--icon .ai__pop {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
