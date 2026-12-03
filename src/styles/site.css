@@ -2178,8 +2178,14 @@ html.dark .sv {
   gap: 10px;
   overflow: hidden;
 }
+@container (max-height: 560px) {
+  .work .canvas {
+    padding: 6px;
+    gap: 4px;
+  }
+}
 .work .canvas {
-  --cell: clamp(22px, calc(100cqh / 15), 46px);
+  --cell: clamp(26px, calc(100cqh / 13), 46px);
   min-height: 0;
   overflow: auto;
   gap: 12px;
