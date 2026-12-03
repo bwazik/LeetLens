@@ -2246,6 +2246,11 @@ html.dark .sv {
     grid-template-columns: minmax(0, 1fr) 320px;
   }
 }
+@container (min-width: 1200px) {
+  .work .player__main {
+    grid-template-columns: minmax(0, 1fr) 380px;
+  }
+}
 /* A variable card is the same size whether or not the demo marked it: size never carries meaning. */
 .work .card--lg {
   min-width: 64px;
