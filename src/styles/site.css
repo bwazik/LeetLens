@@ -800,13 +800,16 @@ html.dark .problemset__rail {
 }
 
 /* the topic row: plain text and counts, a hairline under it */
+.problemset__filters {
+  padding: 0 0 16px;
+  margin: 0 0 16px;
+  border-bottom: 1px solid var(--ps-line);
+}
 .problemset__topics {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
-  padding: 0 0 16px;
-  margin: 0 0 24px;
-  border-bottom: 1px solid var(--ps-line);
+  gap: 8px 20px;
+  margin: 0 0 32px;
 }
 .problemset__topic {
   padding: 0;
@@ -826,8 +829,17 @@ html.dark .problemset__rail {
   color: var(--ps-strong);
 }
 .problemset__topic-count {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--ps-fill-strong);
   color: var(--ps-muted);
-  font-size: 13px;
+  font-size: 12px;
+  line-height: 16px;
+  vertical-align: top;
 }
 .problemset__topic-more {
   display: inline-flex;
@@ -840,7 +852,7 @@ html.dark .problemset__rail {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin: 0 0 32px;
+  margin: 0;
   overflow-x: auto;
 }
 .problemset__tab {
@@ -850,7 +862,8 @@ html.dark .problemset__rail {
   height: 40px;
   padding: 10px 16px;
   border-radius: 9999px;
-  border: 1px solid var(--ps-line);
+  border: 0;
+  font: inherit;
   font-size: 16px;
   line-height: 20px;
   white-space: nowrap;
@@ -862,8 +875,13 @@ html.dark .problemset__rail {
   color: var(--pill-on-text);
 }
 .problemset__tab--off {
-  background: var(--pill-off-bg);
+  background: var(--ps-fill-strong);
   color: var(--ps-text);
+  opacity: 1;
+}
+.problemset__tab--algo .problemset__tab-icon {
+  color: #ffa116;
+  cursor: default;
 }
 .problemset__tab-icon {
   flex: 0 0 18px;
@@ -874,7 +892,7 @@ html.dark .problemset__rail {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   margin: 0 0 16px;
 }
 .problemset__searchwrap {
@@ -891,13 +909,27 @@ html.dark .problemset__rail {
   width: 32px;
   height: 32px;
   border: 0;
-  border-radius: 6px;
-  background: transparent;
+  border-radius: 9999px;
+  background: var(--ps-fill-strong);
   color: var(--ps-text);
   cursor: pointer;
 }
-.problemset__iconbtn + .problemset__iconbtn {
-  margin-left: -4px;
+
+.problemset__shuffle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ps-muted);
+  cursor: pointer;
+}
+.problemset__shuffle:hover:not(:disabled) {
+  background: var(--ps-fill-strong);
+  color: var(--ps-strong);
 }
 .problemset__iconbtn:hover,
 .problemset__iconbtn--on {
@@ -976,10 +1008,11 @@ html.dark .problemset__rail {
 }
 .problemset__link {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 80px;
+  /* LeetCode's columns: status 44, title, acceptance 70, gap, difficulty, the frequency and star area. */
+  grid-template-columns: 44px minmax(0, 1fr) 70px 16px 31px 122px;
   align-items: center;
   height: 44px;
-  padding: 0 12px 0 44px;
+  padding: 0;
   color: var(--ps-strong);
   text-decoration: none;
 }
@@ -987,17 +1020,19 @@ html.dark .problemset__rail {
   background: var(--row-hover);
 }
 .problemset__title {
+  grid-column: 2;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 20px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .problemset__diff {
+  grid-column: 5;
   font-size: 14px;
   line-height: 21px;
-  text-align: right;
+  text-align: left;
   text-transform: capitalize;
 }
 .problemset__diff--easy {

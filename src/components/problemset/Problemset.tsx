@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import type { ProblemSummary } from "@/lib/problems/queries";
 
@@ -134,6 +135,7 @@ function TabIcon({ kind }: { kind: "grid" | "chart" }) {
  * counter because the app keeps no per-user progress.
  */
 export default function Problemset({ problems }: { problems: ProblemSummary[] }) {
+  const router = useRouter();
   const [level, setLevel] = useState<Level>("all");
   const [topic, setTopic] = useState<string | null>(null);
   const [query, setQuery] = useState("");
@@ -208,17 +210,8 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
             ))}
           </div>
 
+          <div className="problemset__filters">
           <div className="problemset__topics">
-            <button
-              type="button"
-              className={
-                topic === null ? "problemset__topic problemset__topic--on" : "problemset__topic"
-              }
-              aria-pressed={topic === null}
-              onClick={() => setTopic(null)}
-            >
-              All topics
-            </button>
             {(topicsOpen ? topics : topics.slice(0, 7)).map(([name, count]) => (
               <button
                 key={name}
@@ -256,14 +249,20 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
           </div>
 
           <div className="problemset__tabs" role="group" aria-label="Category">
-            <button type="button" className="problemset__tab problemset__tab--on" aria-pressed={true}>
+            <button
+              type="button"
+              className={topic === null ? "problemset__tab problemset__tab--on" : "problemset__tab problemset__tab--off"}
+              aria-pressed={topic === null}
+              onClick={() => setTopic(null)}
+            >
               <TabIcon kind="grid" />
               All Topics
             </button>
-            <span className="problemset__tab problemset__tab--off">
+            <span className="problemset__tab problemset__tab--off problemset__tab--algo">
               <TabIcon kind="chart" />
-              Algorithms <span className="problemset__topic-count">{problems.length}</span>
+              Algorithms
             </span>
+          </div>
           </div>
 
           <div className="problemset__bar">
@@ -315,6 +314,21 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
             <span className="problemset__total">
               {shown.length}/{problems.length} shown
             </span>
+            <button
+              type="button"
+              className="problemset__shuffle"
+              aria-label="Pick a random problem"
+              title="Pick a random problem"
+              disabled={shown.length === 0}
+              onClick={() => {
+                const pick = shown[Math.floor(Math.random() * shown.length)];
+                if (pick) router.push(`/problems/${pick.slug}/description`);
+              }}
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 7h4l10 10h4M3 17h4L17 7h4M17 3l4 4-4 4M17 13l4 4-4 4" />
+              </svg>
+            </button>
           </div>
 
           <div
@@ -343,9 +357,11 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
               {shown.map((problem) => (
                 <li key={problem.slug} className="problemset__row">
                   <Link href={`/problems/${problem.slug}/description`} className="problemset__link">
+                    <span className="problemset__status" aria-hidden="true" />
                     <span className="problemset__title">
                       {problem.number}. {problem.title}
                     </span>
+                    <span className="problemset__acc" />
                     {problem.difficulty ? (
                       <span className={`problemset__diff problemset__diff--${problem.difficulty}`}>
                         {problem.difficulty === "medium" ? "Med." : problem.difficulty}
