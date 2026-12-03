@@ -2214,6 +2214,13 @@ html.dark .sv {
     min-height: 0;
     overflow: auto;
   }
+  /* The stack is the taller panel: give it the larger share of a short rail. */
+  .work .rail__panel:first-child {
+    flex: 3 1 0;
+  }
+  .work .rail__panel:last-child {
+    flex: 2 1 0;
+  }
   .work .rail .stack-view {
     min-height: 0;
   }
