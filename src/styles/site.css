@@ -761,6 +761,9 @@ body:has(.problemset-page) .site-main {
   color: var(--ps-text);
   cursor: pointer;
 }
+.problemset__iconbtn + .problemset__iconbtn {
+  margin-left: -4px;
+}
 .problemset__iconbtn:hover,
 .problemset__iconbtn--on {
   background: var(--ps-fill-strong);
