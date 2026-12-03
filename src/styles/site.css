@@ -111,9 +111,28 @@ html.dark .site-header__theme-moon {
 }
 
 /* ------------------------------------------------------------- home */
+.home {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1052px);
+  column-gap: 164px;
+  align-items: start;
+  padding: 0 24px 64px 0;
+}
+@media (max-width: 1500px) {
+  .home {
+    grid-template-columns: 240px minmax(0, 1fr);
+    column-gap: 24px;
+  }
+}
+@media (max-width: 900px) {
+  .home {
+    grid-template-columns: 1fr;
+  }
+}
 .home__hero {
+  grid-column: 2;
   max-width: 720px;
-  padding: 48px 0 24px;
+  padding: 55px 0 24px;
 }
 .home__title {
   font-size: 34px;
@@ -419,8 +438,9 @@ html.dark .site-header__theme-moon {
 
 /* The problem list on the home page: one row per published problem. */
 .home__list {
-  margin: 2.5rem auto 0;
-  max-width: 46rem;
+  grid-column: 2;
+  margin: 24px 0 0;
+  max-width: none;
 }
 
 .home__list-label {
@@ -556,9 +576,8 @@ html.dark .site-header__theme-moon {
   background: var(--bg);
   min-height: 100vh;
 }
-/* the problemset runs edge to edge like leetcode.com: its own grid owns the
-   full width, so the shared 1280px column and its padding step aside */
-body:has(.problemset-page) .site-header__theme {
+/* the toggle button in the header */
+.site-header__theme {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -586,7 +605,10 @@ html.dark .site-header__theme-moon {
   display: none;
 }
 
-.site-main {
+/* pages that run edge to edge (home, problemset) own the full width, so the
+   shared 1280px column and its padding step aside for them */
+body:has(.problemset-page) .site-main,
+body:has(.home) .site-main {
   max-width: none;
   margin: 0;
   padding: 0;
