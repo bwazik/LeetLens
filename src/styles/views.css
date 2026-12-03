@@ -624,7 +624,11 @@
     flex-wrap: wrap;
     align-items: flex-start;
     gap: 6px;
+    /* Scrolling across a long row is wanted; a step pulse scales a cell for a
+       moment and that must never raise a scrollbar of its own, so the other
+       axis is hidden rather than computed from the pulse. */
     overflow-x: auto;
+    overflow-y: hidden;
     padding-top: 34px;
     padding-bottom: var(--space-1);
   }
