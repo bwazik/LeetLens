@@ -6,7 +6,7 @@
   "steps": [
     {
       "i": 0,
-      "line": 11,
+      "line": 12,
       "marker": "push",
       "note": "Bar 0 goes on the stack, now [0], since bars to its right may still reach back to it. Best so far 0.",
       "vars": {
@@ -153,7 +153,7 @@
     },
     {
       "i": 2,
-      "line": 11,
+      "line": 12,
       "marker": "push",
       "note": "Bar 1 goes on the stack, now [1], since bars to its right may still reach back to it. Best so far 2.",
       "vars": {
@@ -229,7 +229,7 @@
     },
     {
       "i": 3,
-      "line": 11,
+      "line": 12,
       "marker": "push",
       "note": "Bar 2 goes on the stack, now [1, 2], since bars to its right may still reach back to it. Best so far 2.",
       "vars": {
@@ -309,7 +309,7 @@
     },
     {
       "i": 4,
-      "line": 11,
+      "line": 12,
       "marker": "push",
       "note": "Bar 3 goes on the stack, now [1, 2, 3], since bars to its right may still reach back to it. Best so far 2.",
       "vars": {
@@ -549,7 +549,7 @@
     },
     {
       "i": 7,
-      "line": 11,
+      "line": 12,
       "marker": "push",
       "note": "Bar 4 goes on the stack, now [1, 4], since bars to its right may still reach back to it. Best so far 10.",
       "vars": {
@@ -629,7 +629,7 @@
     },
     {
       "i": 8,
-      "line": 11,
+      "line": 12,
       "marker": "push",
       "note": "Bar 5 goes on the stack, now [1, 4, 5], since bars to its right may still reach back to it. Best so far 10.",
       "vars": {
@@ -977,12 +977,7 @@
         "indexStack": {
           "t": "arr",
           "id": "indexStack",
-          "items": [
-            {
-              "t": "num",
-              "v": 6
-            }
-          ]
+          "items": []
         },
         "best": {
           "t": "num",

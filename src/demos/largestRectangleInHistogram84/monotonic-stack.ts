@@ -24,8 +24,10 @@ export const SOURCE = `function largestRectangle(heights) {
       // @step pop-area if i < heights.length
       // @step flush if i === heights.length
     }
-    indexStack.push(i);
-    // @step push if i < heights.length
+    if (i < heights.length) {
+      indexStack.push(i);
+      // @step push
+    }
   }
   // @step done
   return best;
