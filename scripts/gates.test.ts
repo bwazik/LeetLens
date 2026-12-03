@@ -45,14 +45,14 @@ const MUTANTS: Record<string, Mutant[]> = {
     {
       name: "off-by-one: digits concatenated instead of shifted",
       approach: "stack",
-      from: "curNum = curNum * 10 + Number(ch);",
-      to: "curNum = curNum + Number(ch);",
+      from: "number = number * 10 + Number(ch);",
+      to: "number = number + Number(ch);",
     },
     {
       name: "lost prefix on close",
       approach: "stack",
-      from: "curStr = prev + added;",
-      to: "curStr = added;",
+      from: "text = before + added;",
+      to: "text = added;",
     },
     {
       name: "inverted guard: skips a character every time",
@@ -91,8 +91,8 @@ const MUTANTS: Record<string, Mutant[]> = {
     {
       name: "inverted guard: returns before walking",
       approach: "bfs",
-      from: "if (!root) return levels;",
-      to: "if (root) return levels;",
+      from: "if (!root) {",
+      to: "if (root) {",
     },
     {
       name: "off-by-one: counts two per node",

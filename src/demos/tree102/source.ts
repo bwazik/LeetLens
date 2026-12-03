@@ -9,7 +9,10 @@ import type { WatchEntry } from "../../lib/trace";
 
 export const SOURCE = `function levelOrder(root) {
   const levels = [];
-  if (!root) return levels;
+  if (!root) {
+    // @step empty
+    return levels;
+  }
   const queue = [root];
   let level = [];
   // @step push-root
@@ -43,6 +46,7 @@ export const ENTRY = "levelOrder";
  * same number.
  */
 const STATUS = `(() => {
+  if (!root) return [];
   const queued = new Set(queue);
   const poppedCount = levels.reduce((total, lvl) => total + lvl.length, 0) + level.length;
   // Nodes leave the queue in breadth-first order, so the first poppedCount nodes
@@ -72,17 +76,20 @@ export const WATCH: WatchEntry[] = [
   { name: "left", expr: "left" },
   { name: "right", expr: "right" },
   { name: "root", expr: "index.get(root)" },
-  { name: "queue", expr: "queue.map((n) => n.value)" },
-  { name: "queueIds", expr: "queue.map((n) => 'n' + index.get(n))" },
+  { name: "queue", expr: "typeof queue === 'undefined' ? [] : queue.map((n) => n.value)" },
+  {
+    name: "queueIds",
+    expr: "typeof queue === 'undefined' ? [] : queue.map((n) => 'n' + index.get(n))",
+  },
   { name: "status", expr: STATUS },
-  { name: "rootValue", expr: "root.value" },
+  { name: "rootValue", expr: "root ? root.value : 'none'" },
   { name: "popped", expr: "typeof node === 'undefined' ? undefined : node.value" },
   {
     name: "pushed",
     expr: "node ? [node.left, node.right].filter(Boolean).map((n) => n.value) : []",
   },
   { name: "closed", expr: "levels.length > 0 ? levels[levels.length - 1] : []" },
-  { name: "queueCount", expr: "queue.length" },
+  { name: "queueCount", expr: "typeof queue === 'undefined' ? 0 : queue.length" },
   {
     name: "result",
     expr: "'[' + levels.map((l) => '[' + l.join(', ') + ']').join(', ') + ']'",
@@ -91,6 +98,7 @@ export const WATCH: WatchEntry[] = [
 
 /** One sentence per beat; `{name}` is filled from the captured values. */
 export const NOTES: Record<string, string> = {
+  empty: "The tree is empty, so there is nothing to walk: the answer is {result}.",
   "push-root": "Start: push the root {rootValue}.",
   pop: "Pop {popped} from the front: level = {level}.",
   "push-children": "{popped} has children {pushed}: push them at the back.",

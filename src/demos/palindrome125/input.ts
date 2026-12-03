@@ -1,20 +1,19 @@
 /** Typed input for 125: the string itself, quotes and all. */
 export const INPUT_TEXT = "never odd or even";
 
-/** Caps that keep the walk short enough to watch. */
-export const MAX_LEN = 20;
+/** The picture holds this many characters, which is enough for the page's own
+ *  example (30 characters) with room to spare. */
+export const MAX_LEN = 40;
 
 export function parseText(raw: string): string {
-  const text = raw.trim().replace(/^["']|["']$/g, "");
-  if (text.length === 0) throw new Error("Type a string, like never odd or even.");
+  // An empty string and a single character are both legal input, and both are
+  // palindromes, so neither is turned away.
+  const text = raw.replace(/^\s*["']|["']\s*$/g, "");
   if (text.length > MAX_LEN) {
     throw new Error(
       "That is " + String(text.length) + " characters; the picture holds " + String(MAX_LEN) + ".",
     );
   }
-  const letters = text.split("").filter((ch) => /[a-z0-9]/i.test(ch));
-  if (letters.length < 2)
-    throw new Error("At least two letters or digits, or there is nothing to compare.");
   return text;
 }
 

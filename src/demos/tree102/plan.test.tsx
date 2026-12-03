@@ -53,7 +53,9 @@ describe("102 level order plan", () => {
 
   it("rejects malformed tree input with a readable message", () => {
     const build = (raw: string) => approach.build({ tree: raw });
-    expect(() => build("")).toThrow(/Type a tree/);
+    // An empty array is a legal tree (zero nodes), so it is not turned away.
+    expect(build("").steps.length).toBe(1);
+    expect(build("").result).toBe("[]");
     expect(() => build("1, x")).toThrow(/not a whole number/);
     expect(() => build("null, 1")).toThrow(/cannot be null/);
     expect(() => build("1, null, 2, 3")).not.toThrow();

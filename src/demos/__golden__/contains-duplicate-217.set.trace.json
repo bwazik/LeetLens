@@ -6,7 +6,7 @@
   "steps": [
     {
       "i": 0,
-      "line": 4,
+      "line": 5,
       "marker": "init",
       "note": "Start with an empty set: it will hold every value seen so far, each one once.",
       "vars": {
@@ -58,7 +58,7 @@
     },
     {
       "i": 1,
-      "line": 6,
+      "line": 7,
       "marker": "look",
       "note": "At index 0 the value is 1. Ask the set whether it already holds 1.",
       "vars": {
@@ -110,7 +110,7 @@
     },
     {
       "i": 2,
-      "line": 10,
+      "line": 12,
       "marker": "add",
       "note": "1 was not in the set, so put it in and move on.",
       "vars": {
@@ -166,13 +166,13 @@
         },
         "answer": {
           "t": "bool",
-          "v": true
+          "v": false
         }
       }
     },
     {
       "i": 3,
-      "line": 6,
+      "line": 7,
       "marker": "look",
       "note": "At index 1 the value is 2. Ask the set whether it already holds 2.",
       "vars": {
@@ -234,7 +234,7 @@
     },
     {
       "i": 4,
-      "line": 10,
+      "line": 12,
       "marker": "add",
       "note": "2 was not in the set, so put it in and move on.",
       "vars": {
@@ -298,13 +298,13 @@
         },
         "answer": {
           "t": "bool",
-          "v": true
+          "v": false
         }
       }
     },
     {
       "i": 5,
-      "line": 6,
+      "line": 7,
       "marker": "look",
       "note": "At index 2 the value is 3. Ask the set whether it already holds 3.",
       "vars": {
@@ -374,7 +374,7 @@
     },
     {
       "i": 6,
-      "line": 10,
+      "line": 12,
       "marker": "add",
       "note": "3 was not in the set, so put it in and move on.",
       "vars": {
@@ -446,13 +446,13 @@
         },
         "answer": {
           "t": "bool",
-          "v": true
+          "v": false
         }
       }
     },
     {
       "i": 7,
-      "line": 6,
+      "line": 7,
       "marker": "look",
       "note": "At index 3 the value is 1. Ask the set whether it already holds 1.",
       "vars": {
@@ -524,13 +524,13 @@
         },
         "answer": {
           "t": "bool",
-          "v": true
+          "v": false
         }
       }
     },
     {
       "i": 8,
-      "line": 7,
+      "line": 9,
       "marker": "found",
       "note": "The set already held 1, so a value repeats and the answer is true.",
       "vars": {

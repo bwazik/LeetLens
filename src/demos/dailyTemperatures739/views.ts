@@ -20,12 +20,25 @@ export const SCAN_VIEWS: ViewSpec[] = [
     tonesSource: "tones",
     pointers: [{ name: "day", indexSource: "dayAt" }],
   },
+  {
+    kind: "array",
+    id: "temps",
+    label: "temperatures",
+    source: "temps",
+    pointers: [
+      { name: "day", indexSource: "dayAt" },
+      { name: "look", indexSource: "lookAt" },
+    ],
+  },
   { kind: "scalar", id: "today", label: "temperature today", source: "todayTemp", emphasis: true },
 ];
 
 export const SCAN_LAYOUT: PlanLayout = {
   canvas: "waits",
-  panels: [{ id: "reads", views: ["today"] }],
+  panels: [
+    { id: "input", views: ["temps"] },
+    { id: "reads", views: ["today"] },
+  ],
 };
 
 /**

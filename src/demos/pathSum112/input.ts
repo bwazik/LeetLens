@@ -1,9 +1,9 @@
 /** Typed input for 112: the tree in level order, and the sum wanted. */
-export const INPUT_TREE = "5,4,8,11,#,#,#,7,2";
+export const INPUT_TREE = "5,4,8,11,#,13,4,7,2,#,#,#,1";
 export const INPUT_TARGET = "22";
 
-/** The most nodes one picture can walk: two beats a node, plus two. */
-export const MAX_NODES = 7;
+/** The most cells one picture can hold: the page's own first example is 13. */
+export const MAX_NODES = 15;
 
 /** A level-order row: numbers, and # for a missing child. */
 export function parseTree(raw: string): Array<number | null> {

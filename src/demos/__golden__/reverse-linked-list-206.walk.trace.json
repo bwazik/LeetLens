@@ -58,13 +58,17 @@
           "t": "num",
           "v": -1
         },
-        "prevValue": {
+        "prev": {
           "t": "str",
           "v": "null"
         },
-        "currValue": {
+        "curr": {
           "t": "num",
           "v": 1
+        },
+        "upcoming": {
+          "t": "str",
+          "v": "null"
         },
         "states": {
           "t": "arr",
@@ -140,13 +144,17 @@
           "t": "num",
           "v": 1
         },
-        "prevValue": {
+        "prev": {
           "t": "str",
           "v": "null"
         },
-        "currValue": {
+        "curr": {
           "t": "num",
           "v": 1
+        },
+        "upcoming": {
+          "t": "num",
+          "v": 2
         },
         "states": {
           "t": "arr",
@@ -222,13 +230,17 @@
           "t": "num",
           "v": 1
         },
-        "prevValue": {
+        "prev": {
           "t": "str",
           "v": "null"
         },
-        "currValue": {
+        "curr": {
           "t": "num",
           "v": 1
+        },
+        "upcoming": {
+          "t": "num",
+          "v": 2
         },
         "states": {
           "t": "arr",
@@ -304,11 +316,15 @@
           "t": "num",
           "v": 1
         },
-        "prevValue": {
+        "prev": {
           "t": "num",
           "v": 1
         },
-        "currValue": {
+        "curr": {
+          "t": "num",
+          "v": 2
+        },
+        "upcoming": {
           "t": "num",
           "v": 2
         },
@@ -386,13 +402,17 @@
           "t": "num",
           "v": 2
         },
-        "prevValue": {
+        "prev": {
           "t": "num",
           "v": 1
         },
-        "currValue": {
+        "curr": {
           "t": "num",
           "v": 2
+        },
+        "upcoming": {
+          "t": "num",
+          "v": 3
         },
         "states": {
           "t": "arr",
@@ -468,13 +488,17 @@
           "t": "num",
           "v": 2
         },
-        "prevValue": {
+        "prev": {
           "t": "num",
           "v": 1
         },
-        "currValue": {
+        "curr": {
           "t": "num",
           "v": 2
+        },
+        "upcoming": {
+          "t": "num",
+          "v": 3
         },
         "states": {
           "t": "arr",
@@ -550,11 +574,15 @@
           "t": "num",
           "v": 2
         },
-        "prevValue": {
+        "prev": {
           "t": "num",
           "v": 2
         },
-        "currValue": {
+        "curr": {
+          "t": "num",
+          "v": 3
+        },
+        "upcoming": {
           "t": "num",
           "v": 3
         },
@@ -632,13 +660,17 @@
           "t": "num",
           "v": -1
         },
-        "prevValue": {
+        "prev": {
           "t": "num",
           "v": 2
         },
-        "currValue": {
+        "curr": {
           "t": "num",
           "v": 3
+        },
+        "upcoming": {
+          "t": "str",
+          "v": "null"
         },
         "states": {
           "t": "arr",
@@ -714,13 +746,17 @@
           "t": "num",
           "v": -1
         },
-        "prevValue": {
+        "prev": {
           "t": "num",
           "v": 2
         },
-        "currValue": {
+        "curr": {
           "t": "num",
           "v": 3
+        },
+        "upcoming": {
+          "t": "str",
+          "v": "null"
         },
         "states": {
           "t": "arr",
@@ -796,11 +832,15 @@
           "t": "num",
           "v": -1
         },
-        "prevValue": {
+        "prev": {
           "t": "num",
           "v": 3
         },
-        "currValue": {
+        "curr": {
+          "t": "str",
+          "v": "null"
+        },
+        "upcoming": {
           "t": "str",
           "v": "null"
         },
@@ -878,11 +918,15 @@
           "t": "num",
           "v": -1
         },
-        "prevValue": {
+        "prev": {
           "t": "num",
           "v": 3
         },
-        "currValue": {
+        "curr": {
+          "t": "str",
+          "v": "null"
+        },
+        "upcoming": {
           "t": "str",
           "v": "null"
         },

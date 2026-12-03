@@ -54,11 +54,13 @@ export const WATCH: WatchEntry[] = [
 
 /** One sentence per beat; `{name}` is filled from the captured values. */
 export const NOTES: Record<string, string> = {
-  open: "fib({n}). Without the memo this takes {nodes|call}, because fib(2) and its neighbours get worked out more than once. The stack starts empty.",
+  open:
+    "fib({n}). Every call goes on the stack and comes off with a number; a call the memo already answered never goes on, and its subtree stays faint. The stack starts empty.",
   enter:
     "{at} goes on the stack: {depth|frame} live, and when it comes off it goes back to {returnsTo}.",
   hit: "The memo already has {at} = {value}, so no frame goes on: the answer lands straight in {returnsTo}, which still needs {needs}.",
   return:
     "{at} comes off the stack with {value} and lands in {returnsTo}, which was waiting for it. {returnsTo} still needs {needs}.",
-  done: "The stack is empty again: fib({n}) = {answer}, in {calls|call} instead of {nodes}.",
+  done:
+    "The stack is empty again: fib({n}) = {answer}, in {calls|call}; worked out without the memo it would take {nodes}.",
 };

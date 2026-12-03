@@ -8,7 +8,7 @@
       "i": 0,
       "line": 3,
       "marker": "open",
-      "note": "fib(4). Without the memo this takes 9 calls, because fib(2) and its neighbours get worked out more than once. The stack starts empty.",
+      "note": "fib(4). Every call goes on the stack and comes off with a number; a call the memo already answered never goes on, and its subtree stays faint. The stack starts empty.",
       "vars": {
         "n": {
           "t": "num",
@@ -1084,7 +1084,7 @@
       "i": 13,
       "line": 16,
       "marker": "done",
-      "note": "The stack is empty again: fib(4) = 3, in 7 calls instead of 9.",
+      "note": "The stack is empty again: fib(4) = 3, in 7 calls; worked out without the memo it would take 9.",
       "vars": {
         "n": {
           "t": "num",

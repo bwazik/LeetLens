@@ -2,7 +2,7 @@
 export const INPUT_TEXT = "-2, 1, -3, 4, -1, 2";
 
 /** The walk has two beats per number, so seven is as long as the picture holds. */
-export const MIN_NUMS = 2;
+export const MIN_NUMS = 1;
 export const MAX_NUMS = 7;
 
 export function parseNums(raw: string): number[] {
@@ -13,7 +13,7 @@ export function parseNums(raw: string): number[] {
     .filter((part) => part.length > 0);
   if (parts.length === 0) throw new Error("Type the numbers separated by commas.");
   if (parts.length < MIN_NUMS) {
-    throw new Error("At least " + String(MIN_NUMS) + " numbers, so there is something to split.");
+    throw new Error("Type at least one number.");
   }
   if (parts.length > MAX_NUMS) {
     throw new Error(

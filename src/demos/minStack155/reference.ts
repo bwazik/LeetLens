@@ -1,6 +1,7 @@
 /**
  * The answers 155 should produce, worked out without a second stack: keep the
- * values in a list and take the smallest of them each time min() is asked.
+ * values in a list, read its end for top(), and take the smallest of them each
+ * time min() is asked. Both reads go into the answer list, in call order.
  */
 import { parseOps } from "./input";
 
@@ -12,6 +13,8 @@ export function expectedAnswers(ops: string[]): number[] {
       items.push(Number(op.split(" ")[1]));
     } else if (op === "pop") {
       items.pop();
+    } else if (op === "top") {
+      answers.push(items[items.length - 1]);
     } else {
       answers.push(Math.min(...items));
     }

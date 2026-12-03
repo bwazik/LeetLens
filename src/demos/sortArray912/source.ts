@@ -96,7 +96,12 @@ export const WATCH: WatchEntry[] = [
   { name: "buffer", expr: "buffer.slice()" },
   { name: "tones", expr: TONES },
   { name: "buftones", expr: BUFTONES },
-  { name: "width", expr: "typeof width === 'undefined' ? 1 : width" },
+  // A run cannot be longer than the array: the last round doubles past its end,
+  // and printing that width would claim a run the array does not have.
+  {
+    name: "width",
+    expr: "typeof width === 'undefined' ? 1 : Math.min(width, nums.length)",
+  },
   { name: "merges", expr: "typeof merges === 'undefined' ? 0 : merges" },
   { name: "lo", expr: "typeof lo === 'undefined' ? 0 : lo" },
   { name: "mid", expr: "typeof mid === 'undefined' ? 0 : mid" },

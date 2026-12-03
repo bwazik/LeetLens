@@ -81,6 +81,7 @@ export function CaseWorkbench({
     const stop = window.setTimeout(() => {
       job.terminate();
       setRunning(false);
+      setCustom(null);
       setError(
         "The run took longer than " + String(RUN_LIMIT_MS / 1000) + " seconds and was stopped. Try a smaller input.",
       );
@@ -92,6 +93,8 @@ export function CaseWorkbench({
       const reply = event.data;
       if (!reply.ok) {
         setError(reply.error);
+        // The previous run is not this input's answer, so it comes off the stage.
+        setCustom(null);
         return;
       }
       runs.current += 1;
@@ -101,6 +104,7 @@ export function CaseWorkbench({
       window.clearTimeout(stop);
       job.terminate();
       setRunning(false);
+      setCustom(null);
       setError("The run failed before it could draw anything.");
     };
     job.postMessage({ slug, values: typed });
@@ -122,19 +126,20 @@ export function CaseWorkbench({
         {isCustom ? (
           custom ? (
             <ApproachViewer
-              key={"custom-" + String(custom.run)}
+              runKey={"custom-" + String(custom.run)}
               approaches={custom.approaches}
               initialId={custom.initialId}
             />
           ) : (
             <p className="work__note">
-              Type your own input in the bottom panel and press Run. The reference solution runs on
-              it and the steps appear here.
+              {error
+                ? "This input was not taken, so nothing is drawn: " + error
+                : "Type your own input in the bottom panel and press Run. The reference solution runs on it and the steps appear here."}
             </p>
           )
         ) : active && active.approaches.length > 0 && active.initialId ? (
           <ApproachViewer
-            key={index}
+            runKey={index}
             approaches={active.approaches}
             initialId={active.initialId}
           />

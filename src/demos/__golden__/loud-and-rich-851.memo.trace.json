@@ -10,6 +10,36 @@
       "marker": "open",
       "note": "4 people and 3 richer pairs. Each person asks everyone richer than them and keeps the quietest name that comes back; the stack starts empty.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -1
+            }
+          ]
+        },
+        "calls": {
+          "t": "num",
+          "v": 0
+        },
+        "person": {
+          "t": "str",
+          "v": "none"
+        },
         "labels": {
           "t": "arr",
           "id": "labels",
@@ -153,6 +183,36 @@
       "marker": "enter",
       "note": "dfs(0) goes on the stack: that person wants the quietest name among everyone richer than them. When the frame comes off it goes back to the loop outside, and nothing is waiting on it.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -1
+            }
+          ]
+        },
+        "calls": {
+          "t": "num",
+          "v": 1
+        },
+        "person": {
+          "t": "num",
+          "v": 0
+        },
         "labels": {
           "t": "arr",
           "id": "labels",
@@ -301,6 +361,36 @@
       "marker": "enter",
       "note": "dfs(1) goes on the stack: that person wants the quietest name among everyone richer than them. When the frame comes off it goes back to dfs(0), and the frame it lands in needs nothing more.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -1
+            }
+          ]
+        },
+        "calls": {
+          "t": "num",
+          "v": 2
+        },
+        "person": {
+          "t": "num",
+          "v": 1
+        },
         "labels": {
           "t": "arr",
           "id": "labels",
@@ -453,6 +543,36 @@
       "marker": "enter",
       "note": "dfs(2) goes on the stack: that person wants the quietest name among everyone richer than them. When the frame comes off it goes back to dfs(1), and the frame it lands in still has richer people to check.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -1
+            }
+          ]
+        },
+        "calls": {
+          "t": "num",
+          "v": 3
+        },
+        "person": {
+          "t": "num",
+          "v": 2
+        },
         "labels": {
           "t": "arr",
           "id": "labels",
@@ -609,6 +729,36 @@
       "marker": "return",
       "note": "dfs(2) comes off the stack with person 2 and lands in dfs(1); the frame it lands in still has richer people to check.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": -1
+            }
+          ]
+        },
+        "calls": {
+          "t": "num",
+          "v": 3
+        },
+        "person": {
+          "t": "num",
+          "v": 2
+        },
         "labels": {
           "t": "arr",
           "id": "labels",
@@ -765,6 +915,36 @@
       "marker": "enter",
       "note": "dfs(3) goes on the stack: that person wants the quietest name among everyone richer than them. When the frame comes off it goes back to dfs(1), and the frame it lands in needs nothing more.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": -1
+            }
+          ]
+        },
+        "calls": {
+          "t": "num",
+          "v": 4
+        },
+        "person": {
+          "t": "num",
+          "v": 3
+        },
         "labels": {
           "t": "arr",
           "id": "labels",
@@ -921,6 +1101,36 @@
       "marker": "return",
       "note": "dfs(3) comes off the stack with person 3 and lands in dfs(1); the frame it lands in needs nothing more.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "calls": {
+          "t": "num",
+          "v": 4
+        },
+        "person": {
+          "t": "num",
+          "v": 3
+        },
         "labels": {
           "t": "arr",
           "id": "labels",
@@ -1077,6 +1287,36 @@
       "marker": "return",
       "note": "dfs(1) comes off the stack with person 1 and lands in dfs(0); the frame it lands in needs nothing more.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "calls": {
+          "t": "num",
+          "v": 4
+        },
+        "person": {
+          "t": "num",
+          "v": 1
+        },
         "labels": {
           "t": "arr",
           "id": "labels",
@@ -1229,6 +1469,36 @@
       "marker": "return",
       "note": "dfs(0) comes off the stack with person 1 and lands in the loop outside; nothing is waiting on it.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "calls": {
+          "t": "num",
+          "v": 4
+        },
+        "person": {
+          "t": "num",
+          "v": 0
+        },
         "labels": {
           "t": "arr",
           "id": "labels",
@@ -1377,6 +1647,36 @@
       "marker": "hit",
       "note": "dfs(1) is already answered, so no frame goes on: the memo hands person 1 straight into the loop outside, and nothing is waiting on it.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "calls": {
+          "t": "num",
+          "v": 5
+        },
+        "person": {
+          "t": "num",
+          "v": 1
+        },
         "labels": {
           "t": "arr",
           "id": "labels",
@@ -1520,6 +1820,36 @@
       "marker": "hit",
       "note": "dfs(2) is already answered, so no frame goes on: the memo hands person 2 straight into the loop outside, and nothing is waiting on it.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "calls": {
+          "t": "num",
+          "v": 6
+        },
+        "person": {
+          "t": "num",
+          "v": 2
+        },
         "labels": {
           "t": "arr",
           "id": "labels",
@@ -1663,6 +1993,36 @@
       "marker": "hit",
       "note": "dfs(3) is already answered, so no frame goes on: the memo hands person 3 straight into the loop outside, and nothing is waiting on it.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "calls": {
+          "t": "num",
+          "v": 7
+        },
+        "person": {
+          "t": "num",
+          "v": 3
+        },
         "labels": {
           "t": "arr",
           "id": "labels",
@@ -1806,6 +2166,36 @@
       "marker": "done",
       "note": "Every person has an answer: [1, 1, 2, 3].",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "calls": {
+          "t": "num",
+          "v": 7
+        },
+        "person": {
+          "t": "str",
+          "v": "none"
+        },
         "labels": {
           "t": "arr",
           "id": "labels",

@@ -10,6 +10,62 @@
       "marker": "push",
       "note": "Day 0 is 73. Nothing colder is left on top of the stack, so it goes on and waits. Waiting now: 1.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 0
+        },
+        "j": {
+          "t": "str",
+          "v": "none"
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -163,6 +219,57 @@
       "marker": "pop",
       "note": "Today's 74 beats day 0 at 73, so day 0 comes off the stack with answer 1.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": []
+        },
+        "i": {
+          "t": "num",
+          "v": 1
+        },
+        "j": {
+          "t": "num",
+          "v": 0
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -314,6 +421,62 @@
       "marker": "push",
       "note": "Day 1 is 74. Nothing colder is left on top of the stack, so it goes on and waits. Waiting now: 1.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 1
+        },
+        "j": {
+          "t": "str",
+          "v": "none"
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -467,6 +630,57 @@
       "marker": "pop",
       "note": "Today's 75 beats day 1 at 74, so day 1 comes off the stack with answer 1.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": []
+        },
+        "i": {
+          "t": "num",
+          "v": 2
+        },
+        "j": {
+          "t": "num",
+          "v": 1
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -618,6 +832,62 @@
       "marker": "push",
       "note": "Day 2 is 75. Nothing colder is left on top of the stack, so it goes on and waits. Waiting now: 1.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 2
+        },
+        "j": {
+          "t": "str",
+          "v": "none"
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -771,6 +1041,66 @@
       "marker": "push",
       "note": "Day 3 is 71. Nothing colder is left on top of the stack, so it goes on and waits. Waiting now: 2.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 3
+        },
+        "j": {
+          "t": "str",
+          "v": "none"
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -928,6 +1258,70 @@
       "marker": "push",
       "note": "Day 4 is 69. Nothing colder is left on top of the stack, so it goes on and waits. Waiting now: 3.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 4
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 4
+        },
+        "j": {
+          "t": "str",
+          "v": "none"
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -1089,6 +1483,66 @@
       "marker": "pop",
       "note": "Today's 72 beats day 4 at 69, so day 4 comes off the stack with answer 1.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 5
+        },
+        "j": {
+          "t": "num",
+          "v": 4
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -1249,6 +1703,62 @@
       "marker": "pop",
       "note": "Today's 72 beats day 3 at 71, so day 3 comes off the stack with answer 2.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 5
+        },
+        "j": {
+          "t": "num",
+          "v": 3
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -1405,6 +1915,66 @@
       "marker": "push",
       "note": "Day 5 is 72. Nothing colder is left on top of the stack, so it goes on and waits. Waiting now: 2.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 5
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 5
+        },
+        "j": {
+          "t": "str",
+          "v": "none"
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -1562,6 +2132,62 @@
       "marker": "pop",
       "note": "Today's 76 beats day 5 at 72, so day 5 comes off the stack with answer 1.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 6
+        },
+        "j": {
+          "t": "num",
+          "v": 5
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -1718,6 +2344,57 @@
       "marker": "pop",
       "note": "Today's 76 beats day 2 at 75, so day 2 comes off the stack with answer 4.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": []
+        },
+        "i": {
+          "t": "num",
+          "v": 6
+        },
+        "j": {
+          "t": "num",
+          "v": 2
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -1869,6 +2546,62 @@
       "marker": "push",
       "note": "Day 6 is 76. Nothing colder is left on top of the stack, so it goes on and waits. Waiting now: 1.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": [
+            {
+              "t": "num",
+              "v": 6
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 6
+        },
+        "j": {
+          "t": "str",
+          "v": "none"
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -2022,6 +2755,66 @@
       "marker": "push",
       "note": "Day 7 is 73. Nothing colder is left on top of the stack, so it goes on and waits. Waiting now: 2.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": [
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 7
+        },
+        "j": {
+          "t": "str",
+          "v": "none"
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -2179,6 +2972,66 @@
       "marker": "done",
       "note": "Every day has been pushed. Days still waiting at the end: 2. None of them met a warmer day, so their answers stay 0.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": [
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 8
+        },
+        "j": {
+          "t": "str",
+          "v": "none"
+        },
         "waits": {
           "t": "arr",
           "id": "waits",

@@ -22,10 +22,10 @@ export function parseOps(raw: string): string[] {
     );
   }
   const ops = parts.map((part) => {
-    if (part === "pop" || part === "min") return part;
+    if (part === "pop" || part === "min" || part === "top") return part;
     const match = part.match(/^push\s+(-?\d+)$/);
     if (!match) {
-      throw new Error('"' + part + '" is not a call: write push 5, pop, or min.');
+      throw new Error('"' + part + '" is not a call: write push 5, pop, top, or min.');
     }
     const value = Number(match[1]);
     if (Math.abs(value) > MAX_VALUE) {
@@ -56,6 +56,7 @@ export function randomValues(random: () => number): Record<string, string> {
     ops.push("push " + String(Math.floor(random() * 20) - 5));
     if (random() < 0.4) ops.push("min");
   }
+  if (random() < 0.5) ops.push("top");
   ops.push("pop");
   ops.push("min");
   return { ops: ops.join(", ") };

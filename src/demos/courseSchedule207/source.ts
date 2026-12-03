@@ -51,6 +51,12 @@ export const WATCH: WatchEntry[] = [
   { name: "labels", expr: "labels" },
   { name: "column", expr: "column" },
   { name: "degree", expr: "indegree.slice()" },
+  // The code's own names, so the debug table can be read beside the source.
+  { name: "indegree", expr: "indegree.slice()" },
+  { name: "order", expr: "order.slice()" },
+  { name: "queue", expr: "queue.slice()" },
+  { name: "course", expr: "typeof course === 'undefined' ? 'none' : course" },
+  { name: "next", expr: "typeof next === 'undefined' ? 'none' : next" },
   {
     name: "edges",
     expr: `(() => {

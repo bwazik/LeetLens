@@ -2244,11 +2244,11 @@
         },
         "at": {
           "t": "str",
-          "v": "8,7"
+          "v": "none"
         },
         "pair": {
           "t": "str",
-          "v": "d and d"
+          "v": "none"
         },
         "verdict": {
           "t": "str",

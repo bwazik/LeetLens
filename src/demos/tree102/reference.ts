@@ -9,6 +9,7 @@ import { buildTree, parseTree } from "./input";
 export function levelOrder(tokens: Array<number | null>): number[][] {
   const root = buildTree(tokens);
   const levels: number[][] = [];
+  if (!root) return levels;
   let frontier = [root];
   while (frontier.length > 0) {
     levels.push(frontier.map((node) => node.value));

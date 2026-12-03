@@ -102,6 +102,12 @@ export interface ApproachSpec {
    * plan, and checks that no watched row is left undrawn.
    */
   state?: StateEntry[];
+  /**
+   * The most beats this approach's own input may produce. The contract keeps a
+   * trace to 16 beats by default, so it stays watchable; a walk whose steps are
+   * the point (a backtracking take-back, a rightward scan) says its own number.
+   */
+  beats?: number;
 }
 
 /**

@@ -31,16 +31,59 @@ function emphasize(note: string) {
  */
 export interface PlayerProps {
   plan: Plan;
+  /** The debug table's state. A viewer that keeps its own copy passes it in, so
+   *  switching case or approach does not turn the table off. */
+  debug?: boolean;
+  onDebugChange?: (next: boolean) => void;
 }
 
-export default function Player({ plan }: PlayerProps) {
+/**
+ * Every identifier the plan's own code declares: `const`/`let`/`var`, including
+ * loop heads and destructuring patterns, plus the parameters of a declared
+ * function. Callback parameters are left out: they belong to a one-line helper,
+ * not to the algorithm's state.
+ */
+export function declaredNames(code: string[]): Set<string> {
+  const names = new Set<string>();
+  const add = (list: string) => {
+    for (const part of list.split(",")) {
+      const name = part.trim().split(/[=:]/)[0].trim();
+      if (/^[A-Za-z_$][\w$]*$/.test(name)) names.add(name);
+    }
+  };
+  for (const line of code) {
+    const declaration = /\b(?:const|let|var)\s+([^;]+)/g;
+    let match = declaration.exec(line);
+    while (match) {
+      const body = match[1];
+      const pattern = body.match(/^[[{]([^\]}]*)[\]}]/);
+      if (pattern) add(pattern[1]);
+      else add(body.split(/=(?!=)/)[0]);
+      match = declaration.exec(line);
+    }
+    const fn = /\bfunction\s+[A-Za-z_$][\w$]*\s*\(([^)]*)\)/g;
+    match = fn.exec(line);
+    while (match) {
+      add(match[1]);
+      match = fn.exec(line);
+    }
+  }
+  return names;
+}
+
+export default function Player({ plan, debug: debugProp, onDebugChange }: PlayerProps) {
   const total = plan.steps.length;
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(800);
   /** Step a multi-step jump landed on: render it without animation. */
   const [snapAt, setSnapAt] = useState<number | null>(null);
-  const [debug, setDebug] = useState(false);
+  const [ownDebug, setOwnDebug] = useState(false);
+  const debug = debugProp ?? ownDebug;
+  const toggleDebug = () => {
+    if (onDebugChange) onDebugChange(!debug);
+    else setOwnDebug(!debug);
+  };
 
   const safeIndex = Math.min(index, Math.max(0, total - 1));
   const step = total > 0 ? plan.steps[safeIndex] : undefined;
@@ -156,41 +199,17 @@ export default function Player({ plan }: PlayerProps) {
     );
   };
 
-  // The variables a reader can follow: everything the tracer recorded except the helper
-  // arrays that only drive a drawing (tones, states, child indexes, edge lists) and
-  // pointer copies of a variable that is already a column. A variable that is
-  // undefined at every step has nothing to say. Columns are named by their view's
-  // label, or by the pointer's name for a pointer index, and two columns that end up
-  // with the same name keep their variable name in brackets.
-  const recorded = Object.keys(plan.steps[0]?.vars ?? {});
-  const helpers = new Set<string>();
-  const pointerName = new Map<string, string>();
-  for (const view of plan.views as Array<Record<string, unknown>>) {
-    for (const [key, value] of Object.entries(view)) {
-      if (key.endsWith("Source") && key !== "source" && typeof value === "string") helpers.add(value);
-    }
-    const pointers = (view.pointers ?? []) as Array<{ name: string; indexSource: string }>;
-    for (const pointer of pointers) {
-      pointerName.set(pointer.indexSource, pointer.name);
-      if (pointer.name !== pointer.indexSource && recorded.includes(pointer.name)) {
-        helpers.add(pointer.indexSource);
-      }
-    }
-  }
-  const primary = new Set(plan.views.map((view) => view.source));
-  const names = recorded.filter(
+  // The variables a reader can follow: the ones the plan's own code declares, in
+  // the order the tracer recorded them. Everything else a demo records is a
+  // drawing helper (tones, states, queue ids, pointer copies) or a value lifted
+  // out of a structure for a note, and those are not variables of the code.
+  // A variable that is undefined at every step has nothing to say.
+  const declared = declaredNames(plan.code);
+  const names = Object.keys(plan.steps[0]?.vars ?? {}).filter(
     (name) =>
-      (!helpers.has(name) || primary.has(name)) &&
+      declared.has(name) &&
       plan.steps.some((row) => row.vars[name] && row.vars[name].t !== "undef"),
   );
-  const baseLabel = (source: string) =>
-    plan.views.find((view) => view.source === source)?.label ?? pointerName.get(source) ?? source;
-  const labelCount = new Map<string, number>();
-  for (const name of names) labelCount.set(baseLabel(name), (labelCount.get(baseLabel(name)) ?? 0) + 1);
-  const labelOf = (source: string) =>
-    (labelCount.get(baseLabel(source)) ?? 0) > 1 && baseLabel(source) !== source
-      ? baseLabel(source) + " (" + source + ")"
-      : baseLabel(source);
 
   return (
     <section className="player flex flex-col gap-5">
@@ -213,7 +232,7 @@ export default function Player({ plan }: PlayerProps) {
             type="button"
             className={debug ? "player__debug player__debug--on" : "player__debug"}
             aria-pressed={debug}
-            onClick={() => setDebug((v) => !v)}
+            onClick={toggleDebug}
             title="Show every variable after each step"
           >
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -264,7 +283,7 @@ export default function Player({ plan }: PlayerProps) {
               <tr>
                 <th>step</th>
                 {names.map((name) => (
-                  <th key={name}>{labelOf(name)}</th>
+                  <th key={name}>{name}</th>
                 ))}
               </tr>
             </thead>

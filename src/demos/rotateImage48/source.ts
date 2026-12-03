@@ -9,8 +9,8 @@ import type { WatchEntry } from "../../lib/trace";
 
 export const SOURCE = `function rotateMatrix(matrix) {
   const n = matrix.length;
-  // @step open
   let rings = 0;
+  // @step open
   for (let i = 0; i < Math.floor(n / 2); i++) {
     const last = n - 1 - i;
     for (let j = i; j < last; j++) {
@@ -86,17 +86,22 @@ export const WATCH: WatchEntry[] = [
   { name: "pairs", expr: PAIRS },
   { name: "cells", expr: CELLS },
   { name: "swaps", expr: SWAPS },
+  // The swap note counts inside one ring: the ring's own progress and its own
+  // length, so a four-cell ring reads 1 of 3 and never 1 of 4.
+  { name: "inRing", expr: "typeof j === 'undefined' ? 0 : j - i + 1" },
+  { name: "ringTotal", expr: "typeof i === 'undefined' ? 0 : n - 1 - 2 * i" },
   { name: "total", expr: "Math.floor((n * n) / 4)" },
   {
     name: "ring",
-    expr: "typeof i === 'undefined' ? (typeof rings === 'undefined' ? 'none' : 'done') : i + 1",
+    expr:
+      "typeof i !== 'undefined' ? i + 1 : typeof rings !== 'undefined' && rings > 0 ? 'done' : 'none'",
   },
 ];
 
 /** One sentence per beat; `{name}` is filled from the captured values. */
 export const NOTES: Record<string, string> = {
   open: "n = {n}: four cells trade places in every beat, and no cell ever moves to a new array.",
-  swap: "Ring {ring}: {cells} trade values in one beat, swap {swaps} of {total}.",
+  swap: "Ring {ring}: {cells} trade values in one beat, swap {inRing} of {ringTotal} in this ring.",
   ring: "Ring {ring} is turned: that frame is final now, {swaps} of {total|swap} done.",
   done: "Rotated: {swaps} of {total|swap}, and the matrix never left its own array.",
 };

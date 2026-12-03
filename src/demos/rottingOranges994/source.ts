@@ -19,11 +19,11 @@ export const SOURCE = `function orangesRotting(grid) {
       if (grid[r][c] === 2) queue.push([r, c]);
     }
   }
-  // @step start
   let minutes = 0;
+  // @step start
   while (fresh > 0 && queue.length > 0) {
-    minutes += 1;
     const spreading = queue.length;
+    let rotted = 0;
     for (let k = 0; k < spreading; k++) {
       const [r, c] = queue.shift();
       for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
@@ -33,9 +33,14 @@ export const SOURCE = `function orangesRotting(grid) {
         if (grid[nr][nc] !== 1) continue;
         grid[nr][nc] = 2;
         fresh -= 1;
+        rotted += 1;
         queue.push([nr, nc]);
       }
     }
+    // A minute only counts when it actually rotted something: the last pass
+    // through the queue can find nothing fresh, and that is not a minute.
+    if (rotted === 0) break;
+    minutes += 1;
     // @step minute
   }
   // @step done
@@ -73,7 +78,7 @@ export const WATCH: WatchEntry[] = [
 /** One sentence per beat; `{name}` is filled from the captured values. */
 export const NOTES: Record<string, string> = {
   start:
-    "{fresh|fresh orange} and {front} rotten ones spreading, over {cells|cell}. Each beat is one minute, and the queue holds what spreads next minute.",
+    "{fresh|fresh orange} and {front|rotten one} spreading, over {cells|cell}. Each beat is one minute, and the queue holds what spreads next minute.",
   minute:
     "Minute {minutes}: every fresh neighbour of a rotten orange rotted at once, leaving {fresh} fresh. The queue now holds {front} for the next beat.",
   done: "{fresh} fresh left after {minutes|minute}. With none left the answer is the minute count; with any left they were never reachable, so it is -1.",

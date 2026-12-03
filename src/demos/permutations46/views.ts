@@ -28,8 +28,8 @@ export const VIEWS: ViewSpec[] = [
 ];
 
 export const LEGEND = [
-  { label: "kept from the last one", tone: "letter" },
-  { label: "changed by the backtrack", tone: "accent" },
+  { label: "already chosen", tone: "letter" },
+  { label: "chosen now, or complete", tone: "accent" },
 ];
 
 export const LAYOUT: PlanLayout = {

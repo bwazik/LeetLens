@@ -2,8 +2,8 @@
 export const INPUT_RICHER = "1,0 2,1 3,1";
 export const INPUT_QUIET = "3,2,5,4";
 
-/** The most people one picture holds. */
-export const MAX_PEOPLE = 5;
+/** The most people one picture holds; the page's first example has eight. */
+export const MAX_PEOPLE = 8;
 
 export function parseQuiet(raw: string): number[] {
   const parts = raw

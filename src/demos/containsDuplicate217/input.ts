@@ -11,15 +11,13 @@ export const MAX_VALUE = 10000;
 export function parseNumbers(raw: string): number[] {
   const text = raw.trim().replace(/^\[/, "").replace(/\]$/, "");
   const parts = text.split(/[,\s]+/).filter(Boolean);
-  if (parts.length === 0) throw new Error("Type at least two numbers, like 1, 2, 3, 1.");
+  if (parts.length === 0) throw new Error("Type at least one number, like 1, 2, 3, 1.");
   if (parts.length > MAX_NUMBERS) {
     throw new Error(
       "That is " + String(parts.length) + " numbers; the limit is " + String(MAX_NUMBERS) + ".",
     );
   }
-  const numbers = parts.map((part) => wholeNumber(part, "numbers", MAX_VALUE));
-  if (numbers.length < 2) throw new Error("Contains Duplicate needs at least two numbers.");
-  return numbers;
+  return parts.map((part) => wholeNumber(part, "numbers", MAX_VALUE));
 }
 
 /**

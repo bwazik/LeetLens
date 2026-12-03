@@ -70,7 +70,7 @@ export const demo: DemoSpec = {
     {
       name: "n",
       label: "n",
-      hint: "2 to 4",
+      hint: "0 to 6",
       value: INPUT_TEXT,
       placeholder: "4",
     },

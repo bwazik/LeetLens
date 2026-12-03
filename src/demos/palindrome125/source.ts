@@ -65,13 +65,25 @@ export const WATCH: WatchEntry[] = [
   // labels either side of each other read as a mistake rather than an ending.
   { name: "pl", expr: "typeof l === 'undefined' || l >= r ? -1 : l" },
   { name: "pr", expr: "typeof r === 'undefined' || l >= r ? -1 : r" },
-  { name: "at", expr: "typeof l === 'undefined' ? 'none' : l + ',' + r" },
-  { name: "pair", expr: "typeof l === 'undefined' ? 'none' : text[l] + ' and ' + text[r]" },
+  {
+    name: "at",
+    expr: "typeof l === 'undefined' || l > r ? 'none' : l + ',' + r",
+  },
+  {
+    name: "pair",
+    expr: "typeof l === 'undefined' || l > r ? 'none' : text[l] + ' and ' + text[r]",
+  },
+  // The verdict belongs to the beat that decides it: a skip beat leaves the two
+  // pointers on characters that were never compared, so reading a mismatch off
+  // them would call the answer one step early.
   {
     name: "verdict",
-    expr: "typeof l === 'undefined' ? 'so far' : text[l] !== text[r] ? 'false' : l >= r ? 'true' : 'so far'",
+    expr: "beat === 'differ' ? 'false' : beat === 'done' ? 'true' : 'so far'",
   },
-  { name: "letters", expr: "text.split('').filter((ch) => ch !== ' ').length" },
+  {
+    name: "letters",
+    expr: "text.split('').filter((ch) => /[a-z0-9]/.test(ch)).length",
+  },
 ];
 
 /** One sentence per beat; `{name}` is filled from the captured values. */

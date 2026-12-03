@@ -23,13 +23,18 @@ export interface ApproachOption {
 export default function ApproachViewer({
   approaches,
   initialId,
+  runKey,
 }: {
   approaches: ApproachOption[];
   initialId: string;
+  /** Changes when the case changes, so the player starts that run at step one
+   *  without throwing away the approach and the debug table. */
+  runKey?: string | number;
 }) {
   const picked = useContext(PickedApproachContext);
   // A chip click wins only until the Solutions tab picks another approach.
   const [chosen, setChosen] = useState<{ forPick: string | null; id: string } | null>(null);
+  const [debug, setDebug] = useState(false);
   const missing = picked !== null && !approaches.some((item) => item.id === picked);
   const startId = picked !== null && !missing ? picked : initialId;
   const id = chosen && chosen.forPick === picked ? chosen.id : startId;
@@ -69,7 +74,12 @@ export default function ApproachViewer({
           <p className="visualization__meta">{active.plan.steps.length} steps</p>
         </div>
         <p className="visualization__summary">{active.summary}</p>
-        <Player key={active.id} plan={active.plan} />
+        <Player
+          key={active.id + ":" + String(runKey ?? "")}
+          plan={active.plan}
+          debug={debug}
+          onDebugChange={setDebug}
+        />
       </div>
     </>
   );

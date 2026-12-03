@@ -13,44 +13,37 @@ import { toPlan, type Plan, type ViewSpec } from "../../lib/plan";
 import type { ApproachSpec } from "../../lib/demo";
 
 export const SOURCE = `function decodeString(s) {
-  // Only for the drawing: one tone per character.
-  const chars = s.split("");
-  const tones = chars.map((c) =>
-    c >= "0" && c <= "9" ? "digit" : c === "[" || c === "]" ? "bracket" : "letter",
-  );
-  const countStack = [];
-  const strStack = [];
-  let curNum = 0;
-  let curStr = "";
+  const counts = [];
+  const pieces = [];
+  let number = 0;
+  let text = "";
   let i = 0;
   // @step init
   while (i < s.length) {
     const ch = s[i];
     if (ch >= "0" && ch <= "9") {
-      curNum = curNum * 10 + Number(ch);
+      number = number * 10 + Number(ch);
       // @step digit
     } else if (ch === "[") {
-      const pushedNum = curNum;
-      const pushedStr = curStr;
-      countStack.push(curNum);
-      strStack.push(curStr);
-      curNum = 0;
-      curStr = "";
+      counts.push(number);
+      pieces.push(text);
+      number = 0;
+      text = "";
       // @step open
     } else if (ch === "]") {
-      const repeat = countStack.pop();
-      const prev = strStack.pop();
-      const piece = curStr;
+      const repeat = counts.pop();
+      const before = pieces.pop();
+      const piece = text;
       let added = "";
       let k = 0;
       while (k < repeat) {
-        added = added + curStr;
+        added = added + text;
         k = k + 1;
       }
-      curStr = prev + added;
+      text = before + added;
       // @step close
     } else {
-      curStr = curStr + ch;
+      text = text + ch;
       if (i + 1 < s.length && s[i + 1] >= "a" && s[i + 1] <= "z") {
         i = i + 1;
         continue;
@@ -60,7 +53,7 @@ export const SOURCE = `function decodeString(s) {
     i = i + 1;
   }
   // @step done
-  return curStr;
+  return text;
 }`;
 
 /** Function declared in SOURCE. */
@@ -70,27 +63,29 @@ export const ENTRY = "decodeString";
 export const WATCH = [
   "chars",
   "tones",
-  "countStack",
-  "strStack",
-  "curNum",
-  "curStr",
+  "counts",
+  "pieces",
+  "number",
+  "text",
   "i",
   "ch",
-  "pushedNum",
-  "pushedStr",
+  // The values that just went on the stacks, for the open beat's sentence: they
+  // are read back off the stacks rather than kept in variables of their own.
+  { name: "pushedNumber", expr: "counts.length > 0 ? counts[counts.length - 1] : 0" },
+  { name: "pushedText", expr: "pieces.length > 0 ? pieces[pieces.length - 1] : ''" },
   "repeat",
-  "prev",
+  "before",
   "piece",
 ];
 
 /** One sentence per beat; `{name}` is filled from the captured variables. */
 export const NOTES: Record<string, string> = {
-  init: "Empty stacks, curNum = {curNum}, curStr = {curStr}.",
-  digit: 'Digit "{ch}": curNum = {curNum}.',
-  open: 'Open "{ch}": push {pushedNum} and "{pushedStr}", then start empty.',
-  close: 'Close "{ch}": repeat {repeat} of "{piece}", so curStr = "{curStr}".',
-  letters: 'Read the letters: curStr = "{curStr}".',
-  done: 'Done: "{curStr}".',
+  init: "Empty stacks, number = {number}, text = {text}.",
+  digit: 'Digit "{ch}": number = {number}.',
+  open: 'Open "{ch}": push {pushedNumber} and "{pushedText}", then start empty.',
+  close: 'Close "{ch}": repeat {repeat} of "{piece}", so text = "{text}".',
+  letters: 'Read the letters: text = "{text}".',
+  done: 'Done: "{text}".',
 };
 
 import { INPUT, MAX_STEPS, parseInput } from "./input";
@@ -104,20 +99,20 @@ const VIEWS: ViewSpec[] = [
     tonesSource: "tones",
     pointers: [{ name: "i", indexSource: "i" }],
   },
-  { kind: "scalar", id: "curNum", label: "curNum", source: "curNum", hint: "int", emphasis: true },
-  { kind: "scalar", id: "curStr", label: "curStr", source: "curStr", hint: "string" },
+  { kind: "scalar", id: "number", label: "number", source: "number", hint: "int", emphasis: true },
+  { kind: "scalar", id: "text", label: "text", source: "text", hint: "string" },
   {
     kind: "stack",
-    id: "countStack",
-    label: "intStack",
-    source: "countStack",
+    id: "counts",
+    label: "counts",
+    source: "counts",
     hint: "numbers",
   },
   {
     kind: "stack",
-    id: "strStack",
-    label: "strStack",
-    source: "strStack",
+    id: "pieces",
+    label: "pieces",
+    source: "pieces",
     hint: "strings",
   },
 ];
@@ -128,6 +123,15 @@ const LEGEND = [
   { label: "letter", tone: "letter" },
 ];
 
+/** The character row and its tones: drawing only, so they are context, not code. */
+function drawing(s: string) {
+  const chars = s.split("");
+  const tones = chars.map((c) =>
+    c >= "0" && c <= "9" ? "digit" : c === "[" || c === "]" ? "bracket" : "letter",
+  );
+  return { chars, tones };
+}
+
 export function buildPlan(s: string = INPUT): Plan {
   const { trace } = runProgram({
     title: "394. Decode String",
@@ -137,6 +141,7 @@ export function buildPlan(s: string = INPUT): Plan {
     args: [s],
     watch: WATCH,
     notes: NOTES,
+    context: drawing(s),
   });
 
   if (trace.steps.length > MAX_STEPS) {
@@ -151,8 +156,8 @@ export function buildPlan(s: string = INPUT): Plan {
     layout: {
       canvas: "input",
       panels: [
-        { id: "stacks", views: ["countStack", "strStack"] },
-        { id: "current", views: ["curNum", "curStr"] },
+        { id: "stacks", views: ["counts", "pieces"] },
+        { id: "current", views: ["number", "text"] },
       ],
     },
     legend: LEGEND,

@@ -13,16 +13,23 @@ import { parseNumbers, INPUT_TEMPERATURES } from "./input";
 import { formatList as format } from "../../lib/format";
 
 export const SOURCE = `function dailyTemperatures(temperatures) {
-  const answer = new Array(temperatures.length).fill(0);
+  const n = temperatures.length;
+  const answer = new Array(n).fill(0);
   let i = 0;
-  let d = 0;
-  for (i = 0; i < temperatures.length; i += 1) {
+  let d = 1;
+  for (i = 0; i < n; i += 1) {
     d = 1;
-    while (i + d < temperatures.length && temperatures[i + d] <= temperatures[i]) {
+    // @step start if i + d < n
+    while (i + d < n && temperatures[i + d] <= temperatures[i]) {
       d += 1;
+      // @step scan
     }
-    if (i + d < temperatures.length) answer[i] = d;
-    // @step look
+    if (i + d < n) {
+      answer[i] = d;
+      // @step found
+    } else {
+      // @step none
+    }
   }
   // @step done
   return answer;
@@ -31,15 +38,32 @@ export const SOURCE = `function dailyTemperatures(temperatures) {
 /** Function declared in SOURCE. */
 export const ENTRY = "dailyTemperatures";
 
+/**
+ * Captured at every beat. lookAt is the day the scan is reading right now (-1 when it
+ * has run off the end), and a day has a settled answer only after its own found or
+ * none beat, so the answer row never shows a value the scan has not reached.
+ */
 export const WATCH: WatchEntry[] = [
+  // The code's own names, so the debug table reads beside the source.
+  { name: "answer", expr: "answer.slice()" },
+  { name: "i", expr: "i" },
+  { name: "d", expr: "d" },
   { name: "waits", expr: "answer" },
   { name: "tones", expr: "tonesOf(answer)" },
-  { name: "dayAt", expr: "dayOf(i)" },
-  { name: "todayTemp", expr: "temperatures[dayOf(i)]" },
+  { name: "temps", expr: "temperatures" },
+  { name: "dayAt", expr: "i < n ? i : -1" },
+  { name: "lookAt", expr: "i < n && i + d < n ? i + d : -1" },
+  { name: "todayTemp", expr: "i < n ? temperatures[i] : 'none'" },
+  { name: "lookTemp", expr: "i < n && i + d < n ? temperatures[i + d] : 'none'" },
+  { name: "gap", expr: "d" },
+  { name: "checked", expr: "i + d - 1" },
 ];
 
 export const NOTES: Record<string, string> = {
-  look: "Day {dayAt} is {todayTemp}. The scan looked right until a warmer day, or ran off the end and the cell stays 0.",
+  start: "Day {dayAt} is {todayTemp}. Look at day {lookAt}, the next one to the right: {lookTemp}.",
+  scan: "Day {checked} is not warmer than {todayTemp}, so keep going right.",
+  found: "Day {lookAt} is {lookTemp}, warmer than {todayTemp}, so day {dayAt} waits {gap|day}.",
+  none: "The scan ran off the end with no warmer day, so day {dayAt} stays 0.",
   done: "Every day has been scanned, so the answer row is complete.",
 };
 
@@ -92,5 +116,7 @@ export const approach: ApproachSpec = {
     return { args: [temperatures], context: contextFor(temperatures.length), format };
   },
   run: { source: SOURCE, entry: ENTRY, watch: WATCH, notes: NOTES },
+  // One beat per look to the right, which is the point of this approach.
+  beats: 30,
   state: STATE,
 };

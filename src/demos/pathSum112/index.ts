@@ -91,6 +91,8 @@ export const approach: ApproachSpec = {
     return { args: [treeOf(tree), target], context: contextOf(tree, target), format };
   },
   run: { source: SOURCE, entry: ENTRY, watch: WATCH, notes: NOTES },
+  // Two beats a node on the page's own first example, which is nine nodes.
+  beats: 24,
 };
 
 export const demo: DemoSpec = {

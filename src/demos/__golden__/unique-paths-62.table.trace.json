@@ -10,6 +10,74 @@
       "marker": "table",
       "note": "3 by 3, 9 cells of zeros. Each cell will hold the number of paths into it, and this table is the only memory the walk needs.",
       "vars": {
+        "dp": {
+          "t": "arr",
+          "id": "dp",
+          "items": [
+            {
+              "t": "arr",
+              "id": "dp.0",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.1",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.2",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                }
+              ]
+            }
+          ]
+        },
+        "r": {
+          "t": "str",
+          "v": "none"
+        },
+        "c": {
+          "t": "str",
+          "v": "none"
+        },
         "values": {
           "t": "arr",
           "id": "values",
@@ -131,6 +199,74 @@
       "marker": "edge",
       "note": "(0,0) is on the top row or the left column, so it has exactly one way in: 1.",
       "vars": {
+        "dp": {
+          "t": "arr",
+          "id": "dp",
+          "items": [
+            {
+              "t": "arr",
+              "id": "dp.0",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.1",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.2",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                }
+              ]
+            }
+          ]
+        },
+        "r": {
+          "t": "num",
+          "v": 0
+        },
+        "c": {
+          "t": "num",
+          "v": 0
+        },
         "values": {
           "t": "arr",
           "id": "values",
@@ -252,6 +388,74 @@
       "marker": "edge",
       "note": "(0,1) is on the top row or the left column, so it has exactly one way in: 1.",
       "vars": {
+        "dp": {
+          "t": "arr",
+          "id": "dp",
+          "items": [
+            {
+              "t": "arr",
+              "id": "dp.0",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.1",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.2",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                }
+              ]
+            }
+          ]
+        },
+        "r": {
+          "t": "num",
+          "v": 0
+        },
+        "c": {
+          "t": "num",
+          "v": 1
+        },
         "values": {
           "t": "arr",
           "id": "values",
@@ -378,6 +582,74 @@
       "marker": "edge",
       "note": "(0,2) is on the top row or the left column, so it has exactly one way in: 1.",
       "vars": {
+        "dp": {
+          "t": "arr",
+          "id": "dp",
+          "items": [
+            {
+              "t": "arr",
+              "id": "dp.0",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.1",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.2",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                }
+              ]
+            }
+          ]
+        },
+        "r": {
+          "t": "num",
+          "v": 0
+        },
+        "c": {
+          "t": "num",
+          "v": 2
+        },
         "values": {
           "t": "arr",
           "id": "values",
@@ -504,6 +776,74 @@
       "marker": "edge",
       "note": "(1,0) is on the top row or the left column, so it has exactly one way in: 1.",
       "vars": {
+        "dp": {
+          "t": "arr",
+          "id": "dp",
+          "items": [
+            {
+              "t": "arr",
+              "id": "dp.0",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.1",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.2",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                }
+              ]
+            }
+          ]
+        },
+        "r": {
+          "t": "num",
+          "v": 1
+        },
+        "c": {
+          "t": "num",
+          "v": 0
+        },
         "values": {
           "t": "arr",
           "id": "values",
@@ -630,6 +970,74 @@
       "marker": "fill",
       "note": "(1,1) = 1 + 1 = 2: the ways into the cell above it, plus the ways into the cell on its left.",
       "vars": {
+        "dp": {
+          "t": "arr",
+          "id": "dp",
+          "items": [
+            {
+              "t": "arr",
+              "id": "dp.0",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.1",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.2",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                }
+              ]
+            }
+          ]
+        },
+        "r": {
+          "t": "num",
+          "v": 1
+        },
+        "c": {
+          "t": "num",
+          "v": 1
+        },
         "values": {
           "t": "arr",
           "id": "values",
@@ -760,6 +1168,74 @@
       "marker": "fill",
       "note": "(1,2) = 1 + 2 = 3: the ways into the cell above it, plus the ways into the cell on its left.",
       "vars": {
+        "dp": {
+          "t": "arr",
+          "id": "dp",
+          "items": [
+            {
+              "t": "arr",
+              "id": "dp.0",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.1",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.2",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                }
+              ]
+            }
+          ]
+        },
+        "r": {
+          "t": "num",
+          "v": 1
+        },
+        "c": {
+          "t": "num",
+          "v": 2
+        },
         "values": {
           "t": "arr",
           "id": "values",
@@ -890,6 +1366,74 @@
       "marker": "edge",
       "note": "(2,0) is on the top row or the left column, so it has exactly one way in: 1.",
       "vars": {
+        "dp": {
+          "t": "arr",
+          "id": "dp",
+          "items": [
+            {
+              "t": "arr",
+              "id": "dp.0",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.1",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.2",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                }
+              ]
+            }
+          ]
+        },
+        "r": {
+          "t": "num",
+          "v": 2
+        },
+        "c": {
+          "t": "num",
+          "v": 0
+        },
         "values": {
           "t": "arr",
           "id": "values",
@@ -1016,6 +1560,74 @@
       "marker": "fill",
       "note": "(2,1) = 2 + 1 = 3: the ways into the cell above it, plus the ways into the cell on its left.",
       "vars": {
+        "dp": {
+          "t": "arr",
+          "id": "dp",
+          "items": [
+            {
+              "t": "arr",
+              "id": "dp.0",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.1",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.2",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                },
+                {
+                  "t": "num",
+                  "v": 0
+                }
+              ]
+            }
+          ]
+        },
+        "r": {
+          "t": "num",
+          "v": 2
+        },
+        "c": {
+          "t": "num",
+          "v": 1
+        },
         "values": {
           "t": "arr",
           "id": "values",
@@ -1146,6 +1758,74 @@
       "marker": "fill",
       "note": "(2,2) = 3 + 3 = 6: the ways into the cell above it, plus the ways into the cell on its left.",
       "vars": {
+        "dp": {
+          "t": "arr",
+          "id": "dp",
+          "items": [
+            {
+              "t": "arr",
+              "id": "dp.0",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.1",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.2",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                },
+                {
+                  "t": "num",
+                  "v": 6
+                }
+              ]
+            }
+          ]
+        },
+        "r": {
+          "t": "num",
+          "v": 2
+        },
+        "c": {
+          "t": "num",
+          "v": 2
+        },
         "values": {
           "t": "arr",
           "id": "values",
@@ -1276,6 +1956,74 @@
       "marker": "answer",
       "note": "6 paths from the top left corner to the bottom right, and every cell was written once.",
       "vars": {
+        "dp": {
+          "t": "arr",
+          "id": "dp",
+          "items": [
+            {
+              "t": "arr",
+              "id": "dp.0",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.1",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "dp.2",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                },
+                {
+                  "t": "num",
+                  "v": 6
+                }
+              ]
+            }
+          ]
+        },
+        "r": {
+          "t": "str",
+          "v": "none"
+        },
+        "c": {
+          "t": "str",
+          "v": "none"
+        },
         "values": {
           "t": "arr",
           "id": "values",

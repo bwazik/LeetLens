@@ -46,6 +46,10 @@ const PERSON = "typeof person === 'undefined' ? -1 : person";
 const CALL = "calls, " + PERSON;
 
 export const WATCH: WatchEntry[] = [
+  // The code's own names, so the debug table reads beside the source.
+  { name: "answer", expr: "answer.slice()" },
+  { name: "calls", expr: "calls" },
+  { name: "person", expr: "typeof person === 'undefined' ? 'none' : person" },
   { name: "labels", expr: "labels" },
   { name: "columns", expr: "columns" },
   { name: "edges", expr: "edges" },

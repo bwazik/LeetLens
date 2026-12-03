@@ -6,7 +6,7 @@
   "steps": [
     {
       "i": 0,
-      "line": 2,
+      "line": 3,
       "marker": "open",
       "note": "n = 4: four cells trade places in every beat, and no cell ever moves to a new array.",
       "vars": {
@@ -89,7 +89,74 @@
           "v": 4
         },
         "states": {
-          "t": "undef"
+          "t": "arr",
+          "id": "states",
+          "items": [
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            },
+            {
+              "t": "str",
+              "v": "land"
+            }
+          ]
         },
         "pairs": {
           "t": "arr",
@@ -101,14 +168,24 @@
           "v": "none"
         },
         "swaps": {
-          "t": "undef"
+          "t": "num",
+          "v": 4
+        },
+        "inRing": {
+          "t": "num",
+          "v": 0
+        },
+        "ringTotal": {
+          "t": "num",
+          "v": 0
         },
         "total": {
           "t": "num",
           "v": 4
         },
         "ring": {
-          "t": "undef"
+          "t": "str",
+          "v": "none"
         }
       }
     },
@@ -116,7 +193,7 @@
       "i": 1,
       "line": 12,
       "marker": "swap",
-      "note": "Ring 1: (0,0) (3,0) (3,3) (0,3) trade values in one beat, swap 1 of 4.",
+      "note": "Ring 1: (0,0) (3,0) (3,3) (0,3) trade values in one beat, swap 1 of 3 in this ring.",
       "vars": {
         "values": {
           "t": "arr",
@@ -296,6 +373,14 @@
           "t": "num",
           "v": 1
         },
+        "inRing": {
+          "t": "num",
+          "v": 1
+        },
+        "ringTotal": {
+          "t": "num",
+          "v": 3
+        },
         "total": {
           "t": "num",
           "v": 4
@@ -310,7 +395,7 @@
       "i": 2,
       "line": 12,
       "marker": "swap",
-      "note": "Ring 1: (0,1) (2,0) (3,2) (1,3) trade values in one beat, swap 2 of 4.",
+      "note": "Ring 1: (0,1) (2,0) (3,2) (1,3) trade values in one beat, swap 2 of 3 in this ring.",
       "vars": {
         "values": {
           "t": "arr",
@@ -490,6 +575,14 @@
           "t": "num",
           "v": 2
         },
+        "inRing": {
+          "t": "num",
+          "v": 2
+        },
+        "ringTotal": {
+          "t": "num",
+          "v": 3
+        },
         "total": {
           "t": "num",
           "v": 4
@@ -504,7 +597,7 @@
       "i": 3,
       "line": 12,
       "marker": "swap",
-      "note": "Ring 1: (0,2) (1,0) (3,1) (2,3) trade values in one beat, swap 3 of 4.",
+      "note": "Ring 1: (0,2) (1,0) (3,1) (2,3) trade values in one beat, swap 3 of 3 in this ring.",
       "vars": {
         "values": {
           "t": "arr",
@@ -681,6 +774,14 @@
           "v": "(0,2) (1,0) (3,1) (2,3)"
         },
         "swaps": {
+          "t": "num",
+          "v": 3
+        },
+        "inRing": {
+          "t": "num",
+          "v": 3
+        },
+        "ringTotal": {
           "t": "num",
           "v": 3
         },
@@ -861,6 +962,14 @@
           "t": "num",
           "v": 3
         },
+        "inRing": {
+          "t": "num",
+          "v": 0
+        },
+        "ringTotal": {
+          "t": "num",
+          "v": 3
+        },
         "total": {
           "t": "num",
           "v": 4
@@ -875,7 +984,7 @@
       "i": 5,
       "line": 12,
       "marker": "swap",
-      "note": "Ring 2: (1,1) (2,1) (2,2) (1,2) trade values in one beat, swap 4 of 4.",
+      "note": "Ring 2: (1,1) (2,1) (2,2) (1,2) trade values in one beat, swap 1 of 1 in this ring.",
       "vars": {
         "values": {
           "t": "arr",
@@ -1055,6 +1164,14 @@
           "t": "num",
           "v": 4
         },
+        "inRing": {
+          "t": "num",
+          "v": 1
+        },
+        "ringTotal": {
+          "t": "num",
+          "v": 1
+        },
         "total": {
           "t": "num",
           "v": 4
@@ -1232,6 +1349,14 @@
           "t": "num",
           "v": 4
         },
+        "inRing": {
+          "t": "num",
+          "v": 0
+        },
+        "ringTotal": {
+          "t": "num",
+          "v": 1
+        },
         "total": {
           "t": "num",
           "v": 4
@@ -1408,6 +1533,14 @@
         "swaps": {
           "t": "num",
           "v": 4
+        },
+        "inRing": {
+          "t": "num",
+          "v": 0
+        },
+        "ringTotal": {
+          "t": "num",
+          "v": 0
         },
         "total": {
           "t": "num",

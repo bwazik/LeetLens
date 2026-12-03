@@ -19,7 +19,9 @@ export interface Node {
 export function parseTree(raw: string): Array<number | null> {
   const text = raw.trim().replace(/^\[/, "").replace(/\]$/, "");
   const parts = text.split(/[,\s]+/).filter(Boolean);
-  if (parts.length === 0) throw new Error("Type a tree like 3, 9, 20, null, null, 15, 7.");
+  // An empty array is a legal tree: the problem allows zero nodes, and the
+  // answer is an empty list.
+  if (parts.length === 0) return [];
   if (parts.length > MAX_NODES) {
     throw new Error(
       "That is " + String(parts.length) + " values; the limit is " + String(MAX_NODES) + ".",
@@ -36,12 +38,17 @@ export function parseTree(raw: string): Array<number | null> {
     }
     return value;
   });
-  if (tokens[0] === null) throw new Error("The first value is the root, so it cannot be null.");
+  // A lone null is the empty tree, which LeetCode writes as [].
+  if (tokens[0] === null) {
+    if (tokens.length === 1) return [];
+    throw new Error("The first value is the root, so it cannot be null.");
+  }
   return tokens;
 }
 
-/** Level order with nulls -> a node graph. */
-export function buildTree(tokens: Array<number | null>): Node {
+/** Level order with nulls -> a node graph, or null for the empty tree. */
+export function buildTree(tokens: Array<number | null>): Node | null {
+  if (tokens.length === 0) return null;
   const root: Node = { value: tokens[0] as number, left: null, right: null };
   const parents: Node[] = [root];
   let p = 0;
@@ -73,7 +80,7 @@ export function buildTree(tokens: Array<number | null>): Node {
 }
 
 /** Parallel arrays the tree view draws: values, children and the node index. */
-export function flatten(root: Node) {
+export function flatten(root: Node | null) {
   const nodes: Node[] = [];
   const visit = (node: Node | null) => {
     if (!node) return;

@@ -6,7 +6,7 @@
   "steps": [
     {
       "i": 0,
-      "line": 5,
+      "line": 3,
       "marker": "open",
       "note": "x = 12321. The loop stops as soon as rev catches up with what is left of x, so only half the digits are ever reversed.",
       "vars": {
@@ -86,6 +86,10 @@
         "next": {
           "t": "str",
           "v": "The pointer sits on the digit that comes off next."
+        },
+        "middle": {
+          "t": "str",
+          "v": " The middle digit is the one that gets dropped."
         },
         "verdict": {
           "t": "str",
@@ -180,6 +184,10 @@
         "next": {
           "t": "str",
           "v": "The pointer sits on the digit that comes off next."
+        },
+        "middle": {
+          "t": "str",
+          "v": " The middle digit is the one that gets dropped."
         },
         "verdict": {
           "t": "str",
@@ -278,6 +286,10 @@
         "next": {
           "t": "str",
           "v": "The pointer sits on the digit that comes off next."
+        },
+        "middle": {
+          "t": "str",
+          "v": " The middle digit is the one that gets dropped."
         },
         "verdict": {
           "t": "str",
@@ -381,6 +393,10 @@
           "t": "str",
           "v": "The pointer sits on the digit that comes off next."
         },
+        "middle": {
+          "t": "str",
+          "v": " The middle digit is the one that gets dropped."
+        },
         "verdict": {
           "t": "str",
           "v": "They read the same both ways"
@@ -391,7 +407,7 @@
       "i": 4,
       "line": 6,
       "marker": "compare",
-      "note": "They read the same both ways: rev is 123 against 12 left over, and for an odd count the middle digit is the one that gets dropped.",
+      "note": "They read the same both ways: rev is 123 against 12 left over. The middle digit is the one that gets dropped.",
       "vars": {
         "digits": {
           "t": "arr",
@@ -482,6 +498,10 @@
         "next": {
           "t": "str",
           "v": "The pointer sits on the digit that comes off next."
+        },
+        "middle": {
+          "t": "str",
+          "v": " The middle digit is the one that gets dropped."
         },
         "verdict": {
           "t": "str",

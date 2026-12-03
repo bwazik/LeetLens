@@ -100,6 +100,54 @@
             }
           ]
         },
+        "indegree": {
+          "t": "arr",
+          "id": "indegree",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "order": {
+          "t": "arr",
+          "id": "order",
+          "items": []
+        },
+        "queue": {
+          "t": "arr",
+          "id": "queue",
+          "items": []
+        },
+        "course": {
+          "t": "str",
+          "v": "none"
+        },
+        "next": {
+          "t": "str",
+          "v": "none"
+        },
         "edges": {
           "t": "arr",
           "id": "edges",
@@ -295,6 +343,59 @@
               "v": 2
             }
           ]
+        },
+        "indegree": {
+          "t": "arr",
+          "id": "indegree",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "order": {
+          "t": "arr",
+          "id": "order",
+          "items": []
+        },
+        "queue": {
+          "t": "arr",
+          "id": "queue",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "course": {
+          "t": "str",
+          "v": "none"
+        },
+        "next": {
+          "t": "str",
+          "v": "none"
         },
         "edges": {
           "t": "arr",
@@ -502,6 +603,59 @@
             }
           ]
         },
+        "indegree": {
+          "t": "arr",
+          "id": "indegree",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "order": {
+          "t": "arr",
+          "id": "order",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "queue": {
+          "t": "arr",
+          "id": "queue",
+          "items": []
+        },
+        "course": {
+          "t": "num",
+          "v": 0
+        },
+        "next": {
+          "t": "str",
+          "v": "none"
+        },
         "edges": {
           "t": "arr",
           "id": "edges",
@@ -697,6 +851,64 @@
               "v": 2
             }
           ]
+        },
+        "indegree": {
+          "t": "arr",
+          "id": "indegree",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "order": {
+          "t": "arr",
+          "id": "order",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "queue": {
+          "t": "arr",
+          "id": "queue",
+          "items": [
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "course": {
+          "t": "num",
+          "v": 0
+        },
+        "next": {
+          "t": "num",
+          "v": 3
         },
         "edges": {
           "t": "arr",
@@ -899,6 +1111,68 @@
               "v": 2
             }
           ]
+        },
+        "indegree": {
+          "t": "arr",
+          "id": "indegree",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "order": {
+          "t": "arr",
+          "id": "order",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "queue": {
+          "t": "arr",
+          "id": "queue",
+          "items": [
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 4
+            }
+          ]
+        },
+        "course": {
+          "t": "num",
+          "v": 0
+        },
+        "next": {
+          "t": "num",
+          "v": 4
         },
         "edges": {
           "t": "arr",
@@ -1106,6 +1380,68 @@
             }
           ]
         },
+        "indegree": {
+          "t": "arr",
+          "id": "indegree",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "order": {
+          "t": "arr",
+          "id": "order",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "queue": {
+          "t": "arr",
+          "id": "queue",
+          "items": [
+            {
+              "t": "num",
+              "v": 4
+            }
+          ]
+        },
+        "course": {
+          "t": "num",
+          "v": 3
+        },
+        "next": {
+          "t": "str",
+          "v": "none"
+        },
         "edges": {
           "t": "arr",
           "id": "edges",
@@ -1304,6 +1640,68 @@
             }
           ]
         },
+        "indegree": {
+          "t": "arr",
+          "id": "indegree",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "order": {
+          "t": "arr",
+          "id": "order",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "queue": {
+          "t": "arr",
+          "id": "queue",
+          "items": [
+            {
+              "t": "num",
+              "v": 4
+            }
+          ]
+        },
+        "course": {
+          "t": "num",
+          "v": 3
+        },
+        "next": {
+          "t": "num",
+          "v": 5
+        },
         "edges": {
           "t": "arr",
           "id": "edges",
@@ -1498,6 +1896,67 @@
             }
           ]
         },
+        "indegree": {
+          "t": "arr",
+          "id": "indegree",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "order": {
+          "t": "arr",
+          "id": "order",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 4
+            }
+          ]
+        },
+        "queue": {
+          "t": "arr",
+          "id": "queue",
+          "items": []
+        },
+        "course": {
+          "t": "num",
+          "v": 4
+        },
+        "next": {
+          "t": "str",
+          "v": "none"
+        },
         "edges": {
           "t": "arr",
           "id": "edges",
@@ -1681,6 +2140,72 @@
               "v": 0
             }
           ]
+        },
+        "indegree": {
+          "t": "arr",
+          "id": "indegree",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "order": {
+          "t": "arr",
+          "id": "order",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 4
+            }
+          ]
+        },
+        "queue": {
+          "t": "arr",
+          "id": "queue",
+          "items": [
+            {
+              "t": "num",
+              "v": 5
+            }
+          ]
+        },
+        "course": {
+          "t": "num",
+          "v": 4
+        },
+        "next": {
+          "t": "num",
+          "v": 5
         },
         "edges": {
           "t": "arr",
@@ -1872,6 +2397,71 @@
             }
           ]
         },
+        "indegree": {
+          "t": "arr",
+          "id": "indegree",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "order": {
+          "t": "arr",
+          "id": "order",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 5
+            }
+          ]
+        },
+        "queue": {
+          "t": "arr",
+          "id": "queue",
+          "items": []
+        },
+        "course": {
+          "t": "num",
+          "v": 5
+        },
+        "next": {
+          "t": "str",
+          "v": "none"
+        },
         "edges": {
           "t": "arr",
           "id": "edges",
@@ -2051,6 +2641,71 @@
               "v": 0
             }
           ]
+        },
+        "indegree": {
+          "t": "arr",
+          "id": "indegree",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "order": {
+          "t": "arr",
+          "id": "order",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 5
+            }
+          ]
+        },
+        "queue": {
+          "t": "arr",
+          "id": "queue",
+          "items": []
+        },
+        "course": {
+          "t": "str",
+          "v": "none"
+        },
+        "next": {
+          "t": "str",
+          "v": "none"
         },
         "edges": {
           "t": "arr",

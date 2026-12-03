@@ -6,9 +6,9 @@
   "steps": [
     {
       "i": 0,
-      "line": 11,
+      "line": 6,
       "marker": "init",
-      "note": "Empty stacks, curNum = 0, curStr = .",
+      "note": "Empty stacks, number = 0, text = .",
       "vars": {
         "chars": {
           "t": "arr",
@@ -126,21 +126,21 @@
             }
           ]
         },
-        "countStack": {
+        "counts": {
           "t": "arr",
-          "id": "countStack",
+          "id": "counts",
           "items": []
         },
-        "strStack": {
+        "pieces": {
           "t": "arr",
-          "id": "strStack",
+          "id": "pieces",
           "items": []
         },
-        "curNum": {
+        "number": {
           "t": "num",
           "v": 0
         },
-        "curStr": {
+        "text": {
           "t": "str",
           "v": ""
         },
@@ -151,16 +151,18 @@
         "ch": {
           "t": "undef"
         },
-        "pushedNum": {
-          "t": "undef"
+        "pushedNumber": {
+          "t": "num",
+          "v": 0
         },
-        "pushedStr": {
-          "t": "undef"
+        "pushedText": {
+          "t": "str",
+          "v": ""
         },
         "repeat": {
           "t": "undef"
         },
-        "prev": {
+        "before": {
           "t": "undef"
         },
         "piece": {
@@ -170,9 +172,9 @@
     },
     {
       "i": 1,
-      "line": 15,
+      "line": 10,
       "marker": "digit",
-      "note": "Digit \"2\": curNum = 2.",
+      "note": "Digit \"2\": number = 2.",
       "vars": {
         "chars": {
           "t": "arr",
@@ -290,21 +292,21 @@
             }
           ]
         },
-        "countStack": {
+        "counts": {
           "t": "arr",
-          "id": "countStack",
+          "id": "counts",
           "items": []
         },
-        "strStack": {
+        "pieces": {
           "t": "arr",
-          "id": "strStack",
+          "id": "pieces",
           "items": []
         },
-        "curNum": {
+        "number": {
           "t": "num",
           "v": 2
         },
-        "curStr": {
+        "text": {
           "t": "str",
           "v": ""
         },
@@ -316,16 +318,18 @@
           "t": "str",
           "v": "2"
         },
-        "pushedNum": {
-          "t": "undef"
+        "pushedNumber": {
+          "t": "num",
+          "v": 0
         },
-        "pushedStr": {
-          "t": "undef"
+        "pushedText": {
+          "t": "str",
+          "v": ""
         },
         "repeat": {
           "t": "undef"
         },
-        "prev": {
+        "before": {
           "t": "undef"
         },
         "piece": {
@@ -335,7 +339,7 @@
     },
     {
       "i": 2,
-      "line": 22,
+      "line": 15,
       "marker": "open",
       "note": "Open \"[\": push 2 and \"\", then start empty.",
       "vars": {
@@ -455,9 +459,9 @@
             }
           ]
         },
-        "countStack": {
+        "counts": {
           "t": "arr",
-          "id": "countStack",
+          "id": "counts",
           "items": [
             {
               "t": "num",
@@ -465,9 +469,9 @@
             }
           ]
         },
-        "strStack": {
+        "pieces": {
           "t": "arr",
-          "id": "strStack",
+          "id": "pieces",
           "items": [
             {
               "t": "str",
@@ -475,11 +479,11 @@
             }
           ]
         },
-        "curNum": {
+        "number": {
           "t": "num",
           "v": 0
         },
-        "curStr": {
+        "text": {
           "t": "str",
           "v": ""
         },
@@ -491,18 +495,18 @@
           "t": "str",
           "v": "["
         },
-        "pushedNum": {
+        "pushedNumber": {
           "t": "num",
           "v": 2
         },
-        "pushedStr": {
+        "pushedText": {
           "t": "str",
           "v": ""
         },
         "repeat": {
           "t": "undef"
         },
-        "prev": {
+        "before": {
           "t": "undef"
         },
         "piece": {
@@ -512,9 +516,9 @@
     },
     {
       "i": 3,
-      "line": 36,
+      "line": 29,
       "marker": "letters",
-      "note": "Read the letters: curStr = \"abc\".",
+      "note": "Read the letters: text = \"abc\".",
       "vars": {
         "chars": {
           "t": "arr",
@@ -632,9 +636,9 @@
             }
           ]
         },
-        "countStack": {
+        "counts": {
           "t": "arr",
-          "id": "countStack",
+          "id": "counts",
           "items": [
             {
               "t": "num",
@@ -642,9 +646,9 @@
             }
           ]
         },
-        "strStack": {
+        "pieces": {
           "t": "arr",
-          "id": "strStack",
+          "id": "pieces",
           "items": [
             {
               "t": "str",
@@ -652,11 +656,11 @@
             }
           ]
         },
-        "curNum": {
+        "number": {
           "t": "num",
           "v": 0
         },
-        "curStr": {
+        "text": {
           "t": "str",
           "v": "abc"
         },
@@ -668,16 +672,18 @@
           "t": "str",
           "v": "c"
         },
-        "pushedNum": {
-          "t": "undef"
+        "pushedNumber": {
+          "t": "num",
+          "v": 2
         },
-        "pushedStr": {
-          "t": "undef"
+        "pushedText": {
+          "t": "str",
+          "v": ""
         },
         "repeat": {
           "t": "undef"
         },
-        "prev": {
+        "before": {
           "t": "undef"
         },
         "piece": {
@@ -687,9 +693,9 @@
     },
     {
       "i": 4,
-      "line": 33,
+      "line": 26,
       "marker": "close",
-      "note": "Close \"]\": repeat 2 of \"abc\", so curStr = \"abcabc\".",
+      "note": "Close \"]\": repeat 2 of \"abc\", so text = \"abcabc\".",
       "vars": {
         "chars": {
           "t": "arr",
@@ -807,21 +813,21 @@
             }
           ]
         },
-        "countStack": {
+        "counts": {
           "t": "arr",
-          "id": "countStack",
+          "id": "counts",
           "items": []
         },
-        "strStack": {
+        "pieces": {
           "t": "arr",
-          "id": "strStack",
+          "id": "pieces",
           "items": []
         },
-        "curNum": {
+        "number": {
           "t": "num",
           "v": 0
         },
-        "curStr": {
+        "text": {
           "t": "str",
           "v": "abcabc"
         },
@@ -833,17 +839,19 @@
           "t": "str",
           "v": "]"
         },
-        "pushedNum": {
-          "t": "undef"
+        "pushedNumber": {
+          "t": "num",
+          "v": 0
         },
-        "pushedStr": {
-          "t": "undef"
+        "pushedText": {
+          "t": "str",
+          "v": ""
         },
         "repeat": {
           "t": "num",
           "v": 2
         },
-        "prev": {
+        "before": {
           "t": "str",
           "v": ""
         },
@@ -855,9 +863,9 @@
     },
     {
       "i": 5,
-      "line": 15,
+      "line": 10,
       "marker": "digit",
-      "note": "Digit \"3\": curNum = 3.",
+      "note": "Digit \"3\": number = 3.",
       "vars": {
         "chars": {
           "t": "arr",
@@ -975,21 +983,21 @@
             }
           ]
         },
-        "countStack": {
+        "counts": {
           "t": "arr",
-          "id": "countStack",
+          "id": "counts",
           "items": []
         },
-        "strStack": {
+        "pieces": {
           "t": "arr",
-          "id": "strStack",
+          "id": "pieces",
           "items": []
         },
-        "curNum": {
+        "number": {
           "t": "num",
           "v": 3
         },
-        "curStr": {
+        "text": {
           "t": "str",
           "v": "abcabc"
         },
@@ -1001,16 +1009,18 @@
           "t": "str",
           "v": "3"
         },
-        "pushedNum": {
-          "t": "undef"
+        "pushedNumber": {
+          "t": "num",
+          "v": 0
         },
-        "pushedStr": {
-          "t": "undef"
+        "pushedText": {
+          "t": "str",
+          "v": ""
         },
         "repeat": {
           "t": "undef"
         },
-        "prev": {
+        "before": {
           "t": "undef"
         },
         "piece": {
@@ -1020,7 +1030,7 @@
     },
     {
       "i": 6,
-      "line": 22,
+      "line": 15,
       "marker": "open",
       "note": "Open \"[\": push 3 and \"abcabc\", then start empty.",
       "vars": {
@@ -1140,9 +1150,9 @@
             }
           ]
         },
-        "countStack": {
+        "counts": {
           "t": "arr",
-          "id": "countStack",
+          "id": "counts",
           "items": [
             {
               "t": "num",
@@ -1150,9 +1160,9 @@
             }
           ]
         },
-        "strStack": {
+        "pieces": {
           "t": "arr",
-          "id": "strStack",
+          "id": "pieces",
           "items": [
             {
               "t": "str",
@@ -1160,11 +1170,11 @@
             }
           ]
         },
-        "curNum": {
+        "number": {
           "t": "num",
           "v": 0
         },
-        "curStr": {
+        "text": {
           "t": "str",
           "v": ""
         },
@@ -1176,18 +1186,18 @@
           "t": "str",
           "v": "["
         },
-        "pushedNum": {
+        "pushedNumber": {
           "t": "num",
           "v": 3
         },
-        "pushedStr": {
+        "pushedText": {
           "t": "str",
           "v": "abcabc"
         },
         "repeat": {
           "t": "undef"
         },
-        "prev": {
+        "before": {
           "t": "undef"
         },
         "piece": {
@@ -1197,9 +1207,9 @@
     },
     {
       "i": 7,
-      "line": 36,
+      "line": 29,
       "marker": "letters",
-      "note": "Read the letters: curStr = \"cd\".",
+      "note": "Read the letters: text = \"cd\".",
       "vars": {
         "chars": {
           "t": "arr",
@@ -1317,9 +1327,9 @@
             }
           ]
         },
-        "countStack": {
+        "counts": {
           "t": "arr",
-          "id": "countStack",
+          "id": "counts",
           "items": [
             {
               "t": "num",
@@ -1327,9 +1337,9 @@
             }
           ]
         },
-        "strStack": {
+        "pieces": {
           "t": "arr",
-          "id": "strStack",
+          "id": "pieces",
           "items": [
             {
               "t": "str",
@@ -1337,11 +1347,11 @@
             }
           ]
         },
-        "curNum": {
+        "number": {
           "t": "num",
           "v": 0
         },
-        "curStr": {
+        "text": {
           "t": "str",
           "v": "cd"
         },
@@ -1353,16 +1363,18 @@
           "t": "str",
           "v": "d"
         },
-        "pushedNum": {
-          "t": "undef"
+        "pushedNumber": {
+          "t": "num",
+          "v": 3
         },
-        "pushedStr": {
-          "t": "undef"
+        "pushedText": {
+          "t": "str",
+          "v": "abcabc"
         },
         "repeat": {
           "t": "undef"
         },
-        "prev": {
+        "before": {
           "t": "undef"
         },
         "piece": {
@@ -1372,9 +1384,9 @@
     },
     {
       "i": 8,
-      "line": 33,
+      "line": 26,
       "marker": "close",
-      "note": "Close \"]\": repeat 3 of \"cd\", so curStr = \"abcabccdcdcd\".",
+      "note": "Close \"]\": repeat 3 of \"cd\", so text = \"abcabccdcdcd\".",
       "vars": {
         "chars": {
           "t": "arr",
@@ -1492,21 +1504,21 @@
             }
           ]
         },
-        "countStack": {
+        "counts": {
           "t": "arr",
-          "id": "countStack",
+          "id": "counts",
           "items": []
         },
-        "strStack": {
+        "pieces": {
           "t": "arr",
-          "id": "strStack",
+          "id": "pieces",
           "items": []
         },
-        "curNum": {
+        "number": {
           "t": "num",
           "v": 0
         },
-        "curStr": {
+        "text": {
           "t": "str",
           "v": "abcabccdcdcd"
         },
@@ -1518,17 +1530,19 @@
           "t": "str",
           "v": "]"
         },
-        "pushedNum": {
-          "t": "undef"
+        "pushedNumber": {
+          "t": "num",
+          "v": 0
         },
-        "pushedStr": {
-          "t": "undef"
+        "pushedText": {
+          "t": "str",
+          "v": ""
         },
         "repeat": {
           "t": "num",
           "v": 3
         },
-        "prev": {
+        "before": {
           "t": "str",
           "v": "abcabc"
         },
@@ -1540,9 +1554,9 @@
     },
     {
       "i": 9,
-      "line": 36,
+      "line": 29,
       "marker": "letters",
-      "note": "Read the letters: curStr = \"abcabccdcdcdef\".",
+      "note": "Read the letters: text = \"abcabccdcdcdef\".",
       "vars": {
         "chars": {
           "t": "arr",
@@ -1660,21 +1674,21 @@
             }
           ]
         },
-        "countStack": {
+        "counts": {
           "t": "arr",
-          "id": "countStack",
+          "id": "counts",
           "items": []
         },
-        "strStack": {
+        "pieces": {
           "t": "arr",
-          "id": "strStack",
+          "id": "pieces",
           "items": []
         },
-        "curNum": {
+        "number": {
           "t": "num",
           "v": 0
         },
-        "curStr": {
+        "text": {
           "t": "str",
           "v": "abcabccdcdcdef"
         },
@@ -1686,16 +1700,18 @@
           "t": "str",
           "v": "f"
         },
-        "pushedNum": {
-          "t": "undef"
+        "pushedNumber": {
+          "t": "num",
+          "v": 0
         },
-        "pushedStr": {
-          "t": "undef"
+        "pushedText": {
+          "t": "str",
+          "v": ""
         },
         "repeat": {
           "t": "undef"
         },
-        "prev": {
+        "before": {
           "t": "undef"
         },
         "piece": {
@@ -1705,7 +1721,7 @@
     },
     {
       "i": 10,
-      "line": 12,
+      "line": 7,
       "marker": "done",
       "note": "Done: \"abcabccdcdcdef\".",
       "vars": {
@@ -1825,21 +1841,21 @@
             }
           ]
         },
-        "countStack": {
+        "counts": {
           "t": "arr",
-          "id": "countStack",
+          "id": "counts",
           "items": []
         },
-        "strStack": {
+        "pieces": {
           "t": "arr",
-          "id": "strStack",
+          "id": "pieces",
           "items": []
         },
-        "curNum": {
+        "number": {
           "t": "num",
           "v": 0
         },
-        "curStr": {
+        "text": {
           "t": "str",
           "v": "abcabccdcdcdef"
         },
@@ -1850,16 +1866,18 @@
         "ch": {
           "t": "undef"
         },
-        "pushedNum": {
-          "t": "undef"
+        "pushedNumber": {
+          "t": "num",
+          "v": 0
         },
-        "pushedStr": {
-          "t": "undef"
+        "pushedText": {
+          "t": "str",
+          "v": ""
         },
         "repeat": {
           "t": "undef"
         },
-        "prev": {
+        "before": {
           "t": "undef"
         },
         "piece": {

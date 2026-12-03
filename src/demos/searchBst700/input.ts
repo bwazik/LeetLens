@@ -5,21 +5,20 @@ export const INPUT_VALUES = [8, 4, 12, 2, 6, 10, 14];
 export const INPUT_TARGET = 6;
 
 /** Caps that keep a typed tree drawable. */
-export const MAX_VALUES = 9;
+export const MAX_VALUES = 12;
 export const MAX_VALUE = 10000;
 
 /** "8, 4, 12" or "[8, 4, 12]" -> values, in the order they are inserted. */
 export function parseValues(raw: string): number[] {
   const text = raw.trim().replace(/^\[/, "").replace(/\]$/, "");
   const parts = text.split(/[,\s]+/).filter(Boolean);
-  if (parts.length === 0) throw new Error("Type at least two values, like 8, 4, 12.");
+  if (parts.length === 0) throw new Error("Type at least one value, like 8, 4, 12.");
   if (parts.length > MAX_VALUES) {
     throw new Error(
       "That is " + String(parts.length) + " values; the limit is " + String(MAX_VALUES) + ".",
     );
   }
   const values = parts.map((part) => wholeNumber(part, "values", MAX_VALUE));
-  if (values.length < 2) throw new Error("A search needs a tree with at least two nodes.");
   if (new Set(values).size !== values.length) {
     throw new Error("The values have to be distinct: a search tree holds each value once.");
   }

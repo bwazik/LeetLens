@@ -34,6 +34,11 @@ export const SOURCE = `function dailyTemperatures(temperatures) {
 export const ENTRY = "dailyTemperatures";
 
 export const WATCH: WatchEntry[] = [
+  // The code's own names, so the debug table reads beside the source.
+  { name: "answer", expr: "answer.slice()" },
+  { name: "stack", expr: "stack.slice()" },
+  { name: "i", expr: "i" },
+  { name: "j", expr: "typeof j === 'undefined' ? 'none' : j" },
   { name: "waits", expr: "answer" },
   { name: "tones", expr: "tonesOf(answer)" },
   { name: "temps", expr: "temperatures" },

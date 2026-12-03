@@ -52,6 +52,9 @@ export const approach: ApproachSpec = {
   build: (values) => buildPlan(values.nums ?? ""),
   setup: (values) => ({ args: [parseText(values.nums ?? "")], format }),
   run: { source: SOURCE, entry: ENTRY, watch: WATCH, notes: NOTES },
+  // Every arrangement is chosen slot by slot and then taken back, so the walk is
+  // long by nature: six arrangements of three numbers is 38 beats.
+  beats: 40,
 };
 
 export const demo: DemoSpec = {

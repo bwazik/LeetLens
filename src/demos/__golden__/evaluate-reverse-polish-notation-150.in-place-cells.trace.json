@@ -10,6 +10,39 @@
       "marker": "setup",
       "note": "No stack of its own: the token row is reused. The write pointer starts at the front, and the next token is read at undefined.",
       "vars": {
+        "tokens": {
+          "t": "arr",
+          "id": "tokens",
+          "items": [
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "+"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "*"
+            }
+          ]
+        },
+        "write": {
+          "t": "num",
+          "v": 0
+        },
+        "read": {
+          "t": "undef"
+        },
         "cells": {
           "t": "arr",
           "id": "cells",
@@ -62,6 +95,40 @@
       "marker": "push",
       "note": "A number is copied to the write pointer, which moves right. Depth is 1.",
       "vars": {
+        "tokens": {
+          "t": "arr",
+          "id": "tokens",
+          "items": [
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "+"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "*"
+            }
+          ]
+        },
+        "write": {
+          "t": "num",
+          "v": 1
+        },
+        "read": {
+          "t": "num",
+          "v": 0
+        },
         "cells": {
           "t": "arr",
           "id": "cells",
@@ -138,6 +205,40 @@
       "marker": "push",
       "note": "A number is copied to the write pointer, which moves right. Depth is 2.",
       "vars": {
+        "tokens": {
+          "t": "arr",
+          "id": "tokens",
+          "items": [
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "+"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "*"
+            }
+          ]
+        },
+        "write": {
+          "t": "num",
+          "v": 2
+        },
+        "read": {
+          "t": "num",
+          "v": 1
+        },
         "cells": {
           "t": "arr",
           "id": "cells",
@@ -214,6 +315,40 @@
       "marker": "apply",
       "note": "An operator takes the two values just behind the write pointer and writes its result back at the lower cell. Depth is 1.",
       "vars": {
+        "tokens": {
+          "t": "arr",
+          "id": "tokens",
+          "items": [
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "+"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "*"
+            }
+          ]
+        },
+        "write": {
+          "t": "num",
+          "v": 1
+        },
+        "read": {
+          "t": "num",
+          "v": 2
+        },
         "cells": {
           "t": "arr",
           "id": "cells",
@@ -290,6 +425,40 @@
       "marker": "push",
       "note": "A number is copied to the write pointer, which moves right. Depth is 2.",
       "vars": {
+        "tokens": {
+          "t": "arr",
+          "id": "tokens",
+          "items": [
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "+"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "*"
+            }
+          ]
+        },
+        "write": {
+          "t": "num",
+          "v": 2
+        },
+        "read": {
+          "t": "num",
+          "v": 3
+        },
         "cells": {
           "t": "arr",
           "id": "cells",
@@ -366,6 +535,40 @@
       "marker": "apply",
       "note": "An operator takes the two values just behind the write pointer and writes its result back at the lower cell. Depth is 1.",
       "vars": {
+        "tokens": {
+          "t": "arr",
+          "id": "tokens",
+          "items": [
+            {
+              "t": "str",
+              "v": "9"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "+"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "*"
+            }
+          ]
+        },
+        "write": {
+          "t": "num",
+          "v": 1
+        },
+        "read": {
+          "t": "num",
+          "v": 4
+        },
         "cells": {
           "t": "arr",
           "id": "cells",
@@ -442,6 +645,40 @@
       "marker": "done",
       "note": "Every token is read, and the answer sits in the first cell: 9.",
       "vars": {
+        "tokens": {
+          "t": "arr",
+          "id": "tokens",
+          "items": [
+            {
+              "t": "str",
+              "v": "9"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "+"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "*"
+            }
+          ]
+        },
+        "write": {
+          "t": "num",
+          "v": 1
+        },
+        "read": {
+          "t": "num",
+          "v": 5
+        },
         "cells": {
           "t": "arr",
           "id": "cells",

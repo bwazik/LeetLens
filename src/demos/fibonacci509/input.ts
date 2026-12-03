@@ -2,16 +2,14 @@
 export const INPUT_TEXT = "4";
 
 /** The call tree holds 2*fib(n+1)-1 nodes, so the walk stays inside its beats. */
-export const MIN_N = 2;
-export const MAX_N = 4;
+export const MIN_N = 0;
+export const MAX_N = 6;
 
 export function parseText(raw: string): number {
   const value = Number(raw.trim());
   if (!Number.isInteger(value)) throw new Error("n has to be a whole number.");
   if (value < MIN_N) {
-    throw new Error(
-      "The walk needs n of at least " + String(MIN_N) + " to have a descent and an unwind.",
-    );
+    throw new Error("n has to be 0 or more; fib(0) is the first number.");
   }
   if (value > MAX_N) {
     throw new Error(

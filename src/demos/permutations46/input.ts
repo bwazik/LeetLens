@@ -1,7 +1,9 @@
 /** Typed input for 46: the numbers to permute, comma separated. */
 export const INPUT_TEXT = "1, 2, 3";
 
-/** Three is the size where every arrangement fits in the walk's beats. */
+/** Every choice and every take-back is a beat, so four numbers is already 155 steps. */
+export const MIN_SIZE = 1;
+export const MAX_SIZE = 4;
 export const SIZE = 3;
 
 export function parseText(raw: string): number[] {
@@ -15,9 +17,9 @@ export function parseText(raw: string): number[] {
     if (!Number.isInteger(value)) throw new Error('"' + part + '" is not a whole number.');
     return value;
   });
-  if (nums.length !== SIZE) {
+  if (nums.length < MIN_SIZE || nums.length > MAX_SIZE) {
     throw new Error(
-      "This one takes exactly " + String(SIZE) + " numbers; you typed " + String(nums.length) + ".",
+      "Type " + String(MIN_SIZE) + " to " + String(MAX_SIZE) + " numbers; you typed " + String(nums.length) + ".",
     );
   }
   if (new Set(nums).size !== nums.length) {

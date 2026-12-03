@@ -103,7 +103,9 @@ function contractGate(spec: DemoSpec): GateResult {
       );
       continue;
     }
-    if (plan.steps.length < MIN_BEATS || plan.steps.length > MAX_BEATS) {
+    // An approach whose walk is long by nature declares its own ceiling.
+    const ceiling = approach.beats ?? MAX_BEATS;
+    if (plan.steps.length < MIN_BEATS || plan.steps.length > ceiling) {
       problems.push(
         approach.id +
           ": " +
@@ -111,7 +113,7 @@ function contractGate(spec: DemoSpec): GateResult {
           " beats on the default input, outside " +
           String(MIN_BEATS) +
           "-" +
-          String(MAX_BEATS) +
+          String(ceiling) +
           (plan.steps.length > MAX_BEATS
             ? ". Merge beats: fewer `// @step` lines on the loop body, or a smaller default input"
             : ". Add beats: a `// @step` line after each action that changes what the viewer sees"),
@@ -269,7 +271,8 @@ export function executeGate(spec: DemoSpec, options: GateOptions): GateResult {
         { timeoutMs: options.timeoutMs, maxSteps: options.maxSteps },
       );
       parts.push(approach.id + ": " + String(run.steps) + " beats, " + JSON.stringify(run.result));
-      if (run.steps < MIN_BEATS || run.steps > MAX_BEATS) {
+      const ceiling = approach.beats ?? MAX_BEATS;
+      if (run.steps < MIN_BEATS || run.steps > ceiling) {
         problems.push(
           approach.id +
             ": " +
@@ -277,7 +280,7 @@ export function executeGate(spec: DemoSpec, options: GateOptions): GateResult {
             " beats when run on the default input, outside " +
             String(MIN_BEATS) +
             "-" +
-            String(MAX_BEATS),
+            String(ceiling),
         );
       }
     } catch (error) {

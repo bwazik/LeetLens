@@ -6,7 +6,7 @@
   "steps": [
     {
       "i": 0,
-      "line": 5,
+      "line": 7,
       "marker": "push-root",
       "note": "Start: push the root 3.",
       "vars": {
@@ -178,7 +178,7 @@
     },
     {
       "i": 1,
-      "line": 9,
+      "line": 11,
       "marker": "pop",
       "note": "Pop 3 from the front: level = [3].",
       "vars": {
@@ -358,7 +358,7 @@
     },
     {
       "i": 2,
-      "line": 12,
+      "line": 14,
       "marker": "push-children",
       "note": "3 has children [9, 20]: push them at the back.",
       "vars": {
@@ -556,7 +556,7 @@
     },
     {
       "i": 3,
-      "line": 16,
+      "line": 18,
       "marker": "close-level",
       "note": "Level done: [3]. Queue now holds 2.",
       "vars": {
@@ -765,7 +765,7 @@
     },
     {
       "i": 4,
-      "line": 9,
+      "line": 11,
       "marker": "pop",
       "note": "Pop 9 from the front: level = [9].",
       "vars": {
@@ -962,7 +962,7 @@
     },
     {
       "i": 5,
-      "line": 9,
+      "line": 11,
       "marker": "pop",
       "note": "Pop 20 from the front: level = [9, 20].",
       "vars": {
@@ -1162,7 +1162,7 @@
     },
     {
       "i": 6,
-      "line": 12,
+      "line": 14,
       "marker": "push-children",
       "note": "20 has children [15, 7]: push them at the back.",
       "vars": {
@@ -1380,7 +1380,7 @@
     },
     {
       "i": 7,
-      "line": 16,
+      "line": 18,
       "marker": "close-level",
       "note": "Level done: [9, 20]. Queue now holds 2.",
       "vars": {
@@ -1607,7 +1607,7 @@
     },
     {
       "i": 8,
-      "line": 9,
+      "line": 11,
       "marker": "pop",
       "note": "Pop 15 from the front: level = [15].",
       "vars": {
@@ -1822,7 +1822,7 @@
     },
     {
       "i": 9,
-      "line": 9,
+      "line": 11,
       "marker": "pop",
       "note": "Pop 7 from the front: level = [15, 7].",
       "vars": {
@@ -2031,7 +2031,7 @@
     },
     {
       "i": 10,
-      "line": 16,
+      "line": 18,
       "marker": "close-level",
       "note": "Level done: [15, 7]. Queue now holds 0.",
       "vars": {
@@ -2245,7 +2245,7 @@
     },
     {
       "i": 11,
-      "line": 7,
+      "line": 9,
       "marker": "done",
       "note": "Done: [[3], [9, 20], [15, 7]].",
       "vars": {

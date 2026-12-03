@@ -22,7 +22,7 @@ export const VIEWS: ViewSpec[] = [
     shape: "set",
     hint: "Set",
   },
-  { kind: "scalar", id: "at", label: "at", source: "at", hint: "int", emphasis: true },
+  { kind: "scalar", id: "at", label: "value", source: "at", hint: "int", emphasis: true },
   { kind: "scalar", id: "answer", label: "answer", source: "answer", hint: "bool" },
 ];
 

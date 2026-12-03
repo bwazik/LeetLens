@@ -10,11 +10,11 @@
 import type { WatchEntry } from "../../lib/trace";
 
 export const SOURCE = `function isPalindrome(x) {
+  let rev = 0;
   if (x < 0 || (x % 10 === 0 && x !== 0)) {
     // @step reject
     return false;
   }
-  let rev = 0;
   // @step open
   while (x > rev) {
     rev = rev * 10 + (x % 10);
@@ -47,6 +47,11 @@ export const WATCH: WatchEntry[] = [
       ").length === 0 ? 'Nothing is left to peel, so it is time to compare.' : 'The pointer sits on the digit that comes off next.'",
   },
   {
+    name: "middle",
+    expr:
+      "String(start).length > 1 && String(start).length % 2 === 1 ? ' The middle digit is the one that gets dropped.' : ''",
+  },
+  {
     name: "verdict",
     expr:
       "rev === " +
@@ -60,7 +65,6 @@ export const WATCH: WatchEntry[] = [
 export const NOTES: Record<string, string> = {
   open: "x = {rest}. The loop stops as soon as rev catches up with what is left of x, so only half the digits are ever reversed.",
   peel: "The last digit went onto the front of rev: rev is {rev} and {left|digit} left in x. {next}",
-  compare:
-    "{verdict}: rev is {rev} against {rest} left over, and for an odd count the middle digit is the one that gets dropped.",
+  compare: "{verdict}: rev is {rev} against {rest} left over.{middle}",
   reject: "A negative number, or one ending in 0, cannot read the same backwards.",
 };

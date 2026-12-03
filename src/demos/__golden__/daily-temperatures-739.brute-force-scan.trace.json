@@ -6,17 +6,63 @@
   "steps": [
     {
       "i": 0,
-      "line": 10,
-      "marker": "look",
-      "note": "Day 0 is 73. The scan looked right until a warmer day, or ran off the end and the cell stays 0.",
+      "line": 7,
+      "marker": "start",
+      "note": "Day 0 is 73. Look at day 1, the next one to the right: 74.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 0
+        },
+        "d": {
+          "t": "num",
+          "v": 1
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
           "items": [
             {
               "t": "num",
-              "v": 1
+              "v": 0
             },
             {
               "t": "num",
@@ -54,10 +100,6 @@
           "items": [
             {
               "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
               "v": "out"
             },
             {
@@ -83,6 +125,48 @@
             {
               "t": "str",
               "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
             }
           ]
         },
@@ -90,18 +174,80 @@
           "t": "num",
           "v": 0
         },
+        "lookAt": {
+          "t": "num",
+          "v": 1
+        },
         "todayTemp": {
           "t": "num",
           "v": 73
+        },
+        "lookTemp": {
+          "t": "num",
+          "v": 74
+        },
+        "gap": {
+          "t": "num",
+          "v": 1
+        },
+        "checked": {
+          "t": "num",
+          "v": 0
         }
       }
     },
     {
       "i": 1,
-      "line": 10,
-      "marker": "look",
-      "note": "Day 1 is 74. The scan looked right until a warmer day, or ran off the end and the cell stays 0.",
+      "line": 12,
+      "marker": "found",
+      "note": "Day 1 is 74, warmer than 73, so day 0 waits 1 day.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 0
+        },
+        "d": {
+          "t": "num",
+          "v": 1
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -112,7 +258,7 @@
             },
             {
               "t": "num",
-              "v": 1
+              "v": 0
             },
             {
               "t": "num",
@@ -150,6 +296,194 @@
             },
             {
               "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
+            }
+          ]
+        },
+        "dayAt": {
+          "t": "num",
+          "v": 0
+        },
+        "lookAt": {
+          "t": "num",
+          "v": 1
+        },
+        "todayTemp": {
+          "t": "num",
+          "v": 73
+        },
+        "lookTemp": {
+          "t": "num",
+          "v": 74
+        },
+        "gap": {
+          "t": "num",
+          "v": 1
+        },
+        "checked": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 7,
+      "marker": "start",
+      "note": "Day 1 is 74. Look at day 2, the next one to the right: 75.",
+      "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 1
+        },
+        "d": {
+          "t": "num",
+          "v": 1
+        },
+        "waits": {
+          "t": "arr",
+          "id": "waits",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
               "v": ""
             },
             {
@@ -175,6 +509,48 @@
             {
               "t": "str",
               "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
             }
           ]
         },
@@ -182,18 +558,80 @@
           "t": "num",
           "v": 1
         },
+        "lookAt": {
+          "t": "num",
+          "v": 2
+        },
         "todayTemp": {
           "t": "num",
           "v": 74
+        },
+        "lookTemp": {
+          "t": "num",
+          "v": 75
+        },
+        "gap": {
+          "t": "num",
+          "v": 1
+        },
+        "checked": {
+          "t": "num",
+          "v": 1
         }
       }
     },
     {
-      "i": 2,
-      "line": 10,
-      "marker": "look",
-      "note": "Day 2 is 75. The scan looked right until a warmer day, or ran off the end and the cell stays 0.",
+      "i": 3,
+      "line": 12,
+      "marker": "found",
+      "note": "Day 2 is 75, warmer than 74, so day 1 waits 1 day.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 1
+        },
+        "d": {
+          "t": "num",
+          "v": 1
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -208,7 +646,7 @@
             },
             {
               "t": "num",
-              "v": 4
+              "v": 0
             },
             {
               "t": "num",
@@ -246,6 +684,194 @@
             },
             {
               "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
+            }
+          ]
+        },
+        "dayAt": {
+          "t": "num",
+          "v": 1
+        },
+        "lookAt": {
+          "t": "num",
+          "v": 2
+        },
+        "todayTemp": {
+          "t": "num",
+          "v": 74
+        },
+        "lookTemp": {
+          "t": "num",
+          "v": 75
+        },
+        "gap": {
+          "t": "num",
+          "v": 1
+        },
+        "checked": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 7,
+      "marker": "start",
+      "note": "Day 2 is 75. Look at day 3, the next one to the right: 71.",
+      "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 2
+        },
+        "d": {
+          "t": "num",
+          "v": 1
+        },
+        "waits": {
+          "t": "arr",
+          "id": "waits",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
               "v": ""
             },
             {
@@ -267,6 +893,48 @@
             {
               "t": "str",
               "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
             }
           ]
         },
@@ -274,18 +942,656 @@
           "t": "num",
           "v": 2
         },
+        "lookAt": {
+          "t": "num",
+          "v": 3
+        },
         "todayTemp": {
           "t": "num",
           "v": 75
+        },
+        "lookTemp": {
+          "t": "num",
+          "v": 71
+        },
+        "gap": {
+          "t": "num",
+          "v": 1
+        },
+        "checked": {
+          "t": "num",
+          "v": 2
         }
       }
     },
     {
-      "i": 3,
-      "line": 10,
-      "marker": "look",
-      "note": "Day 3 is 71. The scan looked right until a warmer day, or ran off the end and the cell stays 0.",
+      "i": 5,
+      "line": 9,
+      "marker": "scan",
+      "note": "Day 3 is not warmer than 75, so keep going right.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 2
+        },
+        "d": {
+          "t": "num",
+          "v": 2
+        },
+        "waits": {
+          "t": "arr",
+          "id": "waits",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
+            }
+          ]
+        },
+        "dayAt": {
+          "t": "num",
+          "v": 2
+        },
+        "lookAt": {
+          "t": "num",
+          "v": 4
+        },
+        "todayTemp": {
+          "t": "num",
+          "v": 75
+        },
+        "lookTemp": {
+          "t": "num",
+          "v": 69
+        },
+        "gap": {
+          "t": "num",
+          "v": 2
+        },
+        "checked": {
+          "t": "num",
+          "v": 3
+        }
+      }
+    },
+    {
+      "i": 6,
+      "line": 9,
+      "marker": "scan",
+      "note": "Day 4 is not warmer than 75, so keep going right.",
+      "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 2
+        },
+        "d": {
+          "t": "num",
+          "v": 3
+        },
+        "waits": {
+          "t": "arr",
+          "id": "waits",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
+            }
+          ]
+        },
+        "dayAt": {
+          "t": "num",
+          "v": 2
+        },
+        "lookAt": {
+          "t": "num",
+          "v": 5
+        },
+        "todayTemp": {
+          "t": "num",
+          "v": 75
+        },
+        "lookTemp": {
+          "t": "num",
+          "v": 72
+        },
+        "gap": {
+          "t": "num",
+          "v": 3
+        },
+        "checked": {
+          "t": "num",
+          "v": 4
+        }
+      }
+    },
+    {
+      "i": 7,
+      "line": 9,
+      "marker": "scan",
+      "note": "Day 5 is not warmer than 75, so keep going right.",
+      "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 2
+        },
+        "d": {
+          "t": "num",
+          "v": 4
+        },
+        "waits": {
+          "t": "arr",
+          "id": "waits",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
+            }
+          ]
+        },
+        "dayAt": {
+          "t": "num",
+          "v": 2
+        },
+        "lookAt": {
+          "t": "num",
+          "v": 6
+        },
+        "todayTemp": {
+          "t": "num",
+          "v": 75
+        },
+        "lookTemp": {
+          "t": "num",
+          "v": 76
+        },
+        "gap": {
+          "t": "num",
+          "v": 4
+        },
+        "checked": {
+          "t": "num",
+          "v": 5
+        }
+      }
+    },
+    {
+      "i": 8,
+      "line": 12,
+      "marker": "found",
+      "note": "Day 6 is 76, warmer than 75, so day 2 waits 4 days.",
+      "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 2
+        },
+        "d": {
+          "t": "num",
+          "v": 4
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -304,7 +1610,7 @@
             },
             {
               "t": "num",
-              "v": 2
+              "v": 0
             },
             {
               "t": "num",
@@ -342,6 +1648,194 @@
             },
             {
               "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
+            }
+          ]
+        },
+        "dayAt": {
+          "t": "num",
+          "v": 2
+        },
+        "lookAt": {
+          "t": "num",
+          "v": 6
+        },
+        "todayTemp": {
+          "t": "num",
+          "v": 75
+        },
+        "lookTemp": {
+          "t": "num",
+          "v": 76
+        },
+        "gap": {
+          "t": "num",
+          "v": 4
+        },
+        "checked": {
+          "t": "num",
+          "v": 5
+        }
+      }
+    },
+    {
+      "i": 9,
+      "line": 7,
+      "marker": "start",
+      "note": "Day 3 is 71. Look at day 4, the next one to the right: 69.",
+      "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 3
+        },
+        "d": {
+          "t": "num",
+          "v": 1
+        },
+        "waits": {
+          "t": "arr",
+          "id": "waits",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
               "v": ""
             },
             {
@@ -359,6 +1853,48 @@
             {
               "t": "str",
               "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
             }
           ]
         },
@@ -366,18 +1902,272 @@
           "t": "num",
           "v": 3
         },
+        "lookAt": {
+          "t": "num",
+          "v": 4
+        },
         "todayTemp": {
           "t": "num",
           "v": 71
+        },
+        "lookTemp": {
+          "t": "num",
+          "v": 69
+        },
+        "gap": {
+          "t": "num",
+          "v": 1
+        },
+        "checked": {
+          "t": "num",
+          "v": 3
         }
       }
     },
     {
-      "i": 4,
-      "line": 10,
-      "marker": "look",
-      "note": "Day 4 is 69. The scan looked right until a warmer day, or ran off the end and the cell stays 0.",
+      "i": 10,
+      "line": 9,
+      "marker": "scan",
+      "note": "Day 4 is not warmer than 71, so keep going right.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 3
+        },
+        "d": {
+          "t": "num",
+          "v": 2
+        },
+        "waits": {
+          "t": "arr",
+          "id": "waits",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
+            }
+          ]
+        },
+        "dayAt": {
+          "t": "num",
+          "v": 3
+        },
+        "lookAt": {
+          "t": "num",
+          "v": 5
+        },
+        "todayTemp": {
+          "t": "num",
+          "v": 71
+        },
+        "lookTemp": {
+          "t": "num",
+          "v": 72
+        },
+        "gap": {
+          "t": "num",
+          "v": 2
+        },
+        "checked": {
+          "t": "num",
+          "v": 4
+        }
+      }
+    },
+    {
+      "i": 11,
+      "line": 12,
+      "marker": "found",
+      "note": "Day 5 is 72, warmer than 71, so day 3 waits 2 days.",
+      "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 3
+        },
+        "d": {
+          "t": "num",
+          "v": 2
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -400,7 +2190,7 @@
             },
             {
               "t": "num",
-              "v": 1
+              "v": 0
             },
             {
               "t": "num",
@@ -438,6 +2228,194 @@
             },
             {
               "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
+            }
+          ]
+        },
+        "dayAt": {
+          "t": "num",
+          "v": 3
+        },
+        "lookAt": {
+          "t": "num",
+          "v": 5
+        },
+        "todayTemp": {
+          "t": "num",
+          "v": 71
+        },
+        "lookTemp": {
+          "t": "num",
+          "v": 72
+        },
+        "gap": {
+          "t": "num",
+          "v": 2
+        },
+        "checked": {
+          "t": "num",
+          "v": 4
+        }
+      }
+    },
+    {
+      "i": 12,
+      "line": 7,
+      "marker": "start",
+      "note": "Day 4 is 69. Look at day 5, the next one to the right: 72.",
+      "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 4
+        },
+        "d": {
+          "t": "num",
+          "v": 1
+        },
+        "waits": {
+          "t": "arr",
+          "id": "waits",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
               "v": ""
             },
             {
@@ -451,6 +2429,48 @@
             {
               "t": "str",
               "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
             }
           ]
         },
@@ -458,18 +2478,80 @@
           "t": "num",
           "v": 4
         },
+        "lookAt": {
+          "t": "num",
+          "v": 5
+        },
         "todayTemp": {
           "t": "num",
           "v": 69
+        },
+        "lookTemp": {
+          "t": "num",
+          "v": 72
+        },
+        "gap": {
+          "t": "num",
+          "v": 1
+        },
+        "checked": {
+          "t": "num",
+          "v": 4
         }
       }
     },
     {
-      "i": 5,
-      "line": 10,
-      "marker": "look",
-      "note": "Day 5 is 72. The scan looked right until a warmer day, or ran off the end and the cell stays 0.",
+      "i": 13,
+      "line": 12,
+      "marker": "found",
+      "note": "Day 5 is 72, warmer than 69, so day 4 waits 1 day.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 4
+        },
+        "d": {
+          "t": "num",
+          "v": 1
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -496,7 +2578,7 @@
             },
             {
               "t": "num",
-              "v": 1
+              "v": 0
             },
             {
               "t": "num",
@@ -534,6 +2616,194 @@
             },
             {
               "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
+            }
+          ]
+        },
+        "dayAt": {
+          "t": "num",
+          "v": 4
+        },
+        "lookAt": {
+          "t": "num",
+          "v": 5
+        },
+        "todayTemp": {
+          "t": "num",
+          "v": 69
+        },
+        "lookTemp": {
+          "t": "num",
+          "v": 72
+        },
+        "gap": {
+          "t": "num",
+          "v": 1
+        },
+        "checked": {
+          "t": "num",
+          "v": 4
+        }
+      }
+    },
+    {
+      "i": 14,
+      "line": 7,
+      "marker": "start",
+      "note": "Day 5 is 72. Look at day 6, the next one to the right: 76.",
+      "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 5
+        },
+        "d": {
+          "t": "num",
+          "v": 1
+        },
+        "waits": {
+          "t": "arr",
+          "id": "waits",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
               "v": ""
             },
             {
@@ -543,6 +2813,48 @@
             {
               "t": "str",
               "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
             }
           ]
         },
@@ -550,18 +2862,80 @@
           "t": "num",
           "v": 5
         },
+        "lookAt": {
+          "t": "num",
+          "v": 6
+        },
         "todayTemp": {
           "t": "num",
           "v": 72
+        },
+        "lookTemp": {
+          "t": "num",
+          "v": 76
+        },
+        "gap": {
+          "t": "num",
+          "v": 1
+        },
+        "checked": {
+          "t": "num",
+          "v": 5
         }
       }
     },
     {
-      "i": 6,
-      "line": 10,
-      "marker": "look",
-      "note": "Day 6 is 76. The scan looked right until a warmer day, or ran off the end and the cell stays 0.",
+      "i": 15,
+      "line": 12,
+      "marker": "found",
+      "note": "Day 6 is 76, warmer than 72, so day 5 waits 1 day.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 5
+        },
+        "d": {
+          "t": "num",
+          "v": 1
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -635,6 +3009,236 @@
             {
               "t": "str",
               "v": "out"
+            }
+          ]
+        },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
+            }
+          ]
+        },
+        "dayAt": {
+          "t": "num",
+          "v": 5
+        },
+        "lookAt": {
+          "t": "num",
+          "v": 6
+        },
+        "todayTemp": {
+          "t": "num",
+          "v": 72
+        },
+        "lookTemp": {
+          "t": "num",
+          "v": 76
+        },
+        "gap": {
+          "t": "num",
+          "v": 1
+        },
+        "checked": {
+          "t": "num",
+          "v": 5
+        }
+      }
+    },
+    {
+      "i": 16,
+      "line": 7,
+      "marker": "start",
+      "note": "Day 6 is 76. Look at day 7, the next one to the right: 73.",
+      "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 6
+        },
+        "d": {
+          "t": "num",
+          "v": 1
+        },
+        "waits": {
+          "t": "arr",
+          "id": "waits",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
             }
           ]
         },
@@ -642,18 +3246,80 @@
           "t": "num",
           "v": 6
         },
+        "lookAt": {
+          "t": "num",
+          "v": 7
+        },
         "todayTemp": {
           "t": "num",
           "v": 76
+        },
+        "lookTemp": {
+          "t": "num",
+          "v": 73
+        },
+        "gap": {
+          "t": "num",
+          "v": 1
+        },
+        "checked": {
+          "t": "num",
+          "v": 6
         }
       }
     },
     {
-      "i": 7,
-      "line": 10,
-      "marker": "look",
-      "note": "Day 7 is 73. The scan looked right until a warmer day, or ran off the end and the cell stays 0.",
+      "i": 17,
+      "line": 9,
+      "marker": "scan",
+      "note": "Day 7 is not warmer than 76, so keep going right.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 6
+        },
+        "d": {
+          "t": "num",
+          "v": 2
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -730,22 +3396,506 @@
             }
           ]
         },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
+            }
+          ]
+        },
         "dayAt": {
           "t": "num",
-          "v": 7
+          "v": 6
+        },
+        "lookAt": {
+          "t": "num",
+          "v": -1
         },
         "todayTemp": {
           "t": "num",
-          "v": 73
+          "v": 76
+        },
+        "lookTemp": {
+          "t": "str",
+          "v": "none"
+        },
+        "gap": {
+          "t": "num",
+          "v": 2
+        },
+        "checked": {
+          "t": "num",
+          "v": 7
         }
       }
     },
     {
-      "i": 8,
-      "line": 5,
+      "i": 18,
+      "line": 11,
+      "marker": "none",
+      "note": "The scan ran off the end with no warmer day, so day 6 stays 0.",
+      "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 6
+        },
+        "d": {
+          "t": "num",
+          "v": 2
+        },
+        "waits": {
+          "t": "arr",
+          "id": "waits",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
+            }
+          ]
+        },
+        "dayAt": {
+          "t": "num",
+          "v": 6
+        },
+        "lookAt": {
+          "t": "num",
+          "v": -1
+        },
+        "todayTemp": {
+          "t": "num",
+          "v": 76
+        },
+        "lookTemp": {
+          "t": "str",
+          "v": "none"
+        },
+        "gap": {
+          "t": "num",
+          "v": 2
+        },
+        "checked": {
+          "t": "num",
+          "v": 7
+        }
+      }
+    },
+    {
+      "i": 19,
+      "line": 11,
+      "marker": "none",
+      "note": "The scan ran off the end with no warmer day, so day 7 stays 0.",
+      "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 7
+        },
+        "d": {
+          "t": "num",
+          "v": 1
+        },
+        "waits": {
+          "t": "arr",
+          "id": "waits",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
+            }
+          ]
+        },
+        "dayAt": {
+          "t": "num",
+          "v": 7
+        },
+        "lookAt": {
+          "t": "num",
+          "v": -1
+        },
+        "todayTemp": {
+          "t": "num",
+          "v": 73
+        },
+        "lookTemp": {
+          "t": "str",
+          "v": "none"
+        },
+        "gap": {
+          "t": "num",
+          "v": 1
+        },
+        "checked": {
+          "t": "num",
+          "v": 7
+        }
+      }
+    },
+    {
+      "i": 20,
+      "line": 6,
       "marker": "done",
       "note": "Every day has been scanned, so the answer row is complete.",
       "vars": {
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 8
+        },
+        "d": {
+          "t": "num",
+          "v": 1
+        },
         "waits": {
           "t": "arr",
           "id": "waits",
@@ -822,13 +3972,67 @@
             }
           ]
         },
+        "temps": {
+          "t": "arr",
+          "id": "temps",
+          "items": [
+            {
+              "t": "num",
+              "v": 73
+            },
+            {
+              "t": "num",
+              "v": 74
+            },
+            {
+              "t": "num",
+              "v": 75
+            },
+            {
+              "t": "num",
+              "v": 71
+            },
+            {
+              "t": "num",
+              "v": 69
+            },
+            {
+              "t": "num",
+              "v": 72
+            },
+            {
+              "t": "num",
+              "v": 76
+            },
+            {
+              "t": "num",
+              "v": 73
+            }
+          ]
+        },
         "dayAt": {
           "t": "num",
-          "v": 7
+          "v": -1
+        },
+        "lookAt": {
+          "t": "num",
+          "v": -1
         },
         "todayTemp": {
+          "t": "str",
+          "v": "none"
+        },
+        "lookTemp": {
+          "t": "str",
+          "v": "none"
+        },
+        "gap": {
           "t": "num",
-          "v": 73
+          "v": 1
+        },
+        "checked": {
+          "t": "num",
+          "v": 8
         }
       }
     }

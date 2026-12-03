@@ -3,9 +3,9 @@
  * has no free number left, take the last choice back off the path and try the
  * next one.
  *
- * The beat is a finished arrangement. The taking back is what the picture shows
- * between beats - the path loses its last cell and a different number fills it -
- * so one beat per arrangement keeps the walk to six instead of eighteen.
+ * Every choice, every finished arrangement and every taking back is a beat, so the
+ * backtrack is on screen rather than implied. That is why the numbers are capped at
+ * four: three numbers walk 39 steps, four walk 155.
  */
 import type { WatchEntry } from "../../lib/trace";
 
@@ -13,6 +13,7 @@ export const SOURCE = `function permute(nums) {
   const used = nums.map(() => false);
   const path = [];
   const found = [];
+  let taken = 0;
   // @step open
   function go() {
     if (path.length === nums.length) {
@@ -24,9 +25,11 @@ export const SOURCE = `function permute(nums) {
       if (used[i]) continue;
       used[i] = true;
       path.push(nums[i]);
+      // @step choose
       go();
-      path.pop();
+      taken = path.pop();
       used[i] = false;
+      // @step undo
     }
   }
   go();
@@ -41,11 +44,9 @@ export const WATCH: WatchEntry[] = [
   { name: "path", expr: "path.slice()" },
   {
     name: "tones",
-    // What changed since the arrangement before it: the cells a taking-back left
-    // alone keep the letter tone, and the ones the backtrack rewrote glow. The
-    // last row of `found` is this arrangement, so the row before it is the one to
-    // compare with.
-    expr: "path.map((value, i) => (found.length > 1 && found[found.length - 2][i] === value ? 'letter' : 'hot'))",
+    // The number just chosen glows, a finished arrangement glows whole, and what was
+    // chosen earlier keeps the letter tone.
+    expr: "path.map((value, i) => (beat === 'record' || (beat === 'choose' && i === path.length - 1) ? 'hot' : 'letter'))",
   },
   {
     name: "found",
@@ -53,6 +54,9 @@ export const WATCH: WatchEntry[] = [
   },
   { name: "count", expr: "found.length" },
   { name: "at", expr: "path.length === 0 ? 'nothing' : path.join(',')" },
+  { name: "free", expr: "nums.filter((value, i) => !used[i]).join(', ') || 'none'" },
+  { name: "pick", expr: "path.length === 0 ? 'none' : path[path.length - 1]" },
+  { name: "taken", expr: "taken" },
   { name: "nums", expr: "nums.join(', ')" },
   {
     name: "total",
@@ -62,8 +66,10 @@ export const WATCH: WatchEntry[] = [
 
 /** One sentence per beat; `{name}` is filled from the captured values. */
 export const NOTES: Record<string, string> = {
-  open: "{nums}: {total} arrangements to find. The path starts empty, and each slot is filled from the numbers no slot has taken.",
+  open: "{nums}: {total|arrangement} to find. The path starts empty, and each slot is filled from the numbers no slot has taken.",
+  choose: "{pick} goes on the path, which is now {at}. Still free: {free}.",
   record:
-    "{at} is complete, so it is recorded. Every other arrangement comes from taking a number back off the path and trying a different one in that slot.",
-  done: "All {count} arrangements found, and the path is empty again - which is where backtracking always ends.",
+    "{at} has every slot filled, so it is an arrangement: record it.",
+  undo: "Take {taken} back off the path, which is {at} again, and put it back among the free numbers: {free}. Then try the next free number in that slot.",
+  done: "All {count|arrangement} found, and the path is empty again - which is where backtracking always ends.",
 };

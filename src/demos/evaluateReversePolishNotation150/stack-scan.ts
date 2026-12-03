@@ -36,6 +36,10 @@ export const SOURCE = `function evalRPN(tokens) {
 export const ENTRY = "evalRPN";
 
 export const WATCH: WatchEntry[] = [
+  // The code's own names, so the debug table reads beside the source.
+  { name: "stack", expr: "stack.slice()" },
+  { name: "next", expr: "next" },
+  { name: "token", expr: "typeof token === 'undefined' ? 'none' : token" },
   { name: "stackItems", expr: "stack.map(String)" },
   { name: "tokenCells", expr: "tokens" },
   { name: "tokenTones", expr: "tonesOf(tokens, next)" },

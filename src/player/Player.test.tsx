@@ -12,7 +12,7 @@ describe("Player", () => {
     expect(screen.getByTestId("counter").textContent).toMatch(/1\s*\/\s*11/);
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     expect(screen.getByTestId("counter").textContent).toMatch(/2\s*\/\s*11/);
-    expect(screen.getByTestId("note").textContent).toContain("curNum");
+    expect(screen.getByTestId("note").textContent).toContain("number");
   });
 
   it("steps with the arrow keys", () => {

@@ -6,7 +6,7 @@
   "steps": [
     {
       "i": 0,
-      "line": 16,
+      "line": 12,
       "marker": "count-start",
       "note": "First pass, from the right: i = 12, so start at \"f\".",
       "vars": {
@@ -162,7 +162,7 @@
         "num": {
           "t": "undef"
         },
-        "blockLen": {
+        "blockSize": {
           "t": "undef"
         },
         "ch": {
@@ -177,7 +177,7 @@
     },
     {
       "i": 1,
-      "line": 35,
+      "line": 31,
       "marker": "count-group",
       "note": "This block repeats 3 times over 2 characters.",
       "vars": {
@@ -334,7 +334,7 @@
           "t": "num",
           "v": 3
         },
-        "blockLen": {
+        "blockSize": {
           "t": "num",
           "v": 2
         },
@@ -350,7 +350,7 @@
     },
     {
       "i": 2,
-      "line": 35,
+      "line": 31,
       "marker": "count-group",
       "note": "This block repeats 2 times over 3 characters.",
       "vars": {
@@ -507,7 +507,7 @@
           "t": "num",
           "v": 2
         },
-        "blockLen": {
+        "blockSize": {
           "t": "num",
           "v": 3
         },
@@ -523,7 +523,7 @@
     },
     {
       "i": 3,
-      "line": 42,
+      "line": 38,
       "marker": "count-total",
       "note": "The answer needs exactly 14 characters, so the buffer can be that size.",
       "vars": {
@@ -679,7 +679,7 @@
         "num": {
           "t": "undef"
         },
-        "blockLen": {
+        "blockSize": {
           "t": "undef"
         },
         "ch": {
@@ -693,7 +693,7 @@
     },
     {
       "i": 4,
-      "line": 45,
+      "line": 41,
       "marker": "build-start",
       "note": "Second pass, left to right: an empty buffer of 14 cells, and write = 0.",
       "vars": {
@@ -906,7 +906,7 @@
         "num": {
           "t": "undef"
         },
-        "blockLen": {
+        "blockSize": {
           "t": "undef"
         },
         "ch": {
@@ -921,7 +921,7 @@
     },
     {
       "i": 5,
-      "line": 70,
+      "line": 66,
       "marker": "build-open",
       "note": "A group of 2: its copies start at cell 0.",
       "vars": {
@@ -1135,7 +1135,7 @@
           "t": "num",
           "v": 2
         },
-        "blockLen": {
+        "blockSize": {
           "t": "undef"
         },
         "ch": {
@@ -1150,7 +1150,7 @@
     },
     {
       "i": 6,
-      "line": 58,
+      "line": 54,
       "marker": "build-repeat",
       "note": "Repeat ×1: 3 cells copied, so write moves to 6.",
       "vars": {
@@ -1363,7 +1363,7 @@
         "num": {
           "t": "undef"
         },
-        "blockLen": {
+        "blockSize": {
           "t": "undef"
         },
         "ch": {
@@ -1378,7 +1378,7 @@
     },
     {
       "i": 7,
-      "line": 70,
+      "line": 66,
       "marker": "build-open",
       "note": "A group of 3: its copies start at cell 6.",
       "vars": {
@@ -1592,7 +1592,7 @@
           "t": "num",
           "v": 3
         },
-        "blockLen": {
+        "blockSize": {
           "t": "undef"
         },
         "ch": {
@@ -1607,7 +1607,7 @@
     },
     {
       "i": 8,
-      "line": 58,
+      "line": 54,
       "marker": "build-repeat",
       "note": "Repeat ×2: 2 cells copied, so write moves to 12.",
       "vars": {
@@ -1820,7 +1820,7 @@
         "num": {
           "t": "undef"
         },
-        "blockLen": {
+        "blockSize": {
           "t": "undef"
         },
         "ch": {
@@ -1835,7 +1835,7 @@
     },
     {
       "i": 9,
-      "line": 46,
+      "line": 42,
       "marker": "done",
       "note": "Done: \"abcabccdcdcdef\".",
       "vars": {
@@ -2048,7 +2048,7 @@
         "num": {
           "t": "undef"
         },
-        "blockLen": {
+        "blockSize": {
           "t": "undef"
         },
         "ch": {

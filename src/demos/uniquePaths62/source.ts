@@ -80,6 +80,10 @@ const FROM = `(() => {
 })()`;
 
 export const WATCH: WatchEntry[] = [
+  // The code's own names first: the table itself and the two counters.
+  { name: "dp", expr: "dp" },
+  { name: "r", expr: "typeof r === 'undefined' ? 'none' : r" },
+  { name: "c", expr: "typeof c === 'undefined' ? 'none' : c" },
   { name: "values", expr: "dp.flat()" },
   { name: "cols", expr: "n" },
   { name: "rows", expr: "m" },

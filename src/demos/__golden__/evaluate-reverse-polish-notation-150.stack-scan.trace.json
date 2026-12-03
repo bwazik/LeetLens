@@ -10,6 +10,18 @@
       "marker": "setup",
       "note": "An empty stack. Numbers go on it; an operator takes the two on top off and puts its result back.",
       "vars": {
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": []
+        },
+        "next": {
+          "t": "undef"
+        },
+        "token": {
+          "t": "str",
+          "v": "none"
+        },
         "stackItems": {
           "t": "arr",
           "id": "stackItems",
@@ -59,6 +71,24 @@
       "marker": "push",
       "note": "A number goes on the stack. The stack now holds 1 value(s).",
       "vars": {
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "next": {
+          "t": "num",
+          "v": 0
+        },
+        "token": {
+          "t": "str",
+          "v": "2"
+        },
         "stackItems": {
           "t": "arr",
           "id": "stackItems",
@@ -137,6 +167,28 @@
       "marker": "push",
       "note": "A number goes on the stack. The stack now holds 2 value(s).",
       "vars": {
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "next": {
+          "t": "num",
+          "v": 1
+        },
+        "token": {
+          "t": "str",
+          "v": "1"
+        },
         "stackItems": {
           "t": "arr",
           "id": "stackItems",
@@ -219,6 +271,24 @@
       "marker": "apply",
       "note": "An operator: the two top values come off, the result goes back on. The stack now holds 1 value(s).",
       "vars": {
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": [
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "next": {
+          "t": "num",
+          "v": 2
+        },
+        "token": {
+          "t": "str",
+          "v": "+"
+        },
         "stackItems": {
           "t": "arr",
           "id": "stackItems",
@@ -297,6 +367,28 @@
       "marker": "push",
       "note": "A number goes on the stack. The stack now holds 2 value(s).",
       "vars": {
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": [
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "next": {
+          "t": "num",
+          "v": 3
+        },
+        "token": {
+          "t": "str",
+          "v": "3"
+        },
         "stackItems": {
           "t": "arr",
           "id": "stackItems",
@@ -379,6 +471,24 @@
       "marker": "apply",
       "note": "An operator: the two top values come off, the result goes back on. The stack now holds 1 value(s).",
       "vars": {
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": [
+            {
+              "t": "num",
+              "v": 9
+            }
+          ]
+        },
+        "next": {
+          "t": "num",
+          "v": 4
+        },
+        "token": {
+          "t": "str",
+          "v": "*"
+        },
         "stackItems": {
           "t": "arr",
           "id": "stackItems",
@@ -457,6 +567,24 @@
       "marker": "done",
       "note": "Every token is read, and the stack holds 1 value, which is the answer.",
       "vars": {
+        "stack": {
+          "t": "arr",
+          "id": "stack",
+          "items": [
+            {
+              "t": "num",
+              "v": 9
+            }
+          ]
+        },
+        "next": {
+          "t": "num",
+          "v": 5
+        },
+        "token": {
+          "t": "str",
+          "v": "none"
+        },
         "stackItems": {
           "t": "arr",
           "id": "stackItems",

@@ -12,10 +12,6 @@ import type { ApproachSpec } from "../../lib/demo";
 import { INPUT, MAX_STEPS, parseInput } from "./input";
 
 export const SOURCE = `function decodeString(s) {
-  const chars = s.split("");
-  const tones = chars.map((c) =>
-    c >= "0" && c <= "9" ? "digit" : c === "[" || c === "]" ? "bracket" : "letter",
-  );
   const acc = [];
   const buffer = [];
   const outStart = [];
@@ -43,9 +39,9 @@ export const SOURCE = `function decodeString(s) {
         place = place * 10;
         k = k - 1;
       }
-      const blockLen = acc[depth];
+      const blockSize = acc[depth];
       acc[depth] = 0;
-      acc[depth - 1] = (acc[depth - 1] || 0) + num * blockLen;
+      acc[depth - 1] = (acc[depth - 1] || 0) + num * blockSize;
       depth = depth - 1;
       // @step count-group
       i = k;
@@ -100,7 +96,7 @@ export const SOURCE = `function decodeString(s) {
 /** Function declared in SOURCE. */
 export const ENTRY = "decodeString";
 
-/** Captured at every beat. `num` and `blockLen` are only in scope inside the
+/** Captured at every beat. `num` and `blockSize` are only in scope inside the
  *  counting branch, so they record as undefined at the other beats. */
 export const WATCH: WatchEntry[] = [
   "chars",
@@ -114,7 +110,7 @@ export const WATCH: WatchEntry[] = [
   "count",
   "size",
   "num",
-  "blockLen",
+  "blockSize",
   { name: "ch", expr: "s[i]" },
   { name: "result", expr: "buffer.join('')" },
 ];
@@ -122,7 +118,7 @@ export const WATCH: WatchEntry[] = [
 /** One sentence per beat; `{name}` is filled from the captured values. */
 export const NOTES: Record<string, string> = {
   "count-start": 'First pass, from the right: i = {i}, so start at "{ch}".',
-  "count-group": "This block repeats {num|time} over {blockLen|character}.",
+  "count-group": "This block repeats {num|time} over {blockSize|character}.",
   "count-total": "The answer needs exactly {total|character}, so the buffer can be that size.",
   "build-start": "Second pass, left to right: an empty buffer of {total|cell}, and write = 0.",
   "build-open": "A group of {num}: its copies start at cell {write}.",
@@ -157,6 +153,15 @@ const LEGEND = [
   { label: "letter", tone: "letter" },
 ];
 
+/** The character row and its tones: drawing only, so they are context, not code. */
+function drawing(s: string) {
+  const chars = s.split("");
+  const tones = chars.map((c) =>
+    c >= "0" && c <= "9" ? "digit" : c === "[" || c === "]" ? "bracket" : "letter",
+  );
+  return { chars, tones };
+}
+
 export function buildPlan(s: string = INPUT): Plan {
   const { trace } = runProgram({
     title: "394. Decode String",
@@ -166,6 +171,7 @@ export function buildPlan(s: string = INPUT): Plan {
     args: [s],
     watch: WATCH,
     notes: NOTES,
+    context: drawing(s),
   });
 
   if (trace.steps.length > MAX_STEPS) {

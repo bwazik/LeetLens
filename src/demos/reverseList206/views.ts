@@ -20,8 +20,8 @@ export const VIEWS: ViewSpec[] = [
     actor: "curr",
     hint: "nodes and next",
   },
-  { kind: "scalar", id: "prev", label: "prev", source: "prevValue", hint: "node", emphasis: true },
-  { kind: "scalar", id: "curr", label: "curr", source: "currValue", hint: "node" },
+  { kind: "scalar", id: "prev", label: "prev", source: "prev", hint: "node", emphasis: true },
+  { kind: "scalar", id: "curr", label: "curr", source: "curr", hint: "node" },
 ];
 
 export const LAYOUT: PlanLayout = {

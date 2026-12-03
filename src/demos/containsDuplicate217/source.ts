@@ -11,13 +11,15 @@ export const SOURCE = `function containsDuplicate(nums) {
   const seen = new Set();
   let i = 0;
   let at = 0;
+  let answer = false;
   // @step init
   while (i < nums.length) {
     at = nums[i];
     // @step look
     if (seen.has(at)) {
+      answer = true;
       // @step found
-      return true;
+      return answer;
     }
     seen.add(at);
     // @step add
@@ -47,7 +49,7 @@ export const WATCH: WatchEntry[] = [
     name: "states",
     expr: "[...seen].map((m) => (seen.has(at) && seen.size === i && m === at ? 'hit' : ''))",
   },
-  { name: "answer", expr: "seen.has(at) ? true : false" },
+  "answer",
 ];
 
 /** One sentence per beat; `{name}` is filled from the captured values. */
