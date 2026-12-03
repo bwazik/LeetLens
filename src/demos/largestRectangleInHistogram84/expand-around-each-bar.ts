@@ -17,6 +17,7 @@ export const SOURCE = `function largestRectangle(heights) {
   for (let i = 0; i < heights.length; i += 1) {
     let left = i;
     let right = i;
+    // @step bar-start
     while (left > 0 && heights[left - 1] >= heights[i]) {
       left -= 1;
       // @step grow-left
@@ -41,14 +42,19 @@ export const WATCH: WatchEntry[] = [
   { name: "barIndex", expr: "typeof i === 'undefined' ? -1 : i" },
   { name: "leftEdge", expr: "typeof left === 'undefined' ? -1 : left" },
   { name: "rightEdge", expr: "typeof right === 'undefined' ? -1 : right" },
+  { name: "height", expr: "typeof i === 'undefined' ? 0 : heights[i]" },
+  { name: "width", expr: "typeof right === 'undefined' ? 0 : right - left + 1" },
+  { name: "area", expr: "typeof right === 'undefined' ? 0 : heights[i] * (right - left + 1)" },
 ];
 
 export const NOTES: Record<string, string> = {
+  "bar-start": "Bar {barIndex}, height {height}: widen while the neighbours are at least that tall.",
   "grow-left":
-    "Bar {barIndex} keeps reaching left: the left edge is now {leftEdge}, and every bar there is at least as tall.",
-  "grow-right": "Bar {barIndex} keeps reaching right: the right edge is now {rightEdge}.",
+    "Bar {barIndex} at height {height} keeps reaching left: the left edge is now {leftEdge}, and every bar there is at least as tall.",
+  "grow-right":
+    "Bar {barIndex} at height {height} keeps reaching right: the right edge is now {rightEdge}.",
   done: "Every bar has been tried as the height, so the largest rectangle is {best}.",
-  bar: "Bar {barIndex} as the height spans {leftEdge} to {rightEdge}. The best area so far is {best}.",
+  bar: "Bar {barIndex} at height {height} spans {leftEdge} to {rightEdge}: {width|cell} wide, area {area}. Best so far {best}.",
 };
 
 /** The structures this walk keeps: the row of bars and the best area. */
@@ -102,6 +108,8 @@ export function buildPlan(heightsText: string = INPUT_HEIGHTS): Plan {
 }
 
 export const approach: ApproachSpec = {
+  // Every bar gets a start beat plus its grows: six bars run past the 16-beat default.
+  beats: 26,
   id: "expand-around-each-bar",
   label: "expand around each bar",
   summary:

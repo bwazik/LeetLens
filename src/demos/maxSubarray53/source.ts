@@ -76,7 +76,11 @@ export const WATCH: WatchEntry[] = [
     name: "at",
     expr: "typeof lo === 'undefined' ? nums.join(', ') : nums.slice(lo, hi).join(', ')",
   },
-  { name: "answer", expr: "answer" },
+  {
+    name: "answer",
+    expr:
+      "beat === 'done' ? String(answer) : beat === 'leaf' ? String(nums[lo]) : beat === 'cross' ? String(Math.max(left, right, crossing)) : 'so far'",
+  },
   { name: "left", expr: "typeof left === 'undefined' ? 0 : left" },
   { name: "right", expr: "typeof right === 'undefined' ? 0 : right" },
   { name: "crossing", expr: "typeof crossing === 'undefined' ? 0 : crossing" },

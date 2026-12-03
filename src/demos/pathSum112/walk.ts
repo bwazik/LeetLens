@@ -147,6 +147,11 @@ export function buildWalk(row: Array<number | null>, target: number): Walk {
     // Whether the frame below still has a branch to try is a fact about the tree,
     // not about the order of the calls: this call is its left child and it has a
     // right one. Reading it off the structure keeps it right on every beat.
+    // A true short-circuits the OR above: the caller has its answer and its other
+    // branch is never visited, so nothing above is still waiting on a child.
+    if (beat !== "enter" && result[call]) {
+      return "the frame it lands in needs nothing more, because a true is enough";
+    }
     const above = nodeAt[parent[call]];
     const here = nodeAt[call];
     return left[above] === here && right[above] >= 0

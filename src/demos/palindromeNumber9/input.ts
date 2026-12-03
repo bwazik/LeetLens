@@ -1,8 +1,8 @@
 /** Typed input for 9: one whole number. */
 export const INPUT_X = "12321";
 
-/** Six digits is what the row holds, so a million is the biggest number shown. */
-export const MAX_X = 999999;
+/** LeetCode's own bound for x: 2^31 - 1. The digits row draws whatever is typed. */
+export const MAX_X = 2147483647;
 
 export function parseX(raw: string): number {
   const text = raw.trim();
@@ -13,7 +13,7 @@ export function parseX(raw: string): number {
     throw new Error(
       "That is over " +
         String(MAX_X) +
-        "; the row holds six digits, so that is the biggest number.",
+        ", which is the problem's own limit on x.",
     );
   }
   return value;

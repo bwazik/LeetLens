@@ -1717,7 +1717,7 @@
       "i": 7,
       "line": 7,
       "marker": "leaf",
-      "note": "go(2, 2) is a leaf: its own value takes the remainder to 0, and only 0 would be a path, so it hands true back to go(11, 13). the frame it lands in needs nothing more.",
+      "note": "go(2, 2) is a leaf: its own value takes the remainder to 0, and only 0 would be a path, so it hands true back to go(11, 13). the frame it lands in needs nothing more, because a true is enough.",
       "vars": {
         "target": {
           "t": "num",
@@ -1759,7 +1759,7 @@
         },
         "needs": {
           "t": "str",
-          "v": "the frame it lands in needs nothing more"
+          "v": "the frame it lands in needs nothing more, because a true is enough"
         },
         "at": {
           "t": "str",
@@ -1967,7 +1967,7 @@
       "i": 8,
       "line": 12,
       "marker": "return",
-      "note": "go(11, 13) comes off the stack with true and lands in go(4, 17); the frame it lands in needs nothing more.",
+      "note": "go(11, 13) comes off the stack with true and lands in go(4, 17); the frame it lands in needs nothing more, because a true is enough.",
       "vars": {
         "target": {
           "t": "num",
@@ -2005,7 +2005,7 @@
         },
         "needs": {
           "t": "str",
-          "v": "the frame it lands in needs nothing more"
+          "v": "the frame it lands in needs nothing more, because a true is enough"
         },
         "at": {
           "t": "str",
@@ -2213,7 +2213,7 @@
       "i": 9,
       "line": 12,
       "marker": "return",
-      "note": "go(4, 17) comes off the stack with true and lands in go(5, 22); the frame it lands in still needs its right child.",
+      "note": "go(4, 17) comes off the stack with true and lands in go(5, 22); the frame it lands in needs nothing more, because a true is enough.",
       "vars": {
         "target": {
           "t": "num",
@@ -2247,7 +2247,7 @@
         },
         "needs": {
           "t": "str",
-          "v": "the frame it lands in still needs its right child"
+          "v": "the frame it lands in needs nothing more, because a true is enough"
         },
         "at": {
           "t": "str",

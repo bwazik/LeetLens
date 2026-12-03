@@ -6,7 +6,7 @@
   "steps": [
     {
       "i": 0,
-      "line": 3,
+      "line": 4,
       "marker": "init",
       "note": "Start at the root. Every node below it is on one side of its value or the other.",
       "vars": {
@@ -170,7 +170,7 @@
     },
     {
       "i": 1,
-      "line": 5,
+      "line": 6,
       "marker": "compare",
       "note": "Compare 6 with 8. Smaller goes left, bigger goes right, equal is the answer.",
       "vars": {
@@ -334,7 +334,7 @@
     },
     {
       "i": 2,
-      "line": 10,
+      "line": 12,
       "marker": "left",
       "note": "6 is smaller than 8, so the walk goes left to 4. Everything on the right of 8 is dropped.",
       "vars": {
@@ -498,7 +498,7 @@
     },
     {
       "i": 3,
-      "line": 5,
+      "line": 6,
       "marker": "compare",
       "note": "Compare 6 with 4. Smaller goes left, bigger goes right, equal is the answer.",
       "vars": {
@@ -662,7 +662,7 @@
     },
     {
       "i": 4,
-      "line": 12,
+      "line": 14,
       "marker": "right",
       "note": "6 is bigger than 4, so the walk goes right to 6. Everything on the left of 4 is dropped.",
       "vars": {
@@ -826,7 +826,7 @@
     },
     {
       "i": 5,
-      "line": 5,
+      "line": 6,
       "marker": "compare",
       "note": "Compare 6 with 6. Smaller goes left, bigger goes right, equal is the answer.",
       "vars": {
@@ -990,7 +990,7 @@
     },
     {
       "i": 6,
-      "line": 6,
+      "line": 7,
       "marker": "found",
       "note": "Found 6, so the search ends here and this node's subtree is the answer.",
       "vars": {

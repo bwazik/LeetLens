@@ -25,23 +25,27 @@ export function parseQuiet(raw: string): number[] {
   });
 }
 
-/** Pairs as "richer,poorer", rows by space: 1,0 means 1 has more than 0. */
+/** Pairs as richer,poorer: "1,0 2,1 3,1" or [[1,0],[2,1]] both read the same. */
 export function parseRicher(raw: string, n: number): Array<[number, number]> {
-  const rows = raw.replace(/[[\]]/g, " ").split(/\s+/).filter(Boolean);
+  const cells = raw
+    .replace(/[[\]()]/g, " ")
+    .split(/[,\s;]+/)
+    .filter(Boolean);
+  if (cells.length === 0) return [];
+  if (cells.length % 2 !== 0) {
+    throw new Error("Every pair needs two people, like 1,0 2,1.");
+  }
   const pairs: Array<[number, number]> = [];
-  for (const row of rows) {
-    const cells = row
-      .split(",")
-      .map((cell) => cell.trim())
-      .filter(Boolean);
-    if (cells.length !== 2) throw new Error('"' + row + '" is not a pair like 1,0.');
-    const a = Number(cells[0]);
-    const b = Number(cells[1]);
+  for (let i = 0; i < cells.length; i += 2) {
+    const a = Number(cells[i]);
+    const b = Number(cells[i + 1]);
     if (!Number.isInteger(a) || !Number.isInteger(b)) {
-      throw new Error('"' + row + '" is not two whole numbers.');
+      throw new Error('"' + cells[i] + " " + cells[i + 1] + '" is not two whole numbers.');
     }
     if (a < 0 || b < 0 || a >= n || b >= n) {
-      throw new Error('"' + row + '" names somebody who is not in the quiet list.');
+      throw new Error(
+        '"' + cells[i] + "," + cells[i + 1] + '" names somebody who is not in the quiet list.',
+      );
     }
     pairs.push([a, b]);
   }

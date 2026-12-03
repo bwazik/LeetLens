@@ -21,6 +21,7 @@ export const SOURCE = `function decodeString(s) {
   let write = 0;
   let from = 0;
   let count = 0;
+  let copies = 0;
   let size = 0;
   let i = s.length - 1;
   // @step count-start
@@ -61,6 +62,7 @@ export const SOURCE = `function decodeString(s) {
     if (ch === "]") {
       depth = depth - 1;
       from = outStart[depth];
+      copies = multAt[depth];
       count = multAt[depth] - 1;
       size = write - from;
       let k = 0;
@@ -86,6 +88,7 @@ export const SOURCE = `function decodeString(s) {
     } else {
       buffer[write] = ch;
       write = write + 1;
+      // @step build-letter
       i = i + 1;
     }
   }
@@ -108,10 +111,12 @@ export const WATCH: WatchEntry[] = [
   "write",
   "from",
   "count",
+  "copies",
   "size",
   "num",
   "blockSize",
   { name: "ch", expr: "s[i]" },
+  { name: "cell", expr: "write - 1" },
   { name: "result", expr: "buffer.join('')" },
 ];
 
@@ -122,7 +127,9 @@ export const NOTES: Record<string, string> = {
   "count-total": "The answer needs exactly {total|character}, so the buffer can be that size.",
   "build-start": "Second pass, left to right: an empty buffer of {total|cell}, and write = 0.",
   "build-open": "A group of {num}: its copies start at cell {write}.",
-  "build-repeat": "Repeat ×{count}: {size|cell} copied, so write moves to {write}.",
+  "build-letter": 'The letter "{ch}" goes into cell {cell}, so write moves to {write}.',
+  "build-repeat":
+    "×{copies}: after the first copy, {count} more of the same {size}-cell block, so write moves to {write}.",
   done: 'Done: "{result}".',
 };
 
@@ -195,6 +202,8 @@ export function buildPlan(s: string = INPUT): Plan {
 }
 
 export const approach: ApproachSpec = {
+  // A beat per letter cell, so a 5-letter input runs past the 16-beat default.
+  beats: 20,
   id: "count-build",
   label: "count then build",
   summary:

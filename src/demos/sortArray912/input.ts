@@ -1,8 +1,8 @@
 /** Typed input for 912: the numbers, comma separated. */
 export const INPUT_NUMS = "5, 2, 3, 1, 4, 6, 8, 7";
 
-/** Caps that keep the passes, and the walk, short enough to watch. */
-export const MAX_NUMS = 8;
+/** The picture holds this many cells; LeetCode's own limit is 5 * 10^4. */
+export const MAX_NUMS = 16;
 /** One number is already sorted, and the walk says so in two beats. */
 export const MIN_NUMS = 1;
 
@@ -18,7 +18,11 @@ export function parseNums(raw: string): number[] {
   }
   if (parts.length > MAX_NUMS) {
     throw new Error(
-      "That is " + String(parts.length) + " numbers; the picture holds " + String(MAX_NUMS) + ".",
+      "That is " +
+        String(parts.length) +
+        " numbers; the picture holds " +
+        String(MAX_NUMS) +
+        ", though the problem allows 50,000.",
     );
   }
   return parts.map((part) => {

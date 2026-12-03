@@ -1,3 +1,15 @@
+/** fib(n) for the message below; n stays small because it is only used on rejects. */
+function fibAt(n: number): number {
+  let a = 0;
+  let b = 1;
+  for (let i = 0; i < n; i += 1) {
+    const next = a + b;
+    a = b;
+    b = next;
+  }
+  return a;
+}
+
 /** Typed input for 509: one whole number, the index wanted. */
 export const INPUT_TEXT = "4";
 
@@ -13,11 +25,13 @@ export function parseText(raw: string): number {
   }
   if (value > MAX_N) {
     throw new Error(
-      "The call tree for " +
+      "fib(" +
         String(value) +
-        " is too big to draw; " +
+        ") is a call tree of " +
+        String(2 * fibAt(value + 1) - 1) +
+        " calls, too big to draw; this picture holds up to n = " +
         String(MAX_N) +
-        " is the largest here.",
+        ". The problem itself allows 0 to 30.",
     );
   }
   return value;

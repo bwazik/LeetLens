@@ -8,6 +8,7 @@ import type { WatchEntry } from "../../lib/trace";
 
 export const SOURCE = `function searchBST(root, val) {
   let node = root;
+  let parent = null;
   let comparisons = 0;
   // @step init
   while (node !== null) {
@@ -17,6 +18,7 @@ export const SOURCE = `function searchBST(root, val) {
       // @step found
       return node;
     }
+    parent = node;
     if (val < node.value) {
       node = node.left;
       // @step left
@@ -45,16 +47,7 @@ export const WATCH: WatchEntry[] = [
   { name: "right", expr: "right" },
   { name: "rootIndex", expr: "rootIndex" },
   { name: "at", expr: "node ? node.value : 'none'" },
-  {
-    name: "from",
-    expr: `(() => {
-      const here = node ? index.get(node) : -1;
-      for (let i = 0; i < values.length; i += 1) {
-        if (left[i] === here || right[i] === here) return values[i];
-      }
-      return 'none';
-    })()`,
-  },
+  { name: "from", expr: "parent ? parent.value : 'none'" },
   {
     name: "states",
     expr: `(() => {

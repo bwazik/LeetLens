@@ -6,7 +6,7 @@
   "steps": [
     {
       "i": 0,
-      "line": 12,
+      "line": 13,
       "marker": "count-start",
       "note": "First pass, from the right: i = 12, so start at \"f\".",
       "vars": {
@@ -155,6 +155,10 @@
           "t": "num",
           "v": 0
         },
+        "copies": {
+          "t": "num",
+          "v": 0
+        },
         "size": {
           "t": "num",
           "v": 0
@@ -169,6 +173,10 @@
           "t": "str",
           "v": "f"
         },
+        "cell": {
+          "t": "num",
+          "v": -1
+        },
         "result": {
           "t": "str",
           "v": ""
@@ -177,7 +185,7 @@
     },
     {
       "i": 1,
-      "line": 31,
+      "line": 32,
       "marker": "count-group",
       "note": "This block repeats 3 times over 2 characters.",
       "vars": {
@@ -326,6 +334,10 @@
           "t": "num",
           "v": 0
         },
+        "copies": {
+          "t": "num",
+          "v": 0
+        },
         "size": {
           "t": "num",
           "v": 0
@@ -342,6 +354,10 @@
           "t": "str",
           "v": "["
         },
+        "cell": {
+          "t": "num",
+          "v": -1
+        },
         "result": {
           "t": "str",
           "v": ""
@@ -350,7 +366,7 @@
     },
     {
       "i": 2,
-      "line": 31,
+      "line": 32,
       "marker": "count-group",
       "note": "This block repeats 2 times over 3 characters.",
       "vars": {
@@ -499,6 +515,10 @@
           "t": "num",
           "v": 0
         },
+        "copies": {
+          "t": "num",
+          "v": 0
+        },
         "size": {
           "t": "num",
           "v": 0
@@ -515,6 +535,10 @@
           "t": "str",
           "v": "["
         },
+        "cell": {
+          "t": "num",
+          "v": -1
+        },
         "result": {
           "t": "str",
           "v": ""
@@ -523,7 +547,7 @@
     },
     {
       "i": 3,
-      "line": 38,
+      "line": 39,
       "marker": "count-total",
       "note": "The answer needs exactly 14 characters, so the buffer can be that size.",
       "vars": {
@@ -672,6 +696,10 @@
           "t": "num",
           "v": 0
         },
+        "copies": {
+          "t": "num",
+          "v": 0
+        },
         "size": {
           "t": "num",
           "v": 0
@@ -685,6 +713,10 @@
         "ch": {
           "t": "undef"
         },
+        "cell": {
+          "t": "num",
+          "v": -1
+        },
         "result": {
           "t": "str",
           "v": ""
@@ -693,7 +725,7 @@
     },
     {
       "i": 4,
-      "line": 41,
+      "line": 42,
       "marker": "build-start",
       "note": "Second pass, left to right: an empty buffer of 14 cells, and write = 0.",
       "vars": {
@@ -899,6 +931,10 @@
           "t": "num",
           "v": 0
         },
+        "copies": {
+          "t": "num",
+          "v": 0
+        },
         "size": {
           "t": "num",
           "v": 0
@@ -913,6 +949,10 @@
           "t": "str",
           "v": "2"
         },
+        "cell": {
+          "t": "num",
+          "v": -1
+        },
         "result": {
           "t": "str",
           "v": ""
@@ -921,7 +961,7 @@
     },
     {
       "i": 5,
-      "line": 66,
+      "line": 68,
       "marker": "build-open",
       "note": "A group of 2: its copies start at cell 0.",
       "vars": {
@@ -1127,6 +1167,10 @@
           "t": "num",
           "v": 0
         },
+        "copies": {
+          "t": "num",
+          "v": 0
+        },
         "size": {
           "t": "num",
           "v": 0
@@ -1142,6 +1186,10 @@
           "t": "str",
           "v": "["
         },
+        "cell": {
+          "t": "num",
+          "v": -1
+        },
         "result": {
           "t": "str",
           "v": ""
@@ -1150,9 +1198,717 @@
     },
     {
       "i": 6,
-      "line": 54,
+      "line": 71,
+      "marker": "build-letter",
+      "note": "The letter \"a\" goes into cell 0, so write moves to 1.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "["
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "]"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "["
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "d"
+            },
+            {
+              "t": "str",
+              "v": "]"
+            },
+            {
+              "t": "str",
+              "v": "e"
+            },
+            {
+              "t": "str",
+              "v": "f"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "digit"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "digit"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            }
+          ]
+        },
+        "buffer": {
+          "t": "arr",
+          "id": "buffer",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 2
+        },
+        "total": {
+          "t": "num",
+          "v": 14
+        },
+        "depth": {
+          "t": "num",
+          "v": 1
+        },
+        "write": {
+          "t": "num",
+          "v": 1
+        },
+        "from": {
+          "t": "num",
+          "v": 0
+        },
+        "count": {
+          "t": "num",
+          "v": 0
+        },
+        "copies": {
+          "t": "num",
+          "v": 0
+        },
+        "size": {
+          "t": "num",
+          "v": 0
+        },
+        "num": {
+          "t": "undef"
+        },
+        "blockSize": {
+          "t": "undef"
+        },
+        "ch": {
+          "t": "str",
+          "v": "a"
+        },
+        "cell": {
+          "t": "num",
+          "v": 0
+        },
+        "result": {
+          "t": "str",
+          "v": "a"
+        }
+      }
+    },
+    {
+      "i": 7,
+      "line": 71,
+      "marker": "build-letter",
+      "note": "The letter \"b\" goes into cell 1, so write moves to 2.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "["
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "]"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "["
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "d"
+            },
+            {
+              "t": "str",
+              "v": "]"
+            },
+            {
+              "t": "str",
+              "v": "e"
+            },
+            {
+              "t": "str",
+              "v": "f"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "digit"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "digit"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            }
+          ]
+        },
+        "buffer": {
+          "t": "arr",
+          "id": "buffer",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 3
+        },
+        "total": {
+          "t": "num",
+          "v": 14
+        },
+        "depth": {
+          "t": "num",
+          "v": 1
+        },
+        "write": {
+          "t": "num",
+          "v": 2
+        },
+        "from": {
+          "t": "num",
+          "v": 0
+        },
+        "count": {
+          "t": "num",
+          "v": 0
+        },
+        "copies": {
+          "t": "num",
+          "v": 0
+        },
+        "size": {
+          "t": "num",
+          "v": 0
+        },
+        "num": {
+          "t": "undef"
+        },
+        "blockSize": {
+          "t": "undef"
+        },
+        "ch": {
+          "t": "str",
+          "v": "b"
+        },
+        "cell": {
+          "t": "num",
+          "v": 1
+        },
+        "result": {
+          "t": "str",
+          "v": "ab"
+        }
+      }
+    },
+    {
+      "i": 8,
+      "line": 71,
+      "marker": "build-letter",
+      "note": "The letter \"c\" goes into cell 2, so write moves to 3.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "["
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "]"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "["
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "d"
+            },
+            {
+              "t": "str",
+              "v": "]"
+            },
+            {
+              "t": "str",
+              "v": "e"
+            },
+            {
+              "t": "str",
+              "v": "f"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "digit"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "digit"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            }
+          ]
+        },
+        "buffer": {
+          "t": "arr",
+          "id": "buffer",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 4
+        },
+        "total": {
+          "t": "num",
+          "v": 14
+        },
+        "depth": {
+          "t": "num",
+          "v": 1
+        },
+        "write": {
+          "t": "num",
+          "v": 3
+        },
+        "from": {
+          "t": "num",
+          "v": 0
+        },
+        "count": {
+          "t": "num",
+          "v": 0
+        },
+        "copies": {
+          "t": "num",
+          "v": 0
+        },
+        "size": {
+          "t": "num",
+          "v": 0
+        },
+        "num": {
+          "t": "undef"
+        },
+        "blockSize": {
+          "t": "undef"
+        },
+        "ch": {
+          "t": "str",
+          "v": "c"
+        },
+        "cell": {
+          "t": "num",
+          "v": 2
+        },
+        "result": {
+          "t": "str",
+          "v": "abc"
+        }
+      }
+    },
+    {
+      "i": 9,
+      "line": 56,
       "marker": "build-repeat",
-      "note": "Repeat ×1: 3 cells copied, so write moves to 6.",
+      "note": "×2: after the first copy, 1 more of the same 3-cell block, so write moves to 6.",
       "vars": {
         "chars": {
           "t": "arr",
@@ -1356,6 +2112,10 @@
           "t": "num",
           "v": 1
         },
+        "copies": {
+          "t": "num",
+          "v": 2
+        },
         "size": {
           "t": "num",
           "v": 3
@@ -1370,6 +2130,10 @@
           "t": "str",
           "v": "]"
         },
+        "cell": {
+          "t": "num",
+          "v": 5
+        },
         "result": {
           "t": "str",
           "v": "abcabc"
@@ -1377,8 +2141,8 @@
       }
     },
     {
-      "i": 7,
-      "line": 66,
+      "i": 10,
+      "line": 68,
       "marker": "build-open",
       "note": "A group of 3: its copies start at cell 6.",
       "vars": {
@@ -1584,6 +2348,10 @@
           "t": "num",
           "v": 1
         },
+        "copies": {
+          "t": "num",
+          "v": 2
+        },
         "size": {
           "t": "num",
           "v": 3
@@ -1599,6 +2367,10 @@
           "t": "str",
           "v": "["
         },
+        "cell": {
+          "t": "num",
+          "v": 5
+        },
         "result": {
           "t": "str",
           "v": "abcabc"
@@ -1606,10 +2378,482 @@
       }
     },
     {
-      "i": 8,
-      "line": 54,
+      "i": 11,
+      "line": 71,
+      "marker": "build-letter",
+      "note": "The letter \"c\" goes into cell 6, so write moves to 7.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "["
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "]"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "["
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "d"
+            },
+            {
+              "t": "str",
+              "v": "]"
+            },
+            {
+              "t": "str",
+              "v": "e"
+            },
+            {
+              "t": "str",
+              "v": "f"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "digit"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "digit"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            }
+          ]
+        },
+        "buffer": {
+          "t": "arr",
+          "id": "buffer",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 8
+        },
+        "total": {
+          "t": "num",
+          "v": 14
+        },
+        "depth": {
+          "t": "num",
+          "v": 1
+        },
+        "write": {
+          "t": "num",
+          "v": 7
+        },
+        "from": {
+          "t": "num",
+          "v": 0
+        },
+        "count": {
+          "t": "num",
+          "v": 1
+        },
+        "copies": {
+          "t": "num",
+          "v": 2
+        },
+        "size": {
+          "t": "num",
+          "v": 3
+        },
+        "num": {
+          "t": "undef"
+        },
+        "blockSize": {
+          "t": "undef"
+        },
+        "ch": {
+          "t": "str",
+          "v": "c"
+        },
+        "cell": {
+          "t": "num",
+          "v": 6
+        },
+        "result": {
+          "t": "str",
+          "v": "abcabcc"
+        }
+      }
+    },
+    {
+      "i": 12,
+      "line": 71,
+      "marker": "build-letter",
+      "note": "The letter \"d\" goes into cell 7, so write moves to 8.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "["
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "]"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "["
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "d"
+            },
+            {
+              "t": "str",
+              "v": "]"
+            },
+            {
+              "t": "str",
+              "v": "e"
+            },
+            {
+              "t": "str",
+              "v": "f"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "digit"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "digit"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            }
+          ]
+        },
+        "buffer": {
+          "t": "arr",
+          "id": "buffer",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "d"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 9
+        },
+        "total": {
+          "t": "num",
+          "v": 14
+        },
+        "depth": {
+          "t": "num",
+          "v": 1
+        },
+        "write": {
+          "t": "num",
+          "v": 8
+        },
+        "from": {
+          "t": "num",
+          "v": 0
+        },
+        "count": {
+          "t": "num",
+          "v": 1
+        },
+        "copies": {
+          "t": "num",
+          "v": 2
+        },
+        "size": {
+          "t": "num",
+          "v": 3
+        },
+        "num": {
+          "t": "undef"
+        },
+        "blockSize": {
+          "t": "undef"
+        },
+        "ch": {
+          "t": "str",
+          "v": "d"
+        },
+        "cell": {
+          "t": "num",
+          "v": 7
+        },
+        "result": {
+          "t": "str",
+          "v": "abcabccd"
+        }
+      }
+    },
+    {
+      "i": 13,
+      "line": 56,
       "marker": "build-repeat",
-      "note": "Repeat ×2: 2 cells copied, so write moves to 12.",
+      "note": "×3: after the first copy, 2 more of the same 2-cell block, so write moves to 12.",
       "vars": {
         "chars": {
           "t": "arr",
@@ -1813,6 +3057,10 @@
           "t": "num",
           "v": 2
         },
+        "copies": {
+          "t": "num",
+          "v": 3
+        },
         "size": {
           "t": "num",
           "v": 2
@@ -1827,6 +3075,10 @@
           "t": "str",
           "v": "]"
         },
+        "cell": {
+          "t": "num",
+          "v": 11
+        },
         "result": {
           "t": "str",
           "v": "abcabccdcdcd"
@@ -1834,8 +3086,480 @@
       }
     },
     {
-      "i": 9,
-      "line": 42,
+      "i": 14,
+      "line": 71,
+      "marker": "build-letter",
+      "note": "The letter \"e\" goes into cell 12, so write moves to 13.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "["
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "]"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "["
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "d"
+            },
+            {
+              "t": "str",
+              "v": "]"
+            },
+            {
+              "t": "str",
+              "v": "e"
+            },
+            {
+              "t": "str",
+              "v": "f"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "digit"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "digit"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            }
+          ]
+        },
+        "buffer": {
+          "t": "arr",
+          "id": "buffer",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "d"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "d"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "d"
+            },
+            {
+              "t": "str",
+              "v": "e"
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 11
+        },
+        "total": {
+          "t": "num",
+          "v": 14
+        },
+        "depth": {
+          "t": "num",
+          "v": 0
+        },
+        "write": {
+          "t": "num",
+          "v": 13
+        },
+        "from": {
+          "t": "num",
+          "v": 6
+        },
+        "count": {
+          "t": "num",
+          "v": 2
+        },
+        "copies": {
+          "t": "num",
+          "v": 3
+        },
+        "size": {
+          "t": "num",
+          "v": 2
+        },
+        "num": {
+          "t": "undef"
+        },
+        "blockSize": {
+          "t": "undef"
+        },
+        "ch": {
+          "t": "str",
+          "v": "e"
+        },
+        "cell": {
+          "t": "num",
+          "v": 12
+        },
+        "result": {
+          "t": "str",
+          "v": "abcabccdcdcde"
+        }
+      }
+    },
+    {
+      "i": 15,
+      "line": 71,
+      "marker": "build-letter",
+      "note": "The letter \"f\" goes into cell 13, so write moves to 14.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "["
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "]"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "["
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "d"
+            },
+            {
+              "t": "str",
+              "v": "]"
+            },
+            {
+              "t": "str",
+              "v": "e"
+            },
+            {
+              "t": "str",
+              "v": "f"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "digit"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "digit"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "bracket"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            }
+          ]
+        },
+        "buffer": {
+          "t": "arr",
+          "id": "buffer",
+          "items": [
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "a"
+            },
+            {
+              "t": "str",
+              "v": "b"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "d"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "d"
+            },
+            {
+              "t": "str",
+              "v": "c"
+            },
+            {
+              "t": "str",
+              "v": "d"
+            },
+            {
+              "t": "str",
+              "v": "e"
+            },
+            {
+              "t": "str",
+              "v": "f"
+            }
+          ]
+        },
+        "i": {
+          "t": "num",
+          "v": 12
+        },
+        "total": {
+          "t": "num",
+          "v": 14
+        },
+        "depth": {
+          "t": "num",
+          "v": 0
+        },
+        "write": {
+          "t": "num",
+          "v": 14
+        },
+        "from": {
+          "t": "num",
+          "v": 6
+        },
+        "count": {
+          "t": "num",
+          "v": 2
+        },
+        "copies": {
+          "t": "num",
+          "v": 3
+        },
+        "size": {
+          "t": "num",
+          "v": 2
+        },
+        "num": {
+          "t": "undef"
+        },
+        "blockSize": {
+          "t": "undef"
+        },
+        "ch": {
+          "t": "str",
+          "v": "f"
+        },
+        "cell": {
+          "t": "num",
+          "v": 13
+        },
+        "result": {
+          "t": "str",
+          "v": "abcabccdcdcdef"
+        }
+      }
+    },
+    {
+      "i": 16,
+      "line": 43,
       "marker": "done",
       "note": "Done: \"abcabccdcdcdef\".",
       "vars": {
@@ -2041,6 +3765,10 @@
           "t": "num",
           "v": 2
         },
+        "copies": {
+          "t": "num",
+          "v": 3
+        },
         "size": {
           "t": "num",
           "v": 2
@@ -2053,6 +3781,10 @@
         },
         "ch": {
           "t": "undef"
+        },
+        "cell": {
+          "t": "num",
+          "v": 13
         },
         "result": {
           "t": "str",

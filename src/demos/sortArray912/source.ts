@@ -107,6 +107,9 @@ export const WATCH: WatchEntry[] = [
   { name: "mid", expr: "typeof mid === 'undefined' ? 0 : mid" },
   { name: "hi", expr: "typeof hi === 'undefined' ? 0 : hi" },
   { name: "size", expr: "typeof hi === 'undefined' ? 0 : hi - lo" },
+  { name: "loEnd", expr: "typeof mid === 'undefined' ? 0 : mid - 1" },
+  { name: "hiEnd", expr: "typeof hi === 'undefined' ? 0 : hi - 1" },
+  { name: "merged", expr: "typeof hi === 'undefined' ? '' : buffer.slice(lo, hi).join(' ')" },
   // A run can end exactly at the end of the array, where there is no cell to
   // label: those pointers are hidden rather than pinned to the last cell.
   { name: "pl", expr: DONE + " || typeof lo === 'undefined' ? -1 : lo" },
@@ -118,6 +121,6 @@ export const WATCH: WatchEntry[] = [
 export const NOTES: Record<string, string> = {
   open: "Merge sort from the bottom: runs of {width} cell are merged in pairs, and the runs double each round.",
   merge:
-    "Two runs that are each already in order merge into one run of {size|cell}, through the scratch array.",
+    "Cells {lo} to {loEnd} and {mid} to {hiEnd} merge into {size|cell} in order: {merged}.",
   done: "One run covers the whole array after {merges} merges.",
 };

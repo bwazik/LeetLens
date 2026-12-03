@@ -10,9 +10,9 @@ describe("394 count then build", () => {
     expect(plan.result).toBe("abcabccdcdcdef");
   });
 
-  it("keeps the beats few and big: 5 to 16 steps", () => {
+  it("keeps the beats few and big: 5 to 20 steps", () => {
     expect(plan.steps.length).toBeGreaterThanOrEqual(5);
-    expect(plan.steps.length).toBeLessThanOrEqual(16);
+    expect(plan.steps.length).toBeLessThanOrEqual(20);
   });
 
   it("agrees with the stack approach on every input", () => {

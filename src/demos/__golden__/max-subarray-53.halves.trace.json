@@ -141,7 +141,7 @@
         },
         "answer": {
           "t": "str",
-          "v": "so far"
+          "v": "-2"
         },
         "left": {
           "t": "undef"
@@ -202,7 +202,7 @@
         },
         "answer": {
           "t": "str",
-          "v": "so far"
+          "v": "1"
         },
         "left": {
           "t": "undef"
@@ -263,7 +263,7 @@
         },
         "answer": {
           "t": "str",
-          "v": "so far"
+          "v": "-3"
         },
         "left": {
           "t": "undef"
@@ -351,7 +351,7 @@
         },
         "answer": {
           "t": "str",
-          "v": "so far"
+          "v": "1"
         },
         "left": {
           "t": "num",
@@ -443,7 +443,7 @@
         },
         "answer": {
           "t": "str",
-          "v": "so far"
+          "v": "1"
         },
         "left": {
           "t": "num",
@@ -508,7 +508,7 @@
         },
         "answer": {
           "t": "str",
-          "v": "so far"
+          "v": "4"
         },
         "left": {
           "t": "undef"
@@ -569,7 +569,7 @@
         },
         "answer": {
           "t": "str",
-          "v": "so far"
+          "v": "-1"
         },
         "left": {
           "t": "undef"
@@ -630,7 +630,7 @@
         },
         "answer": {
           "t": "str",
-          "v": "so far"
+          "v": "2"
         },
         "left": {
           "t": "undef"
@@ -718,7 +718,7 @@
         },
         "answer": {
           "t": "str",
-          "v": "so far"
+          "v": "2"
         },
         "left": {
           "t": "num",
@@ -810,7 +810,7 @@
         },
         "answer": {
           "t": "str",
-          "v": "so far"
+          "v": "5"
         },
         "left": {
           "t": "num",
@@ -902,7 +902,7 @@
         },
         "answer": {
           "t": "str",
-          "v": "so far"
+          "v": "5"
         },
         "left": {
           "t": "num",
@@ -993,8 +993,8 @@
           "v": "-2, 1, -3, 4, -1, 2"
         },
         "answer": {
-          "t": "num",
-          "v": 5
+          "t": "str",
+          "v": "5"
         },
         "left": {
           "t": "num",
