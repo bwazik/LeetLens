@@ -2179,7 +2179,7 @@ html.dark .sv {
   overflow: hidden;
 }
 .work .canvas {
-  --cell: clamp(26px, calc(100cqh / 13), 46px);
+  --cell: clamp(22px, calc(100cqh / 15), 46px);
   min-height: 0;
   overflow: auto;
   gap: 12px;
