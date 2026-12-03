@@ -101,7 +101,7 @@ describe("the proposal schema", () => {
   });
   it("holds every example to the declared fields", () => {
     const bad = structuredClone(good);
-    bad.examples = [{ input: { m: "11" }, result: "3" }];
+    bad.examples = [{ input: { m: "11" }, result: "3" }] as unknown as typeof bad.examples;
     expect(Proposal.safeParse(bad).success).toBe(true);
     expect(checkProposal(Proposal.parse(bad)).join(" ")).toMatch(/exactly the fields n/);
   });

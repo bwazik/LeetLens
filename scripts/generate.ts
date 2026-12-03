@@ -42,7 +42,7 @@ async function main() {
 
   try {
     if (command === "propose") {
-      const tiers = chainFromEnv(process.env);
+      const tiers = chainFromEnv(process.env as unknown as Parameters<typeof chainFromEnv>[0]);
       if (tiers.length === 0) {
         console.error("no key set: OPENCODE_API_KEY, GEMINI_API_KEY or GROQ_API_KEY");
         process.exit(2);
@@ -76,7 +76,7 @@ async function main() {
 
       const replay = flag("replay");
       if (!replay && !rest.includes("--live-go-ahead")) {
-        const tiers = chainFromEnv(process.env);
+        const tiers = chainFromEnv(process.env as unknown as Parameters<typeof chainFromEnv>[0]);
         console.log(
           "dry run, nothing sent. Would write " +
             namesFor(number, title).id +
@@ -90,7 +90,7 @@ async function main() {
       }
       const client = replay
         ? replayClient(JSON.parse(readFileSync(replay, "utf8")))
-        : chain(chainFromEnv(process.env));
+        : chain(chainFromEnv(process.env as unknown as Parameters<typeof chainFromEnv>[0]));
       const result = await runPipeline({
         root,
         client,

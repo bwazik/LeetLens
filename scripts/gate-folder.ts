@@ -150,6 +150,22 @@ async function main() {
   try {
     const modulePath = pathToFileURL(join(process.cwd(), "src", "demos", folder, "index.ts")).href;
     const { demo: spec } = (await import(modulePath)) as { demo: DemoSpec };
+  if (!spec) {
+    console.log(
+      JSON.stringify({
+        id: null,
+        ok: false,
+        gates: [
+          {
+            gate: "shape",
+            ok: false,
+            message: "the folder must export `export const demo` from its index.ts",
+          },
+        ],
+      }),
+    );
+    process.exit(0);
+  }
 
     if (expectedId) {
       const problems = checkShape(spec, {

@@ -6,7 +6,7 @@
 import { chainFromEnv } from "./llm/chain";
 
 async function main() {
-  const tiers = chainFromEnv(process.env);
+  const tiers = chainFromEnv(process.env as unknown as Parameters<typeof chainFromEnv>[0]);
   if (tiers.length === 0) {
     console.error("no key set: OPENCODE_API_KEY, GEMINI_API_KEY or GROQ_API_KEY");
     process.exit(2);

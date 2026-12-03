@@ -56,25 +56,6 @@ describe("contract", () => {
     expect(text).toContain("declares only: ");
   });
 
-  it("names the beat whose line no C# line mirrors", () => {
-    const text = message(
-      withPlan((plan) => {
-        const code = plan.display ? plan.display.code : plan.code;
-        return {
-          ...plan,
-          display: {
-            language: "C#",
-            declaration: "const CSHARP = [",
-            code: code.map((line) => line.replace(/\s*\/\/ @js:\d+/, "")),
-          },
-        };
-      }),
-      "contract",
-    );
-    expect(text).toMatch(
-      /the beat "[a-z-]+" runs line \d+ of the JavaScript, but no line of the C# listing ends with `\/\/ @js:\d+`/,
-    );
-  });
 
   it("names the view and the WATCH entry that is missing", () => {
     const text = message(

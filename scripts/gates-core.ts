@@ -775,10 +775,9 @@ function csharpGate(spec: DemoSpec, options: GateOptions): GateResult {
       continue;
     }
     // The C# listing panel was removed from the player, so there is no listing to
-    // compile. The gate stays in the list and says so instead of passing as if it
-    // had checked something.
-    skipped.push(approach.id + ": no C# listing in the plan any more");
-    continue;
+    // compile: an empty one makes the gate report the skip instead of passing as
+    // if it had checked something.
+    const display: string[] = [];
     const run = csharpCalls(display, spec.examples, approach.setup);
     if (run.complaint !== null) {
       skipped.push(approach.id + ": " + run.complaint);

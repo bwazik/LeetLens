@@ -436,7 +436,7 @@ describe("the pipeline with the real isolated gates", () => {
       expect(result.status).toBe("passed");
       expect(result.gates).toContain("differential ok");
       expect(result.gates).toContain("mutation ok");
-      expect(goldens().length).toBe(4);
+      expect(goldens().length).toBe(2);
       expect(readFileSync(path.join(ROOT, "src/demos", FOLDER, "views.ts"), "utf8")).toContain(
         "export const VIEWS: ViewSpec[] = [",
       );
@@ -517,7 +517,7 @@ describe("the command line", () => {
         "--examples",
         examples,
       ],
-      { cwd: ROOT, encoding: "utf8", env: { PATH: process.env.PATH ?? "" } },
+      { cwd: ROOT, encoding: "utf8", env: { PATH: process.env.PATH ?? "", NODE_ENV: "test" } },
     );
     expect(run.status).toBe(3);
     expect(run.stdout).toContain("dry run, nothing sent");
