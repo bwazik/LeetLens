@@ -4,7 +4,8 @@
    ------------------------------------------------------------------------ */
 
 .site-header {
-  background: #fff;
+  background: var(--surface);
+  border-bottom: 1px solid var(--header-border);
   height: 50px;
 }
 .site-header__inner {
@@ -32,11 +33,11 @@
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #1a1a1a;
+  color: var(--text-strong);
   text-decoration: none;
 }
 .site-header__brand-accent {
-  color: #1a1a1a;
+  color: var(--text-strong);
 }
 .site-header__nav {
   display: flex;
@@ -48,16 +49,44 @@
   display: flex;
   align-items: center;
   height: 50px;
-  color: rgba(0, 0, 0, 0.55);
+  color: var(--nav-inactive);
   text-decoration: none;
   line-height: 22px;
 }
 .site-header__nav-link:hover,
 .site-header__nav-link--on {
-  color: #1a1a1a;
+  color: var(--text-strong);
 }
 .site-header__nav-link--on {
-  box-shadow: inset 0 -2px 0 #262626;
+  box-shadow: inset 0 -2px 0 var(--text-strong);
+}
+
+.site-header__theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.site-header__theme:hover {
+  background: var(--fill-strong);
+  color: var(--text);
+}
+.site-header__theme-sun {
+  display: none;
+}
+html.dark .site-header__theme-sun {
+  display: block;
+}
+html.dark .site-header__theme-moon {
+  display: none;
 }
 
 .site-main {
@@ -524,26 +553,54 @@
    ------------------------------------------------------------------------- */
 .problemset-page {
   margin: 0;
-  background: #fff;
+  background: var(--bg);
   min-height: 100vh;
 }
 /* the problemset runs edge to edge like leetcode.com: its own grid owns the
    full width, so the shared 1280px column and its padding step aside */
-body:has(.problemset-page) .site-main {
+body:has(.problemset-page) .site-header__theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.site-header__theme:hover {
+  background: var(--fill-strong);
+  color: var(--text);
+}
+.site-header__theme-sun {
+  display: none;
+}
+html.dark .site-header__theme-sun {
+  display: block;
+}
+html.dark .site-header__theme-moon {
+  display: none;
+}
+
+.site-main {
   max-width: none;
   margin: 0;
   padding: 0;
 }
 .problemset {
-  --ps-text: #262626;
-  --ps-strong: #1a1a1a;
-  --ps-muted: #737373;
-  --ps-line: rgba(0, 0, 0, 0.08);
-  --ps-fill: rgba(0, 0, 0, 0.02);
-  --ps-fill-strong: rgba(0, 0, 0, 0.04);
-  --ps-easy: #1cbaba;
-  --ps-medium: #ffb700;
-  --ps-hard: #f63737;
+  --ps-text: var(--text);
+  --ps-strong: var(--text-strong);
+  --ps-muted: var(--text-muted);
+  --ps-line: var(--border);
+  --ps-fill: var(--fill);
+  --ps-fill-strong: var(--fill-strong);
+  --ps-easy: var(--easy);
+  --ps-medium: var(--medium);
+  --ps-hard: var(--hard);
   display: grid;
   grid-template-columns: 240px minmax(0, 1052px);
   column-gap: 164px;
@@ -722,12 +779,12 @@ body:has(.problemset-page) .site-main {
   cursor: pointer;
 }
 .problemset__tab--on {
-  background: #262626;
-  border-color: #262626;
-  color: #fff;
+  background: var(--pill-on-bg);
+  border-color: var(--pill-on-bg);
+  color: var(--pill-on-text);
 }
 .problemset__tab--off {
-  background: #fff;
+  background: var(--pill-off-bg);
   color: var(--ps-text);
 }
 .problemset__tab-icon {
@@ -804,7 +861,7 @@ body:has(.problemset-page) .site-main {
   padding: 0 12px;
   border-radius: 9999px;
   border: 1px solid var(--ps-line);
-  background: #fff;
+  background: var(--pill-off-bg);
   color: var(--ps-text);
   font: inherit;
   font-size: 13px;
@@ -812,9 +869,9 @@ body:has(.problemset-page) .site-main {
   text-transform: capitalize;
 }
 .problemset__level--on {
-  background: #262626;
-  border-color: #262626;
-  color: #fff;
+  background: var(--pill-on-bg);
+  border-color: var(--pill-on-bg);
+  color: var(--pill-on-text);
 }
 .problemset__level--on .problemset__topic-count {
   color: rgba(255, 255, 255, 0.75);
@@ -849,7 +906,7 @@ body:has(.problemset-page) .site-main {
   text-decoration: none;
 }
 .problemset__row:hover {
-  background: rgba(0, 0, 0, 0.06);
+  background: var(--row-hover);
 }
 .problemset__title {
   font-size: 14px;

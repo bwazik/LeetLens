@@ -16,9 +16,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script
+          // Runs before anything paints, so the page never flashes the wrong theme.
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('leetlens-theme');" +
+              "var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;" +
+              "document.documentElement.classList.toggle('dark',d);}catch(e){}})();",
+          }}
+        />
         <Header />
         <main className="site-main">{children}</main>
         <Footer />

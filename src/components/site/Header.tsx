@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "./ThemeToggle";
 
 /**
  * The site header, built to LeetCode's measured header: a full-bleed white bar
@@ -24,6 +25,7 @@ export function Header() {
             GitHub
           </a>
         </nav>
+        <ThemeToggle />
       </div>
     </header>
   );

@@ -1,42 +1,58 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Design tokens. Dark is the default; light follows the device when it asks
-   for it. One accent (cyan) for interaction, three tone colours for token
-   types. No component hardcodes a colour.
+   Design tokens. Light is the default and follows leetcode.com's own palette;
+   dark is the same palette swapped to LeetCode's dark theme, measured off
+   their site. The theme is chosen by the inline script in the layout (saved
+   choice, else the device preference) which puts .dark on <html> before paint.
    ------------------------------------------------------------------------ */
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
 
-    --bg: #0a0d12;
-    --bg-subtle: #070a0e;
-    --surface: #11161d;
-    --surface-2: #161d26;
-    --surface-3: #1d2632;
+    --bg: #ffffff;
+    --bg-subtle: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f5f5f5;
+    --surface-3: #f0f0f0;
 
-    --border: #232d39;
-    --border-strong: #33404f;
+    --border: rgba(0, 0, 0, 0.08);
+    --border-strong: rgba(0, 0, 0, 0.14);
 
-    --text: #e8eef5;
-    --text-muted: #9aa8b8;
-    --text-faint: #7b8896;
+    --text: #262626;
+    --text-strong: #1a1a1a;
+    --text-muted: #737373;
+    --text-faint: #8c8c8c;
 
-    --accent: #22d3ee;
-    --accent-soft: rgba(34, 211, 238, 0.14);
-    --accent-contrast: #04181d;
+    --accent: #1a90ff;
+    --accent-soft: rgba(26, 144, 255, 0.1);
+    --accent-contrast: #ffffff;
 
-    --tone-digit: #ffa116;
-    --tone-digit-soft: rgba(255, 161, 22, 0.14);
-    --tone-bracket: #7ea6f0;
-    --tone-bracket-soft: rgba(126, 166, 240, 0.14);
-    --tone-letter: #4ec9b0;
-    --tone-letter-soft: rgba(78, 201, 176, 0.14);
+    --tone-digit: #a15c00;
+    --tone-digit-soft: rgba(255, 161, 22, 0.16);
+    --tone-bracket: #1d4ed8;
+    --tone-bracket-soft: rgba(126, 166, 240, 0.18);
+    --tone-letter: #0f766e;
+    --tone-letter-soft: rgba(78, 201, 176, 0.18);
 
-    --good: #4ec9b0;
-    --good-soft: rgba(78, 201, 176, 0.16);
-    --danger: #f85149;
-    --danger-soft: rgba(248, 81, 73, 0.14);
+    --good: #0f766e;
+    --good-soft: rgba(15, 118, 110, 0.12);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.1);
+
+    /* site chrome and the problemset, all measured off leetcode.com */
+    --nav-inactive: rgba(0, 0, 0, 0.55);
+    --header-border: rgba(0, 0, 0, 0.08);
+    --fill: rgba(0, 0, 0, 0.02);
+    --fill-strong: rgba(0, 0, 0, 0.04);
+    --row-hover: rgba(0, 0, 0, 0.06);
+    --search-bg: rgba(0, 0, 0, 0.04);
+    --pill-on-bg: #262626;
+    --pill-on-text: #ffffff;
+    --pill-off-bg: #ffffff;
+    --easy: #1cbaba;
+    --medium: #ffb700;
+    --hard: #f63737;
 
     --space-1: 4px;
     --space-2: 8px;
@@ -52,7 +68,8 @@
     --radius-pill: 999px;
 
     --font-sans:
-      ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji",
+      "Segoe UI Emoji";
     --font-mono:
       ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
     --text-xs: 12px;
@@ -65,39 +82,51 @@
     --cell: 40px;
   }
 
-  @media (prefers-color-scheme: light) {
-    :root {
-      color-scheme: light;
+  html.dark {
+    color-scheme: dark;
 
-      --bg: #f7f8fa;
-      --bg-subtle: #eef1f5;
-      --surface: #ffffff;
-      --surface-2: #f4f6f9;
-      --surface-3: #e9edf3;
+    --bg: #1a1a1a;
+    --bg-subtle: #1a1a1a;
+    --surface: #282828;
+    --surface-2: #262626;
+    --surface-3: #323232;
 
-      --border: #dde3ea;
-      --border-strong: #c3ccd7;
+    --border: rgba(255, 255, 255, 0.14);
+    --border-strong: rgba(255, 255, 255, 0.22);
 
-      --text: #101820;
-      --text-muted: #4d5b6a;
-      --text-faint: #62707f;
+    --text: #f5f5f5;
+    --text-strong: #f5f5f5;
+    --text-muted: #a8a8a8;
+    --text-faint: #8a8a8a;
 
-      --accent: #0e7490;
-      --accent-soft: rgba(14, 116, 144, 0.1);
-      --accent-contrast: #ffffff;
+    --accent: #57b3ff;
+    --accent-soft: rgba(87, 179, 255, 0.14);
+    --accent-contrast: #04181d;
 
-      --tone-digit: #a15c00;
-      --tone-digit-soft: rgba(255, 161, 22, 0.16);
-      --tone-bracket: #1d4ed8;
-      --tone-bracket-soft: rgba(126, 166, 240, 0.18);
-      --tone-letter: #0f766e;
-      --tone-letter-soft: rgba(78, 201, 176, 0.18);
+    --tone-digit: #ffa116;
+    --tone-digit-soft: rgba(255, 161, 22, 0.14);
+    --tone-bracket: #7ea6f0;
+    --tone-bracket-soft: rgba(126, 166, 240, 0.14);
+    --tone-letter: #4ec9b0;
+    --tone-letter-soft: rgba(78, 201, 176, 0.14);
 
-      --good: #0f766e;
-      --good-soft: rgba(15, 118, 110, 0.12);
-      --danger: #b91c1c;
-      --danger-soft: rgba(185, 28, 28, 0.1);
-    }
+    --good: #4ec9b0;
+    --good-soft: rgba(78, 201, 176, 0.16);
+    --danger: #f8615c;
+    --danger-soft: rgba(248, 97, 92, 0.14);
+
+    --nav-inactive: rgba(255, 255, 255, 0.6);
+    --header-border: rgba(255, 255, 255, 0.14);
+    --fill: rgba(255, 255, 255, 0.06);
+    --fill-strong: rgba(255, 255, 255, 0.1);
+    --row-hover: rgba(255, 255, 255, 0.1);
+    --search-bg: rgba(255, 255, 255, 0.08);
+    --pill-on-bg: #ffffff;
+    --pill-on-text: #262626;
+    --pill-off-bg: rgba(255, 255, 255, 0.1);
+    --easy: #46c6c2;
+    --medium: #fac31d;
+    --hard: #f8615c;
   }
 
   html,
