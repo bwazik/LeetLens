@@ -2252,6 +2252,35 @@ html.dark .sv {
     align-content: stretch;
   }
 }
+/* Short screens: the trace shows its content and the pane scrolls as one.
+   Fixed-height cards were hiding the stack and the canvas behind inner
+   scrollbars, which reads as missing state rather than as tight space. */
+@media (max-height: 800px) {
+  .work__stack {
+    overflow-y: auto;
+    min-height: 0;
+  }
+  .work__card--top {
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+  .work__viz {
+    overflow: visible;
+  }
+  .work .player__main {
+    grid-template-rows: auto;
+    align-content: start;
+  }
+  .work .canvas,
+  .work .rail,
+  .work .rail__panel {
+    overflow: visible;
+  }
+  .work .rail__panel {
+    flex: 0 0 auto;
+  }
+}
+
 /* A wide pane spends the extra width on the variables column, not on the drawing. */
 @container (min-width: 900px) {
   .work .player__main {
