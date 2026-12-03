@@ -59,17 +59,39 @@ export default async function ProblemLayout({
     return options;
   }
 
-  const cases: CasePlan[] = problem.content.examples.map((example) => {
-    const values = demo ? caseValues(example.input, demo) : null;
-    const approaches = values ? plansFor(values) : [];
-    return {
-      input: example.input,
-      output: example.output,
-      approaches,
-      initialId: approaches.length > 0 && demo ? approachOf(demo, demo.defaultApproach).id : null,
-      values,
-    };
-  });
+  // Cases are the demo's own examples, already in the field format and checked
+  // against the reference by the gates. The statement's text is only the label,
+  // and only when it is the same case: same count, and where its text parses it
+  // gives the same values.
+  const written = problem.content.examples;
+  const sameCount = demo ? written.length === demo.examples.length : false;
+  function sameCase(a: Record<string, string>, b: Record<string, string>): boolean {
+    return Object.keys(b).every((key) => (a[key] ?? "").replace(/\s+/g, "") === b[key].replace(/\s+/g, ""));
+  }
+  const cases: CasePlan[] = demo
+    ? demo.examples.map((example, position) => {
+        const values = { ...initialValues(demo), ...example.input };
+        const approaches = plansFor(values);
+        const text = sameCount ? written[position] : undefined;
+        const parsed = text ? caseValues(text.input, demo) : null;
+        const useText = text !== undefined && (parsed === null || sameCase(parsed, values));
+        return {
+          input: useText
+            ? text.input
+            : demo.fields.map((field) => field.name + " = " + values[field.name]).join(", "),
+          output: useText ? text.output : example.result,
+          approaches,
+          initialId: approaches.length > 0 ? approachOf(demo, demo.defaultApproach).id : null,
+          values,
+        };
+      })
+    : written.map((example) => ({
+        input: example.input,
+        output: example.output,
+        approaches: [],
+        initialId: null,
+        values: null,
+      }));
 
   // The page still needs one run even when no case parses: the demo's own default.
   const fallback = defaults ? plansFor(defaults) : [];
