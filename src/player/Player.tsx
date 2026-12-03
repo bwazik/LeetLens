@@ -5,6 +5,7 @@ import { changedSources, type Plan, type ViewSpec } from "../lib/plan";
 import { ViewSpecRenderer } from "../components/ViewSpecRenderer";
 import { EmptyState } from "../components/states/EmptyState";
 import { Controls } from "./Controls";
+import { renderValue } from "../lib/trace/values";
 
 /** Values inside a note get a quiet highlight; the words stay readable. */
 function emphasize(note: string) {
@@ -39,6 +40,7 @@ export default function Player({ plan }: PlayerProps) {
   const [speed, setSpeed] = useState(800);
   /** Step a multi-step jump landed on: render it without animation. */
   const [snapAt, setSnapAt] = useState<number | null>(null);
+  const [debug, setDebug] = useState(false);
 
   const safeIndex = Math.min(index, Math.max(0, total - 1));
   const step = total > 0 ? plan.steps[safeIndex] : undefined;
@@ -154,9 +156,13 @@ export default function Player({ plan }: PlayerProps) {
     );
   };
 
+  // Every variable the tracer recorded, in recorded order, named by its view's label when it has one.
+  const names = Object.keys(plan.steps[0]?.vars ?? {});
+  const labelOf = (source: string) => plan.views.find((view) => view.source === source)?.label ?? source;
+
   return (
-    <section className="flex flex-col gap-5">
-      <header className="flex flex-wrap items-end justify-between gap-4">
+    <section className="player flex flex-col gap-5">
+      <header className="player__head flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <p className="t-sm mono muted mt-1 break-words" data-testid="plan-meta">
             {plan.quote === false ? (
@@ -170,36 +176,92 @@ export default function Player({ plan }: PlayerProps) {
             )}
           </p>
         </div>
-        <div className="counter" data-testid="counter">
-          {safeIndex + 1}
-          <span className="counter__total"> / {total}</span>
+        <div className="player__head-end">
+          <button
+            type="button"
+            className={debug ? "player__debug player__debug--on" : "player__debug"}
+            aria-pressed={debug}
+            onClick={() => setDebug((v) => !v)}
+            title="Show every variable after each step"
+          >
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M8 2l1.9 1.9M16 2l-1.9 1.9M9 7.1V6a3 3 0 0 1 6 0v1.1M12 20a6 6 0 0 1-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3a6 6 0 0 1-6 6zM12 20v-9M6.5 13H2M17.5 13H22M6 19l-2.5 2M18 19l2.5 2" />
+            </svg>
+            Debug
+          </button>
+          <div className="counter" data-testid="counter">
+            {safeIndex + 1}
+            <span className="counter__total"> / {total}</span>
+          </div>
         </div>
       </header>
 
-      {canvasView ? (
-        <div className="canvas" data-testid="canvas">
-          {draw(canvasView)}
-          {plan.legend && plan.legend.length > 0 ? (
-            <div className="legend">
-              <span className="label">{plan.legendLabel ?? "tokens"}</span>
-              {plan.legend.map((entry) => (
-                <span key={entry.tone} className="legend__item">
-                  <span className={"legend__dot legend__dot--" + entry.tone} />
-                  {entry.label}
-                </span>
-              ))}
-            </div>
-          ) : null}
-        </div>
-      ) : null}
+      <div className="player__main">
+        {canvasView ? (
+          <div className="canvas" data-testid="canvas">
+            {draw(canvasView)}
+            {plan.legend && plan.legend.length > 0 ? (
+              <div className="legend">
+                <span className="label">{plan.legendLabel ?? "tokens"}</span>
+                {plan.legend.map((entry) => (
+                  <span key={entry.tone} className="legend__item">
+                    <span className={"legend__dot legend__dot--" + entry.tone} />
+                    {entry.label}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
 
-      {railPanels.length > 0 ? (
-        <div className="rail" data-testid="rail">
-          {railPanels.map((panel, panelIndex) => (
-            <div className="rail__panel" key={panelIndex}>
-              {panel.map(draw)}
-            </div>
-          ))}
+        {railPanels.length > 0 ? (
+          <div className="rail" data-testid="rail">
+            {railPanels.map((panel, panelIndex) => (
+              <div className="rail__panel" key={panelIndex}>
+                {panel.map(draw)}
+              </div>
+            ))}
+          </div>
+        ) : null}
+      </div>
+
+      {debug ? (
+        <div className="debug" data-testid="debug">
+          <table className="debug__table">
+            <thead>
+              <tr>
+                <th>step</th>
+                {names.map((name) => (
+                  <th key={name}>{labelOf(name)}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {plan.steps.map((row, rowIndex) => (
+                <tr
+                  key={rowIndex}
+                  className={rowIndex === safeIndex ? "debug__row debug__row--now" : "debug__row"}
+                  ref={(el) => {
+                    if (el && rowIndex === safeIndex) el.scrollIntoView({ block: "nearest" });
+                  }}
+                  onClick={() => jump(rowIndex)}
+                >
+                  <td>{rowIndex + 1}</td>
+                  {names.map((name) => {
+                    const value = row.vars[name];
+                    const text = value ? renderValue(value) : "";
+                    const before = rowIndex > 0 ? plan.steps[rowIndex - 1].vars[name] : undefined;
+                    const moved = rowIndex > 0 && JSON.stringify(before) !== JSON.stringify(value);
+                    return (
+                      <td key={name} className={moved ? "debug__cell debug__cell--moved" : "debug__cell"} title={text}>
+                        {text}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       ) : null}
 

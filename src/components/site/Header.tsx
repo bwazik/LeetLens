@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AiButton } from "./AiButton";
 import { ThemeToggle } from "./ThemeToggle";
 
 /**
@@ -34,6 +35,7 @@ export function Header() {
             GitHub
           </a>
         </nav>
+        <AiButton />
         <ThemeToggle />
       </div>
     </header>

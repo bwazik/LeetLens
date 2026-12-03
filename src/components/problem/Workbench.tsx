@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { FullscreenContext, PickedApproachContext } from "@/components/problem/Fullscreen";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { AiButton } from "@/components/site/AiButton";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 
 const ICON = {
@@ -81,21 +82,6 @@ export function Workbench({
     return () => window.removeEventListener("keydown", onKey);
   }, [full]);
   const [leftPct, setLeftPct] = useState(50);
-  // Admin-only controls stay out of the markup until the session says otherwise.
-  const [isAdmin, setIsAdmin] = useState(false);
-  useEffect(() => {
-    let alive = true;
-    fetch("/api/me")
-      .then((response) => (response.ok ? response.json() : { admin: false }))
-      .then((data) => {
-        if (alive) setIsAdmin(Boolean(data.admin));
-      })
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
-  }, []);
-
   const drag = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
     const box = split.current?.getBoundingClientRect();
     if (!box) return;
@@ -169,14 +155,7 @@ export function Workbench({
           ) : null}
         </div>
         <span className="work__spacer" />
-        {isAdmin ? (
-          <button type="button" className="work__ai" title="AI help (not wired up yet)">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
-            </svg>
-            AI
-          </button>
-        ) : null}
+        <AiButton />
         <ThemeToggle />
       </div>
 

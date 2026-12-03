@@ -46,6 +46,15 @@ export function CaseWorkbench({
   // One extra tab after the statement's cases: the visitor's own input.
   const customIndex = cases.length;
   const [index, setIndex] = useState(0);
+  // The case card starts as LeetCode's 36px tab bar; a tab opens it, the same tab closes it.
+  const [open, setOpen] = useState(false);
+  function pick(position: number) {
+    if (position === index && open) setOpen(false);
+    else {
+      setIndex(position);
+      setOpen(true);
+    }
+  }
   const isCustom = fields !== null && index === customIndex;
   const active = isCustom ? undefined : cases[Math.min(index, cases.length - 1)];
 
@@ -150,7 +159,7 @@ export function CaseWorkbench({
                 className={
                   position === index ? "work__panel-tab work__panel-tab--on" : "work__panel-tab"
                 }
-                onClick={() => setIndex(position)}
+                onClick={() => pick(position)}
               >
                 Case {position + 1}
               </button>
@@ -161,13 +170,24 @@ export function CaseWorkbench({
                 role="tab"
                 aria-selected={isCustom}
                 className={isCustom ? "work__panel-tab work__panel-tab--on" : "work__panel-tab"}
-                onClick={() => setIndex(customIndex)}
+                onClick={() => pick(customIndex)}
               >
                 + Custom
               </button>
             ) : null}
+            <button
+              type="button"
+              className="work__expand work__expand--end"
+              aria-label={open ? "Hide cases" : "Show cases"}
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+            >
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transform: open ? "rotate(180deg)" : undefined }}>
+                <path d="m6 15 6-6 6 6" />
+              </svg>
+            </button>
           </div>
-          <div className="work__panel-body">
+          <div className="work__panel-body" hidden={!open}>
           {isCustom && fields ? (
             <form
               className="work__custom"
