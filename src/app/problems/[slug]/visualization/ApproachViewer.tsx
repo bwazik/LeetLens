@@ -32,13 +32,10 @@ export default function ApproachViewer({
   runKey?: string | number;
 }) {
   const picked = useContext(PickedApproachContext);
-  // A chip click wins only until the Solutions tab picks another approach.
-  const [chosen, setChosen] = useState<{ forPick: string | null; id: string } | null>(null);
   const [debug, setDebug] = useState(false);
   const missing = picked !== null && !approaches.some((item) => item.id === picked);
-  const startId = picked !== null && !missing ? picked : initialId;
-  const id = chosen && chosen.forPick === picked ? chosen.id : startId;
-  const setId = (next: string) => setChosen({ forPick: picked, id: next });
+  // The Solutions list in the left panel is the only place an approach is chosen.
+  const id = picked !== null && !missing ? picked : initialId;
   const active = approaches.find((item) => item.id === id) ?? approaches[0];
 
   if (missing) {
@@ -51,23 +48,6 @@ export default function ApproachViewer({
 
   return (
     <>
-      {approaches.length > 1 ? (
-        <div className="chips" role="tablist" aria-label="Approaches">
-          {approaches.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={item.id === active.id}
-              className={item.id === active.id ? "chip chip--button chip--on" : "chip chip--button"}
-              onClick={() => setId(item.id)}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-      ) : null}
-
       <div className="visualization">
         <div className="visualization__head">
           <h2 className="visualization__title">{active.label}</h2>

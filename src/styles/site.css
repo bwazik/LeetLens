@@ -1803,6 +1803,18 @@ html.dark .work__bar {
 .sol-row:hover {
   background: var(--fill);
 }
+/* The approach the trace is playing: the list is the only chooser, so it has to
+   say which one that is. */
+.sol-row--on {
+  background: var(--fill);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.sol-row--on .sol-row__title {
+  color: var(--text-strong);
+}
+.sol-row--on .sol-row__stats {
+  color: var(--accent);
+}
 .sol-row__avatar {
   display: inline-flex;
   align-items: center;
@@ -2246,7 +2258,7 @@ html.dark .sv {
     grid-template-columns: minmax(0, 1fr) 320px;
   }
 }
-@container (min-width: 1200px) {
+@container (min-width: 1100px) {
   .work .player__main {
     grid-template-columns: minmax(0, 1fr) 380px;
   }
