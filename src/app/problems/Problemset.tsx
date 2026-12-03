@@ -7,12 +7,64 @@ import type { ProblemSummary } from "@/lib/problems/queries";
 const LEVELS = ["all", "easy", "medium", "hard"] as const;
 type Level = (typeof LEVELS)[number];
 
-const BANNERS = [
-  { title: "33 problems", body: "every one plays a measured trace" },
-  { title: "Measured, not narrated", body: "the state the code actually holds" },
-  { title: "Read the run", body: "array, map, pointers, answer" },
-  { title: "Open source", body: "the repo is public on GitHub" },
+const BANNERS: Array<{ title: string; body: string; art: "cells" | "stack" | "pointer" | "code" }> = [
+  { title: "33 problems", body: "every one plays a measured trace", art: "cells" },
+  { title: "Measured, not narrated", body: "the state the code actually holds", art: "stack" },
+  { title: "Read the run", body: "array, map, pointers, answer", art: "pointer" },
+  { title: "Open source", body: "the repo is public on GitHub", art: "code" },
 ];
+
+/** The graphic inside a banner card, drawn inline so the page loads no images. */
+function CardArt({ kind }: { kind: "cells" | "stack" | "pointer" | "code" }) {
+  return (
+    <svg
+      className="problemset__card-art"
+      viewBox="0 0 120 90"
+      width="120"
+      height="90"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      {kind === "cells" ? (
+        <>
+          <rect x="10" y="34" width="20" height="20" rx="4" fill="currentColor" opacity="0.85" />
+          <rect x="36" y="34" width="20" height="20" rx="4" />
+          <rect x="62" y="34" width="20" height="20" rx="4" />
+          <rect x="88" y="34" width="20" height="20" rx="4" />
+          <path d="M20 26v-8" />
+        </>
+      ) : null}
+      {kind === "stack" ? (
+        <>
+          <rect x="24" y="58" width="72" height="14" rx="4" />
+          <rect x="32" y="40" width="56" height="14" rx="4" />
+          <rect x="40" y="22" width="40" height="14" rx="4" fill="currentColor" opacity="0.85" />
+        </>
+      ) : null}
+      {kind === "pointer" ? (
+        <>
+          <rect x="14" y="46" width="16" height="16" rx="3" fill="currentColor" opacity="0.85" />
+          <rect x="34" y="46" width="16" height="16" rx="3" />
+          <rect x="54" y="46" width="16" height="16" rx="3" />
+          <rect x="74" y="46" width="16" height="16" rx="3" />
+          <path d="M22 40V26h60" />
+          <path d="M78 22l6 4-6 4" />
+        </>
+      ) : null}
+      {kind === "code" ? (
+        <>
+          <path d="M40 30l-16 15 16 15" />
+          <path d="M80 30l16 15-16 15" />
+          <path d="M68 26l-16 38" />
+        </>
+      ) : null}
+    </svg>
+  );
+}
 
 function RailIcon({ kind }: { kind: "list" | "home" | "code" }) {
   const paths: Record<string, string> = {
@@ -38,10 +90,42 @@ function RailIcon({ kind }: { kind: "list" | "home" | "code" }) {
   );
 }
 
+/** The 18px glyph each category pill carries, on their 0 0 24 24 grid. */
+function TabIcon({ kind }: { kind: "grid" | "chart" }) {
+  return (
+    <svg
+      className="problemset__tab-icon"
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      {kind === "grid" ? (
+        <>
+          <rect x="3" y="3" width="7" height="7" rx="2" />
+          <rect x="14" y="3" width="7" height="7" rx="2" />
+          <rect x="3" y="14" width="7" height="7" rx="2" />
+          <rect x="14" y="14" width="7" height="7" rx="2" />
+        </>
+      ) : (
+        <>
+          <path d="M4 20V10M10 20V4M16 20v-7M22 20V7" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 /**
- * The problemset, built to LeetCode's measured proportions: a 240px icon rail, a
- * 135px banner band of four cards, a topic row, the category pills, the search
- * bar with the count on the right, then 44px rows on a zebra fill.
+ * The problemset, built to LeetCode's measured proportions: a full-bleed 50px
+ * header, a 240px icon rail flush against the left edge, a 135px banner band of
+ * four cards, the topic row, the category pills, the search row with its sort and
+ * filter buttons, then 44px rows on a zebra fill.
  *
  * Every number on the page is ours: the topic counts are how many problems carry
  * that topic, and the total is how many are published. There is no solved
@@ -51,6 +135,7 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
   const [level, setLevel] = useState<Level>("all");
   const [topic, setTopic] = useState<string | null>(null);
   const [query, setQuery] = useState("");
+  const [showLevels, setShowLevels] = useState(false);
 
   const topics = useMemo(() => {
     const tally = new Map<string, number>();
@@ -82,138 +167,172 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
   }, [problems, level, topic, query]);
 
   return (
-    <div className="problemset">
-      <nav className="problemset__rail" aria-label="Browse">
-        <Link href="/problems" className="problemset__rail-link problemset__rail-link--on">
-          <RailIcon kind="list" />
-          Problems
-        </Link>
-        <Link href="/" className="problemset__rail-link">
-          <RailIcon kind="home" />
-          Home
-        </Link>
-        <a
-          href="https://github.com/bwazik/LeetLens"
-          rel="noreferrer"
-          className="problemset__rail-link"
-        >
-          <RailIcon kind="code" />
-          Source
-        </a>
-      </nav>
-
-      <div className="problemset__main">
-        <div className="problemset__band">
-          {BANNERS.map((banner, index) => (
-            <div key={banner.title} className={`problemset__card problemset__card--${index + 1}`}>
-              <p className="problemset__card-title">{banner.title}</p>
-              <p className="problemset__card-body">{banner.body}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="problemset__topics">
-          <button
-            type="button"
-            className={topic === null ? "problemset__topic problemset__topic--on" : "problemset__topic"}
-            aria-pressed={topic === null}
-            onClick={() => setTopic(null)}
+    <div className="problemset-page">
+      <div className="problemset">
+        <nav className="problemset__rail" aria-label="Browse">
+          <Link href="/problems" className="problemset__rail-link problemset__rail-link--on">
+            <RailIcon kind="list" />
+            Problems
+          </Link>
+          <Link href="/" className="problemset__rail-link">
+            <RailIcon kind="home" />
+            Home
+          </Link>
+          <a
+            href="https://github.com/bwazik/LeetLens"
+            rel="noreferrer"
+            className="problemset__rail-link"
           >
-            All topics
-          </button>
-          {topics.map(([name, count]) => (
-            <button
-              key={name}
-              type="button"
-              className={topic === name ? "problemset__topic problemset__topic--on" : "problemset__topic"}
-              aria-pressed={topic === name}
-              onClick={() => setTopic(topic === name ? null : name)}
-            >
-              {name} <span className="problemset__topic-count">{count}</span>
-            </button>
-          ))}
-        </div>
+            <RailIcon kind="code" />
+            Source
+          </a>
+        </nav>
 
-        <div className="problemset__tabs" role="group" aria-label="Category">
-          <button
-            type="button"
-            className="problemset__tab problemset__tab--on"
-            aria-pressed={true}
-            onClick={() => setTopic(null)}
-          >
-            <span className="problemset__tab-dot" aria-hidden="true" />
-            All Topics
-          </button>
-          <span className="problemset__tab problemset__tab--off">
-            <span className="problemset__tab-dot" aria-hidden="true" />
-            Algorithms <span className="problemset__topic-count">{problems.length}</span>
-          </span>
-        </div>
-
-        <div className="problemset__bar">
-          <div className="problemset__searchwrap">
-            <svg
-              className="problemset__searchicon"
-              viewBox="0 0 24 24"
-              width="16"
-              height="16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <circle cx="11" cy="11" r="6" />
-              <path d="M20 20l-3.5-3.5" />
-            </svg>
-            <input
-              className="problemset__search"
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search questions"
-              aria-label="Search problems"
-            />
+        <div className="problemset__main">
+          <div className="problemset__band">
+            {BANNERS.map((banner, index) => (
+              <div key={banner.title} className={`problemset__card problemset__card--${index + 1}`}>
+                <div className="problemset__card-text">
+                  <p className="problemset__card-title">{banner.title}</p>
+                  <p className="problemset__card-body">{banner.body}</p>
+                </div>
+                <CardArt kind={banner.art} />
+              </div>
+            ))}
           </div>
-          <div className="problemset__levels" role="group" aria-label="Difficulty">
+
+          <div className="problemset__topics">
+            <button
+              type="button"
+              className={
+                topic === null ? "problemset__topic problemset__topic--on" : "problemset__topic"
+              }
+              aria-pressed={topic === null}
+              onClick={() => setTopic(null)}
+            >
+              All topics
+            </button>
+            {topics.map(([name, count]) => (
+              <button
+                key={name}
+                type="button"
+                className={
+                  topic === name ? "problemset__topic problemset__topic--on" : "problemset__topic"
+                }
+                aria-pressed={topic === name}
+                onClick={() => setTopic(topic === name ? null : name)}
+              >
+                {name} <span className="problemset__topic-count">{count}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="problemset__tabs" role="group" aria-label="Category">
+            <button type="button" className="problemset__tab problemset__tab--on" aria-pressed={true}>
+              <TabIcon kind="grid" />
+              All Topics
+            </button>
+            <span className="problemset__tab problemset__tab--off">
+              <TabIcon kind="chart" />
+              Algorithms <span className="problemset__topic-count">{problems.length}</span>
+            </span>
+          </div>
+
+          <div className="problemset__bar">
+            <div className="problemset__searchwrap">
+              <svg
+                className="problemset__searchicon"
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="6" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
+              <input
+                className="problemset__search"
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search questions"
+                aria-label="Search problems"
+              />
+            </div>
+            <button
+              type="button"
+              className="problemset__iconbtn"
+              aria-label="Sort by number"
+              title="Sort by number"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                <path d="M8 5v14M5 8l3-3 3 3M16 19V5M13 16l3 3 3-3" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className={showLevels ? "problemset__iconbtn problemset__iconbtn--on" : "problemset__iconbtn"}
+              aria-label="Filter by difficulty"
+              aria-expanded={showLevels}
+              title="Filter by difficulty"
+              onClick={() => setShowLevels(!showLevels)}
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                <path d="M4 6h16M7 12h10M10 18h4" />
+              </svg>
+            </button>
+            <span className="problemset__total">
+              {shown.length}/{problems.length} shown
+            </span>
+          </div>
+
+          <div
+            className={showLevels ? "problemset__levels problemset__levels--open" : "problemset__levels"}
+            role="group"
+            aria-label="Difficulty"
+          >
             {LEVELS.map((item) => (
               <button
                 key={item}
                 type="button"
-                className={item === level ? "problemset__level problemset__level--on" : "problemset__level"}
+                className={
+                  item === level ? "problemset__level problemset__level--on" : "problemset__level"
+                }
                 aria-pressed={item === level}
                 onClick={() => setLevel(item)}
               >
-                {item === "all" ? "All" : item} <span className="problemset__topic-count">{counts[item]}</span>
+                {item === "all" ? "All" : item}{" "}
+                <span className="problemset__topic-count">{counts[item]}</span>
               </button>
             ))}
           </div>
-          <span className="problemset__total">
-            {shown.length}/{problems.length} shown
-          </span>
-        </div>
 
-        {shown.length > 0 ? (
-          <ul className="problemset__rows">
-            {shown.map((problem) => (
-              <li key={problem.slug} className="problemset__row">
-                <Link href={`/problems/${problem.slug}/description`} className="problemset__link">
-                  <span className="problemset__title">
-                    {problem.number}. {problem.title}
-                  </span>
-                  {problem.difficulty ? (
-                    <span className={`problemset__diff problemset__diff--${problem.difficulty}`}>
-                      {problem.difficulty === "medium" ? "Med." : problem.difficulty}
+          {shown.length > 0 ? (
+            <ul className="problemset__rows">
+              {shown.map((problem) => (
+                <li key={problem.slug} className="problemset__row">
+                  <Link href={`/problems/${problem.slug}/description`} className="problemset__link">
+                    <span className="problemset__title">
+                      {problem.number}. {problem.title}
                     </span>
-                  ) : (
-                    <span className="problemset__diff">-</span>
-                  )}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="problemset__empty">Nothing matches that search.</p>
-        )}
+                    {problem.difficulty ? (
+                      <span className={`problemset__diff problemset__diff--${problem.difficulty}`}>
+                        {problem.difficulty === "medium" ? "Med." : problem.difficulty}
+                      </span>
+                    ) : (
+                      <span className="problemset__diff">-</span>
+                    )}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="problemset__empty">Nothing matches that search.</p>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -4,10 +4,20 @@
    ------------------------------------------------------------------------ */
 
 .site-header {
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-subtle);
+  background: #fff;
+  height: 50px;
 }
-.site-header__inner,
+.site-header__inner {
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: 50px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 23px;
+}
 .site-footer__inner {
   margin: 0 auto;
   width: 100%;
@@ -18,31 +28,30 @@
   justify-content: space-between;
   gap: 16px;
 }
-.site-header__inner {
-  height: 56px;
-}
 .site-header__brand {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--text);
+  letter-spacing: -0.02em;
+  color: #1a1a1a;
   text-decoration: none;
 }
 .site-header__brand-accent {
-  color: var(--accent);
+  color: #1a1a1a;
 }
 .site-header__nav {
   display: flex;
   align-items: center;
-  gap: 18px;
-  font-size: 14px;
+  gap: 23px;
+  font-size: 16px;
 }
-.site-header__nav a {
-  color: var(--text-muted);
+.site-header__nav-link {
+  color: rgba(0, 0, 0, 0.55);
   text-decoration: none;
+  line-height: 22px;
 }
-.site-header__nav a:hover {
-  color: var(--text);
+.site-header__nav-link:hover,
+.site-header__nav-link--on {
+  color: #1a1a1a;
 }
 
 .site-main {
@@ -507,6 +516,13 @@
    and a 24px gap, rows 44px at an 8px radius on a 2% zebra fill, title 14px/500
    #1a1a1a, difficulty 14px/400 in #1cbaba / #ffb700 / #f63737, muted #737373.
    ------------------------------------------------------------------------- */
+.problemset-page {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: -20px;
+  background: #fff;
+  min-height: 100vh;
+}
 .problemset {
   --ps-text: #262626;
   --ps-strong: #1a1a1a;
@@ -518,17 +534,23 @@
   --ps-medium: #ffb700;
   --ps-hard: #f63737;
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: 240px minmax(0, 1052px);
+  column-gap: 164px;
   align-items: start;
   color: var(--ps-text);
-  background: #fff;
-  padding-bottom: 24px;
+  padding: 0 24px 32px 0;
   font-family:
     -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji";
   font-size: 14px;
   line-height: 21px;
+}
+@media (max-width: 1500px) {
+  .problemset {
+    grid-template-columns: 240px minmax(0, 1fr);
+    column-gap: 24px;
+    padding-right: 24px;
+  }
 }
 @media (max-width: 900px) {
   .problemset {
@@ -546,7 +568,7 @@
   gap: 4px;
   padding: 24px 16px 16px;
   position: sticky;
-  top: 56px;
+  top: 50px;
 }
 .problemset__rail-link {
   display: flex;
@@ -586,13 +608,25 @@
   flex: 1 1 0;
   min-width: 0;
   height: 135px;
-  padding: 18px 16px;
+  padding: 16px;
   border-radius: 8px;
   color: #fff;
   display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+}
+.problemset__card-text {
+  display: flex;
   flex-direction: column;
-  justify-content: center;
   gap: 6px;
+  min-width: 0;
+}
+.problemset__card-art {
+  flex: 0 0 96px;
+  height: 72px;
+  color: rgba(255, 255, 255, 0.9);
+  opacity: 0.85;
 }
 .problemset__card--1 {
   background: linear-gradient(135deg, #1f2b46 0%, #2f4f7f 100%);
@@ -680,12 +714,8 @@
   background: #fff;
   color: var(--ps-text);
 }
-.problemset__tab-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 4px;
-  background: currentColor;
-  opacity: 0.5;
+.problemset__tab-icon {
+  flex: 0 0 18px;
 }
 
 /* the bar: 248x32 rounded search, difficulty pills, the count on the right */
@@ -698,8 +728,25 @@
 }
 .problemset__searchwrap {
   position: relative;
-  flex: 0 1 248px;
-  min-width: 180px;
+  flex: 1 1 420px;
+  max-width: 640px;
+  min-width: 200px;
+}
+.problemset__iconbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--ps-line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ps-text);
+  cursor: pointer;
+}
+.problemset__iconbtn:hover,
+.problemset__iconbtn--on {
+  background: var(--ps-fill-strong);
 }
 .problemset__searchicon {
   position: absolute;
@@ -724,9 +771,13 @@
   color: var(--ps-muted);
 }
 .problemset__levels {
-  display: flex;
+  display: none;
   flex-wrap: wrap;
   gap: 8px;
+  margin: 0 0 12px;
+}
+.problemset__levels--open {
+  display: flex;
 }
 .problemset__level {
   height: 32px;
