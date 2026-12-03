@@ -1321,13 +1321,23 @@ body:has(.work) .site-footer {
 
 .work__custom {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
 }
 .work__custom-field {
   display: flex;
+  flex: 1 1 200px;
   flex-direction: column;
   gap: 4px;
+}
+.work__custom-field .work__panel-label {
+  margin: 0;
+}
+.work__custom-field .input {
+  width: 100%;
+  min-width: 0;
 }
 .work__custom-actions {
   display: flex;

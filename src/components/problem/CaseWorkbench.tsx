@@ -65,9 +65,7 @@ export function CaseWorkbench({
     worker.current?.terminate();
     setRunning(true);
     setError(null);
-    const job = new Worker(new URL("../../lib/plan-worker.ts", import.meta.url), {
-      type: "module",
-    });
+    const job = new Worker(new URL("../../lib/plan-worker.ts", import.meta.url));
     worker.current = job;
     const stop = window.setTimeout(() => {
       job.terminate();
