@@ -38,7 +38,9 @@ export default async function ProblemLayout({
           <h1 className="problem__title">
             {problem.number}. {problem.title}
           </h1>
-          <span className={`pill pill--${problem.difficulty}`}>{problem.difficulty}</span>
+          {problem.difficulty ? (
+            <span className={`pill pill--${problem.difficulty}`}>{problem.difficulty}</span>
+          ) : null}
         </div>
         {problem.tags.length > 0 ? (
           <ul className="problem__tags">

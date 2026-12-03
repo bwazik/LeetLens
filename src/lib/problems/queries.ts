@@ -37,7 +37,7 @@ export interface ProblemSummary {
   number: number;
   slug: string;
   title: string;
-  difficulty: Difficulty;
+  difficulty: Difficulty | null;
 }
 
 /** The published problems, in LeetCode order, without their bodies. */
@@ -58,7 +58,7 @@ export async function listProblems(): Promise<ProblemSummary[]> {
     number: row.leetcode_number as number,
     slug: row.slug as string,
     title: row.title as string,
-    difficulty: row.difficulty as Difficulty,
+    difficulty: (row.difficulty as Difficulty | null) ?? null,
   }));
 }
 
@@ -66,7 +66,7 @@ interface ProblemRow {
   leetcode_number: number;
   slug: string;
   title: string;
-  difficulty: Difficulty;
+  difficulty: Difficulty | null;
   content: unknown;
   editorial: string | null;
   leetcode_url: string | null;
@@ -96,7 +96,7 @@ export async function getProblem(slug: string): Promise<Problem | null> {
     number: data.leetcode_number,
     slug: data.slug,
     title: data.title,
-    difficulty: data.difficulty,
+    difficulty: data.difficulty ?? null,
     tags: (data.problem_tags ?? [])
       .map((link) => link.tags?.name)
       .filter((name): name is string => Boolean(name))

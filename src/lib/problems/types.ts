@@ -27,7 +27,7 @@ export interface Problem {
   number: number;
   slug: string;
   title: string;
-  difficulty: Difficulty;
+  difficulty: Difficulty | null;
   tags: string[];
   content: ProblemContent;
   editorial: string | null;
