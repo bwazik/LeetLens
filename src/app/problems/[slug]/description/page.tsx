@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { ShareRow } from "@/components/problem/ShareRow";
 import { getProblem } from "@/lib/problems/queries";
 
 export default async function DescriptionTab({
@@ -13,6 +14,25 @@ export default async function DescriptionTab({
 
   return (
     <article className="prose-block">
+      <div className="work__head">
+        <h1 className="work__title">
+          {problem.number}. {problem.title}
+        </h1>
+        <div className="work__metarow">
+          {problem.difficulty ? (
+            <span className={`pill pill--${problem.difficulty} work__pill`}>{problem.difficulty}</span>
+          ) : null}
+          {problem.tags.length > 0 ? (
+            <ul className="work__tags">
+              {problem.tags.map((tag) => (
+                <li key={tag} className="work__tag">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      </div>
       {content.statement.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}
@@ -47,13 +67,7 @@ export default async function DescriptionTab({
         </>
       ) : null}
 
-      {problem.leetcodeUrl ? (
-        <p className="prose-block__source">
-          <a href={problem.leetcodeUrl} rel="noreferrer">
-            Statement on LeetCode
-          </a>
-        </p>
-      ) : null}
+      <ShareRow url={problem.leetcodeUrl} />
     </article>
   );
 }

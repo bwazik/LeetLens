@@ -1250,3 +1250,71 @@ body:has(.work) .site-footer {
   white-space: pre-wrap;
   color: var(--text);
 }
+.work__scroll .prose-block {
+  margin: 0;
+  padding: 0;
+}
+.work__head {
+  margin: 0 0 16px;
+}
+.work__title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  color: var(--text-strong);
+}
+.work__metarow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.work__pill {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  background: var(--fill-strong);
+  color: var(--text);
+}
+.work__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.work__tag {
+  padding: 4px 8px;
+  border-radius: 9999px;
+  background: var(--fill-strong);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 16px;
+}
+.work__share {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+.work__share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.work__share-btn:hover {
+  background: var(--fill-strong);
+  color: var(--text);
+}
