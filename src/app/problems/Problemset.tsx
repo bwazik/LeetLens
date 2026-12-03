@@ -213,7 +213,7 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
             >
               All topics
             </button>
-            {(topicsOpen ? topics : topics.slice(0, 8)).map(([name, count]) => (
+            {(topicsOpen ? topics : topics.slice(0, 7)).map(([name, count]) => (
               <button
                 key={name}
                 type="button"
@@ -226,7 +226,7 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
                 {name} <span className="problemset__topic-count">{count}</span>
               </button>
             ))}
-            {topics.length > 8 ? (
+            {topics.length > 7 ? (
               <button
                 type="button"
                 className="problemset__topic problemset__topic-more"
