@@ -574,6 +574,25 @@
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
+.problemset__banner {
+  margin: 0 0 14px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.problemset__banner-title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.problemset__banner-body {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.55;
+  max-width: 70ch;
+}
 .problemset__rows {
   list-style: none;
   margin: 0;
@@ -584,7 +603,7 @@
 }
 .problemset__link {
   display: grid;
-  grid-template-columns: 42px minmax(0, 1fr) 74px 62px;
+  grid-template-columns: 42px minmax(0, 1fr) 62px;
   gap: 10px;
   align-items: center;
   padding: 11px 10px;

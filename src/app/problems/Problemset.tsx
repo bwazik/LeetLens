@@ -9,14 +9,13 @@ type Level = (typeof LEVELS)[number];
 
 /**
  * The problemset, shaped like LeetCode's: topic chips across the top, a search
- * and difficulty bar under them, then dense rows carrying the number, the title,
- * the acceptance rate and the difficulty colour.
+ * and difficulty bar under them, then dense rows carrying the number, the title
+ * with its topics, and the difficulty in its colour.
  *
- * Every number on this page is real: the chip counts are how many problems carry
- * that topic, the acceptance rate is what LeetCode reports for the problem, and
- * the total is how many problems are published. There is no solved counter or
- * calendar because the app keeps no per-user progress, and nothing here invents
- * one.
+ * Every number on this page is ours: the chip counts are how many problems carry
+ * that topic, and the total is how many problems are published. There is no
+ * solved counter because the app keeps no per-user progress, and nothing here
+ * invents one.
  */
 export default function Problemset({ problems }: { problems: ProblemSummary[] }) {
   const [level, setLevel] = useState<Level>("all");
@@ -71,6 +70,14 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
       </nav>
 
       <div className="problemset__main">
+        <section className="problemset__banner">
+          <h2 className="problemset__banner-title">Read the algorithm, not a description of it.</h2>
+          <p className="problemset__banner-body">
+            Every problem here plays the state the code actually holds at each step: the array, the
+            map, the pointers, the answer.
+          </p>
+        </section>
+
         <div className="problemset__topics" role="group" aria-label="Topics">
           <button
             type="button"
@@ -117,24 +124,21 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
             ))}
           </div>
           <span className="problemset__total">
-            {shown.length}/{problems.length}
+            {problems.length} problem{problems.length === 1 ? "" : "s"}
           </span>
         </div>
 
         {shown.length > 0 ? (
           <ul className="problemset__rows">
-            {shown.map((problem, index) => (
+            {shown.map((problem) => (
               <li key={problem.slug} className="problemset__row">
                 <Link href={`/problems/${problem.slug}/description`} className="problemset__link">
-                  <span className="problemset__index">{index + 1}.</span>
+                  <span className="problemset__index">{problem.number}.</span>
                   <span className="problemset__title">
                     {problem.title}
                     {problem.tags.length > 0 ? (
                       <span className="problemset__tags">{problem.tags.join(" · ")}</span>
                     ) : null}
-                  </span>
-                  <span className="problemset__rate">
-                    {problem.acceptance === null ? "-" : `${problem.acceptance.toFixed(1)}%`}
                   </span>
                   {problem.difficulty ? (
                     <span className={`problemset__diff problemset__diff--${problem.difficulty}`}>
@@ -150,6 +154,12 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
         ) : (
           <p className="problemset__empty">Nothing matches that search.</p>
         )}
+
+        {shown.length !== problems.length ? (
+          <p className="problemset__empty">
+            Showing {shown.length} of {problems.length}.
+          </p>
+        ) : null}
       </div>
     </div>
   );

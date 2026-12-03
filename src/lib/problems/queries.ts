@@ -38,8 +38,6 @@ export interface ProblemSummary {
   slug: string;
   title: string;
   difficulty: Difficulty | null;
-  /** Percent of submissions accepted, as LeetCode reports it. */
-  acceptance: number | null;
   /** Topic names, sorted. */
   tags: string[];
 }
@@ -52,7 +50,7 @@ export async function listProblems(): Promise<ProblemSummary[]> {
 
   const { data, error } = await createServerClient()
     .from("problems")
-    .select("leetcode_number, slug, title, difficulty, acceptance, problem_tags(tags(name))")
+    .select("leetcode_number, slug, title, difficulty, problem_tags(tags(name))")
     .eq("published", true)
     .is("deleted_at", null)
     .order("leetcode_number", { ascending: true });
@@ -65,7 +63,6 @@ export async function listProblems(): Promise<ProblemSummary[]> {
       slug: row.slug as string,
       title: row.title as string,
       difficulty: (row.difficulty as Difficulty | null) ?? null,
-      acceptance: row.acceptance === null ? null : Number(row.acceptance),
       tags: links
         .map((link) => link.tags?.name)
         .filter((name): name is string => Boolean(name))
