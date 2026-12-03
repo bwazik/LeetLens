@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
-import ApproachViewer, { type ApproachOption } from "./visualization/ApproachViewer";
-import { CasePanel } from "@/components/problem/CasePanel";
+import { type ApproachOption } from "./visualization/ApproachViewer";
+import { CaseWorkbench, type CasePlan } from "@/components/problem/CaseWorkbench";
 import { Workbench } from "@/components/problem/Workbench";
 import { EmptyState } from "@/components/states/EmptyState";
 import { approachOf, initialValues } from "@/lib/demo";
+import { caseValues } from "@/lib/case-values";
 import { getDemo } from "@/lib/demos";
 import { getProblem, listProblemSlugs, listProblems } from "@/lib/problems/queries";
 import type { Plan } from "@/lib/plan";
@@ -38,11 +39,14 @@ export default async function ProblemLayout({
   // "Pick a problem" points at one row chosen on the server, so it is a real link.
   const randomSlug = all.length > 0 ? all[(position + 7) % all.length].slug : null;
 
-  // The right pane plays the demo that already exists for this problem.
+  // The right pane plays the demo that already exists for this problem, once per
+  // case in the statement: each case's own input is what the trace runs on.
   const demo = getDemo(problem.slug);
-  const options: ApproachOption[] = [];
-  if (demo) {
-    const values = initialValues(demo);
+  const defaults = demo ? initialValues(demo) : null;
+
+  function plansFor(values: Record<string, string>): ApproachOption[] {
+    if (!demo) return [];
+    const options: ApproachOption[] = [];
     for (const approach of demo.approaches) {
       let plan: Plan;
       try {
@@ -52,7 +56,24 @@ export default async function ProblemLayout({
       }
       options.push({ id: approach.id, label: approach.label, summary: approach.summary, plan });
     }
+    return options;
   }
+
+  const cases: CasePlan[] = problem.content.examples.map((example) => {
+    const values = demo ? caseValues(example.input, demo) : null;
+    const approaches = values ? plansFor(values) : [];
+    return {
+      input: example.input,
+      output: example.output,
+      approaches,
+      initialId: approaches.length > 0 && demo ? approachOf(demo, demo.defaultApproach).id : null,
+    };
+  });
+
+  // The page still needs one run even when no case parses: the demo's own default.
+  const fallback = defaults ? plansFor(defaults) : [];
+  const shown: CasePlan[] = cases.length > 0 ? cases : [];
+  const fallbackId = demo && fallback.length > 0 ? approachOf(demo, demo.defaultApproach).id : null;
 
   return (
     <Workbench
@@ -62,9 +83,16 @@ export default async function ProblemLayout({
       nextSlug={nextSlug}
       randomSlug={randomSlug}
       left={children}
+      caseTrace={shown.map((item) => item.approaches.length > 0)}
       right={
-        options.length > 0 ? (
-          <ApproachViewer approaches={options} initialId={approachOf(demo!, demo!.defaultApproach).id} />
+        shown.some((item) => item.approaches.length > 0) || fallback.length > 0 ? (
+          <CaseWorkbench
+            cases={
+              shown.length > 0
+                ? shown
+                : [{ input: "", output: "", approaches: fallback, initialId: fallbackId }]
+            }
+          />
         ) : (
           <EmptyState
             title="No trace yet"
@@ -72,7 +100,6 @@ export default async function ProblemLayout({
           />
         )
       }
-      panel={<CasePanel cases={problem.content.examples.map((e) => ({ input: e.input, output: e.output }))} />}
     />
   );
 }

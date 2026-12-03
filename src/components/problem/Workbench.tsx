@@ -24,7 +24,7 @@ export function Workbench({
   randomSlug,
   left,
   right,
-  panel,
+  caseTrace,
 }: {
   slug: string;
   tabs: readonly WorkbenchTab[];
@@ -33,7 +33,7 @@ export function Workbench({
   randomSlug: string | null;
   left: React.ReactNode;
   right: React.ReactNode;
-  panel: React.ReactNode;
+  caseTrace: boolean[];
 }) {
   const pathname = usePathname();
   const split = useRef<HTMLDivElement | null>(null);
@@ -71,7 +71,7 @@ export function Workbench({
   }, []);
 
   return (
-    <div className="work">
+    <div className="work" data-cases={caseTrace.map((ok) => (ok ? 1 : 0)).join("")}>
       <div className="work__bar">
         <Link href="/" className="work__list">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
@@ -158,9 +158,8 @@ export function Workbench({
           onPointerDown={drag}
         />
 
-        <section className="work__right">
-          <div className="work__viz">{right}</div>
-          {panel}
+        <section className="work__right" data-cases={caseTrace.map((ok) => (ok ? 1 : 0)).join("")}>
+          {right}
         </section>
       </div>
     </div>
