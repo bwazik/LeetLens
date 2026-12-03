@@ -4,10 +4,10 @@ export const INPUT_N = "3";
 
 /** The most cells the picture holds: one beat per cell, plus two. The algorithm
  *  itself has no such limit; only the drawing does. */
-export const MAX_CELLS = 12;
+export const MAX_CELLS = 21;
 
 /** One beat for the empty table, one per cell, one for the answer. */
-export const MAX_STEPS = 16;
+export const MAX_STEPS = 23;
 
 function whole(raw: string, name: string): number {
   const text = raw.trim();
