@@ -38,6 +38,10 @@ export interface ProblemSummary {
   slug: string;
   title: string;
   difficulty: Difficulty | null;
+  /** Percent of submissions accepted, as LeetCode reports it. */
+  acceptance: number | null;
+  /** Topic names, sorted. */
+  tags: string[];
 }
 
 /** The published problems, in LeetCode order, without their bodies. */
@@ -48,18 +52,26 @@ export async function listProblems(): Promise<ProblemSummary[]> {
 
   const { data, error } = await createServerClient()
     .from("problems")
-    .select("leetcode_number, slug, title, difficulty")
+    .select("leetcode_number, slug, title, difficulty, acceptance, problem_tags(tags(name))")
     .eq("published", true)
     .is("deleted_at", null)
     .order("leetcode_number", { ascending: true });
 
   if (error) throw new Error(`problems: ${error.message}`);
-  return (data ?? []).map((row) => ({
-    number: row.leetcode_number as number,
-    slug: row.slug as string,
-    title: row.title as string,
-    difficulty: (row.difficulty as Difficulty | null) ?? null,
-  }));
+  return (data ?? []).map((row) => {
+    const links = (row.problem_tags ?? []) as unknown as { tags: { name: string } | null }[];
+    return {
+      number: row.leetcode_number as number,
+      slug: row.slug as string,
+      title: row.title as string,
+      difficulty: (row.difficulty as Difficulty | null) ?? null,
+      acceptance: row.acceptance === null ? null : Number(row.acceptance),
+      tags: links
+        .map((link) => link.tags?.name)
+        .filter((name): name is string => Boolean(name))
+        .sort((a, b) => a.localeCompare(b)),
+    };
+  });
 }
 
 interface ProblemRow {
