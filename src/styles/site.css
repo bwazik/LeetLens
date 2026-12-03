@@ -1570,3 +1570,9 @@ html.dark .work {
 .work__pill {
   text-transform: capitalize;
 }
+.work__scroll .example__io > div {
+  margin: 0 0 16px;
+}
+.work__scroll .example__io {
+  margin: 0;
+}
