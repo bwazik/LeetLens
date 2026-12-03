@@ -20,6 +20,7 @@ export interface CasePlan {
 interface CustomRun {
   approaches: ApproachOption[];
   initialId: string;
+  noAnswer: boolean;
   /** Changes on every run, so the player restarts at step one. */
   run: number;
 }
@@ -84,7 +85,7 @@ export function CaseWorkbench({
         return;
       }
       runs.current += 1;
-      setCustom({ approaches: reply.approaches, initialId: reply.defaultId, run: runs.current });
+      setCustom({ approaches: reply.approaches, initialId: reply.defaultId, noAnswer: reply.noAnswer, run: runs.current });
     };
     job.onerror = () => {
       window.clearTimeout(stop);
@@ -190,7 +191,14 @@ export function CaseWorkbench({
                     {error}
                   </p>
                 ) : custom ? (
-                  <p className="work__panel-label">Output: {custom.approaches[0].plan.result}</p>
+                  <div>
+                    <p className="work__panel-label">Output: {custom.approaches[0].plan.result}</p>
+                    {custom.noAnswer ? (
+                      <p className="work__panel-label">
+                        No valid answer under this problem&apos;s guarantee
+                      </p>
+                    ) : null}
+                  </div>
                 ) : null}
               </div>
             </form>

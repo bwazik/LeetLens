@@ -134,6 +134,10 @@ export interface DemoSpec {
   randomValues?: (random: () => number) => Record<string, string>;
   /** An independent answer to compare a run against: null when the result is
    *  acceptable, or a sentence saying what is wrong with it. */
+  /** True when a run's result means "no answer" for a problem whose statement
+   *  guarantees one. The page then adds a neutral line under the output; the run
+   *  itself is never blocked. Leave it out where "not found" is a real answer. */
+  noAnswer?: (result: string) => boolean;
   checkReference?: (values: Record<string, string>, result: string) => string | null;
 }
 

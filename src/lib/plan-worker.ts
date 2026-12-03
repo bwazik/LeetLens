@@ -21,7 +21,7 @@ export interface BuiltApproach {
 }
 
 export type PlanReply =
-  | { ok: true; approaches: BuiltApproach[]; defaultId: string }
+  | { ok: true; approaches: BuiltApproach[]; defaultId: string; noAnswer: boolean }
   | { ok: false; error: string };
 
 const scope = self as unknown as {
@@ -49,5 +49,10 @@ scope.onmessage = (event) => {
     scope.postMessage({ ok: false, error: firstError || "That input cannot be drawn." });
     return;
   }
-  scope.postMessage({ ok: true, approaches, defaultId: demo.defaultApproach });
+  scope.postMessage({
+    ok: true,
+    approaches,
+    defaultId: demo.defaultApproach,
+    noAnswer: demo.noAnswer ? demo.noAnswer(approaches[0].plan.result) : false,
+  });
 };

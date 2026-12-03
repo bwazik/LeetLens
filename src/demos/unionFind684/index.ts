@@ -72,4 +72,5 @@ export const demo: DemoSpec = {
   examples,
   randomValues,
   checkReference,
+  noAnswer: (result) => /^\[\s*\]$/.test(result),
 };

@@ -38,4 +38,5 @@ export const demo: DemoSpec = {
   defaultApproach: twoPointers.id,
   randomValues,
   checkReference,
+  noAnswer: (result) => /^\[\s*\]$/.test(result),
 };
