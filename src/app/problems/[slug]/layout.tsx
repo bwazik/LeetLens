@@ -1,10 +1,15 @@
 import { notFound } from "next/navigation";
-import { ProblemTabs } from "@/components/site/ProblemTabs";
-import { getProblem, listProblemSlugs } from "@/lib/problems/queries";
+import ApproachViewer, { type ApproachOption } from "./visualization/ApproachViewer";
+import { CasePanel } from "@/components/problem/CasePanel";
+import { Workbench } from "@/components/problem/Workbench";
+import { EmptyState } from "@/components/states/EmptyState";
+import { approachOf, initialValues } from "@/lib/demo";
+import { getDemo } from "@/lib/demos";
+import { getProblem, listProblemSlugs, listProblems } from "@/lib/problems/queries";
+import type { Plan } from "@/lib/plan";
 
 export const TABS = [
   { segment: "description", label: "Description" },
-  { segment: "visualization", label: "Visualization" },
   { segment: "editorial", label: "Editorial" },
   { segment: "solutions", label: "Solutions" },
 ] as const;
@@ -26,34 +31,48 @@ export default async function ProblemLayout({
   const problem = await getProblem(slug);
   if (!problem) notFound();
 
+  const all = await listProblems();
+  const position = all.findIndex((item) => item.slug === problem.slug);
+  const prevSlug = position > 0 ? all[position - 1].slug : null;
+  const nextSlug = position >= 0 && position < all.length - 1 ? all[position + 1].slug : null;
+  // "Pick a problem" points at one row chosen on the server, so it is a real link.
+  const randomSlug = all.length > 0 ? all[(position + 7) % all.length].slug : null;
+
+  // The right pane plays the demo that already exists for this problem.
+  const demo = getDemo(problem.slug);
+  const options: ApproachOption[] = [];
+  if (demo) {
+    const values = initialValues(demo);
+    for (const approach of demo.approaches) {
+      let plan: Plan;
+      try {
+        plan = approach.build(values);
+      } catch {
+        continue;
+      }
+      options.push({ id: approach.id, label: approach.label, summary: approach.summary, plan });
+    }
+  }
+
   return (
-    <div className="problem">
-      <div className="problem__head">
-        <p className="problem__crumb">
-          <span>Problems</span>
-          <span className="problem__crumb-sep">/</span>
-          <span>{problem.title}</span>
-        </p>
-        <div className="problem__title-row">
-          <h1 className="problem__title">
-            {problem.number}. {problem.title}
-          </h1>
-          {problem.difficulty ? (
-            <span className={`pill pill--${problem.difficulty}`}>{problem.difficulty}</span>
-          ) : null}
-        </div>
-        {problem.tags.length > 0 ? (
-          <ul className="problem__tags">
-            {problem.tags.map((tag) => (
-              <li key={tag} className="chip">
-                {tag}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </div>
-      <ProblemTabs slug={problem.slug} tabs={TABS} />
-      <div className="problem__body">{children}</div>
-    </div>
+    <Workbench
+      slug={problem.slug}
+      tabs={TABS}
+      prevSlug={prevSlug}
+      nextSlug={nextSlug}
+      randomSlug={randomSlug}
+      left={children}
+      right={
+        options.length > 0 ? (
+          <ApproachViewer approaches={options} initialId={approachOf(demo!, demo!.defaultApproach).id} />
+        ) : (
+          <EmptyState
+            title="No trace yet"
+            body="This problem has no demo in the repo yet, so there is nothing to play."
+          />
+        )
+      }
+      panel={<CasePanel cases={problem.content.examples.map((e) => ({ input: e.input, output: e.output }))} />}
+    />
   );
 }
