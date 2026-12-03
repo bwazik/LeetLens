@@ -2407,6 +2407,7 @@ html.dark .sv {
   /* Short viewports are the tight case: the table gives way by the viewport as
      well as by the container, so the trace keeps a readable height. */
   max-height: clamp(96px, min(24cqh, 20vh), 200px);
+  overflow: auto;
 }
 .debug__table th,
 .debug__table td {
