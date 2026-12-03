@@ -171,13 +171,9 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
     <div className="problemset-page">
       <div className="problemset">
         <nav className="problemset__rail" aria-label="Browse">
-          <Link href="/problems" className="problemset__rail-link problemset__rail-link--on">
+          <Link href="/" className="problemset__rail-link problemset__rail-link--on">
             <RailIcon kind="list" />
             Problems
-          </Link>
-          <Link href="/" className="problemset__rail-link">
-            <RailIcon kind="home" />
-            Home
           </Link>
           <a
             href="https://github.com/bwazik/LeetLens"

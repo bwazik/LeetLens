@@ -14,7 +14,7 @@ export function Header() {
           Leet<span className="site-header__brand-accent">Lens</span>
         </Link>
         <nav className="site-header__nav">
-          <Link href="/problems" className="site-header__nav-link site-header__nav-link--on">
+          <Link href="/" className="site-header__nav-link site-header__nav-link--on">
             Problems
           </Link>
           <a

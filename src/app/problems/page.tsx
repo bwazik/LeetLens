@@ -1,8 +1,6 @@
-import { listProblems } from "@/lib/problems/queries";
-import Problemset from "./Problemset";
+import { permanentRedirect } from "next/navigation";
 
-export default async function ProblemsPage() {
-  const problems = await listProblems();
-
-  return <Problemset problems={problems} />;
+/** The problemset moved to the home page; /problems keeps working as a redirect. */
+export default function ProblemsRedirect() {
+  permanentRedirect("/");
 }
