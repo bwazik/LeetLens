@@ -57,20 +57,6 @@ export const STATE: StateEntry[] = [
   { name: "count", kind: "scalar", view: "count" },
 ];
 
-/** The same algorithm in C#, mirroring the JavaScript line for line. */
-const CSHARP = [
-  "static int HammingWeight(int n) { // @js:1",
-  "    var count = 0; // @js:2",
-  "    var bit = 0; // @js:3",
-  "    while (n != 0) { // @js:4",
-  "        bit = n & 1; // @js:5",
-  "        count = count + bit; // @js:6",
-  "        n = n >> 1; // @js:7",
-  "    } // @js:8",
-  "    return count; // @js:9",
-  "} // @js:10",
-];
-
 export function buildPlan(nText: string = INPUT_N): Plan {
   const n = parseN(nText);
   const context = contextFor(n);

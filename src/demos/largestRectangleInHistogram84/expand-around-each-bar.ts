@@ -76,28 +76,6 @@ const LAYOUT: PlanLayout = {
   panels: [{ id: "reads", views: ["best"] }],
 };
 
-/** The same algorithm in C#, mirroring the JavaScript line for line. */
-const CSHARP = [
-  "static int LargestRectangle(int[] heights) { // @js:1",
-  "    var best = 0; // @js:2",
-  "    for (var i = 0; i < heights.Length; i += 1) { // @js:3",
-  "        var left = i; // @js:4",
-  "        var right = i; // @js:5",
-  "        while (left > 0 && heights[left - 1] >= heights[i]) { // @js:6",
-  "            left -= 1; // @js:7",
-  "            // @js:8",
-  "        } // @js:9",
-  "        while (right < heights.Length - 1 && heights[right + 1] >= heights[i]) { // @js:10",
-  "            right += 1; // @js:11",
-  "            // @js:12",
-  "        } // @js:13",
-  "        best = Math.Max(best, heights[i] * (right - left + 1)); // @js:14",
-  "        // @js:15",
-  "    } // @js:16",
-  "    return best; // @js:17",
-  "} // @js:18",
-];
-
 export function buildPlan(heightsText: string = INPUT_HEIGHTS): Plan {
   const heights = parseNumbers(heightsText);
 

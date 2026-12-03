@@ -188,9 +188,6 @@ function contractGate(spec: DemoSpec): GateResult {
       }
       // The listing is the code that ran: the C# panel is gone.
       const shown = plan.code;
-      const mirrored = shown
-        .map((line) => stripMarker(line).jsLine)
-        .filter((line): line is number => line !== undefined);
       const active = shown.filter(
         (line, index) => (stripMarker(line).jsLine ?? index + 1) === step.line,
       );
@@ -765,9 +762,8 @@ function csharpGate(spec: DemoSpec, options: GateOptions): GateResult {
   let checked = 0;
 
   for (const approach of spec.approaches) {
-    let plan;
     try {
-      plan = approach.build(values);
+      approach.build(values);
     } catch (error) {
       problems.push(
         approach.id + ": building the plan failed: " + String((error as Error).message),

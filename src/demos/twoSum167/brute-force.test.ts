@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPlan, SOURCE } from "./brute-force";
+import { buildPlan } from "./brute-force";
 import { buildPlan as buildPointers } from "./two-pointers";
 
 /** Built here, not at import: nothing measures a run until a test asks. */
@@ -50,7 +50,6 @@ describe("167 brute force", () => {
       expect(j.v).toBeGreaterThan(i.v);
     }
   });
-
 
   it("still draws the no-pair case", () => {
     const none = buildPlan([1, 2, 3], 100);

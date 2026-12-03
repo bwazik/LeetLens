@@ -75,27 +75,6 @@ export const NOTES: Record<string, string> = {
   none: "l met r with no pair adding to {target}.",
 };
 
-/** The same algorithm in C#, mirroring the JavaScript line for line. */
-const CSHARP = [
-  "static int[] TwoSum(int[] numbers, int target) { // @js:1",
-  "    var l = 0; // @js:2",
-  "    var r = numbers.Length - 1; // @js:3",
-  "    var sum = 0; // @js:4",
-  "    while (l < r) { // @js:5",
-  "        sum = numbers[l] + numbers[r]; // @js:6",
-  "        if (sum == target) { // @js:7",
-  "            return new[] { l + 1, r + 1 }; // @js:8",
-  "        } // @js:9",
-  "        if (sum < target) { // @js:10",
-  "            l = l + 1; // @js:11",
-  "        } else { // @js:12",
-  "            r = r - 1; // @js:13",
-  "        } // @js:14",
-  "    } // @js:15",
-  "    return new int[0]; // @js:16",
-  "} // @js:17",
-];
-
 export const VIEWS: ViewSpec[] = [
   {
     kind: "array",

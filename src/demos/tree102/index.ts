@@ -10,7 +10,6 @@ import type { ApproachSpec, DemoSpec } from "../../lib/demo";
 import { provenance } from "./provenance";
 import { examples } from "./examples";
 import { SOURCE, ENTRY, WATCH, NOTES } from "./source";
-import { CSHARP } from "./display";
 import { INPUT, MAX_STEPS, buildTree, flatten, parseTree, randomValues } from "./input";
 import { checkReference } from "./reference";
 import { VIEWS, LEGEND, LAYOUT } from "./views";

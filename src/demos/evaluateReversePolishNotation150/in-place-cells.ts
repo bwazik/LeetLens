@@ -58,35 +58,6 @@ export const NOTES: Record<string, string> = {
   done: "Every token is read, and the answer sits in the first cell: {resultValue}.",
 };
 
-/** The same algorithm in C#, mirroring the JavaScript line for line. */
-const CSHARP = [
-  "static int EvalRpn(List<string> tokens) { // @js:1",
-  "    var write = 0; // @js:2",
-  "    // beat: setup // @js:3",
-  "    var read = 0; // @js:4",
-  "    while (read < tokens.Count) { // @js:5",
-  "        var token = tokens[read]; // @js:6",
-  '        if (token == "+" || token == "-" || token == "*" || token == "/") { // @js:7',
-  "            write -= 1; // @js:8",
-  "            var right = int.Parse(tokens[write]); // @js:9",
-  "            write -= 1; // @js:10",
-  "            var left = int.Parse(tokens[write]); // @js:11",
-  '            var value = token == "+" ? left + right : token == "-" ? left - right : token == "*" ? left * right : left / right; // @js:12',
-  "            tokens[write] = value.ToString(); // @js:13",
-  "            write += 1; // @js:14",
-  "            // beat: apply // @js:15",
-  "        } else { // @js:16",
-  "            tokens[write] = token; // @js:17",
-  "            write += 1; // @js:18",
-  "            // beat: push // @js:19",
-  "        } // @js:20",
-  "        read += 1; // @js:21",
-  "    } // @js:22",
-  "    // beat: done // @js:23",
-  "    return int.Parse(tokens[0]); // @js:24",
-  "} // @js:25",
-];
-
 /** The one helper a watch expression needs: tones for the reused token row. */
 export function contextFor() {
   return {

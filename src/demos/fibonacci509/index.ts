@@ -9,7 +9,6 @@ import { runProgram } from "../../lib/trace";
 import { toPlan, type Plan } from "../../lib/plan";
 import type { ApproachSpec, DemoSpec } from "../../lib/demo";
 import { SOURCE, ENTRY, WATCH, NOTES } from "./source";
-import { CSHARP } from "./display";
 import { INPUT_TEXT, parseText, randomValues } from "./input";
 import { buildCalls } from "./calls";
 import { checkReference } from "./reference";

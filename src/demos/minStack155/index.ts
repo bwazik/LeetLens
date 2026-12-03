@@ -8,7 +8,6 @@ import { runProgram } from "../../lib/trace";
 import { toPlan, type Plan } from "../../lib/plan";
 import type { ApproachSpec, DemoSpec } from "../../lib/demo";
 import { SOURCE, ENTRY, WATCH, NOTES } from "./source";
-import { CSHARP } from "./display";
 import { INPUT_OPS, parseOps, randomValues } from "./input";
 import { VIEWS, LAYOUT } from "./views";
 import { checkReference } from "./reference";

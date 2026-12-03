@@ -49,23 +49,6 @@ export const STATE: StateEntry[] = [
   { name: "todayTemp", kind: "scalar", view: "today" },
 ];
 
-/** The same algorithm in C#, mirroring the JavaScript line for line. */
-const CSHARP = [
-  "static int[] DailyTemperatures(int[] temperatures) { // @js:1",
-  "    var answer = new int[temperatures.Length]; // @js:2",
-  "    int i = 0; // @js:3",
-  "    int d = 0; // @js:4",
-  "    for (i = 0; i < temperatures.Length; i += 1) { // @js:5",
-  "        d = 1; // @js:6",
-  "        while (i + d < temperatures.Length && temperatures[i + d] <= temperatures[i]) { // @js:7",
-  "            d += 1; // @js:8",
-  "        } // @js:9",
-  "        if (i + d < temperatures.Length) answer[i] = d; // @js:10",
-  "    } // @js:11",
-  "    return answer; // @js:12",
-  "} // @js:13",
-];
-
 /** Context for the watch expressions: the row length fixes the cell count. */
 function contextFor(length: number) {
   return {

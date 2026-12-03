@@ -93,51 +93,6 @@ export const NOTES: Record<string, string> = {
   done: 'Done: "{curStr}".',
 };
 
-/** The same algorithm in C#, mirroring SOURCE line for line. */
-const CSHARP = [
-  "static string DecodeString(string s) { // @js:1",
-  "    var chars = s.ToCharArray(); // @js:3",
-  "    var tones = chars.Select(ToneOf).ToArray(); // @js:4",
-  "    var countStack = new List<int>(); // @js:7",
-  "    var strStack = new List<string>(); // @js:8",
-  "    var curNum = 0; // @js:9",
-  '    var curStr = ""; // @js:10',
-  "    var i = 0; // @js:11",
-  "    while (i < s.Length) { // @js:12",
-  "        var ch = s[i]; // @js:13",
-  "        if (ch >= '0' && ch <= '9') { // @js:14",
-  "            curNum = curNum * 10 + (ch - '0'); // @js:15",
-  "        } else if (ch == '[') { // @js:16",
-  "            var pushedNum = curNum; // @js:17",
-  "            var pushedStr = curStr; // @js:18",
-  "            countStack.Add(curNum); // @js:19",
-  "            strStack.Add(curStr); // @js:20",
-  "            curNum = 0; // @js:21",
-  '            curStr = ""; // @js:22',
-  "        } else if (ch == ']') { // @js:23",
-  "            var repeat = countStack[countStack.Count - 1]; countStack.RemoveAt(countStack.Count - 1); // @js:24",
-  "            var prev = strStack[strStack.Count - 1]; strStack.RemoveAt(strStack.Count - 1); // @js:25",
-  "            var piece = curStr; // @js:26",
-  '            var added = ""; // @js:27',
-  "            var k = 0; // @js:28",
-  "            while (k < repeat) { // @js:29",
-  "                added = added + curStr; // @js:30",
-  "                k = k + 1; // @js:31",
-  "            } // @js:32",
-  "            curStr = prev + added; // @js:33",
-  "        } else { // @js:34",
-  "            curStr = curStr + ch; // @js:35",
-  "            if (i + 1 < s.Length && s[i + 1] >= 'a' && s[i + 1] <= 'z') { // @js:36",
-  "                i = i + 1; // @js:37",
-  "                continue; // @js:38",
-  "            } // @js:39",
-  "        } // @js:40",
-  "        i = i + 1; // @js:41",
-  "    } // @js:42",
-  "    return curStr; // @js:43",
-  "} // @js:44",
-];
-
 import { INPUT, MAX_STEPS, parseInput } from "./input";
 
 const VIEWS: ViewSpec[] = [

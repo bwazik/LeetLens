@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPlan, SOURCE, WATCH } from "./stack";
+import { buildPlan, SOURCE } from "./stack";
 
 /** Built here, not at import: nothing measures a run until a test asks. */
 const plan = buildPlan();

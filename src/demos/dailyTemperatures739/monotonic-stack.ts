@@ -62,23 +62,6 @@ export const STATE: StateEntry[] = [
   { name: "waiting", kind: "stack", view: "waiting" },
 ];
 
-/** The same algorithm in C#, mirroring the JavaScript line for line. */
-const CSHARP = [
-  "static int[] DailyTemperatures(int[] temperatures) { // @js:1",
-  "    var answer = new int[temperatures.Length]; // @js:2",
-  "    var stack = new Stack<int>(); // @js:3",
-  "    int i = 0; // @js:4",
-  "    for (i = 0; i < temperatures.Length; i += 1) { // @js:5",
-  "        while (stack.Count > 0 && temperatures[i] > temperatures[stack.Peek()]) { // @js:6",
-  "            var j = stack.Pop(); // @js:7",
-  "            answer[j] = i - j; // @js:8",
-  "        } // @js:9",
-  "        stack.Push(i); // @js:10",
-  "    } // @js:11",
-  "    return answer; // @js:12",
-  "} // @js:13",
-];
-
 /** Context for the watch expressions: the row length fixes the cell count. */
 function contextFor(length: number) {
   return {
