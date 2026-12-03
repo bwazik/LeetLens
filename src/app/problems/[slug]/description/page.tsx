@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getProblem } from "../../_fixtures";
+import { getProblem } from "@/lib/problems/queries";
 
 export default async function DescriptionTab({
   params,
@@ -7,7 +7,7 @@ export default async function DescriptionTab({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const problem = getProblem(slug);
+  const problem = await getProblem(slug);
   if (!problem) notFound();
   const { content } = problem;
 
@@ -34,20 +34,26 @@ export default async function DescriptionTab({
         </div>
       ))}
 
-      <p className="prose-block__label">Constraints:</p>
-      <ul className="constraints">
-        {content.constraints.map((constraint) => (
-          <li key={constraint}>
-            <code>{constraint}</code>
-          </li>
-        ))}
-      </ul>
+      {content.constraints.length > 0 ? (
+        <>
+          <p className="prose-block__label">Constraints:</p>
+          <ul className="constraints">
+            {content.constraints.map((constraint) => (
+              <li key={constraint}>
+                <code>{constraint}</code>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
 
-      <p className="prose-block__source">
-        <a href={problem.leetcodeUrl} rel="noreferrer">
-          Statement on LeetCode
-        </a>
-      </p>
+      {problem.leetcodeUrl ? (
+        <p className="prose-block__source">
+          <a href={problem.leetcodeUrl} rel="noreferrer">
+            Statement on LeetCode
+          </a>
+        </p>
+      ) : null}
     </article>
   );
 }

@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { PROBLEMS } from "./problems/_fixtures";
+import { listProblems } from "@/lib/problems/queries";
 
-export default function Home() {
+export default async function Home() {
+  const [first] = await listProblems();
+
   return (
     <div className="home">
       <section className="home__hero">
@@ -10,9 +12,13 @@ export default function Home() {
           LeetCode problems with a player that shows the state the code actually holds at
           every step: the array, the map, the pointers, the answer.
         </p>
-        <Link href={`/problems/${PROBLEMS[0].slug}/description`} className="home__cta">
-          Open {PROBLEMS[0].number}. {PROBLEMS[0].title}
-        </Link>
+        {first ? (
+          <Link href={`/problems/${first.slug}/description`} className="home__cta">
+            Open {first.number}. {first.title}
+          </Link>
+        ) : (
+          <p className="home__lede">No problem is published yet.</p>
+        )}
       </section>
     </div>
   );

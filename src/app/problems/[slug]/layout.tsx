@@ -1,9 +1,18 @@
 import { notFound } from "next/navigation";
 import { ProblemTabs } from "@/components/site/ProblemTabs";
-import { PROBLEMS, TABS, getProblem } from "../_fixtures";
+import { getProblem, listProblemSlugs } from "@/lib/problems/queries";
 
-export function generateStaticParams() {
-  return PROBLEMS.map((problem) => ({ slug: problem.slug }));
+export const TABS = [
+  { segment: "description", label: "Description" },
+  { segment: "visualization", label: "Visualization" },
+  { segment: "editorial", label: "Editorial" },
+  { segment: "solutions", label: "Solutions" },
+] as const;
+
+/** Built from the database, so a new published row is a new page. */
+export async function generateStaticParams() {
+  const slugs = await listProblemSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export default async function ProblemLayout({
@@ -14,7 +23,7 @@ export default async function ProblemLayout({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const problem = getProblem(slug);
+  const problem = await getProblem(slug);
   if (!problem) notFound();
 
   return (
@@ -31,13 +40,15 @@ export default async function ProblemLayout({
           </h1>
           <span className={`pill pill--${problem.difficulty}`}>{problem.difficulty}</span>
         </div>
-        <ul className="problem__tags">
-          {problem.tags.map((tag) => (
-            <li key={tag} className="chip">
-              {tag}
-            </li>
-          ))}
-        </ul>
+        {problem.tags.length > 0 ? (
+          <ul className="problem__tags">
+            {problem.tags.map((tag) => (
+              <li key={tag} className="chip">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
       <ProblemTabs slug={problem.slug} tabs={TABS} />
       <div className="problem__body">{children}</div>
