@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
-import Player from "@/player/Player";
 import { EmptyState } from "@/components/states/EmptyState";
-import { buildDemoPlan, getDemo } from "@/lib/demos";
+import { approachOf, initialValues } from "@/lib/demo";
+import { getDemo } from "@/lib/demos";
 import { getProblem } from "@/lib/problems/queries";
+import type { Plan } from "@/lib/plan";
+import ApproachViewer, { type ApproachOption } from "./ApproachViewer";
 
 export default async function VisualizationTab({
   params,
@@ -18,24 +20,39 @@ export default async function VisualizationTab({
     return (
       <EmptyState
         title="No trace yet"
-        body="This problem has no stored trace. The demos move into the database in step 15."
+        body="This problem has no demo in the repo yet, so there is nothing to play."
       />
     );
   }
 
-  // The plan is built on the server from the demo that already exists in the
-  // repo; the player only receives the finished steps.
-  const approach =
-    demo.approaches.find((item) => item.id === demo.defaultApproach) ?? demo.approaches[0];
-  const plan = buildDemoPlan(demo);
+  // The plans are built on the server from the demos that already exist in the
+  // repo; the player only receives finished steps. An approach whose defaults
+  // cannot be drawn is left out rather than taking the page down.
+  const values = initialValues(demo);
+  const options: ApproachOption[] = [];
+  for (const approach of demo.approaches) {
+    let plan: Plan;
+    try {
+      plan = approach.build(values);
+    } catch {
+      continue;
+    }
+    options.push({ id: approach.id, label: approach.label, summary: approach.summary, plan });
+  }
+
+  if (options.length === 0) {
+    return (
+      <EmptyState
+        title="No trace yet"
+        body="The demo for this problem could not draw its default input, so there is nothing to play."
+      />
+    );
+  }
 
   return (
-    <div className="visualization">
-      <div className="visualization__head">
-        <h2 className="visualization__title">{approach.label}</h2>
-        <p className="visualization__meta">{plan.steps.length} steps</p>
-      </div>
-      <Player plan={plan} />
-    </div>
+    <ApproachViewer
+      approaches={options}
+      initialId={approachOf(demo, demo.defaultApproach).id}
+    />
   );
 }
