@@ -1446,7 +1446,8 @@ html.dark .work {
 /* On a wide screen the variables column is the one that earns the extra width,
    so the problem text and the drawing give it up. */
 .work__split {
-  --work-split: 50%;
+  /* 45% to the problem text: the variables column is the side that was cramped. */
+  --work-split: 45%;
 }
 @media (min-width: 1800px) {
   .work__split {
@@ -2225,7 +2226,7 @@ html.dark .sv {
   padding: 12px 14px;
   gap: 14px;
 }
-@container (min-width: 560px) {
+@container (min-width: 640px) {
   .work .rail {
     flex-direction: column;
     flex-wrap: nowrap;
@@ -2247,7 +2248,7 @@ html.dark .sv {
     min-height: 0;
   }
   .work .player__main {
-    grid-template-columns: minmax(0, 1fr) 240px;
+    grid-template-columns: minmax(0, 1fr) 264px;
     grid-template-rows: minmax(0, 1fr);
     align-content: stretch;
   }
