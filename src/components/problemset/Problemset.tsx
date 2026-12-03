@@ -67,10 +67,22 @@ function CardArt({ kind }: { kind: "cells" | "stack" | "pointer" | "code" }) {
 }
 
 function RailIcon({ kind }: { kind: "list" | "home" | "code" }) {
-  const paths: Record<string, string> = {
-    list: "M4 6h16M4 12h16M4 18h10",
-    home: "M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6H9v6H5a1 1 0 0 1-1-1z",
-    code: "M9 8l-4 4 4 4M15 8l4 4-4 4",
+  // Filled 16px glyphs, the way their rail draws its icons: solid shapes in the
+  // text colour, no outline stroke.
+  const shapes: Record<string, React.ReactNode> = {
+    list: (
+      <>
+        <rect x="2" y="4" width="20" height="3.2" rx="1.2" />
+        <rect x="2" y="10.4" width="20" height="3.2" rx="1.2" />
+        <rect x="2" y="16.8" width="13" height="3.2" rx="1.2" />
+      </>
+    ),
+    home: <path d="M12 2.5 2.5 11H5v9.5h5.5V15h3v5.5H19V11h2.5z" />,
+    code: (
+      <>
+        <path d="M8.6 5.6 2.2 12l6.4 6.4 2.2-2.2L6.6 12l4.2-4.2zM15.4 5.6l-2.2 2.2 4.2 4.2-4.2 4.2 2.2 2.2L21.8 12z" />
+      </>
+    ),
   };
   return (
     <svg
@@ -78,14 +90,10 @@ function RailIcon({ kind }: { kind: "list" | "home" | "code" }) {
       viewBox="0 0 24 24"
       width="16"
       height="16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      fill="currentColor"
       aria-hidden="true"
     >
-      <path d={paths[kind]} />
+      {shapes[kind]}
     </svg>
   );
 }

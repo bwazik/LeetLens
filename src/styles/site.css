@@ -116,14 +116,14 @@ html.dark .site-header__theme-moon {
 /* ------------------------------------------------------------- home */
 .home {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1052px);
-  column-gap: 164px;
+  grid-template-columns: 241px minmax(0, 1052px);
+  column-gap: 163px;
   align-items: start;
   padding: 0 24px 64px 0;
 }
 @media (max-width: 1500px) {
   .home {
-    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-columns: 241px minmax(0, 1fr);
     column-gap: 24px;
   }
 }
@@ -627,8 +627,8 @@ body:has(.home) .site-main {
   --ps-medium: var(--medium);
   --ps-hard: var(--hard);
   display: grid;
-  grid-template-columns: 240px minmax(0, 1052px);
-  column-gap: 164px;
+  grid-template-columns: 241px minmax(0, 1052px);
+  column-gap: 163px;
   align-items: start;
   color: var(--ps-text);
   padding: 0 24px 32px 0;
@@ -640,7 +640,7 @@ body:has(.home) .site-main {
 }
 @media (max-width: 1500px) {
   .problemset {
-    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-columns: 241px minmax(0, 1fr);
     column-gap: 24px;
     padding-right: 24px;
   }
@@ -657,21 +657,34 @@ body:has(.home) .site-main {
   }
 }
 .problemset__rail {
+  /* leetcode.com's sidebar: 241px wide with a 1px right border, full height under
+     the 50px bar, 24px above the first item and 16px at the sides. */
+  --rail-line: rgba(0, 0, 0, 0.08);
+  --rail-fill: rgba(0, 0, 0, 0.04);
+  --rail-text: #262626;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: 4px;
   padding: 24px 16px 16px;
   position: sticky;
   top: 50px;
+  height: calc(100vh - 50px);
+  border-right: 1px solid var(--rail-line);
+}
+html.dark .problemset__rail {
+  --rail-line: rgba(255, 255, 255, 0.1);
+  --rail-fill: rgba(255, 255, 255, 0.08);
+  --rail-text: #ffffff;
 }
 .problemset__rail-link {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   height: 40px;
-  padding: 0 12px;
-  border-radius: 8px;
-  color: var(--ps-text);
+  padding: 8px 0 8px 8px;
+  border-radius: 5px;
+  color: var(--rail-text);
   font-size: 16px;
   font-weight: 600;
   line-height: 24px;
@@ -679,11 +692,23 @@ body:has(.home) .site-main {
 }
 .problemset__rail-link:hover,
 .problemset__rail-link--on {
-  background: var(--ps-fill-strong);
+  background: var(--rail-fill);
 }
 .problemset__icon {
+  /* a 24px box with the 16px glyph centred in it, as theirs is */
+  box-sizing: content-box;
   flex: 0 0 16px;
-  opacity: 0.8;
+  padding: 0 4px;
+}
+@media (max-width: 900px) {
+  .problemset__rail {
+    position: static;
+    height: auto;
+    border-right: 0;
+    padding: 12px 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
 }
 .problemset__main {
   min-width: 0;
