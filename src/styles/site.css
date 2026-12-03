@@ -1738,3 +1738,80 @@ html.dark .work__bar {
   height: 24px;
   color: var(--nav-inactive);
 }
+
+/* Solutions tab, from leetcode.com/problems/two-sum/solutions: rows with 12px 16px
+   padding, a 1px rule between them, the text column 36px in from the avatar,
+   title 14px/20, muted 14px lines, 12px/16 centred empty text at rgba(60,60,67,.6). */
+.sol-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0 -16px;
+}
+.sol-row {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+}
+.sol-row:hover {
+  background: var(--fill);
+}
+.sol-row__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--fill-strong);
+  color: var(--text-strong);
+}
+.sol-row__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.sol-row__author {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--nav-inactive);
+}
+.sol-row__title {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--body);
+}
+.sol-row__summary {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--nav-inactive);
+}
+.sol-row__stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 2px 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-muted);
+}
+.sol-empty {
+  display: flex;
+  justify-content: center;
+  padding: 80px 0;
+}
+.sol-empty__text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: rgba(60, 60, 67, 0.6);
+}
+html.dark .sol-empty__text {
+  color: rgba(235, 235, 245, 0.6);
+}

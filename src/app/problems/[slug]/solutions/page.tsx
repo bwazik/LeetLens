@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { EmptyState } from "@/components/states/EmptyState";
 import { getDemo } from "@/lib/demos";
 import { getProblem } from "@/lib/problems/queries";
 
@@ -14,33 +13,44 @@ export default async function SolutionsTab({
   if (!problem) notFound();
 
   const demo = getDemo(problem.slug);
+  const approaches = demo ? demo.approaches : [];
 
-  if (!demo) {
+  if (approaches.length === 0) {
     return (
-      <EmptyState
-        title="No approaches yet"
-        body="This problem has no stored approach. The generator adds them in step 27."
-      />
+      <div className="sol-empty">
+        <p className="sol-empty__text">There aren&apos;t any solutions here yet.</p>
+      </div>
     );
   }
 
   return (
-    <div className="solutions">
-      {demo.approaches.map((approach) => (
+    <div className="sol-list">
+      {approaches.map((approach) => (
         <Link
           key={approach.id}
           href={`/problems/${problem.slug}/visualization`}
-          className="solution-row"
+          className="sol-row"
         >
-          <span className="solution-row__name">{approach.label}</span>
-          <span className="solution-row__meta">{approach.summary}</span>
-          <span className="solution-row__cta">Open the visualization</span>
+          <span className="sol-row__avatar" aria-hidden="true">
+            <svg viewBox="1 -1 41 41" width="20" height="20">
+              <circle cx="20" cy="18" r="14" fill="none" stroke="currentColor" strokeWidth="3.2" />
+              <rect x="16.9" y="14.8" width="6.2" height="6.4" rx="1.4" fill="var(--accent)" stroke="var(--accent)" strokeWidth="1.7" />
+              <path d="M30 28 38.5 36.5" stroke="var(--accent)" strokeWidth="3.8" strokeLinecap="round" />
+            </svg>
+          </span>
+          <span className="sol-row__body">
+            <span className="sol-row__author">LeetLens</span>
+            <span className="sol-row__title">{approach.label}</span>
+            <span className="sol-row__summary">{approach.summary}</span>
+            <span className="sol-row__stats">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M6 4v16l14-8z" />
+              </svg>
+              Open the visualization
+            </span>
+          </span>
         </Link>
       ))}
-      <p className="solutions__note">
-        {demo.approaches.length} approach{demo.approaches.length === 1 ? "" : "es"} so far. The
-        generator adds more, each with its own trace.
-      </p>
     </div>
   );
 }
