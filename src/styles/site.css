@@ -2173,7 +2173,7 @@ html.dark .sv {
   /* The canvas takes the room that is left and the rail keeps its own height:
      a tall drawing scrolls inside itself instead of pushing the rail out of
      view. */
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
   align-content: stretch;
   gap: 10px;
   overflow: hidden;
@@ -2189,6 +2189,8 @@ html.dark .sv {
   flex-direction: row;
   flex-wrap: wrap;
   gap: 10px;
+  min-height: 0;
+  overflow: auto;
 }
 .work .rail__panel {
   flex: 1 1 150px;
