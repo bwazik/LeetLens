@@ -2201,9 +2201,15 @@ html.dark .sv {
   .work .rail {
     flex-direction: column;
     flex-wrap: nowrap;
+    overflow: hidden;
   }
   .work .rail__panel {
-    flex: 0 0 auto;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: auto;
+  }
+  .work .rail .stack-view {
+    min-height: 0;
   }
   .work .player__main {
     grid-template-columns: minmax(0, 1fr) 240px;
