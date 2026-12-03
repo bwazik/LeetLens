@@ -4,6 +4,32 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { ProblemSummary } from "@/lib/problems/queries";
 
+
+/** Small stroke icons for the rail, drawn inline so the page loads no icon font. */
+function RailIcon({ kind }: { kind: "list" | "home" | "code" }) {
+  const paths: Record<string, string> = {
+    list: "M4 6h16M4 12h16M4 18h10",
+    home: "M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6H9v6H5a1 1 0 0 1-1-1z",
+    code: "M9 8l-4 4 4 4M15 8l4 4-4 4",
+  };
+  return (
+    <svg
+      className="problemset__icon"
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={paths[kind]} />
+    </svg>
+  );
+}
+
 const LEVELS = ["all", "easy", "medium", "hard"] as const;
 type Level = (typeof LEVELS)[number];
 
@@ -55,9 +81,11 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
     <div className="problemset">
       <nav className="problemset__rail" aria-label="Browse">
         <Link href="/problems" className="problemset__rail-link problemset__rail-link--on">
+          <RailIcon kind="list" />
           Problems
         </Link>
         <Link href="/" className="problemset__rail-link">
+          <RailIcon kind="home" />
           Home
         </Link>
         <a
@@ -65,6 +93,7 @@ export default function Problemset({ problems }: { problems: ProblemSummary[] })
           rel="noreferrer"
           className="problemset__rail-link"
         >
+          <RailIcon kind="code" />
           Source
         </a>
       </nav>
