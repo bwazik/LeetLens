@@ -2146,16 +2146,23 @@ html.dark .sv {
   padding: 14px;
 }
 .work .rail {
-  flex-direction: column;
-  flex-wrap: nowrap;
+  flex-direction: row;
+  flex-wrap: wrap;
   gap: 10px;
 }
 .work .rail__panel {
-  flex: 0 0 auto;
+  flex: 1 1 150px;
   padding: 12px 14px;
   gap: 14px;
 }
 @container (min-width: 760px) {
+  .work .rail {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+  .work .rail__panel {
+    flex: 0 0 auto;
+  }
   .work .player__main {
     grid-template-columns: minmax(0, 1fr) 240px;
     align-content: stretch;
@@ -2258,4 +2265,10 @@ html.dark .sv {
   font-size: 13px;
   white-space: nowrap;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-height: 800px) {
+  .work .visualization__summary {
+    display: none;
+  }
 }
