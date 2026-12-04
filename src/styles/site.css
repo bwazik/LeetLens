@@ -2224,30 +2224,37 @@ html.dark .sv {
 }
 
 /* A phone cannot hold the problem text and the drawing side by side: the split
-   was still three columns at 390px, so the visualization had about half a phone
-   to itself and its canvas and panels scrolled away under the caption. On the
-   visualization tab the drawing takes the whole width and the whole height, and
-   the problem text is one tap away on its own tab, the way a phone shows one
-   pane at a time. */
+   was still three columns at 390px, so the drawing had a strip about a third of
+   the phone wide and its panels ran out of room. On a phone the panes stack, the
+   drawing takes the larger share with its controls under it, and the problem text
+   keeps the rest in its own scroll, so stepping never hides the picture. */
 @media (max-width: 640px) {
-  .work[data-tab="visualization"] .work__split {
+  .work__split {
     grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, 34%) minmax(0, 66%);
   }
-  .work[data-tab="visualization"] .work__left .work__scroll {
+  .work__divider {
     display: none;
   }
-  .work[data-tab="visualization"] .work__divider {
-    display: none;
-  }
-  .work[data-tab="visualization"] .work__tabs {
+  .work__tabs {
     gap: 14px;
     padding: 0 12px;
     overflow-x: auto;
     scrollbar-width: none;
   }
-  .work[data-tab="visualization"] .work__tabs::-webkit-scrollbar {
+  .work__tabs::-webkit-scrollbar {
     display: none;
+  }
+  /* The well was a fixed 212px, which is more than the shorter pane can give on a
+     phone; it now fits whatever room the drawing pane has. */
+  .work .stack {
+    min-height: 0;
+  }
+  .work .rail {
+    overflow-y: auto;
+  }
+  .work .player__main {
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
