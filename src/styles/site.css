@@ -2436,7 +2436,8 @@ html.dark .tc {
   background: none;
 }
 .tc__body {
-  max-height: 40vh;
+  /* LeetCode scrolls this body too; the cap keeps the trace its room. */
+  max-height: min(227px, 28vh);
   overflow-y: auto;
 }
 .tc__body[hidden] {
