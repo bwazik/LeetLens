@@ -39,6 +39,8 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
   const [text, setText] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
+  const [saveable, setSaveable] = useState<unknown>(null);
+  const [run, setRun] = useState<{ id: number | null; url: string } | null>(null);
   const nextId = useRef(1);
   const area = useRef<HTMLTextAreaElement | null>(null);
 
@@ -116,10 +118,56 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
       if (!data.ok || !data.proposal) {
         say("ai", data.error ?? "That call failed.");
       } else {
+        setSaveable(data.proposal.status === "proposal" ? data.proposal : null);
         say("ai", describe(data.proposal, data.provider ?? "?", data.model ?? "?", data.attempts ?? 1));
       }
     } catch {
       say("ai", "That call could not reach the server.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function save() {
+    if (!saveable || busy) return;
+    setBusy(true);
+    try {
+      const reply = await fetch("/api/ai/apply", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ slug: scope === "approach" ? slug : undefined, proposal: saveable }),
+      });
+      const data = (await reply.json()) as { ok: boolean; error?: string; runId?: number | null; url?: string };
+      if (!data.ok) {
+        say("ai", data.error ?? "The gate job did not start.");
+      } else {
+        setRun({ id: data.runId ?? null, url: data.url ?? "" });
+        say("ai", "The gates are running in the background. Their run page: " + (data.url ?? ""));
+      }
+    } catch {
+      say("ai", "The gate job could not be started.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function check() {
+    if (!run?.id || busy) return;
+    setBusy(true);
+    try {
+      const reply = await fetch("/api/ai/apply?run=" + String(run.id));
+      const data = (await reply.json()) as { ok: boolean; error?: string; status?: string; conclusion?: string | null };
+      if (!data.ok) {
+        say("ai", data.error ?? "That run could not be read.");
+      } else if (data.status !== "completed") {
+        say("ai", "Still running (" + (data.status ?? "queued") + ").");
+      } else if (data.conclusion === "success") {
+        say("ai", "The gates passed and the change is on main. It shows on the problem page once the site rebuilds.");
+      } else {
+        say("ai", "The gates rejected it, so nothing was saved. The run page has the gate's own message: " + run.url);
+      }
+    } catch {
+      say("ai", "That run could not be read.");
     } finally {
       setBusy(false);
     }
@@ -175,7 +223,17 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
                 {turn.text}
               </p>
             ))}
-            {busy ? <p className="ai-panel__msg">Asking the model...</p> : null}
+            {busy ? <p className="ai-panel__msg">Working...</p> : null}
+            {saveable ? (
+              <button type="button" className="ai-panel__save" onClick={save} disabled={busy}>
+                Save it through the gates
+              </button>
+            ) : null}
+            {run?.id ? (
+              <button type="button" className="ai-panel__save" onClick={check} disabled={busy}>
+                Check the run
+              </button>
+            ) : null}
           </div>
         )}
       </div>

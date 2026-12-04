@@ -2964,3 +2964,23 @@ html.dark .ai-panel {
 html.dark .ai-drawer .ai-panel {
   background: #1a1a1a;
 }
+
+.ai-panel__save {
+  align-self: flex-start;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--ai-border);
+  border-radius: 9999px;
+  background: none;
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.ai-panel__save:hover:not(:disabled) {
+  background: var(--fill-strong);
+}
+.ai-panel__save:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
