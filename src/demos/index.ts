@@ -39,6 +39,7 @@ import { demo as dailyTemperatures739 } from "./dailyTemperatures739";
 import { demo as largestRectangleInHistogram84 } from "./largestRectangleInHistogram84";
 import { demo as climbingStairs70 } from "./climbingStairs70";
 import { demo as bestTimeToBuyAndSellStock121 } from "./bestTimeToBuyAndSellStock121";
+import { demo as singleNumber136 } from "./singleNumber136";
 import type { DemoSpec } from "../lib/demo";
 
 export const PROBLEMS: DemoSpec[] = [
@@ -77,4 +78,5 @@ export const PROBLEMS: DemoSpec[] = [
   largestRectangleInHistogram84,
   climbingStairs70,
   bestTimeToBuyAndSellStock121,
+  singleNumber136,
 ];

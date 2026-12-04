@@ -34,7 +34,7 @@ npm run llm:smoke    # one live call per configured provider tier
 
 <!-- problems:start -->
 
-**35 problems, 42 approaches, 17 patterns.** Built from the registry by `src/demos/readme-block.ts`; rewrite it with `UPDATE_README=1 npx vitest run src/demos/readme.test.ts`.
+**36 problems, 43 approaches, 17 patterns.** Built from the registry by `src/demos/readme-block.ts`; rewrite it with `UPDATE_README=1 npx vitest run src/demos/readme.test.ts`.
 
 - **1. Two Pointers** - 125 Valid Palindrome, 167 Two Sum II
 - **2. Sliding Window** - 3 Longest Substring Without Repeating
@@ -48,7 +48,7 @@ npm run llm:smoke    # one live call per configured provider tier
 - **10. Breadth First Search** - 994 Rotting Oranges, 102 Level Order
 - **11. Depth First Search** - 112 Path Sum, 200 Number of Islands
 - **12. Topological Sort** - 851 Loud and Rich, 207 Course Schedule
-- **13. Bit Manipulation** - 191 Number of 1 Bits
+- **13. Bit Manipulation** - 191 Number of 1 Bits, 136 Single Number
 - **14. Math** - 9 Palindrome Number
 - **15. Monotonic Stack** - 739 Daily Temperatures, 84 Largest Rectangle in Histogram
 - **16. Design** - 155 Min Stack, 933 Number of Recent Calls, 150 Evaluate Reverse Polish Notation

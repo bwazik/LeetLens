@@ -25,7 +25,7 @@ export const PATTERNS: Pattern[] = [
   { name: "Breadth First Search", problems: ["rotting-oranges-994", "level-order-102"] },
   { name: "Depth First Search", problems: ["path-sum-112", "number-of-islands-200"] },
   { name: "Topological Sort", problems: ["loud-and-rich-851", "course-schedule-207"] },
-  { name: "Bit Manipulation", problems: ["number-of-1-bits-191"] },
+  { name: "Bit Manipulation", problems: ["number-of-1-bits-191", "single-number-136"] },
   { name: "Math", problems: ["palindrome-number-9"] },
   // A pattern may stand here before its first problem does: the generate screen
   // registers into a pattern that is already named, so the name comes first.
