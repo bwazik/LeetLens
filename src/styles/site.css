@@ -2940,3 +2940,21 @@ html.dark .ai-panel {
 .work--full .work__divider--static {
   display: none;
 }
+
+/* The home page's LeetLens AI: the same panel as a drawer on the right, so the
+   problemset keeps its measured widths underneath. */
+.ai-drawer {
+  position: fixed;
+  top: 60px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 40;
+  width: 510px;
+  max-width: calc(100vw - 20px);
+  display: flex;
+}
+.ai-drawer .ai-panel {
+  flex: 1;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+}
