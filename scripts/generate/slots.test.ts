@@ -30,6 +30,33 @@ describe("the slot table", () => {
     );
     expect(none.join("\n")).toContain("slot `columns` is empty");
   });
+  it("lists the allowed types and takes texts for a grid's states", () => {
+    const wrong = [
+      {
+        id: "g",
+        kind: "grid" as const,
+        label: "Grid",
+        source: "cells",
+        columns: "cols",
+        states: "best",
+      },
+    ];
+    expect(checkViews("a", vars, wrong, []).join(" ")).toContain(
+      "one of these types in that slot: states, texts",
+    );
+    const texty = [...vars, { name: "words", type: "texts" as const }];
+    const ok = [
+      {
+        id: "g",
+        kind: "grid" as const,
+        label: "Grid",
+        source: "cells",
+        columns: "cols",
+        states: "words",
+      },
+    ];
+    expect(checkViews("a", texty, ok, [{ name: "cells", view: "g" }])).toEqual([]);
+  });
   it("writes views.ts from a good declaration", () => {
     const good = [
       {

@@ -31,7 +31,7 @@ export type SlotKind = (typeof SLOT_KINDS)[number];
 /** Slot name to the variable types it accepts. `source` is on every kind. */
 export const SLOTS: Record<SlotKind, Record<string, readonly VarType[]>> = {
   array: { source: ["ints", "texts"], pointers: ["int"] },
-  grid: { source: ["cells"], columns: ["int"], states: ["states"] },
+  grid: { source: ["cells"], columns: ["int"], states: ["states", "texts"] },
   map: { source: ["map", "set"] },
   scalar: { source: ["int", "text"] },
   stack: { source: ["texts", "ints"] },
@@ -141,9 +141,11 @@ export function checkViews(
           type +
           ", but a " +
           view.kind +
-          " view needs " +
-          accepts.join(" or ") +
-          " there",
+          " view takes one of these types in that slot: " +
+          accepts.join(", ") +
+          "; declare `" +
+          varName +
+          "` with one of them",
       );
     }
   };
