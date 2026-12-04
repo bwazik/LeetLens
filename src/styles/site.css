@@ -2186,13 +2186,19 @@ html.dark .sv {
   padding-bottom: 12px;
 }
 .controls .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
   height: 30px;
   padding: 0 12px;
   font-size: 13px;
 }
 .controls__scrub {
   flex: 1;
-  min-width: 60px;
+  min-width: 24px;
+}
+.controls select {
+  min-width: 0;
+  flex: 0 1 auto;
 }
 
 /* Keyboard mode: the shortcut strip stands where the controls stood, slimmer, so
