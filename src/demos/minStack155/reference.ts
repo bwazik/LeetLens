@@ -24,10 +24,16 @@ export function expectedAnswers(ops: string[]): number[] {
 
 export function checkReference(values: Record<string, string>, result: string): string | null {
   const ops = parseOps(values.ops ?? "");
-  const expected = "[" + expectedAnswers(ops).join(", ") + "]";
-  const said = result.trim().replace(/\s+/g, " ");
-  if (said !== expected) {
-    return "said " + said + ", but taking the smallest of everything on the stack says " + expected;
+  const answers = expectedAnswers(ops);
+  const expected = "[" + answers.join(", ") + "]";
+  // The answer is a list of numbers in call order, so two spellings of the same
+  // list ("2 2" and "[2, 2]") are the same answer: compare the numbers, not the
+  // punctuation around them.
+  const said = (result.match(/-?\d+/g) ?? []).join(",");
+  if (said !== answers.join(",")) {
+    return (
+      "said " + result.trim() + ", but taking the smallest of everything on the stack says " + expected
+    );
   }
   return null;
 }
