@@ -45,9 +45,10 @@ export const ENTRY = "climbingStairs";
 export const WATCH: WatchEntry[] = [
   { name: "callStack", expr: "callStack" },
   { name: "currentStep", expr: "currentStep" },
-  // The stack is empty on the last beat, so no step is being asked about: the box
-  // says so rather than keeping the call that just came off it.
-  { name: "stepShown", expr: "beat === 'done' ? 'none' : currentStep" },
+  // With no call on the stack, nothing is being asked about: the box says so
+  // rather than keeping the step of a call that just came off it. This covers the
+  // last beat and the short walk where the base case is the whole walk.
+  { name: "stepShown", expr: "callStack.length === 0 ? 'none' : currentStep" },
   { name: "returned", expr: "returned" },
 ];
 
