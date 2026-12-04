@@ -187,7 +187,9 @@ export function Workbench({
         ref={split}
         style={{
           gridTemplateColumns: aiOpen
-            ? `calc(${leftPct === null ? "var(--work-split, 50%)" : `${leftPct}%`} * 0.6667) 9px minmax(0, 1fr) 9px 33.333%`
+            ? leftPct === null
+              ? "minmax(0, 1fr) 9px minmax(0, 1fr) 9px minmax(0, 1fr)"
+              : `calc(${leftPct}% * 0.6667) 9px minmax(0, 1fr) 9px 33.333%`
             : `${leftPct === null ? "var(--work-split, 50%)" : `${leftPct}%`} 9px minmax(0, 1fr)`,
         }}
       >

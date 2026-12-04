@@ -2785,10 +2785,11 @@ html.dark .ai-panel {
   align-items: center;
   justify-content: center;
   gap: 4px;
+  padding-bottom: 88px;
   text-align: center;
 }
 .ai-panel__emoji {
-  margin: 0 0 10px;
+  margin: 0 0 20px;
   font-size: 32px;
   line-height: 20px;
 }
@@ -2827,7 +2828,7 @@ html.dark .ai-panel {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 10px 12px;
+  padding: 11px 13px;
   border: 1px solid var(--ai-border);
   border-radius: 8px;
   background: var(--card);
