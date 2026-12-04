@@ -316,6 +316,10 @@ export function registerApproach(
   indexSource: string,
   options: { id: string; exportName: string },
 ): string {
+  // Idempotent by the file it imports, not by the name it picked: a retry sees the
+  // index.ts the attempt before it registered, and registering it twice put two chips
+  // with the same id on the page.
+  if (indexSource.includes('from "./' + options.id + '"')) return indexSource;
   const importLine =
     "import { approach as " + options.exportName + ' } from "./' + options.id + '";';
   let text = indexSource;

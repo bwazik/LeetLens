@@ -798,11 +798,16 @@ describe("a merge into a folder that already exists", () => {
     ],
   };
 
+  /** 1 as it was before any generated approach: the hash-map folder alone. */
   function mergeRoot(): string {
     const root = tempRoot();
-    cpSync(path.join(ROOT, "src", "demos", "twoSum1"), path.join(root, "src", "demos", "twoSum1"), {
-      recursive: true,
-    });
+    const dir = path.join(root, "src", "demos", "twoSum1");
+    cpSync(path.join(ROOT, "src", "demos", "twoSum1"), dir, { recursive: true });
+    rmSync(path.join(dir, "brute-force-pairs.ts"), { force: true });
+    const index = readFileSync(path.join(dir, "index.ts"), "utf8")
+      .replace(/^import \{ approach as \w+ \} from "\.\/brute-force-pairs";\n/m, "")
+      .replace(/approaches: \[[^\]]*\]/, "approaches: [approach]");
+    writeFileSync(path.join(dir, "index.ts"), index);
     return root;
   }
 
