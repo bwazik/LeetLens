@@ -35,6 +35,7 @@ import { demo as demo54 } from "./spiralMatrix54";
 import { demo as evaluateReversePolishNotation150 } from "./evaluateReversePolishNotation150";
 import { demo as dailyTemperatures739 } from "./dailyTemperatures739";
 import { demo as largestRectangleInHistogram84 } from "./largestRectangleInHistogram84";
+import { demo as climbingStairs70 } from "./climbingStairs70";
 
 /** The folder each problem lives in. A folder with no entry here is an orphan. */
 const BY_FOLDER: Record<string, (typeof PROBLEMS)[number]> = {
@@ -71,6 +72,7 @@ const BY_FOLDER: Record<string, (typeof PROBLEMS)[number]> = {
   evaluateReversePolishNotation150: evaluateReversePolishNotation150,
   dailyTemperatures739: dailyTemperatures739,
   largestRectangleInHistogram84: largestRectangleInHistogram84,
+  climbingStairs70: climbingStairs70,
 };
 
 /**
