@@ -68,7 +68,12 @@ export const ApproachProposal = z.preprocess((raw) => {
   const state = Array.isArray(object.state)
     ? (object.state as Array<Record<string, unknown>>).map((entry) => {
         const drawn = declared.find((v) => v.source === entry.name);
-        return drawn ? { ...entry, view: drawn.kind } : entry;
+        if (drawn) return { ...entry, view: drawn.kind };
+        // No view draws it: checkProposal says so by name. Give the field a legal value
+        // so the schema does not stop first with a bare "Invalid option".
+        return (VIEW_KINDS as readonly string[]).includes(String(entry.view))
+          ? entry
+          : { ...entry, view: "scalar" };
       })
     : object.state;
   return {

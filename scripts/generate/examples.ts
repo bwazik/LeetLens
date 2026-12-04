@@ -6,12 +6,26 @@ import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 
+/**
+ * An example value is text the person reads and checks. A model that writes a list or
+ * a number there means its JSON text, so take that instead of refusing the reply.
+ */
+const asText = z.preprocess(
+  (value) =>
+    typeof value === "number" ||
+    typeof value === "boolean" ||
+    (typeof value === "object" && value !== null)
+      ? JSON.stringify(value)
+      : value,
+  z.string(),
+);
+
 export const Examples = z
   .array(
     z
       .object({
-        input: z.record(z.string(), z.string()),
-        result: z.string().min(1),
+        input: z.record(z.string(), asText),
+        result: asText.pipe(z.string().min(1)),
       })
       .strict(),
   )

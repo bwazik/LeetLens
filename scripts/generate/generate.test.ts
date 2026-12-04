@@ -384,6 +384,24 @@ describe("the state a proposal must name", () => {
     expect(checkProposal(Proposal.parse(withApproach(bare))).join(" ")).toContain("memo");
   });
 
+  it("names a state entry no view draws, and takes a list as an example value", () => {
+    const loose = {
+      ...stackApproach,
+      state: [
+        { name: "waiting", kind: "stack" },
+        { name: "extra", kind: "row", view: "whatever" },
+      ],
+    };
+    const parsed = Proposal.parse({
+      ...withApproach(loose),
+      examples: [{ input: { temperatures: [73, 74] }, result: [1, 0] }],
+    });
+    expect(parsed.status === "proposal" && parsed.examples[0]?.input.temperatures).toBe("[73,74]");
+    expect(checkProposal(parsed).join(" ")).toContain(
+      "state `extra` is kept by the walk but no view",
+    );
+  });
+
   it("refuses an approach that declares nothing", () => {
     expect(Proposal.safeParse(withApproach({ ...stackApproach, state: [] })).success).toBe(false);
     const withoutState: Record<string, unknown> = { ...stackApproach };
