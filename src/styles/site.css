@@ -2655,3 +2655,6 @@ input.tc__box:focus {
     align-items: flex-start;
   }
 }
+.about p {
+  margin: 0 0 16px;
+}
