@@ -27,6 +27,9 @@ export function Header() {
           <Link href="/" className="site-header__nav-link site-header__nav-link--on">
             Problems
           </Link>
+          <Link href="/about" className="site-header__nav-link">
+            About
+          </Link>
           <a
             href="https://github.com/bwazik/LeetLens"
             rel="noreferrer"
