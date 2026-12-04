@@ -91,7 +91,7 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
       model +
       " answered in " +
       attempts +
-      " call(s). Saving it to the site still runs the gates, which are not wired into the site yet."
+      " call(s). Nothing is saved until the gates pass."
     );
   }
 
