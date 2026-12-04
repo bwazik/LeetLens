@@ -368,6 +368,22 @@ describe("the state a proposal must name", () => {
     expect(views).toEqual(["stack", "array"]);
   });
 
+  it("does not guess structures from the words when views are declared", () => {
+    const tabulation = {
+      ...stackApproach,
+      summary: "Fill a table with a memo of the best sum so far, row by row.",
+      state: [{ name: "waiting", kind: "stack" }],
+    };
+    expect(checkProposal(Proposal.parse(withApproach(tabulation))).join(" ")).not.toContain(
+      "described as keeping",
+    );
+    const bare: Record<string, unknown> = { ...tabulation };
+    delete bare.vars;
+    delete bare.views;
+    bare.state = [{ name: "waiting", kind: "stack", view: "stack" }];
+    expect(checkProposal(Proposal.parse(withApproach(bare))).join(" ")).toContain("memo");
+  });
+
   it("refuses an approach that declares nothing", () => {
     expect(Proposal.safeParse(withApproach({ ...stackApproach, state: [] })).success).toBe(false);
     const withoutState: Record<string, unknown> = { ...stackApproach };

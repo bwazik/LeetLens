@@ -156,9 +156,11 @@ export function checkProposal(result: ProposalResult): string[] {
         );
       }
     }
-    const promised = requiredStructures(
-      approach.id + " " + approach.label + " " + approach.summary,
-    );
+    // A declared set of vars and views is the truth about what the walk keeps; the
+    // words-based guess below only stands in for it when nothing is declared.
+    const promised = approach.views
+      ? []
+      : requiredStructures(approach.id + " " + approach.label + " " + approach.summary);
     for (const need of promised) {
       if (!approach.state.some((entry) => entry.kind === need.kind)) {
         problems.push(
