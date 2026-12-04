@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AiButton } from "./AiButton";
+import { HeaderNav } from "./HeaderNav";
 import { ThemeToggle } from "./ThemeToggle";
 
 /**
@@ -23,22 +23,7 @@ export function Header() {
             Leet<span className="site-header__brand-accent">Lens</span>
           </span>
         </Link>
-        <nav className="site-header__nav">
-          <Link href="/" className="site-header__nav-link site-header__nav-link--on">
-            Problems
-          </Link>
-          <Link href="/about" className="site-header__nav-link">
-            About
-          </Link>
-          <a
-            href="https://github.com/bwazik/LeetLens"
-            rel="noreferrer"
-            className="site-header__nav-link"
-          >
-            GitHub
-          </a>
-        </nav>
-        <AiButton />
+        <HeaderNav />
         <ThemeToggle />
       </div>
     </header>
