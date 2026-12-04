@@ -112,4 +112,12 @@ jobs:
             exit 0
           fi
           git commit -m "LeetLens AI: ${{ inputs.title }} (${{ inputs.pick }})"
-          git push
+          # Main can move while a run is in flight, and a run whose gates passed
+          # must not die because someone else pushed. Land on the newest main and
+          # try the push again once before giving up.
+          git pull --rebase --autostash origin main
+          if ! git push; then
+            echo "::warning title=Landing retried::the push was rejected, rebasing onto origin/main and pushing once more"
+            git pull --rebase --autostash origin main
+            git push
+          fi
