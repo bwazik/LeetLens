@@ -341,13 +341,31 @@ describe("the state a proposal must name", () => {
   });
 
   it("refuses a structure drawn by a view that cannot show it", () => {
-    const wrongView = {
+    // The old path (no declared views): the model still names the view itself.
+    const wrongView: Record<string, unknown> = {
       ...stackApproach,
       state: [{ name: "waiting", kind: "stack", view: "array" }],
     };
+    delete wrongView.vars;
+    delete wrongView.views;
     expect(checkProposal(Proposal.parse(withApproach(wrongView))).join(" ")).toContain(
       "so its view must be stack, not array",
     );
+  });
+
+  it("fills each state's view from the declared views, so the model never writes it", () => {
+    const parsed = Proposal.parse(
+      withApproach({
+        ...stackApproach,
+        state: [
+          { name: "waiting", kind: "stack" },
+          { name: "answer", kind: "row", view: "nonsense" },
+        ],
+      }),
+    );
+    const views =
+      parsed.status === "proposal" ? parsed.approaches[0]?.state.map((s) => s.view) : [];
+    expect(views).toEqual(["stack", "array"]);
   });
 
   it("refuses an approach that declares nothing", () => {

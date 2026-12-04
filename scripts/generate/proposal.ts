@@ -60,9 +60,22 @@ export const ApproachProposal = z.preprocess((raw) => {
   if (typeof raw !== "object" || raw === null) return raw;
   const object = raw as Record<string, unknown>;
   const views = object.views;
-  if (!Array.isArray(views) || views.length === 0 || object.canvas !== undefined) return raw;
-  const kinds = views.map((entry) => (entry as { kind?: unknown }).kind);
-  return { ...object, canvas: kinds[0], rail: kinds.slice(1) };
+  if (!Array.isArray(views) || views.length === 0) return raw;
+  const declared = views as Array<{ kind?: unknown; source?: unknown }>;
+  const kinds = declared.map((entry) => entry.kind);
+  // The view of each kept structure is the view that draws it, so the model does not
+  // write it a second time (writing it twice is where the two copies disagreed).
+  const state = Array.isArray(object.state)
+    ? (object.state as Array<Record<string, unknown>>).map((entry) => {
+        const drawn = declared.find((v) => v.source === entry.name);
+        return drawn ? { ...entry, view: drawn.kind } : entry;
+      })
+    : object.state;
+  return {
+    ...object,
+    state,
+    ...(object.canvas === undefined ? { canvas: kinds[0], rail: kinds.slice(1) } : {}),
+  };
 }, ApproachShape);
 
 export type ApproachProposal = z.infer<typeof ApproachShape>;

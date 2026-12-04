@@ -74,12 +74,12 @@ export function buildPrompt(problem: ProblemRef, feedback?: string): string {
             "}",
         )
         .join("; ") +
-      ". A grid's `columns` is an int variable, its `states` a states variable. Every `state` name must be the `source` of a view.",
+      ". A grid's `columns` is an int variable, its `states` a states variable. Every `state` name must be the `source` of a view; its entry is just `{name,kind}` and the view is filled in from `views`.",
     "`pattern` goes at the top level of the reply, next to `status` (never inside an approach), and must be exactly one of: " +
       PATTERNS.map((p) => p.name).join(", ") +
       ".",
     "Reply with exactly one of these JSON shapes:",
-    '{"status":"proposal","pattern":"Dynamic Programming","approaches":[{"id":"kebab-case","label":"...","summary":"...","walk":"...","canvas":"stack","rail":["array","scalar"],"beats":8,"vars":[{"name":"waiting","type":"ints"},{"name":"answer","type":"int"}],"views":[{"id":"stack","kind":"stack","label":"Waiting","source":"waiting"},{"id":"answer","kind":"scalar","label":"Answer","source":"answer"}],"state":[{"name":"waiting","kind":"stack","view":"stack"},{"name":"answer","kind":"row","view":"array"}]}],"fields":["n"],"examples":[{"input":{"n":"11"},"result":"3"}]}',
+    '{"status":"proposal","pattern":"Dynamic Programming","approaches":[{"id":"kebab-case","label":"...","summary":"...","walk":"...","canvas":"stack","rail":["array","scalar"],"beats":8,"vars":[{"name":"waiting","type":"ints"},{"name":"answer","type":"int"}],"views":[{"id":"stack","kind":"stack","label":"Waiting","source":"waiting"},{"id":"answer","kind":"scalar","label":"Answer","source":"answer"}],"state":[{"name":"waiting","kind":"stack"},{"name":"answer","kind":"row"}]}],"fields":["n"],"examples":[{"input":{"n":"11"},"result":"3"}]}',
     '`pattern` names the one pattern the problem registers under, e.g. "Dynamic Programming".',
     "fields names the typed inputs in camelCase. examples are one to three small worked examples you are",
     "sure of, every value as a string; a person checks them against the problem page.",

@@ -34,7 +34,15 @@ interface ProposalView {
   missing?: string;
 }
 
-export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: string; onClose: () => void }) {
+export function AiPanel({
+  scope,
+  slug,
+  onClose,
+}: {
+  scope: AiScope;
+  slug?: string;
+  onClose: () => void;
+}) {
   const [admin, setAdmin] = useState<boolean | null>(null);
   const [text, setText] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -74,9 +82,20 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
     setTurns((all) => [...all, { id, from, text }]);
   }
 
-  function describe(p: ProposalView, provider: string, model: string, attempts: number): string {
+  function describe(
+    p: ProposalView,
+    provider: string,
+    model: string,
+    attempts: number,
+    chainNote = "",
+  ): string {
     if (p.status === "needs-view") {
-      return "No existing view can draw this. " + (p.reason ?? "") + (p.missing ? " Missing: " + p.missing : "");
+      return (
+        "No existing view can draw this. " +
+        (p.reason ?? "") +
+        (p.missing ? " Missing: " + p.missing : "") +
+        (chainNote ? "\n" + provider + "/" + model + " answered. " + chainNote : "")
+      );
     }
     const lines = (p.approaches ?? []).map(
       (a, i) => i + 1 + ". " + a.label + " (" + a.id + ", " + a.beats + " beats): " + a.summary,
@@ -93,7 +112,9 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
       model +
       " answered in " +
       attempts +
-      " call(s). Nothing is saved until the gates pass."
+      " call(s). " +
+      (chainNote ? chainNote + " " : "") +
+      "Nothing is saved until the gates pass."
     );
   }
 
@@ -114,15 +135,28 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
         ok: boolean;
         error?: string;
         provider?: string;
+        chainNote?: string;
         model?: string;
         attempts?: number;
         proposal?: ProposalView;
       };
       if (!data.ok || !data.proposal) {
-        say("ai", data.error ?? "That call failed.");
+        say(
+          "ai",
+          (data.error ?? "That call failed.") + (data.chainNote ? "\n" + data.chainNote : ""),
+        );
       } else {
         setSaveable(data.proposal.status === "proposal" ? data.proposal : null);
-        say("ai", describe(data.proposal, data.provider ?? "?", data.model ?? "?", data.attempts ?? 1));
+        say(
+          "ai",
+          describe(
+            data.proposal,
+            data.provider ?? "?",
+            data.model ?? "?",
+            data.attempts ?? 1,
+            data.chainNote,
+          ),
+        );
       }
     } catch {
       say("ai", "That call could not reach the server.");
@@ -146,7 +180,12 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
           message: scope === "problem" ? asked : undefined,
         }),
       });
-      const data = (await reply.json()) as { ok: boolean; error?: string; runId?: number | null; url?: string };
+      const data = (await reply.json()) as {
+        ok: boolean;
+        error?: string;
+        runId?: number | null;
+        url?: string;
+      };
       setLanding(false);
       if (!data.ok) {
         say("ai", data.error ?? "The gate job did not start.");
@@ -180,7 +219,10 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
         say("ai", "Still running (" + (data.status ?? "queued") + ").");
       } else if (data.conclusion === "success") {
         setLanding(false);
-        say("ai", "The gates passed and the change is on main. It shows on the problem page once the site rebuilds.");
+        say(
+          "ai",
+          "The gates passed and the change is on main. It shows on the problem page once the site rebuilds.",
+        );
       } else if (data.stage === "landing") {
         setLanding(true);
         say(
@@ -192,7 +234,9 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
         say(
           "ai",
           "The gates rejected it, so nothing was saved and the repo is untouched." +
-            (data.reason ? " The gate said: " + data.reason : " The run page has the gate's own message: " + run.url),
+            (data.reason
+              ? " The gate said: " + data.reason
+              : " The run page has the gate's own message: " + run.url),
         );
       }
     } catch {
@@ -208,7 +252,14 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
         <span className="ai-panel__tab">
           <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
             <defs>
-              <linearGradient id="ai-panel-sparkle" x1="0.5" y1="3" x2="28" y2="15.5" gradientUnits="userSpaceOnUse">
+              <linearGradient
+                id="ai-panel-sparkle"
+                x1="0.5"
+                y1="3"
+                x2="28"
+                y2="15.5"
+                gradientUnits="userSpaceOnUse"
+              >
                 <stop stopColor="#AF52DE" />
                 <stop offset="1" stopColor="#007AFF" />
               </linearGradient>
@@ -216,8 +267,23 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
             <path fill="url(#ai-panel-sparkle)" d={SPARKLE} />
           </svg>
           <span>LeetLens AI</span>
-          <button type="button" className="ai-panel__close" aria-label="Close LeetLens AI" title="Close" onClick={onClose}>
-            <svg viewBox="0 0 10 10" width="9" height="9" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true">
+          <button
+            type="button"
+            className="ai-panel__close"
+            aria-label="Close LeetLens AI"
+            title="Close"
+            onClick={onClose}
+          >
+            <svg
+              viewBox="0 0 10 10"
+              width="9"
+              height="9"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
               <path d="M1 1l8 8M9 1L1 9" />
             </svg>
           </button>
@@ -248,7 +314,12 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
         ) : (
           <div className="ai-panel__thread">
             {turns.map((turn) => (
-              <p key={turn.id} className={turn.from === "you" ? "ai-panel__msg ai-panel__msg--you" : "ai-panel__msg"}>
+              <p
+                key={turn.id}
+                className={
+                  turn.from === "you" ? "ai-panel__msg ai-panel__msg--you" : "ai-panel__msg"
+                }
+              >
                 {turn.text}
               </p>
             ))}
@@ -290,8 +361,21 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
             }}
           />
           <div className="ai-panel__row">
-            <button type="button" className="ai-panel__send" aria-label="Send" title="Send" disabled={!canType || !text.trim()} onClick={send}>
-              <svg viewBox="0 0 384 512" width="9" height="12" fill="currentColor" aria-hidden="true">
+            <button
+              type="button"
+              className="ai-panel__send"
+              aria-label="Send"
+              title="Send"
+              disabled={!canType || !text.trim()}
+              onClick={send}
+            >
+              <svg
+                viewBox="0 0 384 512"
+                width="9"
+                height="12"
+                fill="currentColor"
+                aria-hidden="true"
+              >
                 <path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z" />
               </svg>
             </button>

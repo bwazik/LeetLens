@@ -72,26 +72,60 @@ export async function POST(request: Request) {
   }
   if (!ref) {
     return Response.json(
-      { ok: false, error: "Say which problem to add, as its number and title, e.g. 191 Number of 1 Bits." },
+      {
+        ok: false,
+        error: "Say which problem to add, as its number and title, e.g. 191 Number of 1 Bits.",
+      },
       { status: 400 },
     );
   }
 
   const tiers = chainFromEnv(process.env as unknown as Parameters<typeof chainFromEnv>[0]);
+  // What the chain did, so the panel can say plainly which providers were left out
+  // (no key on this deployment) and which failed before one answered.
+  const env = process.env as Record<string, string | undefined>;
+  const skipped = [
+    ["GEMINI_API_KEY", "gemini"],
+    ["GROQ_API_KEY", "groq"],
+    ["OPENCODE_API_KEY", "opencode"],
+  ]
+    .filter(([key]) => !env[key])
+    .map(([, name]) => name + " (no key set)");
+  const failed: string[] = [];
+  const watched = tiers.map((tier) => ({
+    ...tier,
+    client: {
+      async generate(request: Parameters<typeof tier.client.generate>[0]) {
+        try {
+          return await tier.client.generate(request);
+        } catch (error) {
+          failed.push(tier.name + ": " + String((error as Error).message).slice(0, 120));
+          throw error;
+        }
+      },
+    },
+  }));
+  const chainNote = () =>
+    (skipped.length ? "Skipped: " + skipped.join(", ") + ". " : "") +
+    (failed.length ? "Failed before an answer: " + failed.join("; ") + "." : "");
   if (tiers.length === 0) {
     return Response.json({ ok: false, error: "No provider key is set." }, { status: 503 });
   }
 
   try {
-    const outcome = await propose(chain(tiers), ref);
+    const outcome = await propose(chain(watched), ref);
     return Response.json({
       ok: true,
       provider: outcome.provider,
       model: outcome.model,
       attempts: outcome.attempts,
+      chainNote: chainNote(),
       proposal: outcome.proposal,
     });
   } catch (error) {
-    return Response.json({ ok: false, error: String((error as Error).message).slice(0, 600) }, { status: 502 });
+    return Response.json(
+      { ok: false, error: String((error as Error).message).slice(0, 600), chainNote: chainNote() },
+      { status: 502 },
+    );
   }
 }

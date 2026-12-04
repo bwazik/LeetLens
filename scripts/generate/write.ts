@@ -190,7 +190,13 @@ export function buildWritePrompt(input: {
         " beats. State it keeps: " +
         approach.state
           .map(
-            (entry) => entry.name + " (" + entry.kind + ", drawn by the " + entry.view + " view)",
+            (entry) =>
+              entry.name +
+              " (" +
+              entry.kind +
+              ", drawn by the " +
+              (approach.views?.find((v) => v.source === entry.name)?.id ?? entry.view) +
+              " view)",
           )
           .join(", ") +
         "." +
