@@ -31,6 +31,8 @@ const expectedFields = (flagValue("fields") ?? "").split(",").filter(Boolean);
 /** The state the proposal promised, per approach: what every generated demo must draw. */
 const stateFlag = flagValue("state");
 const expectedState = stateFlag ? JSON.parse(stateFlag) : undefined;
+/** Approaches the folder already had: a merge does not hold them to the state rules. */
+const exempt = (flagValue("exempt") ?? "").split(",").filter(Boolean);
 if (!folder || !/^[A-Za-z][A-Za-z0-9]*$/.test(folder)) {
   console.error("usage: npm run gates:folder -- <folder> [--record]");
   process.exit(2);
@@ -211,7 +213,7 @@ async function main() {
     }
 
     const gates = [
-      ...runGates(spec, { requireState: Boolean(expectedId), expectState: expectedState }),
+      ...runGates(spec, { requireState: Boolean(expectedId), expectState: expectedState, exempt }),
       mutationGate(spec),
     ];
     if (expectedId) gates.push(await lintGate(folder), typecheckGate(folder));

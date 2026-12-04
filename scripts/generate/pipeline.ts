@@ -297,6 +297,7 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
       approaches: allApproachIds,
       fields: input.fields,
       state: Object.fromEntries(input.approaches.map((approach) => [approach.id, approach.state])),
+      ...(merge && already.length > 0 ? { exempt: already } : {}),
     });
     lastGates = gateLine(report.gates);
     if (report.ok) {

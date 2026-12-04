@@ -52,6 +52,11 @@ export interface GateOptions {
   requireState?: boolean;
   /** The state the proposal promised, by approach id. The demo must declare the same. */
   expectState?: Record<string, StateEntry[]>;
+  /**
+   * Approaches the folder already had (a merge). The state rules arrived after those
+   * were written, so they are judged as they are and only the new ones are held to them.
+   */
+  exempt?: string[];
 }
 
 const MIN_BEATS = 5;
@@ -64,6 +69,11 @@ function generator(seed: number): () => number {
     state = (state * 1664525 + 1013904223) >>> 0;
     return state / 4294967296;
   };
+}
+
+/** Whether the state rules hold for this approach: a merge's own approaches predate them. */
+function holds(options: GateOptions, id: string): boolean {
+  return Boolean(options.requireState) && !(options.exempt ?? []).includes(id);
 }
 
 function sourceOf(approach: ApproachSpec, options: GateOptions): string {
@@ -1037,7 +1047,7 @@ function stateGate(spec: DemoSpec, options: GateOptions): GateResult {
     const drawn = drawnSources(plan);
     const declared = approach.state ?? [];
     const promised = options.expectState?.[approach.id];
-    if (options.requireState && declared.length === 0) {
+    if (holds(options, approach.id) && declared.length === 0) {
       problems.push(
         approach.id +
           ": the approach declares no `state`. Name every structure the walk keeps or reads, with the view that draws it",
@@ -1116,7 +1126,7 @@ function stateGate(spec: DemoSpec, options: GateOptions): GateResult {
     // A row that WATCH records and no view draws is the hole this gate exists for.
     // Generated folders only: a few older problems watch a value the picture does
     // not need, and dropping it is its own piece of work.
-    for (const name of options.requireState ? watched : []) {
+    for (const name of holds(options, approach.id) ? watched : []) {
       if (drawn.has(name)) continue;
       const row = plan.steps
         .map((step) => step.vars[name])
@@ -1137,7 +1147,7 @@ function stateGate(spec: DemoSpec, options: GateOptions): GateResult {
       );
     }
     // In a generated folder, a collection the code keeps must be watched and drawn.
-    if (options.requireState) {
+    if (holds(options, approach.id)) {
       for (const [name, why] of keptStructures(sourceOf(approach, options))) {
         if (!watched.includes(name)) {
           problems.push(
@@ -1315,6 +1325,7 @@ function beatsGate(spec: DemoSpec, options: GateOptions): GateResult {
     };
   }
   for (const approach of spec.approaches) {
+    if (!holds(options, approach.id)) continue;
     const source = sourceOf(approach, options);
     const file = ts.createSourceFile("source.ts", source, ts.ScriptTarget.Latest, true);
     const markerLines = source
@@ -1383,6 +1394,7 @@ function readableGate(spec: DemoSpec, options: GateOptions): GateResult {
   const values = initialValues(spec);
   let checked = 0;
   for (const approach of spec.approaches) {
+    if (!holds(options, approach.id)) continue;
     let plan;
     try {
       plan = approach.build(values);

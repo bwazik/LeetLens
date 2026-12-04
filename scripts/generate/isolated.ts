@@ -19,6 +19,8 @@ export interface FolderExpect {
   fields: string[];
   /** The structures the proposal promised, by approach id: the demo must draw them all. */
   state?: Record<string, Array<{ name: string; kind: string; view: string }>>;
+  /** Approaches the folder already had, which the state rules do not reach. */
+  exempt?: string[];
 }
 
 export type GateRunner = (folder: string, expect?: FolderExpect) => GateReport;
@@ -39,6 +41,7 @@ export function isolatedGates(root: string, options: { timeoutMs?: number } = {}
               "--approaches=" + expect.approaches.join(","),
               "--fields=" + expect.fields.join(","),
               ...(expect.state ? ["--state=" + JSON.stringify(expect.state)] : []),
+              ...(expect.exempt?.length ? ["--exempt=" + expect.exempt.join(",")] : []),
             ]
           : []),
       ],
