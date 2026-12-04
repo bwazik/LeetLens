@@ -40,6 +40,8 @@ export function writeRules(input: {
   id: string;
   fields: string[];
   approachIds: string[];
+  /** A merge: the pipeline registers the approach in index.ts itself. */
+  indexByPipeline?: boolean;
 }): string[] {
   const fields = input.fields.join(", ");
   return [
@@ -52,13 +54,15 @@ export function writeRules(input: {
       String(MAX_BYTES) +
       " characters, named like `index.ts` or `clear-lowest.ts` (letters, digits and - only, ending in .ts).",
     "- Imports only from the same folder (`./x`) or `../../lib/...`. No other imports, no dynamic import, no eval, Function, fetch, process, require, globalThis, WebSocket or XMLHttpRequest.",
-    '- index.ts exports `demo: DemoSpec` with: id exactly "' +
-      input.id +
-      '"; label; fields named exactly ' +
-      fields +
-      " (in that order); approaches with exactly the ids " +
-      input.approachIds.join(", ") +
-      " in that order; defaultApproach (one of those ids); provenance; examples; randomValues; checkReference.",
+    input.indexByPipeline
+      ? "- index.ts is written by the pipeline, not by you: it keeps this folder's own fields, examples and checks and adds the new approach to its list. Do not reply with index.ts."
+      : '- index.ts exports `demo: DemoSpec` with: id exactly "' +
+        input.id +
+        '"; label; fields named exactly ' +
+        fields +
+        " (in that order); approaches with exactly the ids " +
+        input.approachIds.join(", ") +
+        " in that order; defaultApproach (one of those ids); provenance; examples; randomValues; checkReference.",
     "- Each approach file exports `approach: ApproachSpec` with id, label, summary, build, setup and run: { source, entry, watch, notes }. `entry` is the name of a function declared in SOURCE.",
     "",
     "SOURCE, beats and notes (per approach)",
@@ -74,6 +78,13 @@ export function writeRules(input: {
       String(MAX_BEATS) +
       " beats per approach when run on the default input, so the default input must be small. One clear action per beat. Never raise this band.",
     "- NOTES is an object with one entry for every `// @step key`, the entry named by the key. A key with no entry is rejected.",
+    "- Every name in WATCH, every `{name}` in NOTES and every view `source` must have a value at EVERY",
+    "  beat. A name declared inside a loop is undefined at the beats before it, and a name SOURCE never",
+    "  declares draws `undefined` and fails the readable check. Declare every watched index and",
+    "  accumulator before the first marker, and keep the names the state entries name: if the state",
+    "  calls the first argument `nums` and the field is `numbers`, name the parameter `nums`.",
+    "- Watch a collection only when a view draws it: a row in WATCH that no view shows fails the",
+    "  state check, so either draw it or do not record it.",
     "- A watched structure must be drawn. WATCH may record a scalar that only a note uses, but a row,",
     "  stack, map or other collection that WATCH records must be the `source` of some view, and every",
     "  collection the code keeps (a row it fills, a stack it pushes and pops) must be in WATCH and drawn.",
@@ -89,6 +100,10 @@ export function writeRules(input: {
     "  named, and draw each one with the view that fits it, never with a view that cannot show it:",
     ...structureCatalogue(),
     "- Every view's `source` must be a name declared in that approach's WATCH.",
+    "- A row view whose row SOURCE reads by index needs a pointer, or the picture never says which",
+    '  cell the walk is on: `pointers: [{ name: "i", indexSource: "<watched index>" }]`, one per index',
+    "  the walk moves. A map view that lights rows needs `statesSource`; a scalar that is the current",
+    "  value takes `emphasis: true`.",
     "- LAYOUT has one `canvas` (a view id) and at most 2 `panels` under it, each `{ id, views: [view ids] }`. Every view in VIEWS must be the canvas or inside a panel.",
     "",
     "Answers",
@@ -96,6 +111,7 @@ export function writeRules(input: {
       fields +
       ". Use exactly these names in index.ts and in every example.",
     "- The result text should read like the worked examples. Write a list answer with `formatList` from `../../lib/format`, or a `format` of your own returned from `setup`.",
+    "- Return a short answer directly (`return [i, j]`). A row you build and never draw is a collection the code keeps, and the state check will ask you to watch it and give it a view.",
     '- Every typed field reaches `build`, `setup` and `checkReference` as a plain STRING in `values` (`values.nums` is "1, 2, 3", never an array). A list field is declared with a hint like `int[]` or `string[]` and a string `value` such as "2, 1, +"; input.ts exports a parser (`parseTokens(raw: string): string[]`, `parseNumbers(raw: string): number[]`) that splits it into a REAL array and throws a plain-sentence error when it is invalid. Call that parser on `values.<field>` everywhere the field is used (build, setup args, checkReference), and `randomValues` returns the string form (`array.join(", ")`). Never call .join, .map or an index on a field before it is parsed.',
     "- Files only export. Nothing runs at import time: no top-level calls, joins, loops or computed labels outside a function, and no top-level use of a value from another file that is itself computed.",
     "- input.ts exports the typed input, a parser with plain-sentence errors, and `randomValues(random)` returning valid small inputs from the same bounds the parser enforces.",
@@ -129,6 +145,12 @@ export function buildWritePrompt(input: {
   have?: Record<string, string>;
   /** The last version of `only`, when it is being fixed. */
   previous?: string;
+  /**
+   * A starting version of `only` that the pipeline wrote from the proposal: the parts
+   * already decided (id, label, summary, state, imports, typed fields) must survive,
+   * and the TODO comments mark what is left.
+   */
+  start?: string;
 }): string {
   const lines = [
     "Write the files for LeetCode " +
@@ -181,6 +203,7 @@ export function buildWritePrompt(input: {
       id: input.id,
       fields: input.fields,
       approachIds: input.approaches.map((x) => x.id),
+      ...(input.start !== undefined ? { indexByPipeline: true } : {}),
     }),
     "",
     "The worked examples (a person confirmed these; your solution must reproduce them exactly):",
@@ -196,6 +219,19 @@ export function buildWritePrompt(input: {
     for (const [name, code] of Object.entries(input.have)) {
       lines.push(FILE_START(name), code.replace(/\s+$/, ""), FILE_END);
     }
+  }
+  if (input.start !== undefined && input.only !== undefined) {
+    lines.push(
+      "",
+      "Start from this file. The pipeline wrote it from the proposal and this folder, and the",
+      "parts it already decided must survive unchanged: the id, the label, the summary, every",
+      "`state` entry, the imports and the typed field names. Fill in what the TODO comments",
+      "mark: the beats in SOURCE, the WATCH expressions, the words in NOTES, and the body of",
+      "each view.",
+      FILE_START(input.only),
+      input.start.replace(/\s+$/, ""),
+      FILE_END,
+    );
   }
   if (input.previous !== undefined && input.only) {
     lines.push(

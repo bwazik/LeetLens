@@ -8,8 +8,10 @@
  *                                [--pattern "Bit Manipulation"] [--merge] (--replay r.json | --live-go-ahead)
  *
  * --merge adds the picked approaches to the problem folder that already exists
- * instead of writing a new one: its files are kept, the model rewrites only the
- * new approach file and index.ts, and the gates judge the whole folder again.
+ * instead of writing a new one: its files are kept, the pipeline seeds the new
+ * approach file from the proposal and registers it in index.ts itself, the model
+ * fills in the walk, and the gates judge the whole folder again. A merge asks the
+ * strong model first (OPENCODE_MERGE_MODEL).
  *
  * `run` writes the folder, runs the gates in a child process, retries at most twice
  * and enters the registry only on a pass and only when --pattern is given. It spends
@@ -40,7 +42,9 @@ async function main() {
   const number = Number(flag("number"));
   const title = flag("title");
   if (!["propose", "scaffold", "scope", "run"].includes(command) || !number || !title) {
-    console.error('usage: npm run generate -- <propose|scaffold|scope|run> --number N --title "Title"');
+    console.error(
+      'usage: npm run generate -- <propose|scaffold|scope|run> --number N --title "Title"',
+    );
     process.exit(2);
   }
 
@@ -80,7 +84,11 @@ async function main() {
 
       const replay = flag("replay");
       if (!replay && !rest.includes("--live-go-ahead")) {
-        const tiers = chainFromEnv(process.env as unknown as Parameters<typeof chainFromEnv>[0]);
+        const tiers = chainFromEnv(
+          process.env as unknown as Parameters<typeof chainFromEnv>[0],
+          undefined,
+          { merge: rest.includes("--merge") },
+        );
         console.log(
           "dry run, nothing sent. Would write " +
             namesFor(number, title).id +
@@ -92,15 +100,19 @@ async function main() {
         );
         process.exit(3);
       }
-      const client = replay
-        ? replayClient(JSON.parse(readFileSync(replay, "utf8")))
-        : chain(chainFromEnv(process.env as unknown as Parameters<typeof chainFromEnv>[0]));
+      const merge = rest.includes("--merge");
+      const tiers = chainFromEnv(
+        process.env as unknown as Parameters<typeof chainFromEnv>[0],
+        undefined,
+        { merge },
+      );
+      const client = replay ? replayClient(JSON.parse(readFileSync(replay, "utf8"))) : chain(tiers);
       const result = await runPipeline({
         root,
         client,
         runGates: isolatedGates(root),
         problem: { number, title },
-        mode: rest.includes("--merge") ? "merge" : "new",
+        mode: merge ? "merge" : "new",
         approaches,
         examples,
         fields: proposal.fields,

@@ -10,7 +10,13 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import path from "node:path";
 import type { LlmClient } from "../llm/types";
 import { Examples, writeExamples, type ExampleList } from "./examples";
-import { checkFiles, clearModelFiles, formatFileBlocks, parseFileBlocks, writeFiles } from "./files";
+import {
+  checkFiles,
+  clearModelFiles,
+  formatFileBlocks,
+  parseFileBlocks,
+  writeFiles,
+} from "./files";
 import { gateLine, type GateRunner } from "./isolated";
 import { formatFiles } from "./housekeeping";
 import type { ApproachProposal } from "./proposal";
@@ -18,6 +24,14 @@ import type { ProblemRef } from "./propose";
 import { registerProblem } from "./register";
 import { namesFor, scaffoldProblem, writeProvenance } from "./scaffold";
 import { checkScope } from "./scope";
+import {
+  exportNameFor,
+  folderFields,
+  folderParsers,
+  registerApproach,
+  seedApproachFile,
+  type FolderField,
+} from "./seed";
 import { WRITE_SYSTEM, buildWritePrompt } from "./write";
 
 export interface PipelineInput {
@@ -105,11 +119,15 @@ function rawNote(input: PipelineInput): string {
     : "";
 }
 
+/**
+ * What the next try is told: every gate that failed, in full, so the retry fixes the
+ * exact thing instead of starting over. The gate messages already name the approach
+ * and the line, and they are capped where they are built, so this only joins them.
+ */
 function summarise(gates: Array<{ gate: string; ok: boolean; message: string }>): string {
   return gates
     .filter((gate) => !gate.ok)
-    .slice(0, 3)
-    .map((gate) => gate.gate + ": " + gate.message.slice(0, 900))
+    .map((gate) => gate.gate + ": " + gate.message.slice(0, 2000))
     .join(" | ");
 }
 
@@ -138,11 +156,17 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
 
   /** The approach ids the folder already has, read from its provenance record. */
   const already: string[] = merge
-    ? [...readFileSync(path.join(existingDir, "provenance.ts"), "utf8").matchAll(/id:\s*"([^"]+)"/g)]
+    ? [
+        ...readFileSync(path.join(existingDir, "provenance.ts"), "utf8").matchAll(
+          /id:\s*"([^"]+)"/g,
+        ),
+      ]
         .map((match) => match[1])
         .filter((id) => id !== names.id)
     : [];
-  const allApproachIds = merge ? [...already, ...approachIds.filter((id) => !already.includes(id))] : approachIds;
+  const allApproachIds = merge
+    ? [...already, ...approachIds.filter((id) => !already.includes(id))]
+    : approachIds;
 
   /** The folder's own files, so a merge keeps them and only rewrites what it must. */
   const seed: Record<string, string> = {};
@@ -151,6 +175,38 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
       if (name.endsWith(".ts") && name !== "provenance.ts" && name !== "examples.ts") {
         seed[name] = readFileSync(path.join(existingDir, name), "utf8");
       }
+    }
+  }
+
+  /**
+   * In a merge the folder's own typed fields are the truth, not the proposal's: the
+   * folder already parses its own names, and a proposal written from the statement
+   * calls the same field something else. Holding both is how one field got parsed
+   * twice under two names, so every value arrived empty.
+   */
+  const fields: FolderField[] = merge
+    ? folderFieldsIn(existingDir, input.fields)
+    : input.fields.map((name) => ({ name }));
+  const fieldNames = fields.map((field) => field.name);
+
+  /**
+   * The starting file for each new approach, written from the proposal and the folder.
+   * The model fills in the walk; the parts the proposal already decided are not asked
+   * for again, because that is exactly where every merge run lost a try.
+   */
+  const starts: Record<string, string> = {};
+  if (merge) {
+    const parsers = parsersIn(existingDir);
+    const entry = names.folder.replace(/\d+$/, "");
+    for (const approach of input.approaches) {
+      starts[approach.id + ".ts"] = seedApproachFile({
+        problem: input.problem,
+        id: names.id,
+        entry,
+        approach,
+        fields,
+        parsers,
+      });
     }
   }
 
@@ -170,8 +226,10 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
   let lastGates = "";
   let written: string[] = [];
   const current: Record<string, string> = {};
+  // In a merge the pipeline registers the approach in index.ts itself, so the only
+  // file the model writes is the approach's own.
   const targets = merge
-    ? [...approachIds.map((id) => id + ".ts"), "index.ts"]
+    ? approachIds.map((id) => id + ".ts")
     : ["input.ts", "reference.ts", "views.ts", ...approachIds.map((id) => id + ".ts"), "index.ts"];
   for (let attempt = 1; attempt <= tries; attempt += 1) {
     input.onProgress?.({ stage: "asking", attempt, of: tries });
@@ -181,13 +239,16 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
       attempt === 1 || feedback === undefined
         ? targets
         : (() => {
-            const named = targets.filter((name) => feedback?.includes(name));
+            // A gate names the approach, not the file: match both spellings.
+            const named = targets.filter(
+              (name) =>
+                feedback?.includes(name) || feedback?.includes(name.replace(/\.ts$/, "") + ":"),
+            );
             return named.length > 0 ? named : targets;
           })();
-    // In a merge the folder's files are the shape the model copies, but index.ts has to
-    // be written again: it is where the new approach is registered in demo.approaches.
+    // In a merge the folder's files are the shape the model copies, and index.ts is
+    // registered by the pipeline below, never by the model.
     const files: Record<string, string> = merge ? { ...seed } : {};
-    if (merge) delete files["index.ts"];
     for (const [name, code] of Object.entries(current)) {
       if (!redo.includes(name)) files[name] = code;
     }
@@ -201,10 +262,11 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
         id: names.id,
         approaches: input.approaches,
         examples: parsedExamples,
-        fields: input.fields,
+        fields: fieldNames,
         modelFolder: merge ? formatFileBlocks(seed) : input.modelFolder,
         feedback,
         only: target,
+        ...(starts[target] !== undefined ? { start: starts[target] } : {}),
         have: files,
         ...(current[target] !== undefined ? { previous: current[target] } : {}),
       });
@@ -256,6 +318,16 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
       Object.assign(current, files);
       continue;
     }
+    if (merge) {
+      let registered = files["index.ts"] ?? seed["index.ts"] ?? "";
+      for (const id of approachIds) {
+        const taken = (name: string): boolean => new RegExp("\\b" + name + "\\b").test(registered);
+        let exportName = exportNameFor(id);
+        while (taken(exportName)) exportName += "2";
+        registered = registerApproach(registered, { id, exportName });
+      }
+      files["index.ts"] = registered;
+    }
     // A merge only needs the new approach files: the folder's own files (and the
     // existing approach's source, which need not be named after its id) are already
     // there and the gates judge them as they are.
@@ -298,7 +370,7 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
     const report = input.runGates(names.folder, {
       id: names.id,
       approaches: allApproachIds,
-      fields: input.fields,
+      fields: fieldNames,
       state: Object.fromEntries(input.approaches.map((approach) => [approach.id, approach.state])),
       ...(merge && already.length > 0 ? { exempt: already } : {}),
     });
@@ -366,4 +438,24 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
     reason: (feedback ?? "no valid reply") + rawNote(input),
     gates: lastGates,
   };
+}
+
+/** The folder's own typed fields, or the proposal's names when it declares none. */
+function folderFieldsIn(dir: string, fallback: string[]): FolderField[] {
+  try {
+    const found = folderFields(readFileSync(path.join(dir, "index.ts"), "utf8"));
+    if (found.length > 0) return found;
+  } catch {
+    // no readable index.ts: the proposal's names are all there is to go on
+  }
+  return fallback.map((name) => ({ name }));
+}
+
+/** The `parse*` functions the folder's input.ts exports. */
+function parsersIn(dir: string): string[] {
+  try {
+    return folderParsers(readFileSync(path.join(dir, "input.ts"), "utf8"));
+  } catch {
+    return [];
+  }
 }

@@ -26,6 +26,7 @@ import { checkFiles, formatFileBlocks, writeFiles } from "./files";
 import { isolatedGates, type GateReport, type GateRunner } from "./isolated";
 import { runPipeline, type PipelineInput } from "./pipeline";
 import type { ApproachProposal } from "./proposal";
+import type { LlmClient } from "../llm/types";
 import { registerProblem } from "./register";
 import { changedPaths } from "./scope";
 import { createGenerateServer } from "./server";
@@ -778,5 +779,88 @@ describe("delete and generate again", () => {
     expect(existsSync(path.join(root, "src", "demos", FOLDER))).toBe(false);
     const protectedOne = await call("/remove", { id: "number-of-1-bits-191", confirmRemove: true });
     expect(protectedOne.status).toBe(404);
+  });
+});
+
+describe("a merge into a folder that already exists", () => {
+  const MERGE_APPROACH: ApproachProposal = {
+    id: "brute-force-pairs",
+    label: "try every pair",
+    summary:
+      "Two nested loops try every pair of indices and return the first that sums to the target.",
+    walk: "The first index holds one value while the second walks the rest of the row.",
+    canvas: "array",
+    rail: ["scalar"],
+    beats: 8,
+    state: [
+      { name: "nums", kind: "row", view: "array" },
+      { name: "outerIndex", kind: "scalar", view: "scalar" },
+    ],
+  };
+
+  function mergeRoot(): string {
+    const root = tempRoot();
+    cpSync(path.join(ROOT, "src", "demos", "twoSum1"), path.join(root, "src", "demos", "twoSum1"), {
+      recursive: true,
+    });
+    return root;
+  }
+
+  /** A client that keeps every prompt it was given, so a test can read what the model saw. */
+  function recorder(replies: string[]): { client: LlmClient; prompts: string[] } {
+    const prompts: string[] = [];
+    let asked = 0;
+    return {
+      prompts,
+      client: {
+        async generate(request) {
+          prompts.push(request.prompt);
+          const text = replies[Math.min(asked, replies.length - 1)] ?? "";
+          asked += 1;
+          return { text, provider: "recorded", model: "recorded", finishReason: "stop" };
+        },
+      },
+    };
+  }
+
+  const ONE_FILE = reply({
+    "brute-force-pairs.ts": 'export const approach = { id: "brute-force-pairs" } as never;\n',
+  });
+
+  it("writes the approach file the model returns and registers it in index.ts itself", async () => {
+    const root = mergeRoot();
+    cleanups.push(root);
+    const dir = path.join(root, "src", "demos", "twoSum1");
+    const oldSource = readFileSync(path.join(dir, "source.ts"), "utf8");
+    const { client, prompts } = recorder([ONE_FILE]);
+    let seen: Parameters<GateRunner>[1];
+    const gates: GateRunner = (_folder, expect) => {
+      seen = expect;
+      return { ok: true, gates: [{ gate: "contract", ok: true, message: "fine" }] };
+    };
+    const result = await runPipeline({
+      ...base(root, client, gates),
+      problem: { number: 1, title: "Two Sum" },
+      approaches: [MERGE_APPROACH],
+      examples: [{ input: { numbers: "2, 7, 11, 15", target: "9" }, result: "[0, 1]" }],
+      fields: ["nums", "target"],
+      mode: "merge",
+    });
+    expect(result).toMatchObject({ status: "passed", attempts: 1 });
+    expect(result.status === "passed" && result.files).toContain("brute-force-pairs.ts");
+    const index = readFileSync(path.join(dir, "index.ts"), "utf8");
+    expect(index).toContain('import { approach as bruteForcePairs } from "./brute-force-pairs";');
+    expect(index).toContain("approaches: [approach, bruteForcePairs]");
+    expect(index).toContain('name: "numbers"');
+    expect(readFileSync(path.join(dir, "source.ts"), "utf8")).toBe(oldSource);
+    const provenance = readFileSync(path.join(dir, "provenance.ts"), "utf8");
+    expect(provenance).toContain('{ id: "hash-map"');
+    expect(provenance).toContain('{ id: "brute-force-pairs"');
+    // The folder's own field names are the truth, not the proposal's.
+    expect(seen?.fields).toEqual(["numbers", "target"]);
+    expect(prompts[0]).toContain("parseNumbers(values.numbers");
+    expect(prompts[0]).toContain("Start from this file");
+    expect(prompts[0]).toContain("export const STATE: StateEntry[] = [");
+    expect(prompts[0]).toContain('{ name: "outerIndex", kind: "scalar", view: "outerIndex" }');
   });
 });

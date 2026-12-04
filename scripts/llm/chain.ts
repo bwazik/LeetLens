@@ -44,13 +44,34 @@ export interface ChainEnv {
   GROQ_SECONDARY_MODEL?: string;
 }
 
+export interface ChainOptions {
+  /**
+   * A merge writes one approach into a folder that already works, so a miss costs a
+   * whole run: it asks the strongest free provider first (Gemini) and keeps OpenCode
+   * and Groq behind it as failover. Everything stays on a free tier; a new problem and
+   * the proposal keep the cheap first tier.
+   */
+  merge?: boolean;
+}
+
 /**
  * OpenCode, then Gemini, then Groq's big model, then Groq's second model. A
  * tier with no key is left out, not failed. Models are config; these are the
  * ones checked live on 2026-12-02.
+ *
+ * With `merge`, Gemini is put in front of that chain and OpenCode and Groq stay
+ * behind it, because a merge has one narrow job and every miss costs the run.
  */
-export function chainFromEnv(env: ChainEnv, fetcher?: Fetch): Tier[] {
+export function chainFromEnv(env: ChainEnv, fetcher?: Fetch, options: ChainOptions = {}): Tier[] {
   const tiers: Tier[] = [];
+  // A merge asks the strongest free provider first: Gemini, ahead of the cheap tier.
+  if (options.merge && env.GEMINI_API_KEY) {
+    const model = env.GEMINI_MODEL ?? "gemini-2.5-flash";
+    tiers.push({
+      name: "gemini/" + model,
+      client: gemini({ model, apiKey: env.GEMINI_API_KEY, fetcher }),
+    });
+  }
   if (env.OPENCODE_API_KEY) {
     const model = env.OPENCODE_MODEL ?? "claude-haiku-5-5";
     tiers.push({
@@ -65,7 +86,7 @@ export function chainFromEnv(env: ChainEnv, fetcher?: Fetch): Tier[] {
       }),
     });
   }
-  if (env.GEMINI_API_KEY) {
+  if (env.GEMINI_API_KEY && !tiers.some((tier) => tier.name.startsWith("gemini/"))) {
     const model = env.GEMINI_MODEL ?? "gemini-2.5-flash";
     tiers.push({
       name: "gemini/" + model,
