@@ -40,11 +40,17 @@ interface Body {
 
 export async function POST(request: Request) {
   if (!(await isAdmin())) {
-    return Response.json({ ok: false, error: "Only the admin can save an approach." }, { status: 403 });
+    return Response.json(
+      { ok: false, error: "Only the admin can save an approach." },
+      { status: 403 },
+    );
   }
   const key = process.env.GITHUB_TOKEN ?? null;
   if (!key) {
-    return Response.json({ ok: false, error: "GITHUB_TOKEN is not set on the site." }, { status: 503 });
+    return Response.json(
+      { ok: false, error: "GITHUB_TOKEN is not set on the site." },
+      { status: 503 },
+    );
   }
 
   let body: Body = {};
@@ -54,8 +60,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "That request had no JSON body." }, { status: 400 });
   }
   const proposal = body.proposal as
-    | { status?: string; approaches?: unknown; examples?: unknown }
-    | undefined;
+    { status?: string; approaches?: unknown; examples?: unknown } | undefined;
   if (!proposal || proposal.status !== "proposal" || !Array.isArray(proposal.approaches)) {
     return Response.json({ ok: false, error: "There is no proposal to save." }, { status: 400 });
   }
@@ -72,16 +77,24 @@ export async function POST(request: Request) {
     }
   }
   if (!number || !title) {
-    return Response.json({ ok: false, error: "I do not know which problem this is." }, { status: 400 });
+    return Response.json(
+      { ok: false, error: "I do not know which problem this is." },
+      { status: 400 },
+    );
   }
   if (!pattern) {
     return Response.json(
-      { ok: false, error: "This problem has no pattern to register under, so the gates cannot save it." },
+      {
+        ok: false,
+        error: "This problem has no pattern to register under, so the gates cannot save it.",
+      },
       { status: 400 },
     );
   }
 
-  const pick = body.pick?.length ? body.pick : (proposal.approaches as { id: string }[]).map((a) => a.id);
+  const pick = body.pick?.length
+    ? body.pick
+    : (proposal.approaches as { id: string }[]).map((a) => a.id);
   const examples = body.examples ?? proposal.examples ?? [];
 
   const dispatched = await fetch(
@@ -98,6 +111,9 @@ export async function POST(request: Request) {
           examples: JSON.stringify(examples),
           pick: pick.join(","),
           pattern,
+          // A panel opened on a problem page adds an approach to that folder; a panel
+          // on the home page is naming a problem that has no folder yet.
+          mode: body.slug ? "merge" : "new",
         },
       }),
     },
@@ -131,7 +147,11 @@ export async function GET(request: Request) {
     return Response.json({ ok: false, error: "Only the admin can read a run." }, { status: 403 });
   }
   const key = process.env.GITHUB_TOKEN ?? null;
-  if (!key) return Response.json({ ok: false, error: "GITHUB_TOKEN is not set on the site." }, { status: 503 });
+  if (!key)
+    return Response.json(
+      { ok: false, error: "GITHUB_TOKEN is not set on the site." },
+      { status: 503 },
+    );
 
   const id = new URL(request.url).searchParams.get("run");
   if (!id) return Response.json({ ok: false, error: "No run id." }, { status: 400 });
@@ -139,7 +159,13 @@ export async function GET(request: Request) {
   const res = await fetch(`https://api.github.com/repos/${REPO}/actions/runs/${id}`, {
     headers: headers(key),
   });
-  if (!res.ok) return Response.json({ ok: false, error: "GitHub could not read that run." }, { status: 502 });
+  if (!res.ok)
+    return Response.json({ ok: false, error: "GitHub could not read that run." }, { status: 502 });
   const run = (await res.json()) as { status: string; conclusion: string | null; html_url: string };
-  return Response.json({ ok: true, status: run.status, conclusion: run.conclusion, url: run.html_url });
+  return Response.json({
+    ok: true,
+    status: run.status,
+    conclusion: run.conclusion,
+    url: run.html_url,
+  });
 }
