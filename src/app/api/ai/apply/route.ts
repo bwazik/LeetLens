@@ -9,6 +9,7 @@
 import { cookies } from "next/headers";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/admin/session";
 import { getProblem } from "@/lib/problems/queries";
+import { PATTERNS } from "@/demos/patterns";
 
 const REPO = "bwazik/LeetLens";
 const WORKFLOW = "ai-generate.yml";
@@ -114,6 +115,20 @@ export async function POST(request: Request) {
         ok: false,
         error:
           "This problem has no pattern to register under. Name the pattern in the request (for example \"pattern: Dynamic Programming\"), or open the panel on an existing problem page.",
+      },
+      { status: 400 },
+    );
+  }
+
+  // The registry only takes a pattern that is already named, and the run finds that
+  // out after the model has been paid for. Say it here, before anything is spent.
+  if (!PATTERNS.some((entry) => entry.name === pattern)) {
+    return Response.json(
+      {
+        ok: false,
+        error:
+          "There is no pattern called \"" + pattern + "\". Pick one that exists: " +
+          PATTERNS.map((entry) => entry.name).join(", ") + ".",
       },
       { status: 400 },
     );
