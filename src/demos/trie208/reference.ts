@@ -1,20 +1,36 @@
 /**
- * The answer 208 should produce, worked out a different way: keep the words in a
- * plain Set, and answer each query by asking the set and by asking whether any
- * stored word starts with it. No trie, no path walking.
+ * The answers 208 should produce, worked out a different way: keep the words in a
+ * plain list, answer a search by asking whether the whole word is stored, and
+ * answer startsWith by asking whether any stored word begins with the prefix. No
+ * trie, no path walking.
  */
-import { parseQueries, parseWords } from "./input";
+import { parsePrefixes, parseSearches, parseWords } from "./input";
 
-export function expectedAnswers(wordsText: string, queriesText: string): string {
+export function expectedAnswers(
+  wordsText: string,
+  searchesText: string,
+  prefixesText: string,
+): string {
   const stored = parseWords(wordsText).map((word) => word.join(""));
-  const queries = parseQueries(queriesText).map((word) => word.join(""));
-  const answers = queries.map((query) => stored.includes(query));
-  return answers.map((value) => String(value)).join(",");
+  const answers: string[] = [];
+  for (const search of parseSearches(searchesText).map((word) => word.join(""))) {
+    answers.push('search "' + search + '" = ' + String(stored.includes(search)));
+  }
+  for (const prefix of parsePrefixes(prefixesText).map((word) => word.join(""))) {
+    answers.push(
+      'startsWith "' + prefix + '" = ' + String(stored.some((word) => word.startsWith(prefix))),
+    );
+  }
+  return answers.join(", ");
 }
 
 export function checkReference(values: Record<string, string>, result: string): string | null {
-  const expected = expectedAnswers(values.words ?? "", values.queries ?? "");
+  const expected = expectedAnswers(
+    values.words ?? "",
+    values.searches ?? "",
+    values.prefixes ?? "",
+  );
   const said = result.replace(/\s+/g, " ").trim();
-  if (said !== expected) return "said " + said + ", but the words say " + expected;
+  if (said !== expected) return "said " + said + ", but the stored words say " + expected;
   return null;
 }

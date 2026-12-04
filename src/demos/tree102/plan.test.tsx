@@ -57,7 +57,7 @@ describe("102 level order plan", () => {
     expect(build("").steps.length).toBe(1);
     expect(build("").result).toBe("[]");
     expect(() => build("1, x")).toThrow(/not a whole number/);
-    expect(() => build("null, 1")).toThrow(/cannot be null/);
+    expect(() => build("null, 1")).toThrow(/cannot be missing/);
     expect(() => build("1, null, 2, 3")).not.toThrow();
     expect(() => build("1, null, null, 2")).toThrow(/no parent/);
     const many = Array.from({ length: MAX_NODES + 1 }, (_, i) => String(i + 1)).join(", ");

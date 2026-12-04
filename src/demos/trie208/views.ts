@@ -3,7 +3,7 @@ import type { PlanLayout, ViewSpec } from "../../lib/plan";
 /**
  * The trie is the canvas: one node per character, the path lit from the root down,
  * and a ring under every node where a word ends. The panel carries the word being
- * spelled and what the last query answered.
+ * spelled, the question being asked, and what it answered.
  */
 export const VIEWS: ViewSpec[] = [
   {
@@ -17,10 +17,11 @@ export const VIEWS: ViewSpec[] = [
     statesSource: "states",
   },
   { kind: "scalar", id: "word", label: "word", source: "word", hint: "letters" },
+  { kind: "scalar", id: "asked", label: "asked", source: "asked", hint: "search or startsWith" },
   { kind: "scalar", id: "answer", label: "answer", source: "answer", hint: "query" },
 ];
 
 export const LAYOUT: PlanLayout = {
   canvas: "t",
-  panels: [{ id: "reads", views: ["word", "answer"] }],
+  panels: [{ id: "reads", views: ["word", "asked", "answer"] }],
 };

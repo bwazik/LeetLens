@@ -3,40 +3,53 @@
  *
  * The trie view is new here; what it exists for is the shared prefix: two words
  * that start the same way share the path, so the second one costs only the letters
- * it adds.
+ * it adds. The picture is the tree the code builds, so siblings sit side by side
+ * and every node has exactly one parent.
  */
 import { runProgram } from "../../lib/trace";
 import { toPlan, type Plan } from "../../lib/plan";
 import type { ApproachSpec, DemoSpec } from "../../lib/demo";
 import { SOURCE, ENTRY, WATCH, NOTES } from "./source";
-import { INPUT_WORDS, INPUT_QUERIES, parseWords, parseQueries, randomValues } from "./input";
+import {
+  INPUT_PREFIXES,
+  INPUT_SEARCHES,
+  INPUT_WORDS,
+  parsePrefixes,
+  parseSearches,
+  parseWords,
+  randomValues,
+} from "./input";
 import { checkReference } from "./reference";
 import { VIEWS, LAYOUT } from "./views";
 import { examples } from "./examples";
 import { provenance } from "./provenance";
 
 function showAnswers(value: unknown): string {
-  const answers = value as boolean[];
-  return "[" + answers.map((entry) => String(entry)).join(", ") + "]";
+  return String(value);
 }
 
 export function buildPlan(
   wordsText: string = INPUT_WORDS,
-  queriesText: string = INPUT_QUERIES,
+  searchesText: string = INPUT_SEARCHES,
+  prefixesText: string = INPUT_PREFIXES,
 ): Plan {
   const words = parseWords(wordsText);
-  const queries = parseQueries(queriesText);
+  const searches = parseSearches(searchesText);
+  const prefixes = parsePrefixes(prefixesText);
   const input =
     words.map((word) => word.join("")).join(", ") +
-    "; ask " +
-    queries.map((word) => word.join("")).join(", ");
+    "; search " +
+    searches.map((word) => word.join("")).join(", ") +
+    (prefixes.length > 0
+      ? "; startsWith " + prefixes.map((word) => word.join("")).join(", ")
+      : "");
 
   const { trace } = runProgram({
     title: "208. Implement Trie (Prefix Tree)",
     input,
     source: SOURCE,
     entry: ENTRY,
-    args: [words, queries],
+    args: [words, searches, prefixes],
     watch: WATCH,
     notes: NOTES,
     format: showAnswers,
@@ -55,9 +68,14 @@ export const approach: ApproachSpec = {
   label: "one node per letter",
   summary:
     "Walk each word from the root, adding a node only where the path is missing, so a shared prefix is paid for once: O(letters).",
-  build: (values) => buildPlan(values.words ?? "", values.queries ?? ""),
+  build: (values) =>
+    buildPlan(values.words ?? "", values.searches ?? "", values.prefixes ?? ""),
   setup: (values) => ({
-    args: [parseWords(values.words ?? ""), parseQueries(values.queries ?? "")],
+    args: [
+      parseWords(values.words ?? ""),
+      parseSearches(values.searches ?? ""),
+      parsePrefixes(values.prefixes ?? ""),
+    ],
   }),
   run: { source: SOURCE, entry: ENTRY, watch: WATCH, notes: NOTES },
 };
@@ -71,15 +89,22 @@ export const demo: DemoSpec = {
       label: "words",
       hint: "letters",
       value: INPUT_WORDS,
-      placeholder: "app, apple",
+      placeholder: "apple, app",
       wide: true,
     },
     {
-      name: "queries",
-      label: "ask",
-      hint: "words",
-      value: INPUT_QUERIES,
-      placeholder: "app, appl",
+      name: "searches",
+      label: "search",
+      hint: "whole word",
+      value: INPUT_SEARCHES,
+      placeholder: "app",
+    },
+    {
+      name: "prefixes",
+      label: "starts with",
+      hint: "prefix",
+      value: INPUT_PREFIXES,
+      placeholder: "app",
     },
   ],
   approaches: [approach],

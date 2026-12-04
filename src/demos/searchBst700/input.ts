@@ -6,7 +6,10 @@ export const INPUT_TARGET = 6;
 
 /** Caps that keep a typed tree drawable. */
 export const MAX_VALUES = 12;
-export const MAX_VALUE = 10000;
+
+/** The problem's own bounds: 1 <= Node.val <= 10^7, and the value searched for is one too. */
+export const MIN_VALUE = 1;
+export const MAX_VALUE = 10000000;
 
 /** "8, 4, 12" or "[8, 4, 12]" -> values, in the order they are inserted. */
 export function parseValues(raw: string): number[] {
@@ -18,7 +21,7 @@ export function parseValues(raw: string): number[] {
       "That is " + String(parts.length) + " values; the limit is " + String(MAX_VALUES) + ".",
     );
   }
-  const values = parts.map((part) => wholeNumber(part, "values", MAX_VALUE));
+  const values = parts.map((part) => wholeNumber(part, "values", MAX_VALUE, MIN_VALUE));
   if (new Set(values).size !== values.length) {
     throw new Error("The values have to be distinct: a search tree holds each value once.");
   }
@@ -28,7 +31,7 @@ export function parseValues(raw: string): number[] {
 export function parseTarget(raw: string): number {
   const text = raw.trim();
   if (text.length === 0) throw new Error("Type a value to search for, like 6.");
-  return wholeNumber(text, "the value", MAX_VALUE);
+  return wholeNumber(text, "the value", MAX_VALUE, MIN_VALUE);
 }
 
 export interface Node {

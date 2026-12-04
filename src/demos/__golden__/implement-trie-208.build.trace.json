@@ -1,14 +1,14 @@
 {
   "schema": 2,
   "demo": "implement-trie-208",
-  "input": "app, apple; ask app, appl",
-  "result": "[true, false]",
+  "input": "apple; search app; startsWith app",
+  "result": "search \"app\" = false, startsWith \"app\" = true",
   "steps": [
     {
       "i": 0,
-      "line": 11,
+      "line": 12,
       "marker": "letter",
-      "note": "app: letter a is a new node.",
+      "note": "apple: letter a is a new node.",
       "vars": {
         "chars": {
           "t": "arr",
@@ -72,7 +72,7 @@
         },
         "word": {
           "t": "str",
-          "v": "app"
+          "v": "apple"
         },
         "where": {
           "t": "str",
@@ -94,9 +94,13 @@
           "t": "str",
           "v": "the node it lands on does not end a word"
         },
+        "prefixy": {
+          "t": "str",
+          "v": "every letter of it is on a path, whatever that path ends with"
+        },
         "answer": {
           "t": "str",
-          "v": "none"
+          "v": "true"
         },
         "asked": {
           "t": "str",
@@ -106,9 +110,9 @@
     },
     {
       "i": 1,
-      "line": 11,
+      "line": 12,
       "marker": "letter",
-      "note": "app: letter p is a new node.",
+      "note": "apple: letter p is a new node.",
       "vars": {
         "chars": {
           "t": "arr",
@@ -188,7 +192,7 @@
         },
         "word": {
           "t": "str",
-          "v": "app"
+          "v": "apple"
         },
         "where": {
           "t": "str",
@@ -210,9 +214,13 @@
           "t": "str",
           "v": "the node it lands on does not end a word"
         },
+        "prefixy": {
+          "t": "str",
+          "v": "every letter of it is on a path, whatever that path ends with"
+        },
         "answer": {
           "t": "str",
-          "v": "none"
+          "v": "true"
         },
         "asked": {
           "t": "str",
@@ -222,9 +230,9 @@
     },
     {
       "i": 2,
-      "line": 11,
+      "line": 12,
       "marker": "letter",
-      "note": "app: letter p is a new node.",
+      "note": "apple: letter p is a new node.",
       "vars": {
         "chars": {
           "t": "arr",
@@ -320,7 +328,7 @@
         },
         "word": {
           "t": "str",
-          "v": "app"
+          "v": "apple"
         },
         "where": {
           "t": "str",
@@ -342,9 +350,13 @@
           "t": "str",
           "v": "the node it lands on does not end a word"
         },
+        "prefixy": {
+          "t": "str",
+          "v": "every letter of it is on a path, whatever that path ends with"
+        },
         "answer": {
           "t": "str",
-          "v": "none"
+          "v": "true"
         },
         "asked": {
           "t": "str",
@@ -354,535 +366,7 @@
     },
     {
       "i": 3,
-      "line": 20,
-      "marker": "word",
-      "note": "app is in the trie: 3 new nodes, 0 letters reused.",
-      "vars": {
-        "chars": {
-          "t": "arr",
-          "id": "chars",
-          "items": [
-            {
-              "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
-              "v": "a"
-            },
-            {
-              "t": "str",
-              "v": "p"
-            },
-            {
-              "t": "str",
-              "v": "p"
-            }
-          ]
-        },
-        "parents": {
-          "t": "arr",
-          "id": "parents",
-          "items": [
-            {
-              "t": "num",
-              "v": -1
-            },
-            {
-              "t": "num",
-              "v": 0
-            },
-            {
-              "t": "num",
-              "v": 1
-            },
-            {
-              "t": "num",
-              "v": 2
-            }
-          ]
-        },
-        "ends": {
-          "t": "arr",
-          "id": "ends",
-          "items": [
-            {
-              "t": "str",
-              "v": "0"
-            },
-            {
-              "t": "str",
-              "v": "0"
-            },
-            {
-              "t": "str",
-              "v": "0"
-            },
-            {
-              "t": "str",
-              "v": "1"
-            }
-          ]
-        },
-        "states": {
-          "t": "arr",
-          "id": "states",
-          "items": [
-            {
-              "t": "str",
-              "v": "path"
-            },
-            {
-              "t": "str",
-              "v": "path"
-            },
-            {
-              "t": "str",
-              "v": "path"
-            },
-            {
-              "t": "str",
-              "v": "current"
-            }
-          ]
-        },
-        "letter": {
-          "t": "str",
-          "v": "none"
-        },
-        "word": {
-          "t": "str",
-          "v": "app"
-        },
-        "where": {
-          "t": "str",
-          "v": ""
-        },
-        "fresh": {
-          "t": "num",
-          "v": 3
-        },
-        "shared": {
-          "t": "num",
-          "v": 0
-        },
-        "at": {
-          "t": "num",
-          "v": 3
-        },
-        "wordy": {
-          "t": "str",
-          "v": "the node it lands on ends a word"
-        },
-        "answer": {
-          "t": "str",
-          "v": "none"
-        },
-        "asked": {
-          "t": "str",
-          "v": "none"
-        }
-      }
-    },
-    {
-      "i": 4,
-      "line": 11,
-      "marker": "letter",
-      "note": "apple: letter a is already on the path.",
-      "vars": {
-        "chars": {
-          "t": "arr",
-          "id": "chars",
-          "items": [
-            {
-              "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
-              "v": "a"
-            },
-            {
-              "t": "str",
-              "v": "p"
-            },
-            {
-              "t": "str",
-              "v": "p"
-            }
-          ]
-        },
-        "parents": {
-          "t": "arr",
-          "id": "parents",
-          "items": [
-            {
-              "t": "num",
-              "v": -1
-            },
-            {
-              "t": "num",
-              "v": 0
-            },
-            {
-              "t": "num",
-              "v": 1
-            },
-            {
-              "t": "num",
-              "v": 2
-            }
-          ]
-        },
-        "ends": {
-          "t": "arr",
-          "id": "ends",
-          "items": [
-            {
-              "t": "str",
-              "v": "0"
-            },
-            {
-              "t": "str",
-              "v": "0"
-            },
-            {
-              "t": "str",
-              "v": "0"
-            },
-            {
-              "t": "str",
-              "v": "1"
-            }
-          ]
-        },
-        "states": {
-          "t": "arr",
-          "id": "states",
-          "items": [
-            {
-              "t": "str",
-              "v": "current"
-            },
-            {
-              "t": "str",
-              "v": "unvisited"
-            },
-            {
-              "t": "str",
-              "v": "unvisited"
-            },
-            {
-              "t": "str",
-              "v": "unvisited"
-            }
-          ]
-        },
-        "letter": {
-          "t": "str",
-          "v": "a"
-        },
-        "word": {
-          "t": "str",
-          "v": "apple"
-        },
-        "where": {
-          "t": "str",
-          "v": " is already on the path"
-        },
-        "fresh": {
-          "t": "num",
-          "v": 0
-        },
-        "shared": {
-          "t": "num",
-          "v": 1
-        },
-        "at": {
-          "t": "num",
-          "v": 0
-        },
-        "wordy": {
-          "t": "str",
-          "v": "the node it lands on does not end a word"
-        },
-        "answer": {
-          "t": "str",
-          "v": "none"
-        },
-        "asked": {
-          "t": "str",
-          "v": "none"
-        }
-      }
-    },
-    {
-      "i": 5,
-      "line": 11,
-      "marker": "letter",
-      "note": "apple: letter p is already on the path.",
-      "vars": {
-        "chars": {
-          "t": "arr",
-          "id": "chars",
-          "items": [
-            {
-              "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
-              "v": "a"
-            },
-            {
-              "t": "str",
-              "v": "p"
-            },
-            {
-              "t": "str",
-              "v": "p"
-            }
-          ]
-        },
-        "parents": {
-          "t": "arr",
-          "id": "parents",
-          "items": [
-            {
-              "t": "num",
-              "v": -1
-            },
-            {
-              "t": "num",
-              "v": 0
-            },
-            {
-              "t": "num",
-              "v": 1
-            },
-            {
-              "t": "num",
-              "v": 2
-            }
-          ]
-        },
-        "ends": {
-          "t": "arr",
-          "id": "ends",
-          "items": [
-            {
-              "t": "str",
-              "v": "0"
-            },
-            {
-              "t": "str",
-              "v": "0"
-            },
-            {
-              "t": "str",
-              "v": "0"
-            },
-            {
-              "t": "str",
-              "v": "1"
-            }
-          ]
-        },
-        "states": {
-          "t": "arr",
-          "id": "states",
-          "items": [
-            {
-              "t": "str",
-              "v": "path"
-            },
-            {
-              "t": "str",
-              "v": "current"
-            },
-            {
-              "t": "str",
-              "v": "unvisited"
-            },
-            {
-              "t": "str",
-              "v": "unvisited"
-            }
-          ]
-        },
-        "letter": {
-          "t": "str",
-          "v": "p"
-        },
-        "word": {
-          "t": "str",
-          "v": "apple"
-        },
-        "where": {
-          "t": "str",
-          "v": " is already on the path"
-        },
-        "fresh": {
-          "t": "num",
-          "v": 0
-        },
-        "shared": {
-          "t": "num",
-          "v": 2
-        },
-        "at": {
-          "t": "num",
-          "v": 1
-        },
-        "wordy": {
-          "t": "str",
-          "v": "the node it lands on does not end a word"
-        },
-        "answer": {
-          "t": "str",
-          "v": "none"
-        },
-        "asked": {
-          "t": "str",
-          "v": "none"
-        }
-      }
-    },
-    {
-      "i": 6,
-      "line": 11,
-      "marker": "letter",
-      "note": "apple: letter p is already on the path.",
-      "vars": {
-        "chars": {
-          "t": "arr",
-          "id": "chars",
-          "items": [
-            {
-              "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
-              "v": "a"
-            },
-            {
-              "t": "str",
-              "v": "p"
-            },
-            {
-              "t": "str",
-              "v": "p"
-            }
-          ]
-        },
-        "parents": {
-          "t": "arr",
-          "id": "parents",
-          "items": [
-            {
-              "t": "num",
-              "v": -1
-            },
-            {
-              "t": "num",
-              "v": 0
-            },
-            {
-              "t": "num",
-              "v": 1
-            },
-            {
-              "t": "num",
-              "v": 2
-            }
-          ]
-        },
-        "ends": {
-          "t": "arr",
-          "id": "ends",
-          "items": [
-            {
-              "t": "str",
-              "v": "0"
-            },
-            {
-              "t": "str",
-              "v": "0"
-            },
-            {
-              "t": "str",
-              "v": "0"
-            },
-            {
-              "t": "str",
-              "v": "1"
-            }
-          ]
-        },
-        "states": {
-          "t": "arr",
-          "id": "states",
-          "items": [
-            {
-              "t": "str",
-              "v": "path"
-            },
-            {
-              "t": "str",
-              "v": "path"
-            },
-            {
-              "t": "str",
-              "v": "current"
-            },
-            {
-              "t": "str",
-              "v": "unvisited"
-            }
-          ]
-        },
-        "letter": {
-          "t": "str",
-          "v": "p"
-        },
-        "word": {
-          "t": "str",
-          "v": "apple"
-        },
-        "where": {
-          "t": "str",
-          "v": " is already on the path"
-        },
-        "fresh": {
-          "t": "num",
-          "v": 0
-        },
-        "shared": {
-          "t": "num",
-          "v": 3
-        },
-        "at": {
-          "t": "num",
-          "v": 2
-        },
-        "wordy": {
-          "t": "str",
-          "v": "the node it lands on does not end a word"
-        },
-        "answer": {
-          "t": "str",
-          "v": "none"
-        },
-        "asked": {
-          "t": "str",
-          "v": "none"
-        }
-      }
-    },
-    {
-      "i": 7,
-      "line": 11,
+      "line": 12,
       "marker": "letter",
       "note": "apple: letter l is a new node.",
       "vars": {
@@ -956,7 +440,7 @@
             },
             {
               "t": "str",
-              "v": "1"
+              "v": "0"
             },
             {
               "t": "str",
@@ -1004,11 +488,11 @@
         },
         "fresh": {
           "t": "num",
-          "v": 1
+          "v": 4
         },
         "shared": {
           "t": "num",
-          "v": 3
+          "v": 0
         },
         "at": {
           "t": "num",
@@ -1016,11 +500,15 @@
         },
         "wordy": {
           "t": "str",
-          "v": "the node it lands on ends a word"
+          "v": "the node it lands on does not end a word"
+        },
+        "prefixy": {
+          "t": "str",
+          "v": "every letter of it is on a path, whatever that path ends with"
         },
         "answer": {
           "t": "str",
-          "v": "none"
+          "v": "true"
         },
         "asked": {
           "t": "str",
@@ -1029,8 +517,8 @@
       }
     },
     {
-      "i": 8,
-      "line": 11,
+      "i": 4,
+      "line": 12,
       "marker": "letter",
       "note": "apple: letter e is a new node.",
       "vars": {
@@ -1112,7 +600,7 @@
             },
             {
               "t": "str",
-              "v": "1"
+              "v": "0"
             },
             {
               "t": "str",
@@ -1168,11 +656,11 @@
         },
         "fresh": {
           "t": "num",
-          "v": 2
+          "v": 5
         },
         "shared": {
           "t": "num",
-          "v": 3
+          "v": 0
         },
         "at": {
           "t": "num",
@@ -1182,9 +670,13 @@
           "t": "str",
           "v": "the node it lands on does not end a word"
         },
+        "prefixy": {
+          "t": "str",
+          "v": "every letter of it is on a path, whatever that path ends with"
+        },
         "answer": {
           "t": "str",
-          "v": "none"
+          "v": "true"
         },
         "asked": {
           "t": "str",
@@ -1193,10 +685,10 @@
       }
     },
     {
-      "i": 9,
-      "line": 20,
+      "i": 5,
+      "line": 21,
       "marker": "word",
-      "note": "apple is in the trie: 2 new nodes, 3 letters reused.",
+      "note": "apple is in the trie: 5 new nodes, 0 letters reused.",
       "vars": {
         "chars": {
           "t": "arr",
@@ -1276,7 +768,7 @@
             },
             {
               "t": "str",
-              "v": "1"
+              "v": "0"
             },
             {
               "t": "str",
@@ -1332,11 +824,11 @@
         },
         "fresh": {
           "t": "num",
-          "v": 2
+          "v": 5
         },
         "shared": {
           "t": "num",
-          "v": 3
+          "v": 0
         },
         "at": {
           "t": "num",
@@ -1346,9 +838,13 @@
           "t": "str",
           "v": "the node it lands on ends a word"
         },
+        "prefixy": {
+          "t": "str",
+          "v": "every letter of it is on a path, whatever that path ends with"
+        },
         "answer": {
           "t": "str",
-          "v": "none"
+          "v": "true"
         },
         "asked": {
           "t": "str",
@@ -1357,10 +853,10 @@
       }
     },
     {
-      "i": 10,
-      "line": 28,
+      "i": 6,
+      "line": 35,
       "marker": "search",
-      "note": "Search \"app\": the node it lands on ends a word, so true.",
+      "note": "Search \"app\": the node it lands on does not end a word, so false.",
       "vars": {
         "chars": {
           "t": "arr",
@@ -1440,7 +936,7 @@
             },
             {
               "t": "str",
-              "v": "1"
+              "v": "0"
             },
             {
               "t": "str",
@@ -1488,7 +984,7 @@
         },
         "word": {
           "t": "str",
-          "v": "app"
+          "v": "none"
         },
         "where": {
           "t": "str",
@@ -1508,11 +1004,15 @@
         },
         "wordy": {
           "t": "str",
-          "v": "the node it lands on ends a word"
+          "v": "the node it lands on does not end a word"
+        },
+        "prefixy": {
+          "t": "str",
+          "v": "every letter of it is on a path, whatever that path ends with"
         },
         "answer": {
-          "t": "bool",
-          "v": true
+          "t": "str",
+          "v": "false"
         },
         "asked": {
           "t": "str",
@@ -1521,10 +1021,10 @@
       }
     },
     {
-      "i": 11,
-      "line": 28,
-      "marker": "search",
-      "note": "Search \"appl\": the node it lands on does not end a word, so false.",
+      "i": 7,
+      "line": 48,
+      "marker": "prefix",
+      "note": "startsWith \"app\": every letter of it is on a path, whatever that path ends with, so true.",
       "vars": {
         "chars": {
           "t": "arr",
@@ -1604,7 +1104,7 @@
             },
             {
               "t": "str",
-              "v": "1"
+              "v": "0"
             },
             {
               "t": "str",
@@ -1634,11 +1134,11 @@
             },
             {
               "t": "str",
-              "v": "path"
+              "v": "current"
             },
             {
               "t": "str",
-              "v": "current"
+              "v": "unvisited"
             },
             {
               "t": "str",
@@ -1652,7 +1152,7 @@
         },
         "word": {
           "t": "str",
-          "v": "appl"
+          "v": "none"
         },
         "where": {
           "t": "str",
@@ -1668,19 +1168,23 @@
         },
         "at": {
           "t": "num",
-          "v": 4
+          "v": 3
         },
         "wordy": {
           "t": "str",
           "v": "the node it lands on does not end a word"
         },
+        "prefixy": {
+          "t": "str",
+          "v": "every letter of it is on a path, whatever that path ends with"
+        },
         "answer": {
-          "t": "bool",
-          "v": false
+          "t": "str",
+          "v": "true"
         },
         "asked": {
           "t": "str",
-          "v": "appl"
+          "v": "app"
         }
       }
     }

@@ -7,13 +7,27 @@
  * are the only things that differ.
  */
 
-/** One whole number out of a typed field, or a message naming the field. */
-export function wholeNumber(text: string, what: string, limit: number): number {
+/**
+ * One whole number out of a typed field, or a message naming the field.
+ *
+ * `low` is the smallest value allowed when the problem has a floor of its own
+ * (700 starts at 1); left out, the field is symmetric around zero.
+ */
+export function wholeNumber(text: string, what: string, limit: number, low?: number): number {
   if (!/^-?\d+$/.test(text))
     throw new Error('"' + text + '" is not a whole number for ' + what + ".");
   const value = Number(text);
-  if (Math.abs(value) > limit) {
-    throw new Error("Keep " + what + " between -" + String(limit) + " and " + String(limit) + ".");
+  const floor = low === undefined ? -limit : low;
+  if (value < floor || value > limit) {
+    throw new Error(
+      "Keep " +
+        what +
+        " between " +
+        String(floor) +
+        " and " +
+        String(limit) +
+        ".",
+    );
   }
   return value;
 }

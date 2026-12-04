@@ -9,7 +9,7 @@ import { runProgram } from "../../lib/trace";
 import { toPlan, type Plan } from "../../lib/plan";
 import type { ApproachSpec, DemoSpec } from "../../lib/demo";
 import { SOURCE, ENTRY, WATCH, NOTES } from "./source";
-import { INPUT_TARGET, INPUT_TREE, parseTarget, parseTree, randomValues, showTree } from "./input";
+import { INPUT_TARGET, INPUT_TREE, parseTarget, randomValues, readTree, showTree } from "./input";
 import { buildWalk } from "./walk";
 import { checkReference } from "./reference";
 import { VIEWS, LAYOUT } from "./views";
@@ -56,18 +56,18 @@ function contextOf(values: Array<number | null>, target: number) {
 }
 
 export function buildPlan(treeText: string = INPUT_TREE, targetText: string = INPUT_TARGET): Plan {
-  const values = parseTree(treeText);
+  const { tokens, row } = readTree(treeText);
   const target = parseTarget(targetText);
 
   const { trace } = runProgram({
     title: "112. Path Sum",
-    input: showTree(values) + " → " + String(target),
+    input: showTree(tokens) + " → " + String(target),
     source: SOURCE,
     entry: ENTRY,
-    args: [treeOf(values), target],
+    args: [treeOf(row), target],
     watch: WATCH,
     notes: NOTES,
-    context: contextOf(values, target),
+    context: contextOf(row, target),
     format,
   });
 
@@ -86,9 +86,9 @@ export const approach: ApproachSpec = {
     "Each call is handed what is still needed and hands back a boolean: a leaf answers outright, and the answer climbs back up one frame at a time. O(n).",
   build: (values) => buildPlan(values.tree ?? "", values.target ?? ""),
   setup: (values) => {
-    const tree = parseTree(values.tree ?? "");
+    const { row } = readTree(values.tree ?? "");
     const target = parseTarget(values.target ?? "");
-    return { args: [treeOf(tree), target], context: contextOf(tree, target), format };
+    return { args: [treeOf(row), target], context: contextOf(row, target), format };
   },
   run: { source: SOURCE, entry: ENTRY, watch: WATCH, notes: NOTES },
   // Two beats a node on the page's own first example, which is nine nodes.
@@ -102,9 +102,9 @@ export const demo: DemoSpec = {
     {
       name: "tree",
       label: "tree",
-      hint: "level order, # for missing",
+      hint: "level order, null for missing",
       value: INPUT_TREE,
-      placeholder: "5,4,8,11,#,#,#,7,2",
+      placeholder: "5,4,8,11,null,13,4,7,2",
       wide: true,
     },
     { name: "target", label: "target", hint: "int", value: INPUT_TARGET, placeholder: "22" },
