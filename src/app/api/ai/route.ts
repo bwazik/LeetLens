@@ -51,17 +51,25 @@ export async function POST(request: Request) {
   }
   const message = (body.message ?? "").trim();
 
-  let ref: { number: number; title: string; statement?: string } | null = null;
+  let ref: { number: number; title: string; statement?: string; request?: string } | null = null;
   if (body.slug) {
     const problem = await getProblem(body.slug);
     if (problem) {
       const statement = Array.isArray(problem.content?.statement)
         ? problem.content.statement.join("\n\n")
         : "";
-      ref = { number: problem.number, title: problem.title, statement: statement || undefined };
+      ref = {
+        number: problem.number,
+        title: problem.title,
+        statement: statement || undefined,
+        request: message || undefined,
+      };
     }
   }
-  if (!ref) ref = parseProblem(message);
+  if (!ref) {
+    const parsed = parseProblem(message);
+    if (parsed) ref = { ...parsed, request: message };
+  }
   if (!ref) {
     return Response.json(
       { ok: false, error: "Say which problem to add, as its number and title, e.g. 191 Number of 1 Bits." },

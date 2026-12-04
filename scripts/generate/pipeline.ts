@@ -165,6 +165,47 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
         .map((match) => match[1])
         .filter((id) => id !== names.id)
     : [];
+  /**
+   * What the person supplied may already be on the problem. Compare it against the
+   * folder's own approaches before anything is written: the same approach saved
+   * twice is worse than a run that stops and says so.
+   */
+  if (merge && already.length > 0) {
+    const words = (text: string) =>
+      new Set(
+        text
+          .toLowerCase()
+          .split(/[^a-z]+/)
+          .filter((word) => word.length > 3),
+      );
+    const overlap = (a: Set<string>, b: Set<string>) => {
+      const shared = [...a].filter((word) => b.has(word)).length;
+      const union = new Set([...a, ...b]).size;
+      return union === 0 ? 0 : shared / union;
+    };
+    for (const approach of input.approaches) {
+      const mine = words(approach.label + " " + approach.summary);
+      for (const id of already) {
+        const file = path.join(existingDir, id + ".ts");
+        if (!existsSync(file)) continue;
+        const source = readFileSync(file, "utf8");
+        const label = /label:\s*"([^"]*)"/.exec(source)?.[1] ?? "";
+        const summary = /summary:\s*"([^"]*)"/.exec(source)?.[1] ?? "";
+        const ratio = id === approach.id ? 1 : overlap(mine, words(label + " " + summary));
+        if (ratio < 0.5) continue;
+        throw new Error(
+          "this approach already exists on " +
+            input.problem.title +
+            ": " +
+            id +
+            (label ? ' ("' + label + '")' : "") +
+            ". What you supplied says the same thing" +
+            (ratio < 1 ? " in " + String(Math.round(ratio * 100)) + "% of the same words" : "") +
+            ", so there is nothing new to save. Describe a different technique if you want another approach.",
+        );
+      }
+    }
+  }
   const allApproachIds = merge
     ? [...already, ...approachIds.filter((id) => !already.includes(id))]
     : approachIds;
