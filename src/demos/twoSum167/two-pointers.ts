@@ -120,7 +120,7 @@ export function buildPlan(numbers: number[] = INPUT_NUMBERS, target: number = IN
 
 export const approach: ApproachSpec = {
   id: "two-pointers",
-  label: "two pointers",
+  label: "Two Pointers",
   summary: "Both ends move inward, so each cell is looked at once: O(n) time and O(1) space.",
   build: (values) =>
     buildPlan(parseNumbers(values.numbers ?? ""), parseTarget(values.target ?? "")),

@@ -111,7 +111,7 @@ export const approach: ApproachSpec = {
   // Every bar gets a start beat plus its grows: six bars run past the 16-beat default.
   beats: 26,
   id: "expand-around-each-bar",
-  label: "expand around each bar",
+  label: "Expand Around Each Bar",
   summary:
     "Each bar is tried as the height, widening left and right while bars stay at least that tall. Simple and correct, but each bar rescans the histogram: O(n^2) in the worst case.",
   build: (values) => buildPlan(values.heights ?? ""),

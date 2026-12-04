@@ -65,7 +65,7 @@ export function buildPlan(
 
 export const approach: ApproachSpec = {
   id: "memo",
-  label: "ask and remember",
+  label: "Ask and Remember",
   summary:
     "Each person asks everyone richer, and the answer is remembered so nobody is asked twice: one visit per person and per pair, O(n + edges).",
   build: (values) => buildPlan(values.richer ?? "", values.quiet ?? ""),

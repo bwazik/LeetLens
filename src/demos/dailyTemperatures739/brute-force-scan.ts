@@ -107,7 +107,7 @@ export function buildPlan(temperaturesText: string = INPUT_TEMPERATURES): Plan {
 
 export const approach: ApproachSpec = {
   id: "brute-force-scan",
-  label: "scan right for a warmer day",
+  label: "Scan Right for a Warmer Day",
   summary:
     "For each day, look right until a strictly warmer day appears and record the distance; if none appears, the answer stays 0. Up to one scan per day: O(n²) in the worst case.",
   build: (values) => buildPlan(values.temperatures ?? ""),

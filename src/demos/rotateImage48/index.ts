@@ -46,7 +46,7 @@ export function buildPlan(matrixText: string = INPUT_MATRIX): Plan {
 
 export const approach: ApproachSpec = {
   id: "rings",
-  label: "four cells trade places",
+  label: "Four Cells Trade Places",
   summary:
     "Turn one ring at a time, four cells per beat, with a single saved value: O(n^2) time and nothing allocated.",
   build: (values) => buildPlan(values.matrix ?? ""),

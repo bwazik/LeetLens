@@ -83,7 +83,7 @@ export function buildPlan(nText: string = INPUT_N): Plan {
 
 export const approach: ApproachSpec = {
   id: "shift",
-  label: "read and shift",
+  label: "Read and Shift",
   summary:
     "Add the last bit, then shift the number right, once per bit position: O(32) whatever the number holds.",
   build: (values) => buildPlan(values.n ?? ""),

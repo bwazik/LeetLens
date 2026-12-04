@@ -70,7 +70,7 @@ export function buildPlan(mText: string = INPUT_M, nText: string = INPUT_N): Pla
 
 export const approach: ApproachSpec = {
   id: "table",
-  label: "a table of ways in",
+  label: "A Table of Ways In",
   summary:
     "Fill a table where each cell is the cell above plus the cell to its left. Every cell once: O(m·n) time and O(m·n) space.",
   build: (values) => buildPlan(values.m ?? "", values.n ?? ""),

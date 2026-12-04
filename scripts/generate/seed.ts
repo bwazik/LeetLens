@@ -19,6 +19,45 @@ import type { ViewKind } from "./menu";
 import type { ApproachProposal } from "./proposal";
 
 /** One typed input field the problem folder already declares. */
+
+/**
+ * An approach label in Title Case, the way the site writes them.
+ *
+ * A proposal may say "a window that slides"; the card on the page reads "A
+ * Window That Slides". Every word is capitalised except a short joining word in
+ * the middle of the label (`of`, `the`, `with`, `and`), which stays lower case,
+ * matching the problem titles the site already shows. Ids are left alone: they
+ * are kebab-case and nothing depends on the label for routing.
+ */
+const JOINING = new Set([
+  "a", "an", "the", "and", "but", "or", "nor", "for", "so", "yet", "as", "at",
+  "by", "in", "of", "off", "on", "per", "to", "up", "via", "with", "from",
+  "into", "over", "than", "upon",
+]);
+
+function capitalise(word: string): string {
+  return word
+    .split("-")
+    .map((part) => {
+      if (part === "") return part;
+      if (/[A-Z]/.test(part)) return part;
+      return part.charAt(0).toUpperCase() + part.slice(1);
+    })
+    .join("-");
+}
+
+export function titleCaseLabel(label: string): string {
+  const words = label.trim().split(/\s+/);
+  return words
+    .map((word, index) => {
+      const bare = word.replace(/[^A-Za-z]/g, "").toLowerCase();
+      const middle = index > 0 && index < words.length - 1;
+      if (middle && JOINING.has(bare) && !/[A-Z]/.test(word)) return word.toLowerCase();
+      return capitalise(word);
+    })
+    .join(" ");
+}
+
 export interface FolderField {
   name: string;
   hint?: string;
@@ -279,7 +318,7 @@ export function seedApproachFile(input: SeedInput): string {
     "",
     "export const approach: ApproachSpec = {",
     "  id: " + q(approach.id) + ",",
-    "  label: " + q(approach.label) + ",",
+    "  label: " + q(titleCaseLabel(approach.label)) + ",",
     "  summary: " + q(approach.summary) + ",",
     "  build: (values) => buildPlan(values),",
     "  setup: (values) => ({ args: argsOf(values), format: formatAnswer }),",

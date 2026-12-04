@@ -111,7 +111,7 @@ export function buildPlan(numbers: number[] = INPUT_NUMBERS, target: number = IN
 
 export const approach: ApproachSpec = {
   id: "brute-force",
-  label: "every pair",
+  label: "Every Pair",
   summary: "Tries every pair in order without using the sort: O(n^2) time and O(1) space.",
   build: (values) =>
     buildPlan(parseNumbers(values.numbers ?? ""), parseTarget(values.target ?? "")),

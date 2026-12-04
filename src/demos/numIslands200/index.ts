@@ -40,7 +40,7 @@ export function buildPlan(gridText: string = INPUT_GRID): Plan {
 
 export const approach: ApproachSpec = {
   id: "flood",
-  label: "scan, and flood what is new",
+  label: "Scan, and Flood What Is New",
   summary:
     "Read every cell once; when land turns up that no island has reached, flood it and count it: O(rows x cols).",
   build: (values) => buildPlan(values.grid ?? ""),

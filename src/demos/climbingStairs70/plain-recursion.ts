@@ -80,7 +80,7 @@ export function buildPlan(nText: string = INPUT_N): Plan {
 
 export const approach: ApproachSpec = {
   id: "plain-recursion",
-  label: "plain recursion",
+  label: "Plain Recursion",
   summary:
     "Count the ways to reach the top by asking how many ways reach the two steps below, with no saved results. The same steps are counted again and again, so the walk grows exponentially.",
   build: (values) => buildPlan(values.n ?? ""),

@@ -95,7 +95,7 @@ export function buildPlan(pricesText: string = INPUT_PRICES): Plan {
 
 export const approach: ApproachSpec = {
   id: "one-pass",
-  label: "one pass",
+  label: "One Pass",
   summary:
     "Keep the lowest price so far and the best gain against it. One walk over the prices: O(n) time, O(1) space.",
   build: (values) => buildPlan(values.prices ?? ""),

@@ -79,7 +79,7 @@ export function buildPlan(nText: string = INPUT_N): Plan {
 
 export const approach: ApproachSpec = {
   id: "clear-lowest",
-  label: "clear the lowest bit",
+  label: "Clear the Lowest Bit",
   summary:
     "n & (n - 1) drops the lowest set bit and touches nothing above it, so the loop runs once per 1: O(number of set bits).",
   build: (values) => buildPlan(values.n ?? ""),

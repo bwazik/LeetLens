@@ -166,7 +166,7 @@ export function buildPlan(s: string = INPUT): Plan {
 
 export const approach: ApproachSpec = {
   id: "stack",
-  label: "two stacks",
+  label: "Two Stacks",
   summary:
     "One stack holds the repeat counts, one the text so far: O(n) time, and the nesting depth in space.",
   build: (values) => buildPlan(parseInput(values.s ?? "")),

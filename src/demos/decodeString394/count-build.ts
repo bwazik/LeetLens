@@ -205,7 +205,7 @@ export const approach: ApproachSpec = {
   // A beat per letter cell, so a 5-letter input runs past the 16-beat default.
   beats: 20,
   id: "count-build",
-  label: "count then build",
+  label: "Count Then Build",
   summary:
     "Counts the answer's size from the right, then fills a buffer of that size from the left: no stack, O(n) time.",
   build: (values) => buildPlan(parseInput(values.s ?? "")),

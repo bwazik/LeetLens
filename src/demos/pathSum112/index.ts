@@ -81,7 +81,7 @@ export function buildPlan(treeText: string = INPUT_TREE, targetText: string = IN
 
 export const approach: ApproachSpec = {
   id: "carry",
-  label: "carry what is left",
+  label: "Carry What Is Left",
   summary:
     "Each call is handed what is still needed and hands back a boolean: a leaf answers outright, and the answer climbs back up one frame at a time. O(n).",
   build: (values) => buildPlan(values.tree ?? "", values.target ?? ""),

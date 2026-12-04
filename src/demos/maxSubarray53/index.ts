@@ -42,7 +42,7 @@ export function buildPlan(numsText: string = INPUT_TEXT): Plan {
 
 export const approach: ApproachSpec = {
   id: "halves",
-  label: "split, solve, cross",
+  label: "Split, Solve, Cross",
   summary:
     "Split the array in half, solve both halves, and add up the best run that crosses the middle: O(n log n), and the crossing run is the part people miss.",
   build: (values) => buildPlan(values.nums ?? ""),

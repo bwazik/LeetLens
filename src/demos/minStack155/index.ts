@@ -39,7 +39,7 @@ export function buildPlan(opsText: string = INPUT_OPS): Plan {
 
 export const approach: ApproachSpec = {
   id: "second-stack",
-  label: "a second stack",
+  label: "A Second Stack",
   summary:
     "Every push writes the smallest value so far onto a second stack, so min() is one read and a pop takes both tops off together: O(1) for everything.",
   build: (values) => buildPlan(values.ops ?? ""),

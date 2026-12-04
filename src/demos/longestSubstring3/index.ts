@@ -50,7 +50,7 @@ export function buildPlan(text: string = INPUT_TEXT): Plan {
 
 export const approach: ApproachSpec = {
   id: "window",
-  label: "a window that slides",
+  label: "A Window That Slides",
   summary:
     "Grow the window at the right; when a character repeats inside it, jump the left edge past the repeat. Each character is visited once: O(n).",
   build: (values) => buildPlan(values.s ?? ""),

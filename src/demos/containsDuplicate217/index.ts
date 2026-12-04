@@ -37,7 +37,7 @@ export function buildPlan(nums: number[] = INPUT_NUMBERS): Plan {
 
 export const approach: ApproachSpec = {
   id: "set",
-  label: "one pass with a set",
+  label: "One Pass with a Set",
   summary:
     "Puts every value in a set and stops at the first one already there: O(n) time, O(n) space.",
   build: (values) => buildPlan(parseNumbers(values.numbers ?? "")),

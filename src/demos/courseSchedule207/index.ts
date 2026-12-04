@@ -54,7 +54,7 @@ export function buildPlan(courses: number = INPUT_COURSES, pairsText: string = I
 
 export const approach: ApproachSpec = {
   id: "kahn",
-  label: "take out whatever waits on nobody",
+  label: "Take Out Whatever Waits on Nobody",
   summary:
     "Count what each course waits on, take out the ones that wait on nothing, and see whether every course comes out: O(courses + pairs).",
   build: (values) => buildPlan(parseCourses(values.numCourses ?? ""), values.prerequisites ?? ""),

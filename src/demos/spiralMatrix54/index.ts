@@ -43,7 +43,7 @@ export function buildPlan(gridText: string = INPUT_GRID): Plan {
 
 export const approach: ApproachSpec = {
   id: "turn-right",
-  label: "walk and turn right",
+  label: "Walk and Turn Right",
   summary:
     "Keep a heading and a grid of what has been taken, and turn right whenever the next cell is off the grid or already taken: one visit per cell, O(rows·cols).",
   build: (values) => buildPlan(values.grid ?? ""),

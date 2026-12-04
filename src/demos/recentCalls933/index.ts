@@ -37,7 +37,7 @@ export function buildPlan(pings: number[] = INPUT_PINGS): Plan {
 
 export const approach: ApproachSpec = {
   id: "queue",
-  label: "a queue of the window",
+  label: "A Queue of the Window",
   summary:
     "Keeps the pings still inside the window in a queue, so each one joins once and leaves once: O(1) per ping.",
   build: (values) => buildPlan(parsePings(values.pings ?? "")),

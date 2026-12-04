@@ -101,7 +101,7 @@ export function buildPlan(temperaturesText: string = INPUT_TEMPERATURES): Plan {
 
 export const approach: ApproachSpec = {
   id: "monotonic-stack",
-  label: "monotonic stack of waiting days",
+  label: "Monotonic Stack of Waiting Days",
   summary:
     "Keep a stack of days still waiting for a warmer day, with temperatures decreasing from bottom to top. Each new day pops and resolves every colder day on top, so each day is pushed and popped at most once: O(n).",
   build: (values) => buildPlan(values.temperatures ?? ""),

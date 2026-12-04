@@ -41,7 +41,7 @@ export function buildPlan(xText: string = INPUT_X): Plan {
 
 export const approach: ApproachSpec = {
   id: "reverse-half",
-  label: "reverse the tail",
+  label: "Reverse the Tail",
   summary:
     "Peel digits off the end of x and put them on the front of rev until rev catches up, then compare the two halves: half the digits, and no overflow.",
   build: (values) => buildPlan(values.x ?? ""),

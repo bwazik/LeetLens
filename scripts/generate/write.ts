@@ -64,6 +64,7 @@ export function writeRules(input: {
         input.approachIds.join(", ") +
         " in that order; defaultApproach (one of those ids); provenance; examples; randomValues; checkReference.",
     "- Each approach file exports `approach: ApproachSpec` with id, label, summary, build, setup and run: { source, entry, watch, notes }. `entry` is the name of a function declared in SOURCE.",
+    "- The approach label is Title Case: every word capitalised except a short joining word in the middle - `A Window That Slides`, `One Pass with a Map`, `A Min-Heap of Size K`. The id stays kebab-case and is never changed to match.",
     "",
     "SOURCE, beats and notes (per approach)",
     "- SOURCE is a string of JavaScript. A beat is a line of exactly the form `// @step key` or `// @step key if <expression>`; the key is letters, digits, - or _. Anything else that starts with `// @step` is rejected.",

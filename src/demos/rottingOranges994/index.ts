@@ -43,7 +43,7 @@ export function buildPlan(gridText: string = INPUT_GRID): Plan {
 
 export const approach: ApproachSpec = {
   id: "layers",
-  label: "rot one layer a minute",
+  label: "Rot One Layer a Minute",
   summary:
     "Every rotten orange spreads to its fresh neighbours at the same time, so the queue is processed a whole layer at a time. O(rows·cols).",
   build: (values) => buildPlan(values.grid ?? ""),

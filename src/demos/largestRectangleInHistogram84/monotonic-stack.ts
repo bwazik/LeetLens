@@ -112,7 +112,7 @@ export function buildPlan(heightsText: string = INPUT_HEIGHTS): Plan {
 
 export const approach: ApproachSpec = {
   id: "monotonic-stack",
-  label: "monotonic stack",
+  label: "Monotonic Stack",
   summary:
     "A stack of indices with non-decreasing heights. A lower bar pops the taller ones and finishes their rectangles, since each popped bar's span ends just before the current index. Each bar is pushed and popped once: O(n).",
   build: (values) => buildPlan(values.heights ?? ""),

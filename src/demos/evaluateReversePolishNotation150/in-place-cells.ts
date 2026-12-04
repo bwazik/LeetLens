@@ -100,7 +100,7 @@ export function buildPlan(tokensText: string = INPUT_TOKENS): Plan {
 
 export const approach: ApproachSpec = {
   id: "in-place-cells",
-  label: "in place, tokens as the stack",
+  label: "In Place, Tokens as the Stack",
   summary:
     "A write pointer reuses the token row as the stack: operators overwrite the cell behind them. One pass over the tokens: O(n) time and O(1) extra space.",
   build: (values) => buildPlan(values.tokens ?? ""),

@@ -48,7 +48,7 @@ export function buildPlan(nums: number[] = INPUT_NUMBERS): Plan {
 
 export const approach: ApproachSpec = {
   id: "walk",
-  label: "one walk, pointing back",
+  label: "One Walk, Pointing Back",
   summary:
     "Walks the list once, pointing every node at the one before it: O(n) time, O(1) extra space.",
   build: (values) => buildPlan(parseNumbers(values.numbers ?? "")),

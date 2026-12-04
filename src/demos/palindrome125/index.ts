@@ -42,7 +42,7 @@ export function buildPlan(text: string = INPUT_TEXT): Plan {
 
 export const approach: ApproachSpec = {
   id: "two-pointers",
-  label: "one pointer at each end",
+  label: "One Pointer at Each End",
   summary:
     "Walk in from both ends, stepping over anything that is not a letter or a digit: O(n) time and O(1) extra space.",
   build: (values) => buildPlan(values.text ?? ""),

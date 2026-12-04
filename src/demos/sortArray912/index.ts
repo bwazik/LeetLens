@@ -42,7 +42,7 @@ export function buildPlan(numsText: string = INPUT_NUMS): Plan {
 
 export const approach: ApproachSpec = {
   id: "merge",
-  label: "merge sort, bottom up",
+  label: "Merge Sort, Bottom Up",
   summary:
     "Merge neighbouring runs in pairs, doubling the run length each round: O(n log n) time, O(n) extra space, and no recursion.",
   build: (values) => buildPlan(values.nums ?? ""),

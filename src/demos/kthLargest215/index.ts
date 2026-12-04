@@ -37,7 +37,7 @@ export function buildPlan(nums: number[] = INPUT_NUMBERS, k: number = INPUT_K): 
 
 export const approach: ApproachSpec = {
   id: "min-heap",
-  label: "a min-heap of size k",
+  label: "A Min-Heap of Size K",
   summary:
     "Keeps the k largest in a min-heap, so the smallest of them - the answer - is the root: O(n log k) time.",
   build: (values) => {

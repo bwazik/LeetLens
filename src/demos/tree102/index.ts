@@ -50,7 +50,7 @@ export function buildPlan(tokens: Array<number | null> = parseTree(INPUT)): Plan
 
 export const approach: ApproachSpec = {
   id: "bfs",
-  label: "breadth first",
+  label: "Breadth First",
   summary: "A queue holds the frontier and each node is pushed once, so O(n) time and O(n) space.",
   build: (values) => buildPlan(parseTree(values.tree ?? "")),
   setup: (values) => {

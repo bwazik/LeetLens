@@ -46,7 +46,7 @@ export function buildPlan(numsText: string = INPUT_TEXT): Plan {
 
 export const approach: ApproachSpec = {
   id: "backtrack",
-  label: "choose, recurse, take back",
+  label: "Choose, Recurse, Take Back",
   summary:
     "Fill one slot at a time from the numbers no slot has taken, and take the last choice back when a slot has nothing left: O(n!) arrangements.",
   build: (values) => buildPlan(values.nums ?? ""),

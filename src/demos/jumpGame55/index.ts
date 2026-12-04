@@ -42,7 +42,7 @@ export function buildPlan(numsText: string = INPUT_NUMS): Plan {
 
 export const approach: ApproachSpec = {
   id: "reach",
-  label: "carry the reach",
+  label: "Carry the Reach",
   summary:
     "One pass, one number: the furthest index the walk can count on. A cell past it means the end is unreachable. O(n) time, O(1) space.",
   build: (values) => buildPlan(values.nums ?? ""),

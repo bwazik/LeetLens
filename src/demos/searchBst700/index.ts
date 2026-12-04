@@ -64,7 +64,7 @@ export function buildPlan(values: number[] = INPUT_VALUES, target: number = INPU
 
 export const approach: ApproachSpec = {
   id: "walk",
-  label: "one comparison per node",
+  label: "One Comparison per Node",
   summary:
     "At every node one comparison says which side to take, so half the tree is dropped at each step: O(height).",
   build: (values) => buildPlan(parseValues(values.values ?? ""), parseTarget(values.target ?? "")),

@@ -65,7 +65,7 @@ export function buildPlan(
 
 export const approach: ApproachSpec = {
   id: "build",
-  label: "one node per letter",
+  label: "One Node per Letter",
   summary:
     "Walk each word from the root, adding a node only where the path is missing, so a shared prefix is paid for once: O(letters).",
   build: (values) =>

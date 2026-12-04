@@ -52,7 +52,7 @@ export function buildPlan(nText: string = INPUT_TEXT): Plan {
 
 export const approach: ApproachSpec = {
   id: "memo",
-  label: "recursion with a memo",
+  label: "Recursion with a Memo",
   summary:
     "The textbook recursion, with each answer written down the first time: O(n) calls instead of O(2^n).",
   build: (values) => buildPlan(values.n ?? ""),

@@ -94,7 +94,7 @@ export function buildPlan(tokensText: string = INPUT_TOKENS): Plan {
 
 export const approach: ApproachSpec = {
   id: "stack-scan",
-  label: "stack scan",
+  label: "Stack Scan",
   summary:
     "Push each number; on an operator, pop two and push the result. One pass over the tokens: O(n) time and O(n) stack space.",
   build: (values) => buildPlan(values.tokens ?? ""),

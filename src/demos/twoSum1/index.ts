@@ -39,7 +39,7 @@ export function buildPlan(nums: number[] = INPUT_NUMBERS, target: number = INPUT
 
 export const approach: ApproachSpec = {
   id: "hash-map",
-  label: "one pass with a map",
+  label: "One Pass with a Map",
   summary:
     "Remembers each value and where it came from, so the partner is one lookup: O(n) time, O(n) space.",
   build: (values) =>

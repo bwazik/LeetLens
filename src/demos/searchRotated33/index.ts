@@ -43,7 +43,7 @@ export function buildPlan(numsText: string = INPUT_NUMS, targetText: string = IN
 
 export const approach: ApproachSpec = {
   id: "halves",
-  label: "find the sorted half",
+  label: "Find the Sorted Half",
   summary:
     "Binary search, asking at each step which half is still in order, then keeping only the side the target can be on: O(log n).",
   build: (values) => buildPlan(values.nums ?? "", values.target ?? ""),

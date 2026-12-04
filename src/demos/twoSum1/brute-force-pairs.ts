@@ -131,7 +131,7 @@ export function buildPlan(values: Record<string, string>): Plan {
 
 export const approach: ApproachSpec = {
   id: "brute-force-pairs",
-  label: "Try every pair",
+  label: "Try Every Pair",
   summary:
     "Check each pair of positions with two nested loops and return the first pair whose values sum to the target.",
   build: (values) => buildPlan(values),

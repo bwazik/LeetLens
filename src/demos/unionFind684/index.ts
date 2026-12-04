@@ -45,7 +45,7 @@ export function buildPlan(edgesText: string = INPUT_EDGES): Plan {
 
 export const approach: ApproachSpec = {
   id: "sets",
-  label: "merge the sets",
+  label: "Merge the Sets",
   summary:
     "One set per node, then each edge merges two sets or closes a loop: near-constant time per edge, and no graph to build.",
   build: (values) => buildPlan(values.edges ?? ""),
