@@ -64,6 +64,7 @@ export function writeRules(input: {
     "SOURCE, beats and notes (per approach)",
     "- SOURCE is a string of JavaScript. A beat is a line of exactly the form `// @step key` or `// @step key if <expression>`; the key is letters, digits, - or _. Anything else that starts with `// @step` is rejected.",
     "- Put the marker on its own line directly AFTER the whole statement it describes, which for a loop or an if is after its closing brace. The beat highlights the statement above it, and the check compares that with the TypeScript parser.",
+    "- A marker placed after a `return` (or after any statement that leaves the function) never fires: the run stops before it. Put that beat BEFORE the return, directly after the line that computes the value it shows.",
     "- Every loop body that changes what the viewer sees needs a `// @step` marker INSIDE it, after each",
     "  state change: a push, a pop, a swap, a write to a cell, a pointer move. One beat per state change,",
     "  not one per iteration. A loop body that mutates something and holds no marker is rejected.",
