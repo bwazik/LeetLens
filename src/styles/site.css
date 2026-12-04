@@ -2890,7 +2890,9 @@ html.dark .ai-panel {
    narrow for two stacked panels: the column scrolls as a whole instead, so no
    state hides behind an inner scrollbar. */
 .work--ai .player__main {
-  grid-template-rows: auto auto;
+  display: flex;
+  flex-direction: column;
+  height: auto;
   overflow: visible;
 }
 .work--ai .work__viz {
@@ -2898,17 +2900,20 @@ html.dark .ai-panel {
 }
 .work--ai .work .canvas,
 .work--ai .canvas {
+  flex: 0 0 auto;
   min-height: 200px;
   overflow: visible;
 }
 .work--ai .rail,
 .work--ai .work .rail {
+  flex: 0 0 auto;
   overflow: visible;
 }
 .work--ai .rail__panel,
 .work--ai .work .rail__panel {
   overflow: visible;
-  flex: 0 0 auto;
+  flex: 1 1 150px;
+  min-height: 0;
 }
 .work--full .ai-panel,
 .work--full .work__divider--static {
