@@ -286,7 +286,12 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
               (name) =>
                 feedback?.includes(name) || feedback?.includes(name.replace(/\.ts$/, "") + ":"),
             );
-            return named.length > 0 ? named : targets;
+            // A file an earlier try never produced is not in `current`; the complaint
+            // cannot name it, so ask for it again along with the ones it does name.
+            const missing = targets.filter(
+              (name) => !(name in current) && !(merge && name in seed),
+            );
+            return named.length > 0 ? [...new Set([...named, ...missing])] : targets;
           })();
     // In a merge the folder's files are the shape the model copies, and index.ts is
     // registered by the pipeline below, never by the model.

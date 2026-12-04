@@ -21,7 +21,7 @@ interface Body {
 
 /** "191 Number of 1 Bits" -> 191 / "Number of 1 Bits". */
 function parseProblem(text: string): { number: number; title: string } | null {
-  const match = /^\s*#?(\d{1,4})\s+(.{2,})$/.exec(text);
+  const match = /^\s*#?(\d{1,4})\s*[.):-]?\s+(.{2,})$/.exec(text);
   if (!match) return null;
   const number = Number(match[1]);
   if (!number) return null;

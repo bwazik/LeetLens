@@ -101,7 +101,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         error:
-          "This is a new problem, so I need its number and title: say it as \"322 Coin Change\", or type the number and title into the panel first.",
+          'This is a new problem, so I need its number and title: say it as "322 Coin Change", or type the number and title into the panel first.',
       },
       { status: 400 },
     );
@@ -114,7 +114,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         error:
-          "This problem has no pattern to register under. Name the pattern in the request (for example \"pattern: Dynamic Programming\"), or open the panel on an existing problem page.",
+          'This problem has no pattern to register under. Name the pattern in the request (for example "pattern: Dynamic Programming"), or open the panel on an existing problem page.',
       },
       { status: 400 },
     );
@@ -127,8 +127,11 @@ export async function POST(request: Request) {
       {
         ok: false,
         error:
-          "There is no pattern called \"" + pattern + "\". Pick one that exists: " +
-          PATTERNS.map((entry) => entry.name).join(", ") + ".",
+          'There is no pattern called "' +
+          pattern +
+          '". Pick one that exists: ' +
+          PATTERNS.map((entry) => entry.name).join(", ") +
+          ".",
       },
       { status: 400 },
     );
@@ -234,15 +237,33 @@ export async function GET(request: Request) {
         );
         if (logRes.ok) {
           const text = await logRes.text();
-          const lines = text.split("\n").map((line) => line.replace(/\u001b\[[0-9;]*m/g, "").trim());
-          const hit = [...lines]
-            .reverse()
-            .find(
-              (line) =>
-                line.length > 0 &&
-                !line.startsWith("##[") &&
-                /gate|reject|✗|not saved|failed/i.test(line),
-            );
+          const lines = text
+            .split("\n")
+            .map((line) => line.replace(/\u001b\[[0-9;]*m/g, "").trim());
+          // The run prints its verdict as JSON: "reason" says why, "gates" is the gate
+          // line (empty when no gate ran). Say the reason first, then the gates.
+          const field = (name: string): string | null => {
+            for (const line of [...lines].reverse()) {
+              const found = new RegExp('^"' + name + '":\\s*"(.*)",?$').exec(
+                line.replace(/^\S+Z\s*/, ""),
+              );
+              if (found?.[1]) return found[1].replace(/\\"/g, '"');
+            }
+            return null;
+          };
+          const said = field("reason");
+          const gateLine = field("gates");
+          const verdict = said ? (gateLine ? said + " Gates: " + gateLine : said) : gateLine;
+          const hit = verdict
+            ? verdict
+            : [...lines]
+                .reverse()
+                .find(
+                  (line) =>
+                    line.length > 0 &&
+                    !line.startsWith("##[") &&
+                    /gate|reject|✗|not saved|failed/i.test(line),
+                );
           if (hit) reason = hit.replace(/^\S+Z\s*/, "").slice(0, 400);
         }
       }
