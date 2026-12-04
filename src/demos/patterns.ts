@@ -14,7 +14,7 @@ export interface Pattern {
 
 export const PATTERNS: Pattern[] = [
   { name: "Two Pointers", problems: ["valid-palindrome-125", "two-sum-167"] },
-  { name: "Sliding Window", problems: ["longest-substring-3"] },
+  { name: "Sliding Window", problems: ["longest-substring-3", "minimum-window-substring-76"] },
   { name: "Binary Search", problems: ["search-rotated-33", "search-in-a-bst-700"] },
   { name: "Sorting", problems: ["sort-array-912"] },
   { name: "Recursion", problems: ["fibonacci-509"] },

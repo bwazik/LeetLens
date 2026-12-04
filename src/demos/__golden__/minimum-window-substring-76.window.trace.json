@@ -1,0 +1,2960 @@
+{
+  "schema": 2,
+  "demo": "minimum-window-substring-76",
+  "input": "ADOBECODEBANC, ABC",
+  "result": "BANC",
+  "steps": [
+    {
+      "i": 0,
+      "line": 6,
+      "marker": "init",
+      "note": "Starting with left=0 and right=0. The window is empty and we need all 3 letters.",
+      "vars": {
+        "letters": {
+          "t": "arr",
+          "id": "letters",
+          "items": [
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "N"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 0
+        },
+        "right": {
+          "t": "num",
+          "v": 0
+        },
+        "need": {
+          "t": "arr",
+          "id": "need",
+          "items": [
+            {
+              "t": "obj",
+              "id": "need.0",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "A"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "1"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.1",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "B"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "1"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.2",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "C"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "1"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "best": {
+          "t": "str",
+          "v": "(none)"
+        },
+        "missing": {
+          "t": "num",
+          "v": 3
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 17,
+      "marker": "grow",
+      "note": "Expanded right to 6. The window now holds every letter it needs, with missing=0.",
+      "vars": {
+        "letters": {
+          "t": "arr",
+          "id": "letters",
+          "items": [
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "N"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 0
+        },
+        "right": {
+          "t": "num",
+          "v": 6
+        },
+        "need": {
+          "t": "arr",
+          "id": "need",
+          "items": [
+            {
+              "t": "obj",
+              "id": "need.0",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "A"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.1",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "B"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.2",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "C"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.3",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "D"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.4",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "O"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.5",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "E"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "best": {
+          "t": "str",
+          "v": "(none)"
+        },
+        "missing": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 34,
+      "marker": "shrink",
+      "note": "Window holds every letter! Best so far is 'ADOBEC'. Shrinking left to 1...",
+      "vars": {
+        "letters": {
+          "t": "arr",
+          "id": "letters",
+          "items": [
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "N"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 1
+        },
+        "right": {
+          "t": "num",
+          "v": 6
+        },
+        "need": {
+          "t": "arr",
+          "id": "need",
+          "items": [
+            {
+              "t": "obj",
+              "id": "need.0",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "A"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "1"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.1",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "B"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.2",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "C"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.3",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "D"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.4",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "O"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.5",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "E"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "best": {
+          "t": "str",
+          "v": "ADOBEC"
+        },
+        "missing": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 17,
+      "marker": "grow",
+      "note": "Expanded right to 11. The window now holds every letter it needs, with missing=0.",
+      "vars": {
+        "letters": {
+          "t": "arr",
+          "id": "letters",
+          "items": [
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "N"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 1
+        },
+        "right": {
+          "t": "num",
+          "v": 11
+        },
+        "need": {
+          "t": "arr",
+          "id": "need",
+          "items": [
+            {
+              "t": "obj",
+              "id": "need.0",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "A"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.1",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "B"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "-1"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.2",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "C"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.3",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "D"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.4",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "O"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.5",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "E"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "best": {
+          "t": "str",
+          "v": "ADOBEC"
+        },
+        "missing": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 34,
+      "marker": "shrink",
+      "note": "Window holds every letter! Best so far is 'ADOBEC'. Shrinking left to 2...",
+      "vars": {
+        "letters": {
+          "t": "arr",
+          "id": "letters",
+          "items": [
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "N"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 2
+        },
+        "right": {
+          "t": "num",
+          "v": 11
+        },
+        "need": {
+          "t": "arr",
+          "id": "need",
+          "items": [
+            {
+              "t": "obj",
+              "id": "need.0",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "A"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.1",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "B"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "-1"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.2",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "C"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.3",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "D"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.4",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "O"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.5",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "E"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "best": {
+          "t": "str",
+          "v": "ADOBEC"
+        },
+        "missing": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 34,
+      "marker": "shrink",
+      "note": "Window holds every letter! Best so far is 'ADOBEC'. Shrinking left to 3...",
+      "vars": {
+        "letters": {
+          "t": "arr",
+          "id": "letters",
+          "items": [
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "N"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 3
+        },
+        "right": {
+          "t": "num",
+          "v": 11
+        },
+        "need": {
+          "t": "arr",
+          "id": "need",
+          "items": [
+            {
+              "t": "obj",
+              "id": "need.0",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "A"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.1",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "B"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "-1"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.2",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "C"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.3",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "D"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.4",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "O"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.5",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "E"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "best": {
+          "t": "str",
+          "v": "ADOBEC"
+        },
+        "missing": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 6,
+      "line": 34,
+      "marker": "shrink",
+      "note": "Window holds every letter! Best so far is 'ADOBEC'. Shrinking left to 4...",
+      "vars": {
+        "letters": {
+          "t": "arr",
+          "id": "letters",
+          "items": [
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "N"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 4
+        },
+        "right": {
+          "t": "num",
+          "v": 11
+        },
+        "need": {
+          "t": "arr",
+          "id": "need",
+          "items": [
+            {
+              "t": "obj",
+              "id": "need.0",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "A"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.1",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "B"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.2",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "C"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.3",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "D"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.4",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "O"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.5",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "E"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "best": {
+          "t": "str",
+          "v": "ADOBEC"
+        },
+        "missing": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 7,
+      "line": 34,
+      "marker": "shrink",
+      "note": "Window holds every letter! Best so far is 'ADOBEC'. Shrinking left to 5...",
+      "vars": {
+        "letters": {
+          "t": "arr",
+          "id": "letters",
+          "items": [
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "N"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 5
+        },
+        "right": {
+          "t": "num",
+          "v": 11
+        },
+        "need": {
+          "t": "arr",
+          "id": "need",
+          "items": [
+            {
+              "t": "obj",
+              "id": "need.0",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "A"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.1",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "B"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.2",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "C"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.3",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "D"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.4",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "O"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.5",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "E"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "best": {
+          "t": "str",
+          "v": "ADOBEC"
+        },
+        "missing": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 8,
+      "line": 34,
+      "marker": "shrink",
+      "note": "Window holds every letter! Best so far is 'ADOBEC'. Shrinking left to 6...",
+      "vars": {
+        "letters": {
+          "t": "arr",
+          "id": "letters",
+          "items": [
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "N"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 6
+        },
+        "right": {
+          "t": "num",
+          "v": 11
+        },
+        "need": {
+          "t": "arr",
+          "id": "need",
+          "items": [
+            {
+              "t": "obj",
+              "id": "need.0",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "A"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.1",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "B"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.2",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "C"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "1"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.3",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "D"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.4",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "O"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.5",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "E"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "best": {
+          "t": "str",
+          "v": "ADOBEC"
+        },
+        "missing": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    },
+    {
+      "i": 9,
+      "line": 17,
+      "marker": "grow",
+      "note": "Expanded right to 13. The window now holds every letter it needs, with missing=0.",
+      "vars": {
+        "letters": {
+          "t": "arr",
+          "id": "letters",
+          "items": [
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "N"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 6
+        },
+        "right": {
+          "t": "num",
+          "v": 13
+        },
+        "need": {
+          "t": "arr",
+          "id": "need",
+          "items": [
+            {
+              "t": "obj",
+              "id": "need.0",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "A"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.1",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "B"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.2",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "C"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.3",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "D"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.4",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "O"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.5",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "E"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.6",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "N"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "best": {
+          "t": "str",
+          "v": "ADOBEC"
+        },
+        "missing": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 10,
+      "line": 34,
+      "marker": "shrink",
+      "note": "Window holds every letter! Best so far is 'ADOBEC'. Shrinking left to 7...",
+      "vars": {
+        "letters": {
+          "t": "arr",
+          "id": "letters",
+          "items": [
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "N"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 7
+        },
+        "right": {
+          "t": "num",
+          "v": 13
+        },
+        "need": {
+          "t": "arr",
+          "id": "need",
+          "items": [
+            {
+              "t": "obj",
+              "id": "need.0",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "A"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.1",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "B"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.2",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "C"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.3",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "D"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.4",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "O"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.5",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "E"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.6",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "N"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "best": {
+          "t": "str",
+          "v": "ADOBEC"
+        },
+        "missing": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 11,
+      "line": 34,
+      "marker": "shrink",
+      "note": "Window holds every letter! Best so far is 'ADOBEC'. Shrinking left to 8...",
+      "vars": {
+        "letters": {
+          "t": "arr",
+          "id": "letters",
+          "items": [
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "N"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 8
+        },
+        "right": {
+          "t": "num",
+          "v": 13
+        },
+        "need": {
+          "t": "arr",
+          "id": "need",
+          "items": [
+            {
+              "t": "obj",
+              "id": "need.0",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "A"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.1",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "B"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.2",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "C"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.3",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "D"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.4",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "O"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.5",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "E"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.6",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "N"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "best": {
+          "t": "str",
+          "v": "ADOBEC"
+        },
+        "missing": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 12,
+      "line": 34,
+      "marker": "shrink",
+      "note": "Window holds every letter! Best so far is 'EBANC'. Shrinking left to 9...",
+      "vars": {
+        "letters": {
+          "t": "arr",
+          "id": "letters",
+          "items": [
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "N"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 9
+        },
+        "right": {
+          "t": "num",
+          "v": 13
+        },
+        "need": {
+          "t": "arr",
+          "id": "need",
+          "items": [
+            {
+              "t": "obj",
+              "id": "need.0",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "A"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.1",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "B"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.2",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "C"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.3",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "D"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.4",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "O"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.5",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "E"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.6",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "N"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "best": {
+          "t": "str",
+          "v": "EBANC"
+        },
+        "missing": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 13,
+      "line": 34,
+      "marker": "shrink",
+      "note": "Window holds every letter! Best so far is 'BANC'. Shrinking left to 10...",
+      "vars": {
+        "letters": {
+          "t": "arr",
+          "id": "letters",
+          "items": [
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            },
+            {
+              "t": "str",
+              "v": "O"
+            },
+            {
+              "t": "str",
+              "v": "D"
+            },
+            {
+              "t": "str",
+              "v": "E"
+            },
+            {
+              "t": "str",
+              "v": "B"
+            },
+            {
+              "t": "str",
+              "v": "A"
+            },
+            {
+              "t": "str",
+              "v": "N"
+            },
+            {
+              "t": "str",
+              "v": "C"
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 10
+        },
+        "right": {
+          "t": "num",
+          "v": 13
+        },
+        "need": {
+          "t": "arr",
+          "id": "need",
+          "items": [
+            {
+              "t": "obj",
+              "id": "need.0",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "A"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.1",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "B"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "1"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.2",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "C"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "0"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.3",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "D"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.4",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "O"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.5",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "E"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            },
+            {
+              "t": "obj",
+              "id": "need.6",
+              "entries": [
+                [
+                  "key",
+                  {
+                    "t": "str",
+                    "v": "N"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "t": "str",
+                    "v": "NaN"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "best": {
+          "t": "str",
+          "v": "BANC"
+        },
+        "missing": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    }
+  ]
+}
