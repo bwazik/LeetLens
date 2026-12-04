@@ -2756,6 +2756,27 @@ html.dark .ai-panel {
   padding: 0 9px 0 8px;
   border-bottom: 1px solid var(--ai-border);
 }
+.ai-panel__discard {
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ai-muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ai-panel__discard:hover {
+  background: var(--fill-strong);
+  color: var(--text-strong);
+}
+.ai-panel__box--off {
+  background: var(--fill);
+}
+.ai-panel__box--off .ai-panel__input {
+  cursor: not-allowed;
+}
 .ai-panel__tool {
   display: inline-flex;
   align-items: center;

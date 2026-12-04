@@ -240,7 +240,7 @@ export function Workbench({
         {aiOpen ? (
           <>
             <div className="work__divider work__divider--static" aria-hidden="true" />
-            <AiPanel onClose={() => setAiOpen(false)} />
+            <AiPanel scope="approach" onClose={() => setAiOpen(false)} />
           </>
         ) : null}
       </div>
