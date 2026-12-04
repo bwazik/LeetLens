@@ -37,13 +37,13 @@ export function parseEdges(raw: string): Array<[number, number]> {
   }
   if (nodes.size !== edges.length) {
     throw new Error(
-      "This problem has " +
-        String(edges.length) +
-        " nodes and " +
-        String(edges.length) +
-        " edges; these edges name " +
+      "These edges name " +
         String(nodes.size) +
-        " nodes.",
+        " nodes but there are " +
+        String(edges.length) +
+        " of them. The input is a tree plus one extra edge, so the edges have to name exactly as many nodes as there are edges; this one names " +
+        String(nodes.size) +
+        ".",
     );
   }
   return edges;

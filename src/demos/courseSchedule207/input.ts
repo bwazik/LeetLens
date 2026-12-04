@@ -32,7 +32,7 @@ export function parseCourses(raw: string): number {
     throw new Error('"' + raw + '" is not a whole number of courses.');
   }
   const count = Number(text);
-  if (count < 2) throw new Error("A graph needs at least two courses.");
+  if (count < 1) throw new Error("There must be at least one course.");
   if (count > MAX_COURSES) {
     throw new Error(
       "That is " + String(count) + " courses; the picture holds " + String(MAX_COURSES) + ".",

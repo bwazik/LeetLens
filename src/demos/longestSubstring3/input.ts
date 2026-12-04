@@ -8,7 +8,9 @@ export const MAX_LENGTH = 10;
 export const MAX_STEPS = 16;
 
 export function parseText(raw: string): string {
-  const text = raw.trim().replace(/^["']|["']$/g, "");
+  // Spaces are characters here, so only the quotes a paste brings along are
+  // stripped: trimming the ends would change the answer with no message.
+  const text = raw.replace(/^["']|["']$/g, "");
   if (text.length === 0) throw new Error("Type a string to walk.");
   if (text.length > MAX_LENGTH) {
     throw new Error(
@@ -19,7 +21,6 @@ export function parseText(raw: string): string {
         ".",
     );
   }
-  if (/\s/.test(text)) throw new Error("No spaces: one character per cell.");
   return text;
 }
 

@@ -6,7 +6,7 @@ export const INPUT_TEMPERATURES = "73, 74, 75, 71, 69, 72, 76, 73";
 export const MAX_LENGTH = 30;
 
 /** The lowest and highest temperature the problem allows. */
-export const MIN_TEMP = 30;
+export const MIN_TEMP = 1;
 export const MAX_TEMP = 100;
 
 /** Splits the typed list into its raw pieces. Square brackets are allowed around it. */

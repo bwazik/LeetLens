@@ -12,7 +12,7 @@ export function parseN(raw: string): number {
   if (value < 0) throw new Error("The number cannot be negative.");
   if (value > MAX_N) {
     throw new Error(
-      "That is over " + String(MAX_N) + "; the row holds ten bits, so that is the biggest number.",
+      "That is over " + String(MAX_N) + ". The problem allows up to 2147483647; the row holds ten bits, so the drawing keeps to " + String(MAX_N) + ".",
     );
   }
   return value;

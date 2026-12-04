@@ -2,7 +2,12 @@
 export const INPUT_N = "4";
 
 /** Twenty steps keeps the plain recursion quick to walk through. */
-export const MAX_N = 20;
+/**
+ * The plain recursion asks two questions per step, so the walk doubles with every
+ * step and the beat ceiling is reached at 16. That is the cap the page advertises,
+ * because a cap the run then refuses is worse than a smaller honest one.
+ */
+export const MAX_N = 16;
 
 export function parseN(raw: string): number {
   const text = raw.trim();
