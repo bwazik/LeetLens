@@ -19,10 +19,27 @@ const ONLY_ADMIN = "Only the admin can add problems and solution approaches.";
  * composer disabled and that said plainly. There is no model call yet, so a
  * sent message is answered with one honest line instead of invented text.
  */
-export function AiPanel({ scope, onClose }: { scope: AiScope; onClose: () => void }) {
+interface Turn {
+  id: number;
+  from: "you" | "ai";
+  text: string;
+}
+
+interface ProposalView {
+  status: "proposal" | "needs-view";
+  approaches?: { id: string; label: string; summary: string; beats: number }[];
+  fields?: string[];
+  examples?: { input: Record<string, string>; result: string }[];
+  reason?: string;
+  missing?: string;
+}
+
+export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: string; onClose: () => void }) {
   const [admin, setAdmin] = useState<boolean | null>(null);
   const [text, setText] = useState("");
-  const [sent, setSent] = useState<string[]>([]);
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const [busy, setBusy] = useState(false);
+  const nextId = useRef(1);
   const area = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
@@ -40,18 +57,72 @@ export function AiPanel({ scope, onClose }: { scope: AiScope; onClose: () => voi
   }, [admin]);
 
   const canType = admin === true;
-  const goal = scope === "problem" ? "a new problem" : "a new solution approach";
   const hint = canType
-    ? `Stuck? LeetLens AI adds ${goal} to the site.`
+    ? scope === "problem"
+      ? "Stuck? LeetLens AI adds a new problem. Say its number and title."
+      : "Stuck? LeetLens AI adds a new solution approach to this problem."
     : admin === null
       ? "Checking who you are..."
       : ONLY_ADMIN;
 
-  function send() {
+  function say(from: Turn["from"], text: string) {
+    const id = nextId.current++;
+    setTurns((all) => [...all, { id, from, text }]);
+  }
+
+  function describe(p: ProposalView, provider: string, model: string, attempts: number): string {
+    if (p.status === "needs-view") {
+      return "No existing view can draw this. " + (p.reason ?? "") + (p.missing ? " Missing: " + p.missing : "");
+    }
+    const lines = (p.approaches ?? []).map(
+      (a, i) => i + 1 + ". " + a.label + " (" + a.id + ", " + a.beats + " beats): " + a.summary,
+    );
+    const fields = p.fields?.length ? "Inputs: " + p.fields.join(", ") : "";
+    const examples = p.examples?.length ? p.examples.length + " worked example(s) proposed" : "";
+    return (
+      lines.join("\n") +
+      (fields ? "\n" + fields : "") +
+      (examples ? "\n" + examples : "") +
+      "\n\n" +
+      provider +
+      "/" +
+      model +
+      " answered in " +
+      attempts +
+      " call(s). Saving it to the site still runs the gates, which are not wired into the site yet."
+    );
+  }
+
+  async function send() {
     const value = text.trim();
-    if (!value || !canType) return;
-    setSent((all) => [...all, value]);
+    if (!value || !canType || busy) return;
+    say("you", value);
     setText("");
+    setBusy(true);
+    try {
+      const reply = await fetch("/api/ai", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ slug: scope === "approach" ? slug : undefined, message: value }),
+      });
+      const data = (await reply.json()) as {
+        ok: boolean;
+        error?: string;
+        provider?: string;
+        model?: string;
+        attempts?: number;
+        proposal?: ProposalView;
+      };
+      if (!data.ok || !data.proposal) {
+        say("ai", data.error ?? "That call failed.");
+      } else {
+        say("ai", describe(data.proposal, data.provider ?? "?", data.model ?? "?", data.attempts ?? 1));
+      }
+    } catch {
+      say("ai", "That call could not reach the server.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -82,7 +153,7 @@ export function AiPanel({ scope, onClose }: { scope: AiScope; onClose: () => voi
           title="Discard this draft"
           onClick={() => {
             setText("");
-            setSent([]);
+            setTurns([]);
             if (canType) area.current?.focus();
           }}
         >
@@ -90,7 +161,7 @@ export function AiPanel({ scope, onClose }: { scope: AiScope; onClose: () => voi
         </button>
       </div>
       <div className="ai-panel__body">
-        {sent.length === 0 ? (
+        {turns.length === 0 ? (
           <div className="ai-panel__empty">
             <p className="ai-panel__emoji" aria-hidden="true">
               😎
@@ -99,12 +170,12 @@ export function AiPanel({ scope, onClose }: { scope: AiScope; onClose: () => voi
           </div>
         ) : (
           <div className="ai-panel__thread">
-            {sent.map((line, i) => (
-              <p key={i} className="ai-panel__msg ai-panel__msg--you">
-                {line}
+            {turns.map((turn) => (
+              <p key={turn.id} className={turn.from === "you" ? "ai-panel__msg ai-panel__msg--you" : "ai-panel__msg"}>
+                {turn.text}
               </p>
             ))}
-            <p className="ai-panel__msg">Adding {goal} is not wired up yet.</p>
+            {busy ? <p className="ai-panel__msg">Asking the model...</p> : null}
           </div>
         )}
       </div>

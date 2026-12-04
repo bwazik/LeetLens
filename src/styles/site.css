@@ -2833,7 +2833,9 @@ html.dark .ai-panel {
 }
 .ai-panel__msg {
   margin: 0;
-  max-width: 85%;
+  max-width: 92%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   font-size: 14px;
   line-height: 21px;
   color: var(--ai-muted);
