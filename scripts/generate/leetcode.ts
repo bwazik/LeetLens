@@ -214,4 +214,3 @@ export function writeContentJson(dir: string, text: LeetCodeText): string {
   writeFileSync(file, JSON.stringify(text, null, 2) + "\n");
   return file;
 }
-

@@ -6,7 +6,7 @@
   "steps": [
     {
       "i": 0,
-      "line": 3,
+      "line": 4,
       "marker": "start",
       "note": "The table starts with amount 0, which needs no coins. Each amount after it is filled from the smaller amounts already in the table.",
       "vars": {
@@ -27,14 +27,26 @@
         "answer": {
           "t": "str",
           "v": "?"
+        },
+        "coinUsed": {
+          "t": "num",
+          "v": 0
+        },
+        "rest": {
+          "t": "num",
+          "v": 0
+        },
+        "value": {
+          "t": "num",
+          "v": 0
         }
       }
     },
     {
       "i": 1,
-      "line": 7,
-      "marker": "fill",
-      "note": "Amount 1 is filled after trying every coin against the smaller amounts. The answer so far is ?.",
+      "line": 9,
+      "marker": "reach",
+      "note": "Amount 1: the best way is one 1 coin on top of amount 0, so it takes 1 coin.",
       "vars": {
         "fewest": {
           "t": "arr",
@@ -57,14 +69,26 @@
         "answer": {
           "t": "str",
           "v": "?"
+        },
+        "coinUsed": {
+          "t": "num",
+          "v": 1
+        },
+        "rest": {
+          "t": "num",
+          "v": 0
+        },
+        "value": {
+          "t": "num",
+          "v": 1
         }
       }
     },
     {
       "i": 2,
-      "line": 7,
-      "marker": "fill",
-      "note": "Amount 2 is filled after trying every coin against the smaller amounts. The answer so far is ?.",
+      "line": 9,
+      "marker": "reach",
+      "note": "Amount 2: the best way is one 2 coin on top of amount 0, so it takes 1 coin.",
       "vars": {
         "fewest": {
           "t": "arr",
@@ -91,14 +115,26 @@
         "answer": {
           "t": "str",
           "v": "?"
+        },
+        "coinUsed": {
+          "t": "num",
+          "v": 2
+        },
+        "rest": {
+          "t": "num",
+          "v": 0
+        },
+        "value": {
+          "t": "num",
+          "v": 1
         }
       }
     },
     {
       "i": 3,
-      "line": 7,
-      "marker": "fill",
-      "note": "Amount 3 is filled after trying every coin against the smaller amounts. The answer so far is ?.",
+      "line": 9,
+      "marker": "reach",
+      "note": "Amount 3: the best way is one 1 coin on top of amount 2, so it takes 2 coins.",
       "vars": {
         "fewest": {
           "t": "arr",
@@ -129,14 +165,26 @@
         "answer": {
           "t": "str",
           "v": "?"
+        },
+        "coinUsed": {
+          "t": "num",
+          "v": 1
+        },
+        "rest": {
+          "t": "num",
+          "v": 2
+        },
+        "value": {
+          "t": "num",
+          "v": 2
         }
       }
     },
     {
       "i": 4,
-      "line": 7,
-      "marker": "fill",
-      "note": "Amount 4 is filled after trying every coin against the smaller amounts. The answer so far is ?.",
+      "line": 9,
+      "marker": "reach",
+      "note": "Amount 4: the best way is one 2 coin on top of amount 2, so it takes 2 coins.",
       "vars": {
         "fewest": {
           "t": "arr",
@@ -171,14 +219,26 @@
         "answer": {
           "t": "str",
           "v": "?"
+        },
+        "coinUsed": {
+          "t": "num",
+          "v": 2
+        },
+        "rest": {
+          "t": "num",
+          "v": 2
+        },
+        "value": {
+          "t": "num",
+          "v": 2
         }
       }
     },
     {
       "i": 5,
-      "line": 7,
-      "marker": "fill",
-      "note": "Amount 5 is filled after trying every coin against the smaller amounts. The answer so far is ?.",
+      "line": 9,
+      "marker": "reach",
+      "note": "Amount 5: the best way is one 5 coin on top of amount 0, so it takes 1 coin.",
       "vars": {
         "fewest": {
           "t": "arr",
@@ -217,14 +277,26 @@
         "answer": {
           "t": "str",
           "v": "?"
+        },
+        "coinUsed": {
+          "t": "num",
+          "v": 5
+        },
+        "rest": {
+          "t": "num",
+          "v": 0
+        },
+        "value": {
+          "t": "num",
+          "v": 1
         }
       }
     },
     {
       "i": 6,
-      "line": 7,
-      "marker": "fill",
-      "note": "Amount 6 is filled after trying every coin against the smaller amounts. The answer so far is ?.",
+      "line": 9,
+      "marker": "reach",
+      "note": "Amount 6: the best way is one 1 coin on top of amount 5, so it takes 2 coins.",
       "vars": {
         "fewest": {
           "t": "arr",
@@ -267,14 +339,26 @@
         "answer": {
           "t": "str",
           "v": "?"
+        },
+        "coinUsed": {
+          "t": "num",
+          "v": 1
+        },
+        "rest": {
+          "t": "num",
+          "v": 5
+        },
+        "value": {
+          "t": "num",
+          "v": 2
         }
       }
     },
     {
       "i": 7,
-      "line": 7,
-      "marker": "fill",
-      "note": "Amount 7 is filled after trying every coin against the smaller amounts. The answer so far is ?.",
+      "line": 9,
+      "marker": "reach",
+      "note": "Amount 7: the best way is one 2 coin on top of amount 5, so it takes 2 coins.",
       "vars": {
         "fewest": {
           "t": "arr",
@@ -321,14 +405,26 @@
         "answer": {
           "t": "str",
           "v": "?"
+        },
+        "coinUsed": {
+          "t": "num",
+          "v": 2
+        },
+        "rest": {
+          "t": "num",
+          "v": 5
+        },
+        "value": {
+          "t": "num",
+          "v": 2
         }
       }
     },
     {
       "i": 8,
-      "line": 7,
-      "marker": "fill",
-      "note": "Amount 8 is filled after trying every coin against the smaller amounts. The answer so far is ?.",
+      "line": 9,
+      "marker": "reach",
+      "note": "Amount 8: the best way is one 1 coin on top of amount 7, so it takes 3 coins.",
       "vars": {
         "fewest": {
           "t": "arr",
@@ -379,14 +475,26 @@
         "answer": {
           "t": "str",
           "v": "?"
+        },
+        "coinUsed": {
+          "t": "num",
+          "v": 1
+        },
+        "rest": {
+          "t": "num",
+          "v": 7
+        },
+        "value": {
+          "t": "num",
+          "v": 3
         }
       }
     },
     {
       "i": 9,
-      "line": 7,
-      "marker": "fill",
-      "note": "Amount 9 is filled after trying every coin against the smaller amounts. The answer so far is ?.",
+      "line": 9,
+      "marker": "reach",
+      "note": "Amount 9: the best way is one 2 coin on top of amount 7, so it takes 3 coins.",
       "vars": {
         "fewest": {
           "t": "arr",
@@ -441,14 +549,26 @@
         "answer": {
           "t": "str",
           "v": "?"
+        },
+        "coinUsed": {
+          "t": "num",
+          "v": 2
+        },
+        "rest": {
+          "t": "num",
+          "v": 7
+        },
+        "value": {
+          "t": "num",
+          "v": 3
         }
       }
     },
     {
       "i": 10,
-      "line": 7,
-      "marker": "fill",
-      "note": "Amount 10 is filled after trying every coin against the smaller amounts. The answer so far is ?.",
+      "line": 9,
+      "marker": "reach",
+      "note": "Amount 10: the best way is one 5 coin on top of amount 5, so it takes 2 coins.",
       "vars": {
         "fewest": {
           "t": "arr",
@@ -507,14 +627,26 @@
         "answer": {
           "t": "str",
           "v": "?"
+        },
+        "coinUsed": {
+          "t": "num",
+          "v": 5
+        },
+        "rest": {
+          "t": "num",
+          "v": 5
+        },
+        "value": {
+          "t": "num",
+          "v": 2
         }
       }
     },
     {
       "i": 11,
-      "line": 7,
-      "marker": "fill",
-      "note": "Amount 11 is filled after trying every coin against the smaller amounts. The answer so far is 3.",
+      "line": 9,
+      "marker": "reach",
+      "note": "Amount 11: the best way is one 1 coin on top of amount 10, so it takes 3 coins.",
       "vars": {
         "fewest": {
           "t": "arr",
@@ -577,6 +709,18 @@
         "answer": {
           "t": "str",
           "v": "3"
+        },
+        "coinUsed": {
+          "t": "num",
+          "v": 1
+        },
+        "rest": {
+          "t": "num",
+          "v": 10
+        },
+        "value": {
+          "t": "num",
+          "v": 3
         }
       }
     }

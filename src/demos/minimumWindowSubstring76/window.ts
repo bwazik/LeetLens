@@ -11,37 +11,26 @@ export const SOURCE = `function minWindow(text, pattern) {
   let best = "";
   let need = makeNeed(pattern);
   let missing = pattern.length;
-  // @js:let missing = pattern.length;
+  let taken = "";
+  let dropped = "";
   // @step init
-  while (right < text.length) {
-    let charRight = text.charAt(right);
-    // @js:let charRight = text.charAt(right);
-    if (need.get(charRight) > 0) {
+  for (right = 0; right < text.length; right += 1) {
+    taken = text.charAt(right);
+    if (need.get(taken) > 0) {
       missing = missing - 1;
-      // @js:missing = missing - 1;
     }
-    need.set(charRight, need.get(charRight) - 1);
-    // @js:need.set(charRight, need.get(charRight) - 1);
-    right = right + 1;
-    // @js:right = right + 1;
-    // @step grow if missing === 0
+    need.set(taken, (need.get(taken) ?? 0) - 1);
+    // @step take
     while (missing === 0) {
-      let candidate = text.slice(left, right);
-      // @js:let candidate = text.slice(left, right);
-      if (best === "" || candidate.length < best.length) {
-        best = candidate;
-        // @js:best = candidate;
+      if (best === "" || right + 1 - left < best.length) {
+        best = text.slice(left, right + 1);
       }
-      let charLeft = text.charAt(left);
-      // @js:let charLeft = text.charAt(left);
-      need.set(charLeft, need.get(charLeft) + 1);
-      // @js:need.set(charLeft, need.get(charLeft) + 1);
-      if (need.get(charLeft) > 0) {
+      dropped = text.charAt(left);
+      need.set(dropped, need.get(dropped) + 1);
+      if (need.get(dropped) > 0) {
         missing = missing + 1;
-        // @js:missing = missing + 1;
       }
       left = left + 1;
-      // @js:left = left + 1;
       // @step shrink
     }
   }
@@ -63,27 +52,27 @@ function lettersOf(text: string): string[] {
   return text.split("");
 }
 
-function needEntries(need: Map<string, number>): Array<{ key: string; value: string }> {
-  const rows: Array<{ key: string; value: string }> = [];
-  need.forEach((val, key) => {
-    rows.push({ key, value: String(val) });
-  });
-  return rows;
+function windowOf(text: string, left: number, right: number, started: boolean): string {
+  return started && right >= left ? text.slice(left, right + 1) : "(empty)";
 }
 
 export const WATCH: WatchEntry[] = [
   { name: "letters", expr: "lettersOf(text)" },
   { name: "left", expr: "left" },
   { name: "right", expr: "right" },
-  { name: "need", expr: "needEntries(need)" },
+  { name: "need", expr: "need" },
   { name: "best", expr: 'best === "" ? "(none)" : best' },
   { name: "missing", expr: "missing" },
+  { name: "taken", expr: "taken" },
+  { name: "dropped", expr: "dropped" },
+  { name: "window", expr: 'taken === "" ? "(empty)" : windowOf(text, left, right, true)' },
 ];
 
 export const NOTES: Record<string, string> = {
-  init: "Starting with left={left} and right={right}. The window is empty and we need all {missing} letters.",
-  grow: "Expanded right to {right}. The window now holds every letter it needs, with missing={missing}.",
-  shrink: "Window holds every letter! Best so far is '{best}'. Shrinking left to {left}...",
+  init: "Nothing is taken yet. The window is empty and still needs {missing|letter}: the map lists how many of each the pattern asks for.",
+  take: "Took {taken} at position {right}. The window is {window}; {missing|letter} still needed.",
+  shrink:
+    "The window covered every letter, so best is {best}. Dropped {dropped} from the left, which leaves {window} and {missing|letter} still needed.",
 };
 
 export const STATE: StateEntry[] = [
@@ -96,7 +85,7 @@ export function contextFor(text: string, pattern: string) {
   return {
     makeNeed,
     lettersOf,
-    needEntries,
+    windowOf,
     text,
     pattern,
   };

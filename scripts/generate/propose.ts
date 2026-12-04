@@ -55,7 +55,7 @@ export function buildPrompt(problem: ProblemRef, feedback?: string): string {
     "",
     "Reply with exactly one of these JSON shapes:",
     '{"status":"proposal","approaches":[{"id":"kebab-case","label":"...","summary":"...","walk":"...","canvas":"stack","rail":["array","scalar"],"beats":8,"state":[{"name":"waiting","kind":"stack","view":"stack"},{"name":"answer","kind":"row","view":"array"}]}],"fields":["n"],"examples":[{"input":{"n":"11"},"result":"3"}]}',
-    "`pattern` names the one pattern the problem registers under, e.g. \"Dynamic Programming\".",
+    '`pattern` names the one pattern the problem registers under, e.g. "Dynamic Programming".',
     "fields names the typed inputs in camelCase. examples are one to three small worked examples you are",
     "sure of, every value as a string; a person checks them against the problem page.",
     '{"status":"needs-view","reason":"...","missing":"..."}',

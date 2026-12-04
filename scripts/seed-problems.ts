@@ -16,13 +16,17 @@ function quote(value: string): string {
 }
 
 const { rows, skipped } = problemRows();
-const tagNames = [...new Set(rows.map((row) => row.pattern).filter((name): name is string => Boolean(name)))];
+const tagNames = [
+  ...new Set(rows.map((row) => row.pattern).filter((name): name is string => Boolean(name))),
+];
 
 const lines: string[] = [];
 lines.push("-- Every problem the project already has, seeded from its own registry.");
 lines.push("-- Idempotent: a row that exists (same LeetCode number) is left alone.");
 lines.push("");
-lines.push("insert into public.problems (leetcode_number, slug, title, difficulty, content, editorial, leetcode_url, published)");
+lines.push(
+  "insert into public.problems (leetcode_number, slug, title, difficulty, content, editorial, leetcode_url, published)",
+);
 lines.push("values");
 lines.push(
   rows
@@ -68,6 +72,10 @@ lines.push("on conflict do nothing;");
 
 process.stdout.write(lines.join("\n") + "\n");
 process.stderr.write(
-  "problems: " + String(rows.length) + ", tags: " + String(tagNames.length) + "\n" +
+  "problems: " +
+    String(rows.length) +
+    ", tags: " +
+    String(tagNames.length) +
+    "\n" +
     (skipped.length > 0 ? "skipped: " + skipped.join("; ") + "\n" : ""),
 );

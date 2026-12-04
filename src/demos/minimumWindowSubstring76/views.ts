@@ -17,10 +17,11 @@ export const VIEWS: ViewSpec[] = [
     ],
   },
   { kind: "map", id: "need", label: "still needed", source: "need" },
+  { kind: "scalar", id: "window", label: "window now", source: "window" },
   { kind: "scalar", id: "best", label: "best window", source: "best", emphasis: true },
 ];
 
 export const LAYOUT: PlanLayout = {
   canvas: "letters",
-  panels: [{ id: "rail", views: ["need", "best"] }],
+  panels: [{ id: "rail", views: ["need", "window", "best"] }],
 };

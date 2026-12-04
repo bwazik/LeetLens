@@ -6,7 +6,7 @@
   "steps": [
     {
       "i": 0,
-      "line": 4,
+      "line": 5,
       "marker": "open",
       "note": "Walk the list left to right. The window keeps indexes whose values fall from front to back, so the front is the largest.",
       "vars": {
@@ -68,12 +68,24 @@
         "size": {
           "t": "num",
           "v": 0
+        },
+        "atI": {
+          "t": "num",
+          "v": 1
+        },
+        "poppedValue": {
+          "t": "num",
+          "v": -1
+        },
+        "popped": {
+          "t": "num",
+          "v": -1
         }
       }
     },
     {
       "i": 1,
-      "line": 10,
+      "line": 11,
       "marker": "add",
       "note": "Index 0 joins the back. The window is still filling, so there is no answer yet.",
       "vars": {
@@ -140,14 +152,26 @@
         "size": {
           "t": "num",
           "v": 1
+        },
+        "atI": {
+          "t": "num",
+          "v": 1
+        },
+        "poppedValue": {
+          "t": "num",
+          "v": -1
+        },
+        "popped": {
+          "t": "num",
+          "v": -1
         }
       }
     },
     {
       "i": 2,
-      "line": 7,
+      "line": 8,
       "marker": "drop",
-      "note": "Position 1: a smaller value at the back can never be the maximum again, so its index leaves the back. The deque now holds 0 indexes.",
+      "note": "Position 1 brings in 3. The back holds index 0 with value 1, which is not larger, so it can never be the maximum again and leaves. The deque holds 0 now.",
       "vars": {
         "nums": {
           "t": "arr",
@@ -207,12 +231,24 @@
         "size": {
           "t": "num",
           "v": 0
+        },
+        "atI": {
+          "t": "num",
+          "v": 3
+        },
+        "poppedValue": {
+          "t": "num",
+          "v": 1
+        },
+        "popped": {
+          "t": "num",
+          "v": 0
         }
       }
     },
     {
       "i": 3,
-      "line": 10,
+      "line": 11,
       "marker": "add",
       "note": "Index 1 joins the back. The window is still filling, so there is no answer yet.",
       "vars": {
@@ -279,12 +315,24 @@
         "size": {
           "t": "num",
           "v": 1
+        },
+        "atI": {
+          "t": "num",
+          "v": 3
+        },
+        "poppedValue": {
+          "t": "num",
+          "v": 1
+        },
+        "popped": {
+          "t": "num",
+          "v": 0
         }
       }
     },
     {
       "i": 4,
-      "line": 14,
+      "line": 15,
       "marker": "emit",
       "note": "Position 2: the front holds the largest value, 3. Answers so far: 3.",
       "vars": {
@@ -355,12 +403,24 @@
         "size": {
           "t": "num",
           "v": 2
+        },
+        "atI": {
+          "t": "num",
+          "v": -1
+        },
+        "poppedValue": {
+          "t": "num",
+          "v": 1
+        },
+        "popped": {
+          "t": "num",
+          "v": 0
         }
       }
     },
     {
       "i": 5,
-      "line": 14,
+      "line": 15,
       "marker": "emit",
       "note": "Position 3: the front holds the largest value, 3. Answers so far: 3 3.",
       "vars": {
@@ -435,14 +495,26 @@
         "size": {
           "t": "num",
           "v": 3
+        },
+        "atI": {
+          "t": "num",
+          "v": -3
+        },
+        "poppedValue": {
+          "t": "num",
+          "v": 1
+        },
+        "popped": {
+          "t": "num",
+          "v": 0
         }
       }
     },
     {
       "i": 6,
-      "line": 7,
+      "line": 8,
       "marker": "drop",
-      "note": "Position 4: a smaller value at the back can never be the maximum again, so its index leaves the back. The deque now holds 2 indexes.",
+      "note": "Position 4 brings in 5. The back holds index 3 with value -3, which is not larger, so it can never be the maximum again and leaves. The deque holds 2 now.",
       "vars": {
         "nums": {
           "t": "arr",
@@ -511,14 +583,26 @@
         "size": {
           "t": "num",
           "v": 2
+        },
+        "atI": {
+          "t": "num",
+          "v": 5
+        },
+        "poppedValue": {
+          "t": "num",
+          "v": -3
+        },
+        "popped": {
+          "t": "num",
+          "v": 3
         }
       }
     },
     {
       "i": 7,
-      "line": 7,
+      "line": 8,
       "marker": "drop",
-      "note": "Position 4: a smaller value at the back can never be the maximum again, so its index leaves the back. The deque now holds 1 indexes.",
+      "note": "Position 4 brings in 5. The back holds index 2 with value -1, which is not larger, so it can never be the maximum again and leaves. The deque holds 1 now.",
       "vars": {
         "nums": {
           "t": "arr",
@@ -583,14 +667,26 @@
         "size": {
           "t": "num",
           "v": 1
+        },
+        "atI": {
+          "t": "num",
+          "v": 5
+        },
+        "poppedValue": {
+          "t": "num",
+          "v": -1
+        },
+        "popped": {
+          "t": "num",
+          "v": 2
         }
       }
     },
     {
       "i": 8,
-      "line": 7,
+      "line": 8,
       "marker": "drop",
-      "note": "Position 4: a smaller value at the back can never be the maximum again, so its index leaves the back. The deque now holds 0 indexes.",
+      "note": "Position 4 brings in 5. The back holds index 1 with value 3, which is not larger, so it can never be the maximum again and leaves. The deque holds 0 now.",
       "vars": {
         "nums": {
           "t": "arr",
@@ -650,12 +746,24 @@
         "size": {
           "t": "num",
           "v": 0
+        },
+        "atI": {
+          "t": "num",
+          "v": 5
+        },
+        "poppedValue": {
+          "t": "num",
+          "v": 3
+        },
+        "popped": {
+          "t": "num",
+          "v": 1
         }
       }
     },
     {
       "i": 9,
-      "line": 14,
+      "line": 15,
       "marker": "emit",
       "note": "Position 4: the front holds the largest value, 5. Answers so far: 3 3 5.",
       "vars": {
@@ -722,12 +830,24 @@
         "size": {
           "t": "num",
           "v": 1
+        },
+        "atI": {
+          "t": "num",
+          "v": 5
+        },
+        "poppedValue": {
+          "t": "num",
+          "v": 3
+        },
+        "popped": {
+          "t": "num",
+          "v": 1
         }
       }
     },
     {
       "i": 10,
-      "line": 14,
+      "line": 15,
       "marker": "emit",
       "note": "Position 5: the front holds the largest value, 5. Answers so far: 3 3 5 5.",
       "vars": {
@@ -798,14 +918,26 @@
         "size": {
           "t": "num",
           "v": 2
+        },
+        "atI": {
+          "t": "num",
+          "v": 3
+        },
+        "poppedValue": {
+          "t": "num",
+          "v": 3
+        },
+        "popped": {
+          "t": "num",
+          "v": 1
         }
       }
     },
     {
       "i": 11,
-      "line": 7,
+      "line": 8,
       "marker": "drop",
-      "note": "Position 6: a smaller value at the back can never be the maximum again, so its index leaves the back. The deque now holds 1 indexes.",
+      "note": "Position 6 brings in 6. The back holds index 5 with value 3, which is not larger, so it can never be the maximum again and leaves. The deque holds 1 now.",
       "vars": {
         "nums": {
           "t": "arr",
@@ -870,14 +1002,26 @@
         "size": {
           "t": "num",
           "v": 1
+        },
+        "atI": {
+          "t": "num",
+          "v": 6
+        },
+        "poppedValue": {
+          "t": "num",
+          "v": 3
+        },
+        "popped": {
+          "t": "num",
+          "v": 5
         }
       }
     },
     {
       "i": 12,
-      "line": 7,
+      "line": 8,
       "marker": "drop",
-      "note": "Position 6: a smaller value at the back can never be the maximum again, so its index leaves the back. The deque now holds 0 indexes.",
+      "note": "Position 6 brings in 6. The back holds index 4 with value 5, which is not larger, so it can never be the maximum again and leaves. The deque holds 0 now.",
       "vars": {
         "nums": {
           "t": "arr",
@@ -937,12 +1081,24 @@
         "size": {
           "t": "num",
           "v": 0
+        },
+        "atI": {
+          "t": "num",
+          "v": 6
+        },
+        "poppedValue": {
+          "t": "num",
+          "v": 5
+        },
+        "popped": {
+          "t": "num",
+          "v": 4
         }
       }
     },
     {
       "i": 13,
-      "line": 14,
+      "line": 15,
       "marker": "emit",
       "note": "Position 6: the front holds the largest value, 6. Answers so far: 3 3 5 5 6.",
       "vars": {
@@ -1009,14 +1165,26 @@
         "size": {
           "t": "num",
           "v": 1
+        },
+        "atI": {
+          "t": "num",
+          "v": 6
+        },
+        "poppedValue": {
+          "t": "num",
+          "v": 5
+        },
+        "popped": {
+          "t": "num",
+          "v": 4
         }
       }
     },
     {
       "i": 14,
-      "line": 7,
+      "line": 8,
       "marker": "drop",
-      "note": "Position 7: a smaller value at the back can never be the maximum again, so its index leaves the back. The deque now holds 0 indexes.",
+      "note": "Position 7 brings in 7. The back holds index 6 with value 6, which is not larger, so it can never be the maximum again and leaves. The deque holds 0 now.",
       "vars": {
         "nums": {
           "t": "arr",
@@ -1076,12 +1244,24 @@
         "size": {
           "t": "num",
           "v": 0
+        },
+        "atI": {
+          "t": "num",
+          "v": 7
+        },
+        "poppedValue": {
+          "t": "num",
+          "v": 6
+        },
+        "popped": {
+          "t": "num",
+          "v": 6
         }
       }
     },
     {
       "i": 15,
-      "line": 14,
+      "line": 15,
       "marker": "emit",
       "note": "Position 7: the front holds the largest value, 7. Answers so far: 3 3 5 5 6 7.",
       "vars": {
@@ -1148,6 +1328,18 @@
         "size": {
           "t": "num",
           "v": 1
+        },
+        "atI": {
+          "t": "num",
+          "v": 7
+        },
+        "poppedValue": {
+          "t": "num",
+          "v": 6
+        },
+        "popped": {
+          "t": "num",
+          "v": 6
         }
       }
     }

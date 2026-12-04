@@ -12,9 +12,7 @@ export const provenance: Provenance = {
     fetched: false,
   },
   examples: "written here",
-  approaches: [
-    { id: "window", source: "drafted, reviewed by hand" },
-  ],
+  approaches: [{ id: "window", source: "drafted, reviewed by hand" }],
   csharp: "mirror of the executed source, checked by hand",
   verified: "2026-12-04",
   generated: {
@@ -22,6 +20,7 @@ export const provenance: Provenance = {
     provider: "opencode",
     promptHash: "1f275fb2500057bf9886489aa51264474b4ff61e4bb87f406c77fd6a49526e70",
     attempts: 2,
-    gates: "contract ok, state ok, pointers ok, beats ok, execute ok, differential ok, examples ok, markers ok, readable ok, visib",
+    gates:
+      "contract ok, state ok, pointers ok, beats ok, execute ok, differential ok, examples ok, markers ok, readable ok, visib",
   },
 };

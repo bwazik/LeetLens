@@ -70,7 +70,12 @@ interface Row {
 }
 
 /** Write `content.json` beside the demo when the folder is there to hold it. */
-function rememberText(root: string, number: number, title: string, text: Parameters<typeof writeContentJson>[1]) {
+function rememberText(
+  root: string,
+  number: number,
+  title: string,
+  text: Parameters<typeof writeContentJson>[1],
+) {
   const folder = namesFor(number, title).folder;
   const dir = path.join(root, "src", "demos", folder);
   if (!existsSync(dir)) return false;
@@ -83,8 +88,13 @@ async function backfill(url: string, key: string) {
   const { rows } = problemRows();
   const byNumber = new Map(rows.map((row) => [row.number, row]));
   const listed = JSON.parse(
-    (await call(url, key, "problems?select=id,slug,title,leetcode_number,difficulty,content&order=leetcode_number.asc"))
-      .body || "[]",
+    (
+      await call(
+        url,
+        key,
+        "problems?select=id,slug,title,leetcode_number,difficulty,content&order=leetcode_number.asc",
+      )
+    ).body || "[]",
   ) as Row[];
 
   let updated = 0;
@@ -177,7 +187,11 @@ async function main() {
     process.exit(1);
   }
 
-  const existing = await call(url, key, "problems?leetcode_number=eq." + String(number) + "&select=id");
+  const existing = await call(
+    url,
+    key,
+    "problems?leetcode_number=eq." + String(number) + "&select=id",
+  );
   const found = (JSON.parse(existing.body || "[]") as { id: string }[])[0];
   if (found) {
     console.log("problem " + String(number) + " (" + row.slug + ") is already in the database");
@@ -220,7 +234,11 @@ async function main() {
   }
   const tagName = row.pattern;
   const tagSlugName = tagSlug(tagName);
-  const tagReply = await call(url, key, "tags?slug=eq." + encodeURIComponent(tagSlugName) + "&select=id,name");
+  const tagReply = await call(
+    url,
+    key,
+    "tags?slug=eq." + encodeURIComponent(tagSlugName) + "&select=id,name",
+  );
   let tag = (JSON.parse(tagReply.body || "[]") as { id: string; name: string }[])[0];
   if (!tag) {
     await call(url, key, "tags", {
@@ -228,7 +246,11 @@ async function main() {
       prefer: "return=minimal",
       body: [{ slug: tagSlugName, name: tagName }],
     });
-    const again = await call(url, key, "tags?slug=eq." + encodeURIComponent(tagSlugName) + "&select=id,name");
+    const again = await call(
+      url,
+      key,
+      "tags?slug=eq." + encodeURIComponent(tagSlugName) + "&select=id,name",
+    );
     tag = (JSON.parse(again.body || "[]") as { id: string; name: string }[])[0];
     console.log("wrote tag " + tagName);
   }
@@ -238,8 +260,8 @@ async function main() {
     found ??
     (
       JSON.parse(
-        (await call(url, key, "problems?leetcode_number=eq." + String(number) + "&select=id")).body ||
-          "[]",
+        (await call(url, key, "problems?leetcode_number=eq." + String(number) + "&select=id"))
+          .body || "[]",
       ) as { id: string }[]
     )[0];
   if (!problem) throw new Error("the problem " + row.slug + " could not be read back");

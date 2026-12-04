@@ -47,12 +47,16 @@ if (matches.length !== 1) {
 }
 
 const spec = matches[0];
-const gates = runGates(spec);
+const gates = runGates(spec, { requireState: argv.includes("--strict") });
 const failed = gates.filter((gate) => !gate.ok);
 
 if (json) {
   console.log(
-    JSON.stringify({ problem: spec.id, label: spec.label, gates, ok: failed.length === 0 }, null, 2),
+    JSON.stringify(
+      { problem: spec.id, label: spec.label, gates, ok: failed.length === 0 },
+      null,
+      2,
+    ),
   );
 } else {
   console.log(spec.label + "  (" + spec.id + ")");

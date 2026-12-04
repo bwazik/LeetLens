@@ -56,7 +56,6 @@ describe("contract", () => {
     expect(text).toContain("declares only: ");
   });
 
-
   it("names the view and the WATCH entry that is missing", () => {
     const text = message(
       withPlan((plan) => ({

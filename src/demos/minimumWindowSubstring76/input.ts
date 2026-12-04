@@ -1,5 +1,5 @@
 /** Typed input for 76: two strings of English letters, the text to search and the pattern whose letters must all appear. */
-export const INPUT_TEXT = "ADOBECODEBANC";
+export const INPUT_TEXT = "ADOBEBANC";
 
 export const INPUT_PATTERN = "ABC";
 

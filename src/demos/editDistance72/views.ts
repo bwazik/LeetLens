@@ -10,9 +10,9 @@ export const VIEWS: ViewSpec[] = [
     kind: "grid",
     id: "table",
     label: "edit table",
-    source: "table",
-    columnsSource: "table",
-    statesSource: "table",
+    source: "cells",
+    columnsSource: "cols",
+    statesSource: "states",
   },
   { kind: "scalar", id: "answer", label: "answer", source: "answer", emphasis: true },
 ];

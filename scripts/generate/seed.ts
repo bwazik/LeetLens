@@ -30,9 +30,33 @@ import type { ApproachProposal } from "./proposal";
  * are kebab-case and nothing depends on the label for routing.
  */
 const JOINING = new Set([
-  "a", "an", "the", "and", "but", "or", "nor", "for", "so", "yet", "as", "at",
-  "by", "in", "of", "off", "on", "per", "to", "up", "via", "with", "from",
-  "into", "over", "than", "upon",
+  "a",
+  "an",
+  "the",
+  "and",
+  "but",
+  "or",
+  "nor",
+  "for",
+  "so",
+  "yet",
+  "as",
+  "at",
+  "by",
+  "in",
+  "of",
+  "off",
+  "on",
+  "per",
+  "to",
+  "up",
+  "via",
+  "with",
+  "from",
+  "into",
+  "over",
+  "than",
+  "upon",
 ]);
 
 function capitalise(word: string): string {

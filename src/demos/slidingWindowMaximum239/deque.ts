@@ -17,10 +17,11 @@ export const SOURCE = `function maxSlidingWindow(nums, k) {
   let window = [];
   let text = "";
   let i = 0;
+  let popped = -1;
   // @step open
   while (i < nums.length) {
     while (window.length > 0 && nums[window[window.length - 1]] <= nums[i]) {
-      window.pop();
+      popped = window.pop();
       // @step drop
     }
     window.push(i);
@@ -48,12 +49,15 @@ export const WATCH: WatchEntry[] = [
   { name: "i", expr: "i" },
   { name: "text", expr: "text" },
   { name: "size", expr: "window.length" },
+  { name: "atI", expr: "nums[i]" },
+  { name: "poppedValue", expr: "popped < 0 ? -1 : nums[popped]" },
+  { name: "popped", expr: "popped" },
 ];
 
 export const NOTES: Record<string, string> = {
   open: "Walk the list left to right. The window keeps indexes whose values fall from front to back, so the front is the largest.",
-  drop: "Position {i}: a smaller value at the back can never be the maximum again, so its index leaves the back. The deque now holds {size} indexes.",
-  expire: "The front index has left the window, so it leaves the front. Position {i}.",
+  drop: "Position {i} brings in {atI}. The back holds index {popped} with value {poppedValue}, which is not larger, so it can never be the maximum again and leaves. The deque holds {size} now.",
+  expire: "Position {i}: the front index is no longer inside the window, so it leaves the front.",
   add: "Index {i} joins the back. The window is still filling, so there is no answer yet.",
   emit: "Position {i}: the front holds the largest value, {best}. Answers so far: {text}.",
 };

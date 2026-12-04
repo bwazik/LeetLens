@@ -16,14 +16,18 @@ import { formatText as format } from "../../lib/format";
 export const SOURCE = `function coinChange(coins, amount) {
   const fewest = [0];
   let amountNow = 0;
+  let coinUsed = 0;
   // @step start
   for (amountNow = 1; amountNow <= amount; amountNow += 1) {
     fewest[amountNow] = Infinity;
+    coinUsed = 0;
     for (const coin of coins) {
       if (coin <= amountNow && fewest[amountNow - coin] + 1 < fewest[amountNow]) {
         fewest[amountNow] = fewest[amountNow - coin] + 1;
+        coinUsed = coin;
       }
-      // @step fill if coin === coins[coins.length - 1]
+      // @step reach if coin === coins[coins.length - 1] && coinUsed > 0
+      // @step stuck if coin === coins[coins.length - 1] && coinUsed === 0
     }
   }
   return fewest[amount] === Infinity ? -1 : fewest[amount];
@@ -52,12 +56,18 @@ export const WATCH: WatchEntry[] = [
   { name: "fewest", expr: "showRow(fewest)" },
   { name: "amountNow", expr: "amountNow" },
   { name: "answer", expr: "showAnswer(fewest, amount)" },
+  { name: "coinUsed", expr: "coinUsed" },
+  { name: "rest", expr: "amountNow - coinUsed" },
+  { name: "value", expr: "fewest[amountNow] === Infinity ? -1 : fewest[amountNow]" },
 ];
 
 export const NOTES: Record<string, string> = {
   start:
     "The table starts with amount 0, which needs no coins. Each amount after it is filled from the smaller amounts already in the table.",
-  fill: "Amount {amountNow} is filled after trying every coin against the smaller amounts. The answer so far is {answer}.",
+  reach:
+    "Amount {amountNow}: the best way is one {coinUsed} coin on top of amount {rest}, so it takes {value|coin}.",
+  stuck:
+    "Amount {amountNow}: no coin fits without leaving an unreachable rest, so it stays out of reach (shown as inf).",
 };
 
 /**

@@ -1449,8 +1449,155 @@ export function visibleGate(spec: DemoSpec): GateResult {
    Gate: readable - what is drawn is a real value, and the words say what moved
    ---------------------------------------------------------------------- */
 
+/**
+ * A note is a template the walk fills in. A value that never arrived leaves a hole
+ * ("is  so far", "is ?", "{name}", "undefined"), and a note that is the previous
+ * note with only its numbers changed says nothing new. Both read as broken.
+ */
+export function unfilledNotes(
+  id: string,
+  steps: Array<{ i: number; marker: string; note: string }>,
+): string[] {
+  const out: string[] = [];
+  const holes: Array<[RegExp, string]> = [
+    [/\{\w+(?:\|[^{}]*)?\}/, "an unfilled {placeholder}"],
+    [/\S {2,}\S/, "a blank where a value should be (two spaces in a row)"],
+    [/\s[?]\s*(?:[.,;:!]|$)/, 'a "?" where a value should be'],
+    [/\b(?:undefined|NaN|null)\b/, "undefined, NaN or null"],
+    [/\s[.,;:](?:\s|$)/, "a value missing before the punctuation"],
+    [/''|""|\(\)|\[\]/, "an empty quote or bracket where a value should be"],
+  ];
+  const shape = (note: string): string => note.replace(/-?\d+(?:\.\d+)?/g, "#");
+  for (let index = 0; index < steps.length; index += 1) {
+    const step = steps[index];
+    if (step === undefined) continue;
+    const hole = holes.find(([pattern]) => pattern.test(step.note));
+    if (hole !== undefined) {
+      out.push(
+        id +
+          ": step " +
+          String(step.i) +
+          " (" +
+          step.marker +
+          ") note has " +
+          hole[1] +
+          ": " +
+          JSON.stringify(step.note.slice(0, 100)),
+      );
+    }
+    const before = steps[index - 1];
+    const numbers = (note: string): string[] => note.match(/-?\d+(?:\.\d+)?/g) ?? [];
+    const changedNumbers =
+      before === undefined
+        ? 0
+        : numbers(before.note).filter((value, at) => value !== numbers(step.note)[at]).length;
+    if (
+      before !== undefined &&
+      before.note !== step.note &&
+      shape(before.note) === shape(step.note) &&
+      changedNumbers <= 1
+    ) {
+      out.push(
+        id +
+          ": steps " +
+          String(before.i) +
+          " and " +
+          String(step.i) +
+          " carry the same sentence with one number changed, so the note names no cell, letter or value that moved: " +
+          JSON.stringify(step.note.slice(0, 100)),
+      );
+    }
+  }
+  return out;
+}
+
+/**
+ * A panel the plan draws has to have something in it. The renderer reads a map or
+ * set view from a real Map or Set, a grid from a flat list of cells plus a numeric
+ * column count, and a list view from an array; a value of another shape draws as
+ * an empty panel on every beat, which is a hole in the picture, not a design.
+ */
+export function emptyPanels(
+  id: string,
+  plan: { views: ViewSpec[]; steps: Array<{ vars: Record<string, TaggedValue> }> },
+): string[] {
+  const out: string[] = [];
+  const count = (value: TaggedValue | undefined): number => {
+    if (value === undefined) return 0;
+    if (value.t === "arr" || value.t === "set") return value.items.length;
+    if (value.t === "map") return value.entries.length;
+    if (value.t === "str") return value.v.length;
+    return 1;
+  };
+  for (const view of plan.views) {
+    const label = "`" + view.id + '` ("' + view.label + '")';
+    const first = plan.steps[0]?.vars[view.source];
+    if (view.kind === "map" && first !== undefined && first.t !== "map" && first.t !== "set") {
+      out.push(
+        id +
+          ": the view " +
+          label +
+          " reads `" +
+          view.source +
+          "` as a map or set, but the walk records a " +
+          first.t +
+          "; it would draw empty. Record a Map or Set",
+      );
+    }
+    if (view.kind === "grid") {
+      const columns = plan.steps[0]?.vars[view.columnsSource];
+      if (columns === undefined || columns.t !== "num" || !(columns.v > 0)) {
+        out.push(
+          id +
+            ": the grid " +
+            label +
+            " has no numeric column count in `" +
+            view.columnsSource +
+            "`, so it draws as an empty grid",
+        );
+      }
+      if (
+        first !== undefined &&
+        first.t === "arr" &&
+        first.items.some((item) => item.t === "arr")
+      ) {
+        out.push(
+          id +
+            ": the grid " +
+            label +
+            " reads `" +
+            view.source +
+            "` as rows of rows; the grid wants one flat list of cells in row-major order",
+        );
+      }
+    }
+    const sources = [view.source];
+    if (view.kind === "grid" && view.statesSource) sources.push(view.statesSource);
+    const everyBeatEmpty =
+      plan.steps.length > 0 &&
+      plan.steps.every((step) => {
+        const value = step.vars[view.source];
+        return (
+          count(value) === 0 ||
+          (view.kind === "map" && value !== undefined && value.t !== "map" && value.t !== "set")
+        );
+      });
+    if (everyBeatEmpty) {
+      out.push(
+        id +
+          ": the view " +
+          label +
+          " is empty on every beat; a panel that never holds anything should not be drawn",
+      );
+    }
+    void sources;
+  }
+  return out;
+}
+
 function readableGate(spec: DemoSpec, options: GateOptions): GateResult {
   const problems: string[] = [];
+  const late: string[] = []; // the newer checks, listed after the older ones
   // Only generated folders are held to this: the problems written before the rule
   // draw a few values the note does not name, and rewriting them is its own work.
   if (!options.requireState) {
@@ -1517,6 +1664,8 @@ function readableGate(spec: DemoSpec, options: GateOptions): GateResult {
         );
       }
     }
+    late.push(...unfilledNotes(approach.id, plan.steps));
+    late.push(...emptyPanels(approach.id, plan));
     for (const view of plan.views) {
       if (view.kind !== "array") continue;
       const name = view.source;
@@ -1564,6 +1713,7 @@ function readableGate(spec: DemoSpec, options: GateOptions): GateResult {
       }
     }
   }
+  problems.push(...late);
   return {
     gate: "readable",
     ok: problems.length === 0,
