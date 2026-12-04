@@ -2955,6 +2955,10 @@ html.dark .ai-panel {
 }
 .ai-drawer .ai-panel {
   flex: 1;
+  background: #ffffff;
   border: 1px solid var(--border);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+}
+html.dark .ai-drawer .ai-panel {
+  background: #1a1a1a;
 }
