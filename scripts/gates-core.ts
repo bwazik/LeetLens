@@ -1054,16 +1054,21 @@ function stateGate(spec: DemoSpec, options: GateOptions): GateResult {
       );
     }
     if (promised && declared.length > 0) {
-      const mine = declared.map((entry) => entry.name + ":" + entry.kind).sort();
-      const theirs = promised.map((entry) => entry.name + ":" + entry.kind).sort();
-      if (mine.join(",") !== theirs.join(",")) {
+      // The proposal is written before the code exists, so the code may keep one
+      // more structure than it promised: what it keeps and draws is checked below
+      // entry by entry. What it may not do is leave out a structure the proposal
+      // named, because that is the approach the person asked for.
+      const mine = new Set(declared.map((entry) => entry.name + ":" + entry.kind));
+      const missing = promised
+        .map((entry) => entry.name + ":" + entry.kind)
+        .filter((key) => !mine.has(key));
+      if (missing.length > 0) {
         problems.push(
           approach.id +
-            ": `state` says " +
-            mine.join(", ") +
-            " but the proposal promised " +
-            theirs.join(", ") +
-            "; declare exactly the structures the proposal named",
+            ": `state` leaves out " +
+            missing.join(", ") +
+            ", which the proposal named; declare every structure the proposal promised" +
+            (declared.length > 0 ? " (it declares: " + [...mine].sort().join(", ") + ")" : ""),
         );
       }
     }
