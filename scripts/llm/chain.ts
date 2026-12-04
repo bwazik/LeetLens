@@ -46,47 +46,20 @@ export interface ChainEnv {
 
 export interface ChainOptions {
   /**
-   * A merge writes one approach into a folder that already works, so a miss costs a
-   * whole run: it asks the strongest free provider first (Gemini) and keeps OpenCode
-   * and Groq behind it as failover. Everything stays on a free tier; a new problem and
-   * the proposal keep the cheap first tier.
+   * Kept for callers that still pass it; the order no longer depends on it.
    */
   merge?: boolean;
 }
 
 /**
- * OpenCode, then Gemini, then Groq's big model, then Groq's second model. A
- * tier with no key is left out, not failed. Models are config; these are the
- * ones checked live on 2026-12-02.
- *
- * With `merge`, Gemini is put in front of that chain and OpenCode and Groq stay
- * behind it, because a merge has one narrow job and every miss costs the run.
+ * Gemini, then Groq's big model, then Groq's second model, and OpenCode (Haiku)
+ * only when those fail. Every path uses this one order: a proposal, a new problem
+ * and a merge. A tier with no key is left out, not failed. Models are config;
+ * these are the ones checked live on 2026-12-02.
  */
-export function chainFromEnv(env: ChainEnv, fetcher?: Fetch, options: ChainOptions = {}): Tier[] {
+export function chainFromEnv(env: ChainEnv, fetcher?: Fetch, _options: ChainOptions = {}): Tier[] {
   const tiers: Tier[] = [];
-  // A merge asks the strongest free provider first: Gemini, ahead of the cheap tier.
-  if (options.merge && env.GEMINI_API_KEY) {
-    const model = env.GEMINI_MODEL ?? "gemini-2.5-flash";
-    tiers.push({
-      name: "gemini/" + model,
-      client: gemini({ model, apiKey: env.GEMINI_API_KEY, fetcher }),
-    });
-  }
-  if (env.OPENCODE_API_KEY) {
-    const model = env.OPENCODE_MODEL ?? "claude-haiku-5-5";
-    tiers.push({
-      name: "opencode/" + model,
-      client: openAiCompatible({
-        provider: "opencode",
-        baseUrl: "https://opencode.ai/inference/openai/v1",
-        model,
-        apiKey: env.OPENCODE_API_KEY,
-        reasoningEffort: "low",
-        fetcher,
-      }),
-    });
-  }
-  if (env.GEMINI_API_KEY && !tiers.some((tier) => tier.name.startsWith("gemini/"))) {
+  if (env.GEMINI_API_KEY) {
     const model = env.GEMINI_MODEL ?? "gemini-2.5-flash";
     tiers.push({
       name: "gemini/" + model,
@@ -109,6 +82,20 @@ export function chainFromEnv(env: ChainEnv, fetcher?: Fetch, options: ChainOptio
         }),
       });
     }
+  }
+  if (env.OPENCODE_API_KEY) {
+    const model = env.OPENCODE_MODEL ?? "claude-haiku-5-5";
+    tiers.push({
+      name: "opencode/" + model,
+      client: openAiCompatible({
+        provider: "opencode",
+        baseUrl: "https://opencode.ai/inference/openai/v1",
+        model,
+        apiKey: env.OPENCODE_API_KEY,
+        reasoningEffort: "low",
+        fetcher,
+      }),
+    });
   }
   return tiers;
 }

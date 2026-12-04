@@ -160,13 +160,13 @@ describe("the chain", () => {
 });
 
 describe("the chain from the environment", () => {
-  it("orders OpenCode, Gemini, Groq big, Groq second", () => {
+  it("orders Gemini, Groq big, Groq second, and OpenCode (Haiku) last", () => {
     const tiers = chainFromEnv({ OPENCODE_API_KEY: "a", GEMINI_API_KEY: "b", GROQ_API_KEY: "c" });
     expect(tiers.map((tier) => tier.name)).toEqual([
-      "opencode/claude-haiku-5-5",
       "gemini/gemini-2.5-flash",
       "groq/openai/gpt-oss-120b",
       "groq/qwen/qwen3.8-27b",
+      "opencode/claude-haiku-5-5",
     ]);
   });
   it("leaves out a tier with no key", () => {
@@ -175,7 +175,7 @@ describe("the chain from the environment", () => {
       "groq/qwen/qwen3.8-27b",
     ]);
   });
-  it("falls through a dead OpenCode to Gemini, end to end on recorded replies", async () => {
+  it("asks Gemini first and never reaches OpenCode when Gemini answers", async () => {
     const calls: string[] = [];
     const fetcher: Fetch = async (url) => {
       calls.push(url);
@@ -185,7 +185,8 @@ describe("the chain from the environment", () => {
     const tiers = chainFromEnv({ OPENCODE_API_KEY: "a", GEMINI_API_KEY: "b" }, fetcher);
     const result = await chain(tiers).generate({ prompt: "p" });
     expect(result.provider).toBe("gemini");
-    expect(calls).toHaveLength(2);
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).not.toContain("opencode");
   });
   it("reports token counts when the provider sends them", async () => {
     const client = openAiCompatible({
