@@ -2330,13 +2330,14 @@ html.dark .sv {
   text-decoration: none;
 }
 .ai--icon .ai__icon,
-.top-link {
+.ai__icon.top-link {
   justify-content: center;
   width: 32px;
   padding: 0;
 }
 .ai--icon .ai__icon svg,
-.top-link svg {
+.ai__icon.top-link svg {
+  flex: 0 0 auto;
   margin-right: 0;
 }
 .ai__icon {
