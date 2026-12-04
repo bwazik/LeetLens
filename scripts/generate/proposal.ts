@@ -53,6 +53,8 @@ export const Proposal = z.discriminatedUnion("status", [
     .object({
       status: z.literal("proposal"),
       approaches: z.array(ApproachProposal).min(1).max(3),
+      /** The pattern the problem registers under, e.g. "Dynamic Programming". */
+      pattern: z.string().min(3).max(40).optional(),
       /** Names of the typed inputs, camelCase: `n`, `nums`, `target`. */
       fields: z
         .array(z.string().regex(/^[a-z][A-Za-z0-9]*$/, "use a camelCase name like nums"))

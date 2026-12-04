@@ -22,6 +22,15 @@ async function isAdmin(): Promise<boolean> {
   }
 }
 
+/** "322 Coin Change" or "#322 Coin Change": the number and the title, in that order. */
+function parseProblem(text: string): { number: number; title: string } | null {
+  const match = /^\s*#?(\d{1,4})\s+(.{2,})$/.exec(text);
+  if (!match) return null;
+  const number = Number(match[1]);
+  if (!number) return null;
+  return { number, title: match[2].trim() };
+}
+
 const headers = (value: string) => ({
   Authorization: "token " + value,
   Accept: "application/vnd.github+json",
@@ -30,6 +39,7 @@ const headers = (value: string) => ({
 
 interface Body {
   slug?: string;
+  message?: string;
   number?: number;
   title?: string;
   proposal?: unknown;
@@ -60,7 +70,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "That request had no JSON body." }, { status: 400 });
   }
   const proposal = body.proposal as
-    { status?: string; approaches?: unknown; examples?: unknown } | undefined;
+    { status?: string; approaches?: unknown; examples?: unknown; pattern?: string } | undefined;
   if (!proposal || proposal.status !== "proposal" || !Array.isArray(proposal.approaches)) {
     return Response.json({ ok: false, error: "There is no proposal to save." }, { status: 400 });
   }
@@ -76,17 +86,34 @@ export async function POST(request: Request) {
       pattern = pattern ?? problem.tags[0];
     }
   }
+  // A panel on the home page is naming a problem that has no row yet, so the words
+  // that named it are the only source of its number and title.
+  if ((!number || !title) && body.message) {
+    const parsed = parseProblem(body.message);
+    if (parsed) {
+      number = number ?? parsed.number;
+      title = title ?? parsed.title;
+    }
+  }
   if (!number || !title) {
     return Response.json(
-      { ok: false, error: "I do not know which problem this is." },
+      {
+        ok: false,
+        error:
+          "This is a new problem, so I need its number and title: say it as \"322 Coin Change\", or type the number and title into the panel first.",
+      },
       { status: 400 },
     );
+  }
+  if (!pattern) {
+    pattern = proposal.pattern;
   }
   if (!pattern) {
     return Response.json(
       {
         ok: false,
-        error: "This problem has no pattern to register under, so the gates cannot save it.",
+        error:
+          "This problem has no pattern to register under. Name the pattern in the request (for example \"pattern: Dynamic Programming\"), or open the panel on an existing problem page.",
       },
       { status: 400 },
     );

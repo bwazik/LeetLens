@@ -42,6 +42,7 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
   const [saveable, setSaveable] = useState<unknown>(null);
   const [run, setRun] = useState<{ id: number | null; url: string } | null>(null);
   const [landing, setLanding] = useState(false);
+  const [asked, setAsked] = useState("");
   const nextId = useRef(1);
   const area = useRef<HTMLTextAreaElement | null>(null);
 
@@ -100,6 +101,7 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
     const value = text.trim();
     if (!value || !canType || busy) return;
     say("you", value);
+    setAsked(value);
     setText("");
     setBusy(true);
     try {
@@ -136,7 +138,13 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
       const reply = await fetch("/api/ai/apply", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ slug: scope === "approach" ? slug : undefined, proposal: saveable }),
+        body: JSON.stringify({
+          slug: scope === "approach" ? slug : undefined,
+          proposal: saveable,
+          // A new problem has no page and no database row yet, so the words that
+          // named it are the only place its number and title come from.
+          message: scope === "problem" ? asked : undefined,
+        }),
       });
       const data = (await reply.json()) as { ok: boolean; error?: string; runId?: number | null; url?: string };
       setLanding(false);
