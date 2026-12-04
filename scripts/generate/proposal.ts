@@ -138,6 +138,26 @@ export function checkProposal(result: ProposalResult): string[] {
           );
         }
         problems.push(...checkViews(approach.id, approach.vars, approach.views, approach.state));
+        // The other direction: a collection the views draw is a structure the code keeps,
+        // so state must name it (a stack in the views and none in state is the 739 defect).
+        for (const view of approach.views) {
+          if (
+            view.kind !== "scalar" &&
+            !approach.state.some((entry) => entry.name === view.source)
+          ) {
+            problems.push(
+              approach.id +
+                ": view `" +
+                view.id +
+                "` draws " +
+                view.source +
+                ", but state declares no " +
+                view.kind +
+                " named " +
+                view.source,
+            );
+          }
+        }
       }
     }
     for (const entry of approach.state) {

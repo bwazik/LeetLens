@@ -336,7 +336,7 @@ describe("the state a proposal must name", () => {
       state: [{ name: "answer", kind: "row", view: "array" }],
     };
     expect(checkProposal(Proposal.parse(withApproach(noStack))).join(" ")).toContain(
-      "declares no stack",
+      "state declares no stack named waiting",
     );
   });
 
