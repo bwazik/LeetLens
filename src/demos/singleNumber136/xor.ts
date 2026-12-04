@@ -83,7 +83,7 @@ export function buildPlan(numsText: string = INPUT_NUMS): Plan {
 
 export const approach: ApproachSpec = {
   id: "xor",
-  label: "xor every number",
+  label: "XOR Every Number",
   summary:
     "XOR folds every number into one running value. Equal pairs cancel to zero, so the value left is the number that appears once: O(n) time, O(1) space.",
   build: (values) => buildPlan(values.nums ?? ""),
