@@ -206,6 +206,7 @@ export function seedApproachFile(input: SeedInput): string {
     " */",
     "export const SOURCE = `function " + input.entry + "(" + fields.join(", ") + ") {",
     "  // TODO: the algorithm the walk describes, one marker after each state change.",
+    "  // Return the answer inline; a row kept in a variable needs a view this file has no id for.",
     "  return [];",
     "}`;",
     "",
