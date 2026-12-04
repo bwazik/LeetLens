@@ -45,6 +45,9 @@ export const ENTRY = "climbingStairs";
 export const WATCH: WatchEntry[] = [
   { name: "callStack", expr: "callStack" },
   { name: "currentStep", expr: "currentStep" },
+  // The stack is empty on the last beat, so no step is being asked about: the box
+  // says so rather than keeping the call that just came off it.
+  { name: "stepShown", expr: "beat === 'done' ? 'none' : currentStep" },
   { name: "returned", expr: "returned" },
 ];
 
@@ -61,7 +64,7 @@ export const NOTES: Record<string, string> = {
  */
 export const STATE: StateEntry[] = [
   { name: "callStack", kind: "stack", view: "stack" },
-  { name: "currentStep", kind: "scalar", view: "step" },
+  { name: "stepShown", kind: "scalar", view: "step" },
   { name: "returned", kind: "scalar", view: "returns" },
 ];
 

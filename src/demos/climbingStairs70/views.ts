@@ -7,7 +7,7 @@ import type { PlanLayout, ViewSpec } from "../../lib/plan";
  */
 export const VIEWS: ViewSpec[] = [
   { kind: "stack", id: "stack", label: "call stack", source: "callStack" },
-  { kind: "scalar", id: "step", label: "current step", source: "currentStep", emphasis: true },
+  { kind: "scalar", id: "step", label: "current step", source: "stepShown", emphasis: true },
   { kind: "scalar", id: "returns", label: "returns", source: "returned" },
 ];
 

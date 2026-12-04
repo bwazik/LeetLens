@@ -2223,6 +2223,42 @@ html.dark .sv {
   }
 }
 
+/* A phone cannot hold the problem text and the drawing side by side: the split
+   was still three columns at 390px, so the visualization had about half a phone
+   to itself and its canvas and panels scrolled away under the caption. On the
+   visualization tab the drawing takes the whole width and the whole height, and
+   the problem text is one tap away on its own tab, the way a phone shows one
+   pane at a time. */
+@media (max-width: 640px) {
+  .work[data-tab="visualization"] .work__split {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .work[data-tab="visualization"] .work__left .work__scroll {
+    display: none;
+  }
+  .work[data-tab="visualization"] .work__divider {
+    display: none;
+  }
+  .work[data-tab="visualization"] .work__tabs {
+    gap: 14px;
+    padding: 0 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .work[data-tab="visualization"] .work__tabs::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* A phone's toolbar makes 100vh taller than the screen, which puts the controls
+   below the fold. dvh follows what is actually visible. */
+@supports (height: 100dvh) {
+  .work {
+    height: calc(100dvh - 50px);
+  }
+}
+
 /* Keyboard mode: the shortcut strip stands where the controls stood, slimmer, so
    the drawing takes the room the row leaves. */
 .keys {

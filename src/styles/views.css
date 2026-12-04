@@ -822,6 +822,13 @@
     justify-content: center;
   }
 
+  /* One card is the whole stack: it sits at the top of the well, under the
+     "top" mark, instead of resting on the floor with a well of empty space above
+     it, which reads as the bottom of a stack that has more under it. */
+  .stack:has(> .stack__item:only-child) {
+    justify-content: flex-end;
+  }
+
   .stack__empty {
     display: grid;
     place-items: center;

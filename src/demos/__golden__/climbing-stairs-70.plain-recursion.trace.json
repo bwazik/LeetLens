@@ -24,6 +24,10 @@
           "t": "num",
           "v": 4
         },
+        "stepShown": {
+          "t": "num",
+          "v": 4
+        },
         "returned": {
           "t": "num",
           "v": 0
@@ -51,6 +55,10 @@
           ]
         },
         "currentStep": {
+          "t": "num",
+          "v": 3
+        },
+        "stepShown": {
           "t": "num",
           "v": 3
         },
@@ -88,6 +96,10 @@
           "t": "num",
           "v": 2
         },
+        "stepShown": {
+          "t": "num",
+          "v": 2
+        },
         "returned": {
           "t": "num",
           "v": 0
@@ -115,6 +127,10 @@
           ]
         },
         "currentStep": {
+          "t": "num",
+          "v": 2
+        },
+        "stepShown": {
           "t": "num",
           "v": 2
         },
@@ -152,6 +168,10 @@
           "t": "num",
           "v": 1
         },
+        "stepShown": {
+          "t": "num",
+          "v": 1
+        },
         "returned": {
           "t": "num",
           "v": 2
@@ -182,6 +202,10 @@
           "t": "num",
           "v": 1
         },
+        "stepShown": {
+          "t": "num",
+          "v": 1
+        },
         "returned": {
           "t": "num",
           "v": 1
@@ -205,6 +229,10 @@
           ]
         },
         "currentStep": {
+          "t": "num",
+          "v": 3
+        },
+        "stepShown": {
           "t": "num",
           "v": 3
         },
@@ -238,6 +266,10 @@
           "t": "num",
           "v": 2
         },
+        "stepShown": {
+          "t": "num",
+          "v": 2
+        },
         "returned": {
           "t": "num",
           "v": 3
@@ -264,6 +296,10 @@
           "t": "num",
           "v": 2
         },
+        "stepShown": {
+          "t": "num",
+          "v": 2
+        },
         "returned": {
           "t": "num",
           "v": 2
@@ -284,6 +320,10 @@
         "currentStep": {
           "t": "num",
           "v": 4
+        },
+        "stepShown": {
+          "t": "str",
+          "v": "none"
         },
         "returned": {
           "t": "num",
