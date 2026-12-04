@@ -343,11 +343,6 @@ export default function Player({ plan, debug: debugProp, onDebugChange }: Player
             reset
           </span>
           <span className="keys__hint">
-            <kbd className="keys__key">Home</kbd>
-            <kbd className="keys__key">End</kbd>
-            first / last step
-          </span>
-          <span className="keys__hint">
             <kbd className="keys__key">Esc</kbd>
             leave keyboard mode
           </span>
