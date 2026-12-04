@@ -29,6 +29,14 @@ const good = {
       canvas: "array",
       rail: ["scalar"],
       beats: 6,
+      vars: [
+        { name: "bits", type: "ints" },
+        { name: "n", type: "int" },
+      ],
+      views: [
+        { id: "array", kind: "array", label: "Bits", source: "bits" },
+        { id: "scalar", kind: "scalar", label: "n", source: "n" },
+      ],
       state: [
         { name: "bits", kind: "row", view: "array" },
         { name: "n", kind: "scalar", view: "scalar" },
@@ -262,6 +270,14 @@ describe("the structures and the views that draw them", () => {
           canvas: "stack",
           rail: ["array"],
           beats: 12,
+          vars: [
+            { name: "waiting", type: "ints" },
+            { name: "answer", type: "ints" },
+          ],
+          views: [
+            { id: "stack", kind: "stack", label: "Waiting", source: "waiting" },
+            { id: "array", kind: "array", label: "Answer", source: "answer" },
+          ],
           state: [
             { name: "waiting", kind: "stack", view: "stack" },
             { name: "answer", kind: "row", view: "array" },
@@ -288,6 +304,14 @@ describe("the state a proposal must name", () => {
     canvas: "stack",
     rail: ["array"],
     beats: 12,
+    vars: [
+      { name: "waiting", type: "ints" },
+      { name: "answer", type: "ints" },
+    ],
+    views: [
+      { id: "stack", kind: "stack", label: "Waiting", source: "waiting" },
+      { id: "array", kind: "array", label: "Answer", source: "answer" },
+    ],
     state: [
       { name: "waiting", kind: "stack", view: "stack" },
       { name: "answer", kind: "row", view: "array" },

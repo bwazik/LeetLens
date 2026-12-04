@@ -30,6 +30,14 @@ export const PROPOSAL = {
       canvas: "array",
       rail: ["scalar"],
       beats: 6,
+      vars: [
+        { name: "bits", type: "ints" },
+        { name: "n", type: "int" },
+      ],
+      views: [
+        { id: "array", kind: "array", label: "Bits", source: "bits" },
+        { id: "scalar", kind: "scalar", label: "n", source: "n" },
+      ],
       state: [
         { name: "bits", kind: "row", view: "array" },
         { name: "n", kind: "scalar", view: "scalar" },

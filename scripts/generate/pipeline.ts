@@ -5,6 +5,7 @@
  * The model client and the gate runner are passed in, so every test runs on
  * recorded replies and a stub or the real isolated gates, never a live model.
  */
+import { viewsFile } from "./slots";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -270,9 +271,19 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
   const current: Record<string, string> = {};
   // In a merge the pipeline registers the approach in index.ts itself, so the only
   // file the model writes is the approach's own.
+  // One approach with declared views: views.ts is a template over the declaration.
+  const declared = !merge && input.approaches.length === 1 ? input.approaches[0] : undefined;
+  const fixedViews =
+    declared?.vars && declared.views ? viewsFile(declared.vars, declared.views) : undefined;
   const targets = merge
     ? approachIds.map((id) => id + ".ts")
-    : ["input.ts", "reference.ts", "views.ts", ...approachIds.map((id) => id + ".ts"), "index.ts"];
+    : [
+        "input.ts",
+        "reference.ts",
+        ...(fixedViews ? [] : ["views.ts"]),
+        ...approachIds.map((id) => id + ".ts"),
+        "index.ts",
+      ];
   for (let attempt = 1; attempt <= tries; attempt += 1) {
     input.onProgress?.({ stage: "asking", attempt, of: tries });
     // One call per file: a reply can no longer be cut off by the length cap, a failure is
@@ -299,6 +310,7 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
     for (const [name, code] of Object.entries(current)) {
       if (!redo.includes(name)) files[name] = code;
     }
+    if (fixedViews) files["views.ts"] = fixedViews;
     let promptHash = "";
     let lastReply: { model: string; provider: string } | undefined;
     let problemsFound: string[] = [];

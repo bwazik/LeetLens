@@ -2,6 +2,8 @@
  * Step one of the generator: ask the model for approaches, validate the reply,
  * and on a bad reply say what was wrong and ask again, a bounded number of times.
  */
+import { PATTERNS } from "../../src/demos/patterns";
+import { SLOTS, SLOT_KINDS, VAR_NOTES, VAR_TYPES } from "./slots";
 import type { LlmClient } from "../llm/types";
 import { VIEW_KINDS, VIEW_NOTES, structureCatalogue } from "./menu";
 import { Proposal, checkProposal, type ProposalResult } from "./proposal";
@@ -53,8 +55,29 @@ export function buildPrompt(problem: ProblemRef, feedback?: string): string {
     "If the problem's state needs something a view's note rules out (for example edge weights or",
     "distances), do not stretch the view: answer with needs-view and say what is missing.",
     "",
+    "When every view of an approach is one of " +
+      SLOT_KINDS.join(", ") +
+      ", the approach also declares `vars` (every value its walk records, as {name,type}) and `views`",
+    "(each {id,kind,label,source}, plus `columns` and `states` for a grid, `pointers:[{name,var}]` for an array).",
+    "The first view is the canvas, the rest the rail. Variable types: " +
+      VAR_TYPES.map((t) => t + " = " + VAR_NOTES[t]).join("; ") +
+      ".",
+    "What each slot takes: " +
+      Object.entries(SLOTS)
+        .map(
+          ([kind, slots]) =>
+            kind +
+            " {" +
+            Object.entries(slots)
+              .map(([slot, types]) => slot + ": " + types.join("|"))
+              .join(", ") +
+            "}",
+        )
+        .join("; ") +
+      ". A grid's `columns` is an int variable, its `states` a states variable. Every `state` name must be the `source` of a view.",
+    "`pattern` must be exactly one of: " + PATTERNS.map((p) => p.name).join(", ") + ".",
     "Reply with exactly one of these JSON shapes:",
-    '{"status":"proposal","approaches":[{"id":"kebab-case","label":"...","summary":"...","walk":"...","canvas":"stack","rail":["array","scalar"],"beats":8,"state":[{"name":"waiting","kind":"stack","view":"stack"},{"name":"answer","kind":"row","view":"array"}]}],"fields":["n"],"examples":[{"input":{"n":"11"},"result":"3"}]}',
+    '{"status":"proposal","approaches":[{"id":"kebab-case","label":"...","summary":"...","walk":"...","canvas":"stack","rail":["array","scalar"],"beats":8,"vars":[{"name":"waiting","type":"ints"},{"name":"answer","type":"int"}],"views":[{"id":"stack","kind":"stack","label":"Waiting","source":"waiting"},{"id":"answer","kind":"scalar","label":"Answer","source":"answer"}],"state":[{"name":"waiting","kind":"stack","view":"stack"},{"name":"answer","kind":"row","view":"array"}]}],"fields":["n"],"examples":[{"input":{"n":"11"},"result":"3"}]}',
     '`pattern` names the one pattern the problem registers under, e.g. "Dynamic Programming".',
     "fields names the typed inputs in camelCase. examples are one to three small worked examples you are",
     "sure of, every value as a string; a person checks them against the problem page.",

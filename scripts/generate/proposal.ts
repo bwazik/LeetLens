@@ -6,6 +6,8 @@
 import { z } from "zod";
 import { STRUCTURE_KINDS } from "../../src/lib/demo";
 import { Examples } from "./examples";
+import { PATTERNS } from "../../src/demos/patterns";
+import { SLOT_KINDS, VarDecl, ViewDecl, checkViews, inScope } from "./slots";
 import { MAX_BEATS, MIN_BEATS, VIEW_KINDS, VIEWS_FOR_STRUCTURE, requiredStructures } from "./menu";
 
 const kebab = z
@@ -24,7 +26,7 @@ const stateEntry = z
   })
   .strict();
 
-export const ApproachProposal = z
+const ApproachShape = z
   .object({
     id: kebab,
     label: z.string().min(3).max(60),
@@ -43,10 +45,27 @@ export const ApproachProposal = z
      */
     state: z.array(stateEntry).min(1).max(6),
     beats: z.number().int().min(MIN_BEATS).max(MAX_BEATS),
+    /**
+     * The trace variables the walk records, each with a type, and the views that draw
+     * them, each slot wired to a variable of the type it needs. Required when every
+     * view is one of ${SLOT_KINDS.join(", ")}; the other kinds stay on the old path.
+     */
+    vars: z.array(VarDecl).min(1).max(12).optional(),
+    views: z.array(ViewDecl).min(1).max(5).optional(),
   })
   .strict();
 
-export type ApproachProposal = z.infer<typeof ApproachProposal>;
+/** When views are declared, the canvas and rail are read off them, so they cannot disagree. */
+export const ApproachProposal = z.preprocess((raw) => {
+  if (typeof raw !== "object" || raw === null) return raw;
+  const object = raw as Record<string, unknown>;
+  const views = object.views;
+  if (!Array.isArray(views) || views.length === 0 || object.canvas !== undefined) return raw;
+  const kinds = views.map((entry) => (entry as { kind?: unknown }).kind);
+  return { ...object, canvas: kinds[0], rail: kinds.slice(1) };
+}, ApproachShape);
+
+export type ApproachProposal = z.infer<typeof ApproachShape>;
 
 export const Proposal = z.discriminatedUnion("status", [
   z
@@ -54,7 +73,7 @@ export const Proposal = z.discriminatedUnion("status", [
       status: z.literal("proposal"),
       approaches: z.array(ApproachProposal).min(1).max(3),
       /** The pattern the problem registers under, e.g. "Dynamic Programming". */
-      pattern: z.string().min(3).max(40).optional(),
+      pattern: z.enum(PATTERNS.map((entry) => entry.name) as [string, ...string[]]).optional(),
       /** Names of the typed inputs, camelCase: `n`, `nums`, `target`. */
       fields: z
         .array(z.string().regex(/^[a-z][A-Za-z0-9]*$/, "use a camelCase name like nums"))
@@ -87,6 +106,26 @@ export function checkProposal(result: ProposalResult): string[] {
     const declared = approach.state.map((entry) => entry.name);
     if (declared.length !== new Set(declared).size) {
       problems.push(approach.id + ": state names must be distinct");
+    }
+    const kinds = [approach.canvas, ...approach.rail];
+    if (inScope(kinds)) {
+      if (!approach.vars || !approach.views) {
+        problems.push(
+          approach.id +
+            ": declare `vars` (each trace variable with its type) and `views` (each view with its slots wired to those variables); every view here is one of " +
+            SLOT_KINDS.join(", "),
+        );
+      } else {
+        const declared = approach.views.map((entry) => entry.kind);
+        if (declared.join(",") !== kinds.join(",")) {
+          problems.push(
+            approach.id +
+              ": views must be the canvas first then the rail, in order: " +
+              kinds.join(", "),
+          );
+        }
+        problems.push(...checkViews(approach.id, approach.vars, approach.views, approach.state));
+      }
     }
     for (const entry of approach.state) {
       const fits = VIEWS_FOR_STRUCTURE[entry.kind] ?? [];

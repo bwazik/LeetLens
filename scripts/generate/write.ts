@@ -193,7 +193,26 @@ export function buildWritePrompt(input: {
             (entry) => entry.name + " (" + entry.kind + ", drawn by the " + entry.view + " view)",
           )
           .join(", ") +
-        ".",
+        "." +
+        (approach.vars && approach.views
+          ? " WATCH records exactly these variables, with these types: " +
+            approach.vars.map((v) => v.name + " (" + v.type + ")").join(", ") +
+            ". views.ts is already written from the proposal and draws them as: " +
+            approach.views
+              .map(
+                (v) =>
+                  v.id +
+                  " = " +
+                  v.kind +
+                  " of " +
+                  v.source +
+                  (v.columns ? ", columns " + v.columns : "") +
+                  (v.states ? ", states " + v.states : "") +
+                  (v.pointers ? ", pointers " + v.pointers.map((p) => p.var).join("/") : ""),
+              )
+              .join("; ") +
+            ". Use these exact WATCH names and types (a `cells` variable is ONE flat list, a `states` variable one state word per cell, a `map`/`set` a real Map/Set), and do not write views.ts."
+          : ""),
     ),
     "",
     input.only
