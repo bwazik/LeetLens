@@ -1,0 +1,1155 @@
+{
+  "schema": 2,
+  "demo": "sliding-window-maximum-239",
+  "input": "1, 3, -1, -3, 5, 3, 6, 7 | k=3",
+  "result": "3 3 5 5 6 7",
+  "steps": [
+    {
+      "i": 0,
+      "line": 4,
+      "marker": "open",
+      "note": "Walk the list left to right. The window keeps indexes whose values fall from front to back, so the front is the largest.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": []
+        },
+        "best": {
+          "t": "num",
+          "v": 0
+        },
+        "i": {
+          "t": "num",
+          "v": 0
+        },
+        "text": {
+          "t": "str",
+          "v": ""
+        },
+        "size": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 10,
+      "marker": "add",
+      "note": "Index 0 joins the back. The window is still filling, so there is no answer yet.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 1
+        },
+        "i": {
+          "t": "num",
+          "v": 0
+        },
+        "text": {
+          "t": "str",
+          "v": ""
+        },
+        "size": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 7,
+      "marker": "drop",
+      "note": "Position 1: a smaller value at the back can never be the maximum again, so its index leaves the back. The deque now holds 0 indexes.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": []
+        },
+        "best": {
+          "t": "num",
+          "v": 0
+        },
+        "i": {
+          "t": "num",
+          "v": 1
+        },
+        "text": {
+          "t": "str",
+          "v": ""
+        },
+        "size": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 10,
+      "marker": "add",
+      "note": "Index 1 joins the back. The window is still filling, so there is no answer yet.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 3
+        },
+        "i": {
+          "t": "num",
+          "v": 1
+        },
+        "text": {
+          "t": "str",
+          "v": ""
+        },
+        "size": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 14,
+      "marker": "emit",
+      "note": "Position 2: the front holds the largest value, 3. Answers so far: 3.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 3
+        },
+        "i": {
+          "t": "num",
+          "v": 2
+        },
+        "text": {
+          "t": "str",
+          "v": "3"
+        },
+        "size": {
+          "t": "num",
+          "v": 2
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 14,
+      "marker": "emit",
+      "note": "Position 3: the front holds the largest value, 3. Answers so far: 3 3.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 3
+        },
+        "i": {
+          "t": "num",
+          "v": 3
+        },
+        "text": {
+          "t": "str",
+          "v": "3 3"
+        },
+        "size": {
+          "t": "num",
+          "v": 3
+        }
+      }
+    },
+    {
+      "i": 6,
+      "line": 7,
+      "marker": "drop",
+      "note": "Position 4: a smaller value at the back can never be the maximum again, so its index leaves the back. The deque now holds 2 indexes.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 2
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 3
+        },
+        "i": {
+          "t": "num",
+          "v": 4
+        },
+        "text": {
+          "t": "str",
+          "v": "3 3"
+        },
+        "size": {
+          "t": "num",
+          "v": 2
+        }
+      }
+    },
+    {
+      "i": 7,
+      "line": 7,
+      "marker": "drop",
+      "note": "Position 4: a smaller value at the back can never be the maximum again, so its index leaves the back. The deque now holds 1 indexes.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 3
+        },
+        "i": {
+          "t": "num",
+          "v": 4
+        },
+        "text": {
+          "t": "str",
+          "v": "3 3"
+        },
+        "size": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    },
+    {
+      "i": 8,
+      "line": 7,
+      "marker": "drop",
+      "note": "Position 4: a smaller value at the back can never be the maximum again, so its index leaves the back. The deque now holds 0 indexes.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": []
+        },
+        "best": {
+          "t": "num",
+          "v": 0
+        },
+        "i": {
+          "t": "num",
+          "v": 4
+        },
+        "text": {
+          "t": "str",
+          "v": "3 3"
+        },
+        "size": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 9,
+      "line": 14,
+      "marker": "emit",
+      "note": "Position 4: the front holds the largest value, 5. Answers so far: 3 3 5.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "num",
+              "v": 4
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 5
+        },
+        "i": {
+          "t": "num",
+          "v": 4
+        },
+        "text": {
+          "t": "str",
+          "v": "3 3 5"
+        },
+        "size": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    },
+    {
+      "i": 10,
+      "line": 14,
+      "marker": "emit",
+      "note": "Position 5: the front holds the largest value, 5. Answers so far: 3 3 5 5.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 5
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 5
+        },
+        "i": {
+          "t": "num",
+          "v": 5
+        },
+        "text": {
+          "t": "str",
+          "v": "3 3 5 5"
+        },
+        "size": {
+          "t": "num",
+          "v": 2
+        }
+      }
+    },
+    {
+      "i": 11,
+      "line": 7,
+      "marker": "drop",
+      "note": "Position 6: a smaller value at the back can never be the maximum again, so its index leaves the back. The deque now holds 1 indexes.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "num",
+              "v": 4
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 5
+        },
+        "i": {
+          "t": "num",
+          "v": 6
+        },
+        "text": {
+          "t": "str",
+          "v": "3 3 5 5"
+        },
+        "size": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    },
+    {
+      "i": 12,
+      "line": 7,
+      "marker": "drop",
+      "note": "Position 6: a smaller value at the back can never be the maximum again, so its index leaves the back. The deque now holds 0 indexes.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": []
+        },
+        "best": {
+          "t": "num",
+          "v": 0
+        },
+        "i": {
+          "t": "num",
+          "v": 6
+        },
+        "text": {
+          "t": "str",
+          "v": "3 3 5 5"
+        },
+        "size": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 13,
+      "line": 14,
+      "marker": "emit",
+      "note": "Position 6: the front holds the largest value, 6. Answers so far: 3 3 5 5 6.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "num",
+              "v": 6
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 6
+        },
+        "i": {
+          "t": "num",
+          "v": 6
+        },
+        "text": {
+          "t": "str",
+          "v": "3 3 5 5 6"
+        },
+        "size": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    },
+    {
+      "i": 14,
+      "line": 7,
+      "marker": "drop",
+      "note": "Position 7: a smaller value at the back can never be the maximum again, so its index leaves the back. The deque now holds 0 indexes.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": []
+        },
+        "best": {
+          "t": "num",
+          "v": 0
+        },
+        "i": {
+          "t": "num",
+          "v": 7
+        },
+        "text": {
+          "t": "str",
+          "v": "3 3 5 5 6"
+        },
+        "size": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 15,
+      "line": 14,
+      "marker": "emit",
+      "note": "Position 7: the front holds the largest value, 7. Answers so far: 3 3 5 5 6 7.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": -1
+            },
+            {
+              "t": "num",
+              "v": -3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "best": {
+          "t": "num",
+          "v": 7
+        },
+        "i": {
+          "t": "num",
+          "v": 7
+        },
+        "text": {
+          "t": "str",
+          "v": "3 3 5 5 6 7"
+        },
+        "size": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    }
+  ]
+}

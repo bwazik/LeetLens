@@ -43,6 +43,7 @@ import { demo as singleNumber136 } from "./singleNumber136";
 import { demo as coinChange322 } from "./coinChange322";
 import { demo as editDistance72 } from "./editDistance72";
 import { demo as minimumWindowSubstring76 } from "./minimumWindowSubstring76";
+import { demo as slidingWindowMaximum239 } from "./slidingWindowMaximum239";
 import type { DemoSpec } from "../lib/demo";
 
 export const PROBLEMS: DemoSpec[] = [
@@ -85,4 +86,5 @@ export const PROBLEMS: DemoSpec[] = [
   coinChange322,
   editDistance72,
   minimumWindowSubstring76,
+  slidingWindowMaximum239,
 ];
