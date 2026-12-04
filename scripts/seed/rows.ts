@@ -7,12 +7,29 @@
  * problem cannot arrive on the site with a different shape than a seeded one.
  *
  * Nothing is invented here. A demo carries its number and title (in its label),
- * its LeetCode link (in its provenance), and its worked examples; it does not
- * carry the statement text, the constraints, the difficulty or an editorial, so
- * those stay empty and the page says so rather than showing a guess.
+ * its LeetCode link (in its provenance) and its worked examples. The statement,
+ * the constraints and the difficulty come from LeetCode itself: the generator
+ * writes them beside the demo as `content.json` once the gates pass, and a row
+ * reads that file when it exists. A demo without one keeps those fields empty
+ * rather than showing a guess.
  */
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { PROBLEMS } from "../../src/demos/index";
 import { PATTERNS } from "../../src/demos/patterns";
+
+export type Difficulty = "easy" | "medium" | "hard";
+
+/** What `content.json` holds: LeetCode's own words for one problem. */
+export interface FolderContent {
+  number: number;
+  slug: string;
+  difficulty: Difficulty;
+  statement: string[];
+  constraints: string[];
+  source: string;
+  fetchedAt: string;
+}
 
 export interface SeedRow {
   number: number;
@@ -21,6 +38,37 @@ export interface SeedRow {
   url: string;
   examples: { input: string; output: string }[];
   pattern: string | null;
+  /** LeetCode's rating, or null when nobody fetched one. */
+  difficulty: Difficulty | null;
+  /** LeetCode's statement paragraphs, empty when not fetched. */
+  statement: string[];
+  /** LeetCode's constraints, empty when not fetched. */
+  constraints: string[];
+  /** The file the text came from, when it came from one. */
+  contentFile: string | null;
+}
+
+/** Every `src/demos/<folder>/content.json`, keyed by problem number. */
+export function loadFolderContent(
+  root = process.cwd(),
+): Map<number, FolderContent & { file: string }> {
+  const found = new Map<number, FolderContent & { file: string }>();
+  const demos = path.join(root, "src", "demos");
+  if (!existsSync(demos)) return found;
+  for (const entry of readdirSync(demos, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const file = path.join(demos, entry.name, "content.json");
+    if (!existsSync(file)) continue;
+    try {
+      const parsed = JSON.parse(readFileSync(file, "utf8")) as FolderContent;
+      if (typeof parsed.number === "number" && Array.isArray(parsed.statement)) {
+        found.set(parsed.number, { ...parsed, file: path.relative(root, file) });
+      }
+    } catch {
+      // A broken file is not worth failing a seed over; the row keeps its empty fields.
+    }
+  }
+  return found;
 }
 
 /** "2, 7, 11, 15" plus a field name becomes "numbers = 2, 7, 11, 15". */
@@ -48,6 +96,7 @@ export interface SeedRows {
 }
 
 export function problemRows(): SeedRows {
+  const content = loadFolderContent();
   const patternOf = new Map<string, string>();
   for (const pattern of PATTERNS) {
     for (const id of pattern.problems) patternOf.set(id, pattern.name);
@@ -66,6 +115,7 @@ export function problemRows(): SeedRows {
       skipped.push(demo.id + " (no number or no LeetCode link in its provenance)");
       continue;
     }
+    const fetched = content.get(number) ?? null;
     rows.push({
       number,
       slug,
@@ -76,12 +126,16 @@ export function problemRows(): SeedRows {
         output: example.result,
       })),
       pattern: patternOf.get(demo.id) ?? null,
+      difficulty: fetched?.difficulty ?? null,
+      statement: fetched?.statement ?? [],
+      constraints: fetched?.constraints ?? [],
+      contentFile: fetched ? fetched.file : null,
     });
   }
   return { rows, skipped };
 }
 
-/** The content column for a row: our examples, and no invented statement. */
+/** The content column for a row: LeetCode's words when we have them, our examples always. */
 export function contentOf(row: SeedRow): Record<string, unknown> {
-  return { statement: [], examples: row.examples, constraints: [] };
+  return { statement: row.statement, examples: row.examples, constraints: row.constraints };
 }

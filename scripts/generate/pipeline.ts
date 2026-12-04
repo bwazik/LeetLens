@@ -21,6 +21,7 @@ import { gateLine, type GateRunner } from "./isolated";
 import { formatFiles } from "./housekeeping";
 import type { ApproachProposal } from "./proposal";
 import type { ProblemRef } from "./propose";
+import { fetchLeetCodeText, writeContentJson } from "./leetcode";
 import { registerProblem } from "./register";
 import { namesFor, scaffoldProblem, writeProvenance } from "./scaffold";
 import { checkScope } from "./scope";
@@ -390,6 +391,18 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
           gates: lastGates,
         },
       });
+      // The problem's own words, so the row this run's job writes is complete.
+      // Best effort on purpose: a fetch that fails leaves those fields empty and
+      // the run still passed its gates.
+      if (!merge) {
+        try {
+          const text = await fetchLeetCodeText(names.slug);
+          if (text) writeContentJson(scaffold.dir, text);
+          else console.warn("leetcode: no text for " + names.slug + ", the row keeps empty fields");
+        } catch (error) {
+          console.warn("leetcode: text fetch failed (" + String((error as Error).message) + ")");
+        }
+      }
       let registered = false;
       if (input.pattern && !merge) {
         registerProblem(input.root, { folder: names.folder, id: names.id, pattern: input.pattern });
