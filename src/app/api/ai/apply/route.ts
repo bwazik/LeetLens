@@ -6,6 +6,7 @@
  * workflow in this repo (.github/workflows/ai-generate.yml). This route only
  * dispatches it and reports what the run did.
  */
+import { parseProblem } from "@/lib/problem-ref";
 import { cookies } from "next/headers";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/admin/session";
 import { getProblem } from "@/lib/problems/queries";
@@ -21,15 +22,6 @@ async function isAdmin(): Promise<boolean> {
   } catch {
     return false;
   }
-}
-
-/** "322 Coin Change" or "#322 Coin Change": the number and the title, in that order. */
-function parseProblem(text: string): { number: number; title: string } | null {
-  const match = /^\s*#?(\d{1,4})\s+(.{2,})$/.exec(text);
-  if (!match) return null;
-  const number = Number(match[1]);
-  if (!number) return null;
-  return { number, title: match[2].trim() };
 }
 
 const headers = (value: string) => ({

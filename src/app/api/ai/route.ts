@@ -6,6 +6,7 @@
  *
  * Keys stay in the server's environment; nothing here returns one.
  */
+import { parseProblem } from "@/lib/problem-ref";
 import { cookies } from "next/headers";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/admin/session";
 import { getProblem } from "@/lib/problems/queries";
@@ -17,15 +18,6 @@ export const maxDuration = 120;
 interface Body {
   slug?: string;
   message?: string;
-}
-
-/** "191 Number of 1 Bits" -> 191 / "Number of 1 Bits". */
-function parseProblem(text: string): { number: number; title: string } | null {
-  const match = /^\s*#?(\d{1,4})\s*[.):-]?\s+(.{2,})$/.exec(text);
-  if (!match) return null;
-  const number = Number(match[1]);
-  if (!number) return null;
-  return { number, title: match[2].trim() };
 }
 
 export async function POST(request: Request) {

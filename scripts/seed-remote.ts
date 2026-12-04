@@ -99,7 +99,9 @@ async function backfill(url: string, key: string) {
 
   let updated = 0;
   let empty = 0;
+  const only = flag("only");
   for (const problem of listed) {
+    if (only !== undefined && String(problem.leetcode_number) !== only) continue;
     const content = problem.content ?? {};
     const statement = Array.isArray(content.statement) ? content.statement : [];
     const constraints = Array.isArray(content.constraints) ? content.constraints : [];

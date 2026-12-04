@@ -1,0 +1,26 @@
+# Fill one problem's statement, constraints and difficulty when its row has none, from the
+# content.json in each problem's folder (or LeetCode). The same script the generate job
+# runs; it never creates or deletes a row, and it only fills fields that are empty.
+name: LeetLens backfill text
+
+on:
+  workflow_dispatch:
+    inputs:
+      number:
+        description: LeetCode number of the one problem to fill
+        required: true
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - name: Backfill empty text fields
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: npm run seed:remote -- --backfill --only "${{ inputs.number }}"
