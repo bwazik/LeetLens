@@ -131,11 +131,10 @@ export function Workbench({
           </svg>
         </Link>
         <span className="work__sep" aria-hidden="true" />
-        <Link href="/" className="work__list">
+        <Link href="/" className="work__list" aria-label="Problem List" title="Problem List">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
             <path d="M4 6h16M4 12h16M4 18h10" />
           </svg>
-          Problem List
         </Link>
         <div className="work__nav">
           {prevSlug ? (

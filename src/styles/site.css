@@ -1541,9 +1541,9 @@ body:has(.work) .site-header {
   background: var(--header-border);
 }
 .work__list {
-  gap: 8px;
-  padding: 0 4px;
-  font-weight: 500;
+  justify-content: center;
+  width: 28px;
+  padding: 0;
   margin-right: 8px;
 }
 .work__bar .site-header__theme {
@@ -2329,13 +2329,15 @@ html.dark .sv {
 .top-link {
   text-decoration: none;
 }
-@media (max-width: 1100px) {
-  .top-link__label {
-    display: none;
-  }
-  .top-link svg {
-    margin-right: 0;
-  }
+.ai--icon .ai__icon,
+.top-link {
+  justify-content: center;
+  width: 32px;
+  padding: 0;
+}
+.ai--icon .ai__icon svg,
+.top-link svg {
+  margin-right: 0;
 }
 .ai__icon {
   --ai-hover: rgba(0, 0, 0, 0.02);
