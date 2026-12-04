@@ -10,7 +10,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import path from "node:path";
 import type { LlmClient } from "../llm/types";
 import { Examples, writeExamples, type ExampleList } from "./examples";
-import { checkFiles, clearModelFiles, parseFileBlocks, writeFiles } from "./files";
+import { checkFiles, clearModelFiles, formatFileBlocks, parseFileBlocks, writeFiles } from "./files";
 import { gateLine, type GateRunner } from "./isolated";
 import { formatFiles } from "./housekeeping";
 import type { ApproachProposal } from "./proposal";
@@ -199,7 +199,7 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
         approaches: input.approaches,
         examples: parsedExamples,
         fields: input.fields,
-        modelFolder: input.modelFolder,
+        modelFolder: merge ? formatFileBlocks(seed) : input.modelFolder,
         feedback,
         only: target,
         have: files,
@@ -253,7 +253,10 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
       Object.assign(current, files);
       continue;
     }
-    const refused = checkFiles(files, allApproachIds);
+    // A merge only needs the new approach files: the folder's own files (and the
+    // existing approach's source, which need not be named after its id) are already
+    // there and the gates judge them as they are.
+    const refused = checkFiles(files, merge ? approachIds : allApproachIds);
     if (refused.length > 0) {
       feedback = refused.slice(0, 4).join("; ");
       continue;
