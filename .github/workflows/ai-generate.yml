@@ -31,6 +31,10 @@ on:
       pattern:
         description: Pattern to register under (e.g. "Bit Manipulation")
         required: true
+      mode:
+        description: "merge adds approaches to the problem folder that already exists"
+        required: false
+        default: merge
 
 permissions:
   contents: write
@@ -66,6 +70,7 @@ jobs:
             --pick "${{ inputs.pick }}" \
             --examples /tmp/examples.json \
             --pattern "${{ inputs.pattern }}" \
+            ${{ inputs.mode == 'merge' && '--merge' || '' }} \
             --live-go-ahead
       - name: Commit what passed
         run: |

@@ -6,7 +6,7 @@
  * recorded replies and a stub or the real isolated gates, never a live model.
  */
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { LlmClient } from "../llm/types";
 import { Examples, writeExamples, type ExampleList } from "./examples";
@@ -29,6 +29,13 @@ export interface PipelineInput {
   examples: ExampleList;
   /** Names of the typed input fields, from the proposal. */
   fields: string[];
+  /**
+   * "new" writes a problem folder from nothing. "merge" adds approaches to a
+   * folder that already exists: its own files are read in as the shape to keep,
+   * the model rewrites only the new approach file and index.ts, and the gates
+   * judge the whole folder again, old approaches included.
+   */
+  mode?: "new" | "merge";
   /** Told where the run is, for a screen that shows progress. */
   onProgress?: (event: { stage: "asking" | "gates"; attempt: number; of: number }) => void;
   /** The folder whose files are shown to the model as the shape to copy. */
@@ -114,16 +121,41 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
   const goldenPrefix = names.id + ".";
   const goldenDir = path.join(input.root, "src", "demos", "__golden__");
 
-  const scaffold = scaffoldProblem(input.root, {
-    number: input.problem.number,
-    title: input.problem.title,
-    approaches: approachIds,
-    verified: input.today,
-  });
-  writeExamples(scaffold.dir, parsedExamples);
+  const merge = input.mode === "merge";
+  const existingDir = path.join(input.root, "src", "demos", names.folder);
+  if (merge && !existsSync(existingDir)) {
+    throw new Error("there is no src/demos/" + names.folder + " to add an approach to");
+  }
+  const scaffold = merge
+    ? { ...names, dir: existingDir }
+    : scaffoldProblem(input.root, {
+        number: input.problem.number,
+        title: input.problem.title,
+        approaches: approachIds,
+        verified: input.today,
+      });
+  if (!merge) writeExamples(scaffold.dir, parsedExamples);
+
+  /** The approach ids the folder already has, read from its provenance record. */
+  const already: string[] = merge
+    ? [...readFileSync(path.join(existingDir, "provenance.ts"), "utf8").matchAll(/id:\s*"([^"]+)"/g)]
+        .map((match) => match[1])
+        .filter((id) => id !== names.id)
+    : [];
+  const allApproachIds = merge ? [...already, ...approachIds.filter((id) => !already.includes(id))] : approachIds;
+
+  /** The folder's own files, so a merge keeps them and only rewrites what it must. */
+  const seed: Record<string, string> = {};
+  if (merge) {
+    for (const name of readdirSync(existingDir)) {
+      if (name.endsWith(".ts") && name !== "provenance.ts" && name !== "examples.ts") {
+        seed[name] = readFileSync(path.join(existingDir, name), "utf8");
+      }
+    }
+  }
 
   const cleanUp = (): void => {
-    rmSync(scaffold.dir, { recursive: true, force: true });
+    if (!merge) rmSync(scaffold.dir, { recursive: true, force: true });
     if (existsSync(goldenDir)) {
       for (const file of readdirSync(goldenDir)) {
         if (file.startsWith(goldenPrefix)) rmSync(path.join(goldenDir, file), { force: true });
@@ -137,13 +169,9 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
   let lastGates = "";
   let written: string[] = [];
   const current: Record<string, string> = {};
-  const targets = [
-    "input.ts",
-    "reference.ts",
-    "views.ts",
-    ...approachIds.map((id) => id + ".ts"),
-    "index.ts",
-  ];
+  const targets = merge
+    ? [...approachIds.map((id) => id + ".ts"), "index.ts"]
+    : ["input.ts", "reference.ts", "views.ts", ...approachIds.map((id) => id + ".ts"), "index.ts"];
   for (let attempt = 1; attempt <= tries; attempt += 1) {
     input.onProgress?.({ stage: "asking", attempt, of: tries });
     // One call per file: a reply can no longer be cut off by the length cap, a failure is
@@ -155,7 +183,7 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
             const named = targets.filter((name) => feedback?.includes(name));
             return named.length > 0 ? named : targets;
           })();
-    const files: Record<string, string> = {};
+    const files: Record<string, string> = merge ? { ...seed } : {};
     for (const [name, code] of Object.entries(current)) {
       if (!redo.includes(name)) files[name] = code;
     }
@@ -224,7 +252,7 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
       Object.assign(current, files);
       continue;
     }
-    const refused = checkFiles(files, approachIds);
+    const refused = checkFiles(files, allApproachIds);
     if (refused.length > 0) {
       feedback = refused.slice(0, 4).join("; ");
       continue;
@@ -262,7 +290,7 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
     input.onProgress?.({ stage: "gates", attempt, of: tries });
     const report = input.runGates(names.folder, {
       id: names.id,
-      approaches: approachIds,
+      approaches: allApproachIds,
       fields: input.fields,
       state: Object.fromEntries(input.approaches.map((approach) => [approach.id, approach.state])),
     });
@@ -282,7 +310,7 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
         },
       });
       let registered = false;
-      if (input.pattern) {
+      if (input.pattern && !merge) {
         registerProblem(input.root, { folder: names.folder, id: names.id, pattern: input.pattern });
         registered = true;
       }

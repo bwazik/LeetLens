@@ -5,7 +5,11 @@
  *   npm run generate -- scaffold --number 191 --title "Number of 1 Bits" --approaches a,b
  *   npm run generate -- scope    --number 191 --title "Number of 1 Bits"
  *   npm run generate -- run      --number N --title T --proposal p.json --pick a,b --examples e.json
- *                                [--pattern "Bit Manipulation"] (--replay r.json | --live-go-ahead)
+ *                                [--pattern "Bit Manipulation"] [--merge] (--replay r.json | --live-go-ahead)
+ *
+ * --merge adds the picked approaches to the problem folder that already exists
+ * instead of writing a new one: its files are kept, the model rewrites only the
+ * new approach file and index.ts, and the gates judge the whole folder again.
  *
  * `run` writes the folder, runs the gates in a child process, retries at most twice
  * and enters the registry only on a pass and only when --pattern is given. It spends
@@ -96,6 +100,7 @@ async function main() {
         client,
         runGates: isolatedGates(root),
         problem: { number, title },
+        mode: rest.includes("--merge") ? "merge" : "new",
         approaches,
         examples,
         fields: proposal.fields,
