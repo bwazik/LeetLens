@@ -2886,6 +2886,30 @@ html.dark .ai-panel {
 .work__divider--static {
   cursor: default;
 }
+/* The AI panel takes a third of the width, so the visualization column is too
+   narrow for two stacked panels: the column scrolls as a whole instead, so no
+   state hides behind an inner scrollbar. */
+.work--ai .player__main {
+  grid-template-rows: auto auto;
+  overflow: visible;
+}
+.work--ai .work__viz {
+  overflow-y: auto;
+}
+.work--ai .work .canvas,
+.work--ai .canvas {
+  min-height: 200px;
+  overflow: visible;
+}
+.work--ai .rail,
+.work--ai .work .rail {
+  overflow: visible;
+}
+.work--ai .rail__panel,
+.work--ai .work .rail__panel {
+  overflow: visible;
+  flex: 0 0 auto;
+}
 .work--full .ai-panel,
 .work--full .work__divider--static {
   display: none;

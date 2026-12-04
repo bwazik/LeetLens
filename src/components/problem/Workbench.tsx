@@ -122,7 +122,7 @@ export function Workbench({
     <FullscreenContext.Provider value={{ full, toggle: () => setFull((v) => !v) }}>
     <KeyboardModeContext.Provider value={{ keys, toggle: () => setKeys((v) => !v) }}>
     <RailSplitContext.Provider value={{ split: railSplit, setSplit: setRailSplit }}>
-    <div className={full ? "work work--full" : "work"} data-tab={pathname.split("/").pop()} data-cases={caseTrace.map((ok) => (ok ? 1 : 0)).join("")}>
+    <div className={`work${full ? " work--full" : ""}${aiOpen ? " work--ai" : ""}`} data-tab={pathname.split("/").pop()} data-cases={caseTrace.map((ok) => (ok ? 1 : 0)).join("")}>
       <div className="work__bar">
         <Link href="/" className="work__logo" aria-label="LeetLens home">
           <svg viewBox="1 -1 41 41" width="24" height="24" aria-hidden="true">
