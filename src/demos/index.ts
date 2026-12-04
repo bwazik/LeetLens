@@ -45,6 +45,7 @@ import { demo as editDistance72 } from "./editDistance72";
 import { demo as minimumWindowSubstring76 } from "./minimumWindowSubstring76";
 import { demo as slidingWindowMaximum239 } from "./slidingWindowMaximum239";
 import { demo as mergeIntervals56 } from "./mergeIntervals56";
+import { demo as containerWithMostWaterTwoPointers11 } from "./containerWithMostWaterTwoPointers11";
 import type { DemoSpec } from "../lib/demo";
 
 export const PROBLEMS: DemoSpec[] = [
@@ -89,4 +90,5 @@ export const PROBLEMS: DemoSpec[] = [
   minimumWindowSubstring76,
   slidingWindowMaximum239,
   mergeIntervals56,
+  containerWithMostWaterTwoPointers11,
 ];

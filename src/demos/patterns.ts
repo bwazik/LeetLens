@@ -13,7 +13,10 @@ export interface Pattern {
 }
 
 export const PATTERNS: Pattern[] = [
-  { name: "Two Pointers", problems: ["valid-palindrome-125", "two-sum-167"] },
+  {
+    name: "Two Pointers",
+    problems: ["valid-palindrome-125", "two-sum-167", "container-with-most-water-two-pointers-11"],
+  },
   {
     name: "Sliding Window",
     problems: ["longest-substring-3", "minimum-window-substring-76", "sliding-window-maximum-239"],
