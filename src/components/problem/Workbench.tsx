@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { FullscreenContext, PickedApproachContext } from "@/components/problem/Fullscreen";
 import { KeyboardModeContext } from "@/components/problem/KeyboardMode";
+import { RailSplitContext } from "@/components/problem/RailSplit";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { AiButton } from "@/components/site/AiButton";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
@@ -78,6 +79,7 @@ export function Workbench({
   // strip, and the drawings take the room. Escape leaves it, and the button that
   // starts it says so while it is on.
   const [keys, setKeys] = useState(false);
+  const [railSplit, setRailSplit] = useState<number | null>(null);
   useEffect(() => {
     if (!full && !keys) return;
     const onKey = (e: KeyboardEvent) => {
@@ -113,6 +115,7 @@ export function Workbench({
   return (
     <FullscreenContext.Provider value={{ full, toggle: () => setFull((v) => !v) }}>
     <KeyboardModeContext.Provider value={{ keys, toggle: () => setKeys((v) => !v) }}>
+    <RailSplitContext.Provider value={{ split: railSplit, setSplit: setRailSplit }}>
     <div className={full ? "work work--full" : "work"} data-tab={pathname.split("/").pop()} data-cases={caseTrace.map((ok) => (ok ? 1 : 0)).join("")}>
       <div className="work__bar">
         <Link href="/" className="work__logo" aria-label="LeetLens home">
@@ -221,6 +224,7 @@ export function Workbench({
         </section>
       </div>
     </div>
+    </RailSplitContext.Provider>
     </KeyboardModeContext.Provider>
     </FullscreenContext.Provider>
   );

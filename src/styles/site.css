@@ -2231,6 +2231,9 @@ html.dark .sv {
   min-height: 0;
   overflow: auto;
 }
+.work .rail__divider {
+  display: none;
+}
 .work .rail__panel {
   flex: 1 1 150px;
   padding: 12px 14px;
@@ -2249,10 +2252,31 @@ html.dark .sv {
   }
   /* The stack is the taller panel: give it the larger share of a short rail. */
   .work .rail__panel:first-child {
-    flex: 3 1 0;
+    flex: var(--rail-a, 3) 1 0;
   }
   .work .rail__panel:last-child {
-    flex: 2 1 0;
+    flex: var(--rail-b, 2) 1 0;
+  }
+  /* The drag handle between the two stacked panels: a 9px strip with a hairline. */
+  .work .rail__divider {
+    display: block;
+    flex: 0 0 9px;
+    margin: -5px 0;
+    cursor: row-resize;
+    touch-action: none;
+    position: relative;
+  }
+  .work .rail__divider::after {
+    content: "";
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    top: 4px;
+    height: 1px;
+    background: var(--border);
+  }
+  .work .rail__divider:hover::after {
+    background: var(--border-strong);
   }
   .work .rail .stack-view {
     min-height: 0;

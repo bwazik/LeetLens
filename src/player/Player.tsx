@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { Fragment, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { changedSources, type Plan, type ViewSpec } from "../lib/plan";
 import { ViewSpecRenderer } from "../components/ViewSpecRenderer";
 import { EmptyState } from "../components/states/EmptyState";
 import { KeyboardModeContext } from "../components/problem/KeyboardMode";
+import { RailSplitContext } from "../components/problem/RailSplit";
 import { Controls } from "./Controls";
 import { renderValue } from "../lib/trace/values";
 
@@ -82,6 +83,26 @@ export default function Player({ plan, debug: debugProp, onDebugChange }: Player
   const [ownDebug, setOwnDebug] = useState(false);
   const debug = debugProp ?? ownDebug;
   const { keys } = useContext(KeyboardModeContext);
+  const { split, setSplit } = useContext(RailSplitContext);
+  const rail = useRef<HTMLDivElement | null>(null);
+  const dragRail = useCallback(
+    (event: React.PointerEvent<HTMLDivElement>) => {
+      const box = rail.current?.getBoundingClientRect();
+      if (!box) return;
+      event.preventDefault();
+      const move = (clientY: number) =>
+        setSplit(Math.min(0.85, Math.max(0.15, (clientY - box.top) / box.height)));
+      move(event.clientY);
+      const onMove = (e: PointerEvent) => move(e.clientY);
+      const onUp = () => {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+      };
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+    },
+    [setSplit],
+  );
   const toggleDebug = () => {
     if (onDebugChange) onDebugChange(!debug);
     else setOwnDebug(!debug);
@@ -268,11 +289,32 @@ export default function Player({ plan, debug: debugProp, onDebugChange }: Player
         ) : null}
 
         {railPanels.length > 0 ? (
-          <div className="rail" data-testid="rail">
+          <div
+            className="rail"
+            data-testid="rail"
+            ref={rail}
+            style={
+              split === null
+                ? undefined
+                : ({ "--rail-a": split * 100, "--rail-b": (1 - split) * 100 } as React.CSSProperties)
+            }
+          >
             {railPanels.map((panel, panelIndex) => (
-              <div className="rail__panel" key={panelIndex}>
-                {panel.map(draw)}
-              </div>
+              <Fragment key={panelIndex}>
+                {panelIndex === 1 ? (
+                  <div
+                    className="rail__divider"
+                    role="separator"
+                    aria-orientation="horizontal"
+                    aria-label="Resize panels (double-click to reset)"
+                    title="Drag to resize, double-click to reset"
+                    data-testid="rail-divider"
+                    onPointerDown={dragRail}
+                    onDoubleClick={() => setSplit(null)}
+                  />
+                ) : null}
+                <div className="rail__panel">{panel.map(draw)}</div>
+              </Fragment>
             ))}
           </div>
         ) : null}

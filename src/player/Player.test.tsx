@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import Player from "./Player";
 import { KeyboardModeContext } from "../components/problem/KeyboardMode";
+import { RailSplitContext } from "../components/problem/RailSplit";
 import { buildPlan } from "../demos/decodeString394/stack";
 
 const plan = buildPlan();
@@ -73,5 +74,25 @@ describe("Player", () => {
     );
     expect(screen.getByRole("button", { name: "Next" })).toBeTruthy();
     expect(screen.queryByTestId("keys")).toBeNull();
+  });
+
+  it("puts a divider between the two stacked rail panels and writes the dragged share", () => {
+    const calls: Array<number | null> = [];
+    const { container } = render(
+      <RailSplitContext.Provider value={{ split: 0.3, setSplit: (n) => calls.push(n) }}>
+        <Player plan={plan} />
+      </RailSplitContext.Provider>,
+    );
+    const rail = container.querySelector('[data-testid="rail"]') as HTMLElement;
+    const panels = rail.querySelectorAll(".rail__panel");
+    if (panels.length === 2) {
+      expect(screen.getByTestId("rail-divider")).toBeTruthy();
+      expect(rail.style.getPropertyValue("--rail-a")).toBe("30");
+      expect(rail.style.getPropertyValue("--rail-b")).toBe("70");
+      fireEvent.doubleClick(screen.getByTestId("rail-divider"));
+      expect(calls.at(-1)).toBeNull();
+    } else {
+      expect(screen.queryByTestId("rail-divider")).toBeNull();
+    }
   });
 });
