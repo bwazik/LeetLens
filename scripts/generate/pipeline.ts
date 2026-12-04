@@ -155,7 +155,8 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
   }
 
   const cleanUp = (): void => {
-    if (!merge) rmSync(scaffold.dir, { recursive: true, force: true });
+    if (merge) return; // an existing folder and its traces are never thrown away by a failed try
+    rmSync(scaffold.dir, { recursive: true, force: true });
     if (existsSync(goldenDir)) {
       for (const file of readdirSync(goldenDir)) {
         if (file.startsWith(goldenPrefix)) rmSync(path.join(goldenDir, file), { force: true });
