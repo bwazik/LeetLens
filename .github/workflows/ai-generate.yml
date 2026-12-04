@@ -5,7 +5,8 @@
 # (`npm run generate -- run`), which writes the problem folder, executes the
 # generated solution in a child process, checks the examples and the differential
 # reference, retries at most twice and enters the registry only on a pass. A push
-# then rebuilds the site, so the approach appears on the problem page.
+# then rebuilds the site, so the approach appears on the problem page. For a new
+# problem it also writes the database row the pages read, once the gates pass.
 #
 # Free on a public repo, and it keeps the gates exactly where they already run.
 name: LeetLens AI generate
@@ -71,6 +72,17 @@ jobs:
             --pattern "${{ inputs.pattern }}" \
             ${{ inputs.mode == 'merge' && '--merge' || '' }} \
             --live-go-ahead
+      # The pages read Supabase, not the repo, so a problem the gates accepted is
+      # invisible until its row exists. Write it here, after the gates and before
+      # the push, so the deploy that follows already lists it. A failed run never
+      # reaches this step, so it writes no row.
+      - name: Write the problem row for a new problem
+        if: inputs.mode == 'new'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: npm run seed:remote -- --number "${{ inputs.number }}"
+
       - name: Show the model replies
         if: always()
         run: |
