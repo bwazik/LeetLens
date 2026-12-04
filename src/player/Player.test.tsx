@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import Player from "./Player";
+import { KeyboardModeContext } from "../components/problem/KeyboardMode";
 import { buildPlan } from "../demos/decodeString394/stack";
 
 const plan = buildPlan();
@@ -43,5 +44,34 @@ describe("Player", () => {
   it("shows the empty state when a plan has no steps", () => {
     render(<Player plan={{ ...plan, steps: [] }} />);
     expect(screen.getByText("This plan has no steps")).toBeTruthy();
+  });
+
+  it("swaps the controls for the shortcut strip in keyboard mode, and the keys still step", () => {
+    render(
+      <KeyboardModeContext.Provider value={{ keys: true, toggle: () => {} }}>
+        <Player plan={plan} />
+      </KeyboardModeContext.Provider>,
+    );
+    expect(screen.queryByRole("button", { name: "Next" })).toBeNull();
+    expect(screen.queryByTestId("scrub")).toBeNull();
+    const strip = screen.getByTestId("keys");
+    expect(strip.textContent).toContain("previous / next step");
+    expect(strip.textContent).toContain("play / pause");
+    expect(strip.textContent).toContain("reset");
+    expect(strip.textContent).toContain("leave keyboard mode");
+    fireEvent.keyDown(window, { key: "ArrowRight" });
+    expect(screen.getByTestId("counter").textContent).toMatch(/2\s*\/\s*11/);
+    fireEvent.keyDown(window, { key: "r" });
+    expect(screen.getByTestId("counter").textContent).toMatch(/1\s*\/\s*11/);
+  });
+
+  it("keeps the controls outside keyboard mode", () => {
+    render(
+      <KeyboardModeContext.Provider value={{ keys: false, toggle: () => {} }}>
+        <Player plan={plan} />
+      </KeyboardModeContext.Provider>,
+    );
+    expect(screen.getByRole("button", { name: "Next" })).toBeTruthy();
+    expect(screen.queryByTestId("keys")).toBeNull();
   });
 });

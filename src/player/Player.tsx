@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { changedSources, type Plan, type ViewSpec } from "../lib/plan";
 import { ViewSpecRenderer } from "../components/ViewSpecRenderer";
 import { EmptyState } from "../components/states/EmptyState";
+import { KeyboardModeContext } from "../components/problem/KeyboardMode";
 import { Controls } from "./Controls";
 import { renderValue } from "../lib/trace/values";
 
@@ -80,6 +81,7 @@ export default function Player({ plan, debug: debugProp, onDebugChange }: Player
   const [snapAt, setSnapAt] = useState<number | null>(null);
   const [ownDebug, setOwnDebug] = useState(false);
   const debug = debugProp ?? ownDebug;
+  const { keys } = useContext(KeyboardModeContext);
   const toggleDebug = () => {
     if (onDebugChange) onDebugChange(!debug);
     else setOwnDebug(!debug);
@@ -325,16 +327,43 @@ export default function Player({ plan, debug: debugProp, onDebugChange }: Player
         <span>{emphasize(step.note)}</span>
       </div>
 
-      <Controls
-        index={safeIndex}
-        total={total}
-        playing={isPlaying}
-        speed={speed}
-        onJump={jump}
-        onTogglePlay={togglePlay}
-        onSpeed={setSpeed}
-        onReset={reset}
-      />
+      {keys ? (
+        <div className="keys" data-testid="keys">
+          <span className="keys__hint">
+            <kbd className="keys__key">&#8592;</kbd>
+            <kbd className="keys__key">&#8594;</kbd>
+            previous / next step
+          </span>
+          <span className="keys__hint">
+            <kbd className="keys__key">Space</kbd>
+            play / pause
+          </span>
+          <span className="keys__hint">
+            <kbd className="keys__key">R</kbd>
+            reset
+          </span>
+          <span className="keys__hint">
+            <kbd className="keys__key">Home</kbd>
+            <kbd className="keys__key">End</kbd>
+            first / last step
+          </span>
+          <span className="keys__hint">
+            <kbd className="keys__key">Esc</kbd>
+            leave keyboard mode
+          </span>
+        </div>
+      ) : (
+        <Controls
+          index={safeIndex}
+          total={total}
+          playing={isPlaying}
+          speed={speed}
+          onJump={jump}
+          onTogglePlay={togglePlay}
+          onSpeed={setSpeed}
+          onReset={reset}
+        />
+      )}
     </section>
   );
 }

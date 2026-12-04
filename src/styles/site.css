@@ -2113,6 +2113,16 @@ html.dark .sv {
   background: var(--fill-strong);
   color: var(--text-strong);
 }
+.work__expand--on,
+.work__expand--on:hover {
+  background: var(--fill-strong);
+  color: var(--text-strong);
+}
+.work__tab-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
 .work--full .work__split {
   grid-template-columns: minmax(0, 1fr) !important;
 }
@@ -2292,6 +2302,40 @@ html.dark .sv {
 .controls__scrub {
   flex: 1;
   min-width: 60px;
+}
+
+/* Keyboard mode: the shortcut strip stands where the controls stood, slimmer, so
+   the drawing takes the room the row leaves. */
+.keys {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding-bottom: 8px;
+}
+.keys__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.keys__key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--fill);
+  color: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
 }
 .debug {
   flex: 0 1 auto;

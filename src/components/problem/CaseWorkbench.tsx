@@ -1,6 +1,7 @@
 "use client";
 
 import { FullscreenButton } from "@/components/problem/Fullscreen";
+import { KeyboardModeButton, KeyboardModeContext } from "@/components/problem/KeyboardMode";
 import { useEffect, useRef, useState } from "react";
 import ApproachViewer, { type ApproachOption } from "@/app/problems/[slug]/visualization/ApproachViewer";
 import type { DemoField } from "@/lib/demo";
@@ -67,6 +68,17 @@ export function CaseWorkbench({
   const [custom, setCustom] = useState<CustomRun | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [running, setRunning] = useState(false);
+  // The keyboard mode: the controls row gives way to the shortcut strip. Escape
+  // leaves it, and the button says so while it is on.
+  const [keys, setKeys] = useState(false);
+  useEffect(() => {
+    if (!keys) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setKeys(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [keys]);
   const worker = useRef<Worker | null>(null);
   const runs = useRef(0);
 
@@ -111,6 +123,7 @@ export function CaseWorkbench({
   }
 
   return (
+    <KeyboardModeContext.Provider value={{ keys, toggle: () => setKeys((v) => !v) }}>
     <>
       <div className="work__card work__card--top">
       <div className="work__tabs work__tabs--solo">
@@ -120,7 +133,10 @@ export function CaseWorkbench({
           </svg>
           Visualization
         </span>
-        <FullscreenButton />
+        <span className="work__tab-actions">
+          <KeyboardModeButton />
+          <FullscreenButton />
+        </span>
       </div>
       <div className="work__viz">
         {isCustom ? (
@@ -251,5 +267,6 @@ export function CaseWorkbench({
         </div>
       ) : null}
     </>
+    </KeyboardModeContext.Provider>
   );
 }
