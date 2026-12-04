@@ -56,7 +56,10 @@ export function CaseWorkbench({
       setOpen(true);
     }
   }
-  const isCustom = fields !== null && index === customIndex;
+  // LeetCode's "+" adds a case that starts as a copy of the one on show; its x,
+  // or "Reset Testcases", takes it away again. One typed case is kept.
+  const [hasCustom, setHasCustom] = useState(false);
+  const isCustom = fields !== null && hasCustom && index === customIndex;
   const active = isCustom ? undefined : cases[Math.min(index, cases.length - 1)];
 
   const [typed, setTyped] = useState<Record<string, string>>(() => {
@@ -72,6 +75,31 @@ export function CaseWorkbench({
   const runs = useRef(0);
 
   useEffect(() => () => worker.current?.terminate(), []);
+
+  function addCustom() {
+    const from = cases[Math.min(index, cases.length - 1)]?.values;
+    if (from) {
+      const next: Record<string, string> = {};
+      for (const field of fields ?? []) next[field.name] = from[field.name] ?? typed[field.name] ?? field.value;
+      setTyped(next);
+    }
+    setHasCustom(true);
+    setIndex(customIndex);
+    setOpen(true);
+  }
+
+  function clearCustom() {
+    worker.current?.terminate();
+    setRunning(false);
+    setHasCustom(false);
+    setCustom(null);
+    setError(null);
+    setIndex(0);
+    const seed = cases.find((item) => item.values)?.values ?? {};
+    const start: Record<string, string> = {};
+    for (const field of fields ?? []) start[field.name] = seed[field.name] ?? field.value;
+    setTyped(start);
+  }
 
   function runCustom() {
     worker.current?.terminate();
@@ -157,100 +185,151 @@ export function CaseWorkbench({
       </div>
 
       {cases.length > 0 || fields ? (
-        <div className="work__card work__panel">
-          <div className="work__panel-tabs" role="tablist" aria-label="Cases">
-            {cases.map((item, position) => (
-              <button
-                key={item.input}
-                type="button"
-                role="tab"
-                aria-selected={position === index}
-                className={
-                  position === index ? "work__panel-tab work__panel-tab--on" : "work__panel-tab"
-                }
-                onClick={() => pick(position)}
-              >
-                Case {position + 1}
-              </button>
-            ))}
-            {fields ? (
-              <button
-                type="button"
-                role="tab"
-                aria-selected={isCustom}
-                className={isCustom ? "work__panel-tab work__panel-tab--on" : "work__panel-tab"}
-                onClick={() => pick(customIndex)}
-              >
-                + Custom
-              </button>
-            ) : null}
+        <div className="work__card work__panel tc">
+          <div className="work__tabs work__tabs--solo">
             <button
               type="button"
-              className="work__expand work__expand--end"
+              className="work__tab work__tab--on tc__tab"
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+            >
+              <svg className="work__tabicon work__tabicon--viz" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="m8 12 3 3 5-6" />
+              </svg>
+              Testcase
+            </button>
+            <button
+              type="button"
+              className="work__expand"
               aria-label={open ? "Hide cases" : "Show cases"}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
             >
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transform: open ? "rotate(180deg)" : undefined }}>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transform: open ? undefined : "rotate(180deg)" }}>
                 <path d="m6 15 6-6 6 6" />
               </svg>
             </button>
           </div>
-          <div className="work__panel-body" hidden={!open}>
-          {isCustom && fields ? (
-            <form
-              className="work__custom"
-              onSubmit={(event) => {
-                event.preventDefault();
-                runCustom();
-              }}
-            >
-              {fields.map((field) => (
-                <label key={field.name} className="work__custom-field">
-                  <span className="work__panel-label">
-                    {field.label}
-                    {field.hint ? " (" + field.hint + ")" : ""}
+          <div className="tc__body" hidden={!open}>
+            <div className="tc__content">
+              <div className="tc__cases" role="tablist" aria-label="Cases">
+                {cases.map((item, position) => (
+                  <button
+                    key={item.input}
+                    type="button"
+                    role="tab"
+                    aria-selected={position === index}
+                    className={position === index ? "tc__chip tc__chip--on" : "tc__chip"}
+                    onClick={() => pick(position)}
+                  >
+                    Case {position + 1}
+                  </button>
+                ))}
+                {fields && hasCustom ? (
+                  <span className="tc__chipwrap">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={isCustom}
+                      className={isCustom ? "tc__chip tc__chip--on" : "tc__chip"}
+                      onClick={() => pick(customIndex)}
+                    >
+                      Case {customIndex + 1}
+                    </button>
+                    <button type="button" className="tc__remove" aria-label={"Remove Case " + String(customIndex + 1)} onClick={clearCustom}>
+                      <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true">
+                        <path d="m13.41 12 4.3-4.29a1 1 0 1 0-1.42-1.42L12 10.59 7.71 6.29a1 1 0 0 0-1.42 1.42L10.59 12l-4.3 4.29a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0L12 13.41l4.29 4.3a1 1 0 0 0 1.42 0 1 1 0 0 0 0-1.42z" />
+                      </svg>
+                    </button>
                   </span>
-                  <input
-                    className="input"
-                    value={typed[field.name] ?? ""}
-                    placeholder={field.placeholder}
-                    spellCheck={false}
-                    autoComplete="off"
-                    onChange={(event) =>
-                      setTyped((prev) => ({ ...prev, [field.name]: event.target.value }))
-                    }
-                  />
-                </label>
-              ))}
-              <div className="work__custom-actions">
-                <button type="submit" className="btn btn--glow" disabled={running}>
-                  {running ? "Running..." : "Run"}
-                </button>
-                {error ? (
-                  <p className="work__custom-error" role="alert">
-                    {error}
-                  </p>
-                ) : custom ? (
-                  <div>
-                    <p className="work__panel-label">Output: {custom.approaches[0].plan.result}</p>
-                    {custom.noAnswer ? (
-                      <p className="work__panel-label">
-                        No valid answer under this problem&apos;s guarantee
-                      </p>
-                    ) : null}
-                  </div>
+                ) : null}
+                {fields && !hasCustom ? (
+                  <button type="button" className="tc__add" aria-label="Add a case" title="Add a case" onClick={addCustom}>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                      <path d="M11 11V5.5a1 1 0 0 1 2 0V11h5.5a1 1 0 0 1 0 2H13v5.5a1 1 0 0 1-2 0V13H5.5a1 1 0 0 1 0-2z" />
+                    </svg>
+                  </button>
                 ) : null}
               </div>
-            </form>
-          ) : (
-            <>
-            <p className="work__panel-label">Input</p>
-            <pre className="work__panel-code">{active?.input}</pre>
-            <p className="work__panel-label">Output</p>
-            <pre className="work__panel-code">{active?.output}</pre>
-            </>
-          )}
+              {isCustom && fields ? (
+                <form
+                  className="tc__fields"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    runCustom();
+                  }}
+                >
+                  {fields.map((field) => (
+                    <label key={field.name} className="tc__field">
+                      <span className="tc__label" title={field.hint}>
+                        {field.label} =
+                      </span>
+                      <input
+                        className="tc__box"
+                        value={typed[field.name] ?? ""}
+                        placeholder={field.placeholder}
+                        spellCheck={false}
+                        autoComplete="off"
+                        onChange={(event) =>
+                          setTyped((prev) => ({ ...prev, [field.name]: event.target.value }))
+                        }
+                      />
+                    </label>
+                  ))}
+                  <div className="tc__actions">
+                    <button type="submit" className="btn btn--glow" disabled={running}>
+                      {running ? "Running..." : "Run"}
+                    </button>
+                    {error ? (
+                      <p className="work__custom-error" role="alert">
+                        {error}
+                      </p>
+                    ) : custom ? (
+                      <div>
+                        <p className="tc__note">Output: {custom.approaches[0].plan.result}</p>
+                        {custom.noAnswer ? (
+                          <p className="tc__note">No valid answer under this problem&apos;s guarantee</p>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </div>
+                </form>
+              ) : active?.values && fields ? (
+                <div className="tc__fields">
+                  {fields.map((field) => (
+                    <div key={field.name} className="tc__field">
+                      <span className="tc__label" title={field.hint}>
+                        {field.label} =
+                      </span>
+                      <div className="tc__box">{active.values?.[field.name]}</div>
+                    </div>
+                  ))}
+                  <div className="tc__field">
+                    <span className="tc__label">Output =</span>
+                    <div className="tc__box">{active.output}</div>
+                  </div>
+                </div>
+              ) : (
+                <div className="tc__fields">
+                  <div className="tc__field">
+                    <span className="tc__label">Input =</span>
+                    <div className="tc__box">{active?.input}</div>
+                  </div>
+                  <div className="tc__field">
+                    <span className="tc__label">Output =</span>
+                    <div className="tc__box">{active?.output}</div>
+                  </div>
+                </div>
+              )}
+            </div>
+            {hasCustom ? (
+              <div className="tc__foot">
+                <button type="button" className="tc__reset" onClick={clearCustom}>
+                  Reset Testcases
+                </button>
+              </div>
+            ) : null}
           </div>
         </div>
       ) : null}

@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { FullscreenContext, PickedApproachContext } from "@/components/problem/Fullscreen";
 import { KeyboardModeContext } from "@/components/problem/KeyboardMode";
 import { RailSplitContext } from "@/components/problem/RailSplit";
+import { TopLinks } from "@/components/problem/TopLinks";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { AiButton } from "@/components/site/AiButton";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
@@ -62,6 +63,7 @@ export function Workbench({
   left,
   right,
   caseTrace,
+  leetcodeUrl,
 }: {
   slug: string;
   tabs: readonly WorkbenchTab[];
@@ -71,6 +73,7 @@ export function Workbench({
   left: React.ReactNode;
   right: React.ReactNode;
   caseTrace: boolean[];
+  leetcodeUrl: string | null;
 }) {
   const pathname = usePathname();
   const split = useRef<HTMLDivElement | null>(null);
@@ -172,6 +175,7 @@ export function Workbench({
         <span className="work__spacer" />
         <span className="work__center">
           <AiButton variant="icon" />
+          <TopLinks url={leetcodeUrl} />
         </span>
         <ThemeToggle />
       </div>

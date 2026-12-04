@@ -101,6 +101,7 @@ export default async function ProblemLayout({
   return (
     <Workbench
       slug={problem.slug}
+      leetcodeUrl={problem.leetcodeUrl}
       tabs={TABS}
       prevSlug={prevSlug}
       nextSlug={nextSlug}

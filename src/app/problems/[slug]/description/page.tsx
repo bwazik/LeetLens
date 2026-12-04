@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { TopicsChip, TopicsSection } from "@/components/problem/Topics";
-import { ShareRow } from "@/components/problem/ShareRow";
 import { getProblem } from "@/lib/problems/queries";
 
 export default async function DescriptionTab({
@@ -66,7 +65,6 @@ export default async function DescriptionTab({
 
       <TopicsSection tags={problem.tags} />
 
-      <ShareRow url={problem.leetcodeUrl} />
     </article>
   );
 }
