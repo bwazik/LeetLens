@@ -2201,6 +2201,28 @@ html.dark .sv {
   flex: 0 1 auto;
 }
 
+/* A phone has no room for four buttons, a scrubber and a speed picker on one
+   line: the row used to clip at 390px, cutting "Auto-play" down to "Aut" and
+   pushing Reset and the scrubber off screen. Let it wrap, and give the scrubber
+   a row of its own beside the speed picker. */
+@media (max-width: 640px) {
+  .controls {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .controls .btn {
+    padding: 0 10px;
+  }
+  .controls__scrub {
+    order: 10;
+    flex: 1 1 120px;
+    min-width: 0;
+  }
+  .controls select {
+    order: 11;
+  }
+}
+
 /* Keyboard mode: the shortcut strip stands where the controls stood, slimmer, so
    the drawing takes the room the row leaves. */
 .keys {

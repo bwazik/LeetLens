@@ -225,8 +225,10 @@ describe("registration", () => {
     const patterns = readFileSync(path.join(root, "src/demos/patterns.ts"), "utf8");
     expect(index).toContain('import { demo as fixtureBits9191 } from "./fixtureBits9191";');
     expect(index).toMatch(/fixtureBits9191,\n\];/);
+    // The fixture is appended after whatever the pattern already lists, so the
+    // assertion holds as the registry grows.
     expect(patterns).toMatch(
-      /Bit Manipulation", problems: \["number-of-1-bits-191", "fixture-bits-9191"\]/,
+      /Bit Manipulation", problems: \[[^\]]*"number-of-1-bits-191"[^\]]*"fixture-bits-9191"\]/,
     );
     expect(() =>
       registerProblem(root, { folder: FOLDER, id: ID, pattern: "Bit Manipulation" }),

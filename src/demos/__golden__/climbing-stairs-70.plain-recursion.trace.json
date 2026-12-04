@@ -1,45 +1,19 @@
 {
   "schema": 2,
   "demo": "climbing-stairs-70",
-  "input": "5",
-  "result": "8",
+  "input": "4",
+  "result": "5",
   "steps": [
     {
       "i": 0,
       "line": 7,
-      "marker": "push",
-      "note": "Step 5 goes onto the call stack and waits for the two answers below it.",
+      "marker": "enter",
+      "note": "ways(4) goes onto the call stack and asks the two steps below it.",
       "vars": {
         "callStack": {
           "t": "arr",
           "id": "callStack",
           "items": [
-            {
-              "t": "str",
-              "v": "ways(5)"
-            }
-          ]
-        },
-        "currentStep": {
-          "t": "num",
-          "v": 5
-        }
-      }
-    },
-    {
-      "i": 1,
-      "line": 7,
-      "marker": "push",
-      "note": "Step 4 goes onto the call stack and waits for the two answers below it.",
-      "vars": {
-        "callStack": {
-          "t": "arr",
-          "id": "callStack",
-          "items": [
-            {
-              "t": "str",
-              "v": "ways(5)"
-            },
             {
               "t": "str",
               "v": "ways(4)"
@@ -49,14 +23,48 @@
         "currentStep": {
           "t": "num",
           "v": 4
+        },
+        "returned": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 7,
+      "marker": "enter",
+      "note": "ways(3) goes onto the call stack and asks the two steps below it.",
+      "vars": {
+        "callStack": {
+          "t": "arr",
+          "id": "callStack",
+          "items": [
+            {
+              "t": "str",
+              "v": "ways(4)"
+            },
+            {
+              "t": "str",
+              "v": "ways(3)"
+            }
+          ]
+        },
+        "currentStep": {
+          "t": "num",
+          "v": 3
+        },
+        "returned": {
+          "t": "num",
+          "v": 0
         }
       }
     },
     {
       "i": 2,
       "line": 7,
-      "marker": "push",
-      "note": "Step 3 goes onto the call stack and waits for the two answers below it.",
+      "marker": "enter",
+      "note": "ways(2) goes onto the call stack and asks the two steps below it.",
       "vars": {
         "callStack": {
           "t": "arr",
@@ -64,85 +72,41 @@
           "items": [
             {
               "t": "str",
-              "v": "ways(5)"
-            },
-            {
-              "t": "str",
               "v": "ways(4)"
             },
             {
               "t": "str",
               "v": "ways(3)"
+            },
+            {
+              "t": "str",
+              "v": "ways(2)"
             }
           ]
         },
         "currentStep": {
           "t": "num",
-          "v": 3
+          "v": 2
+        },
+        "returned": {
+          "t": "num",
+          "v": 0
         }
       }
     },
     {
       "i": 3,
-      "line": 11,
-      "marker": "pop",
-      "note": "Both answers are in, so this call adds them and comes off the stack, leaving [ways(5), ways(4)] waiting.",
+      "line": 10,
+      "marker": "base",
+      "note": "ways(2) is a base case: it asks nothing further and returns 2.",
       "vars": {
         "callStack": {
           "t": "arr",
           "id": "callStack",
           "items": [
-            {
-              "t": "str",
-              "v": "ways(5)"
-            },
             {
               "t": "str",
               "v": "ways(4)"
-            }
-          ]
-        },
-        "currentStep": {
-          "t": "num",
-          "v": 3
-        }
-      }
-    },
-    {
-      "i": 4,
-      "line": 11,
-      "marker": "pop",
-      "note": "Both answers are in, so this call adds them and comes off the stack, leaving [ways(5)] waiting.",
-      "vars": {
-        "callStack": {
-          "t": "arr",
-          "id": "callStack",
-          "items": [
-            {
-              "t": "str",
-              "v": "ways(5)"
-            }
-          ]
-        },
-        "currentStep": {
-          "t": "num",
-          "v": 3
-        }
-      }
-    },
-    {
-      "i": 5,
-      "line": 7,
-      "marker": "push",
-      "note": "Step 3 goes onto the call stack and waits for the two answers below it.",
-      "vars": {
-        "callStack": {
-          "t": "arr",
-          "id": "callStack",
-          "items": [
-            {
-              "t": "str",
-              "v": "ways(5)"
             },
             {
               "t": "str",
@@ -152,15 +116,19 @@
         },
         "currentStep": {
           "t": "num",
-          "v": 3
+          "v": 2
+        },
+        "returned": {
+          "t": "num",
+          "v": 2
         }
       }
     },
     {
-      "i": 6,
-      "line": 11,
-      "marker": "pop",
-      "note": "Both answers are in, so this call adds them and comes off the stack, leaving [ways(5)] waiting.",
+      "i": 4,
+      "line": 7,
+      "marker": "enter",
+      "note": "ways(1) goes onto the call stack and asks the two steps below it.",
       "vars": {
         "callStack": {
           "t": "arr",
@@ -168,11 +136,79 @@
           "items": [
             {
               "t": "str",
-              "v": "ways(5)"
+              "v": "ways(4)"
+            },
+            {
+              "t": "str",
+              "v": "ways(3)"
+            },
+            {
+              "t": "str",
+              "v": "ways(1)"
             }
           ]
         },
         "currentStep": {
+          "t": "num",
+          "v": 1
+        },
+        "returned": {
+          "t": "num",
+          "v": 2
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 10,
+      "marker": "base",
+      "note": "ways(1) is a base case: it asks nothing further and returns 1.",
+      "vars": {
+        "callStack": {
+          "t": "arr",
+          "id": "callStack",
+          "items": [
+            {
+              "t": "str",
+              "v": "ways(4)"
+            },
+            {
+              "t": "str",
+              "v": "ways(3)"
+            }
+          ]
+        },
+        "currentStep": {
+          "t": "num",
+          "v": 1
+        },
+        "returned": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    },
+    {
+      "i": 6,
+      "line": 18,
+      "marker": "return",
+      "note": "ways(3) comes off the stack with 3, the sum of the two answers below it.",
+      "vars": {
+        "callStack": {
+          "t": "arr",
+          "id": "callStack",
+          "items": [
+            {
+              "t": "str",
+              "v": "ways(4)"
+            }
+          ]
+        },
+        "currentStep": {
+          "t": "num",
+          "v": 3
+        },
+        "returned": {
           "t": "num",
           "v": 3
         }
@@ -180,16 +216,29 @@
     },
     {
       "i": 7,
-      "line": 11,
-      "marker": "pop",
-      "note": "Both answers are in, so this call adds them and comes off the stack, leaving [] waiting.",
+      "line": 7,
+      "marker": "enter",
+      "note": "ways(2) goes onto the call stack and asks the two steps below it.",
       "vars": {
         "callStack": {
           "t": "arr",
           "id": "callStack",
-          "items": []
+          "items": [
+            {
+              "t": "str",
+              "v": "ways(4)"
+            },
+            {
+              "t": "str",
+              "v": "ways(2)"
+            }
+          ]
         },
         "currentStep": {
+          "t": "num",
+          "v": 2
+        },
+        "returned": {
           "t": "num",
           "v": 3
         }
@@ -197,9 +246,35 @@
     },
     {
       "i": 8,
-      "line": 14,
-      "marker": "done",
-      "note": "The top call has returned, so the stack is empty and the answer is ready.",
+      "line": 10,
+      "marker": "base",
+      "note": "ways(2) is a base case: it asks nothing further and returns 2.",
+      "vars": {
+        "callStack": {
+          "t": "arr",
+          "id": "callStack",
+          "items": [
+            {
+              "t": "str",
+              "v": "ways(4)"
+            }
+          ]
+        },
+        "currentStep": {
+          "t": "num",
+          "v": 2
+        },
+        "returned": {
+          "t": "num",
+          "v": 2
+        }
+      }
+    },
+    {
+      "i": 9,
+      "line": 18,
+      "marker": "return",
+      "note": "ways(4) comes off the stack with 5, the sum of the two answers below it.",
       "vars": {
         "callStack": {
           "t": "arr",
@@ -208,7 +283,32 @@
         },
         "currentStep": {
           "t": "num",
-          "v": 3
+          "v": 4
+        },
+        "returned": {
+          "t": "num",
+          "v": 5
+        }
+      }
+    },
+    {
+      "i": 10,
+      "line": 21,
+      "marker": "done",
+      "note": "The top call returned 5, so the stack is empty and the answer is ready.",
+      "vars": {
+        "callStack": {
+          "t": "arr",
+          "id": "callStack",
+          "items": []
+        },
+        "currentStep": {
+          "t": "num",
+          "v": 4
+        },
+        "returned": {
+          "t": "num",
+          "v": 5
         }
       }
     }

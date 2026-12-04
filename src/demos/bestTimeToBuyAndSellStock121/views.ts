@@ -11,7 +11,7 @@ export const VIEWS: ViewSpec[] = [
     id: "prices",
     label: "prices by day",
     source: "prices",
-    pointers: [{ name: "day", indexSource: "day" }],
+    pointers: [{ name: "day", indexSource: "cell" }],
   },
   { kind: "scalar", id: "lowest", label: "lowest so far", source: "lowest" },
   { kind: "scalar", id: "best", label: "best profit", source: "best", emphasis: true },

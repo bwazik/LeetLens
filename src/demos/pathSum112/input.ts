@@ -47,19 +47,27 @@ export function showTree(values: Array<number | null>): string {
   return values.length === 0 ? "[]" : values.map((value) => (value === null ? "null" : String(value))).join(",");
 }
 
-/** A small tree with a few leaves, so the descent and the unwind both show. */
+/**
+ * A small tree with a few leaves, so the descent and the unwind both show.
+ *
+ * The tree is grown one node at a time and written out in level order, so every
+ * null in the row is a child of a real node and the row ends on a value. A row
+ * built by sprinkling nulls left a trailing null whose parent was itself null,
+ * and the parser rightly refuses a cell with no parent.
+ */
 export function randomValues(random: () => number): Record<string, string> {
   const size = 3 + Math.floor(random() * 3);
-  const values: string[] = [];
-  for (let i = 0; i < size; i += 1) {
-    values.push(random() < 0.25 && i > 0 ? "null" : String(1 + Math.floor(random() * 6)));
+  const row: string[] = [String(1 + Math.floor(random() * 6))];
+  let filled = 1;
+  for (let i = 0; i < row.length && filled < size; i += 1) {
+    if (row[i] === "null") continue;
+    for (let child = 0; child < 2 && filled < size; child += 1) {
+      const missing = random() < 0.25;
+      row.push(missing ? "null" : String(1 + Math.floor(random() * 6)));
+      if (!missing) filled += 1;
+    }
   }
-  values[0] = String(1 + Math.floor(random() * 6));
-  // A child of a missing parent would be rejected by the parser; fill those in.
-  for (let i = 1; i < values.length; i += 1) {
-    const parent = Math.floor((i - 1) / 2);
-    if (values[parent] === "null") values[i] = "null";
-  }
+  while (row.length > 1 && row[row.length - 1] === "null") row.pop();
   const target = String(2 + Math.floor(random() * 12));
-  return { tree: values.join(","), target };
+  return { tree: row.join(","), target };
 }

@@ -1,8 +1,8 @@
 /**
  * 70, approach one: count the ways by asking the two steps below, with no saved results.
  *
- * Each call that has more than two steps left pushes its step onto the call stack,
- * asks for the two steps below it, and pops itself off once both answers are in.
+ * Every call goes onto the call stack, including the two base cases, and comes off
+ * again with the number it returns, so each call and each return has its own beat.
  * The walk repeats work on purpose: this is the picture the memo approach improves on.
  */
 import { runProgram, type WatchEntry } from "../../lib/trace";
@@ -15,16 +15,24 @@ import { formatText as format } from "../../lib/format";
 export const SOURCE = `function climbingStairs(n) {
   const callStack = [];
   let currentStep = n;
+  let returned = 0;
   function ways(step) {
-    if (step <= 2) return step;
     currentStep = step;
     callStack.push("ways(" + step + ")");
-    // @step push
+    // @step enter
+    if (step <= 2) {
+      returned = step;
+      callStack.pop();
+      // @step base
+      return step;
+    }
     const below = ways(step - 1);
     const twoBelow = ways(step - 2);
     const total = below + twoBelow;
+    returned = total;
+    currentStep = step;
     callStack.pop();
-    // @step pop
+    // @step return
     return total;
   }
   const answer = ways(n);
@@ -38,12 +46,14 @@ export const ENTRY = "climbingStairs";
 export const WATCH: WatchEntry[] = [
   { name: "callStack", expr: "callStack" },
   { name: "currentStep", expr: "currentStep" },
+  { name: "returned", expr: "returned" },
 ];
 
 export const NOTES: Record<string, string> = {
-  push: "Step {currentStep} goes onto the call stack and waits for the two answers below it.",
-  pop: "Both answers are in, so this call adds them and comes off the stack, leaving {callStack} waiting.",
-  done: "The top call has returned, so the stack is empty and the answer is ready.",
+  enter: "ways({currentStep}) goes onto the call stack and asks the two steps below it.",
+  base: "ways({currentStep}) is a base case: it asks nothing further and returns {returned}.",
+  return: "ways({currentStep}) comes off the stack with {returned}, the sum of the two answers below it.",
+  done: "The top call returned {returned}, so the stack is empty and the answer is ready.",
 };
 
 /**
@@ -53,6 +63,7 @@ export const NOTES: Record<string, string> = {
 export const STATE: StateEntry[] = [
   { name: "callStack", kind: "stack", view: "stack" },
   { name: "currentStep", kind: "scalar", view: "step" },
+  { name: "returned", kind: "scalar", view: "returns" },
 ];
 
 export function buildPlan(nText: string = INPUT_N): Plan {

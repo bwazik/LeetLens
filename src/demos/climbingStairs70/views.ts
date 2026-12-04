@@ -8,9 +8,10 @@ import type { PlanLayout, ViewSpec } from "../../lib/plan";
 export const VIEWS: ViewSpec[] = [
   { kind: "stack", id: "stack", label: "call stack", source: "callStack" },
   { kind: "scalar", id: "step", label: "current step", source: "currentStep", emphasis: true },
+  { kind: "scalar", id: "returns", label: "returns", source: "returned" },
 ];
 
 export const LAYOUT: PlanLayout = {
   canvas: "stack",
-  panels: [{ id: "reads", views: ["step"] }],
+  panels: [{ id: "reads", views: ["step", "returns"] }],
 };

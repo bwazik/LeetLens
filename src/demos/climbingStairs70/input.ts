@@ -1,5 +1,5 @@
 /** Typed input for 70: one whole number of steps, from 1 to 20. */
-export const INPUT_N = "5";
+export const INPUT_N = "4";
 
 /** Twenty steps keeps the plain recursion quick to walk through. */
 export const MAX_N = 20;
