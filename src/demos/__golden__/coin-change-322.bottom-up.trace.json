@@ -1,0 +1,584 @@
+{
+  "schema": 2,
+  "demo": "coin-change-322",
+  "input": "1, 2, 5 / 11",
+  "result": "3",
+  "steps": [
+    {
+      "i": 0,
+      "line": 3,
+      "marker": "start",
+      "note": "The table starts with amount 0, which needs no coins. Each amount after it is filled from the smaller amounts already in the table.",
+      "vars": {
+        "fewest": {
+          "t": "arr",
+          "id": "fewest",
+          "items": [
+            {
+              "t": "str",
+              "v": "0"
+            }
+          ]
+        },
+        "amountNow": {
+          "t": "num",
+          "v": 0
+        },
+        "answer": {
+          "t": "str",
+          "v": "?"
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 7,
+      "marker": "fill",
+      "note": "Amount 1 is filled after trying every coin against the smaller amounts. The answer so far is ?.",
+      "vars": {
+        "fewest": {
+          "t": "arr",
+          "id": "fewest",
+          "items": [
+            {
+              "t": "str",
+              "v": "0"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            }
+          ]
+        },
+        "amountNow": {
+          "t": "num",
+          "v": 1
+        },
+        "answer": {
+          "t": "str",
+          "v": "?"
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 7,
+      "marker": "fill",
+      "note": "Amount 2 is filled after trying every coin against the smaller amounts. The answer so far is ?.",
+      "vars": {
+        "fewest": {
+          "t": "arr",
+          "id": "fewest",
+          "items": [
+            {
+              "t": "str",
+              "v": "0"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            }
+          ]
+        },
+        "amountNow": {
+          "t": "num",
+          "v": 2
+        },
+        "answer": {
+          "t": "str",
+          "v": "?"
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 7,
+      "marker": "fill",
+      "note": "Amount 3 is filled after trying every coin against the smaller amounts. The answer so far is ?.",
+      "vars": {
+        "fewest": {
+          "t": "arr",
+          "id": "fewest",
+          "items": [
+            {
+              "t": "str",
+              "v": "0"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            }
+          ]
+        },
+        "amountNow": {
+          "t": "num",
+          "v": 3
+        },
+        "answer": {
+          "t": "str",
+          "v": "?"
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 7,
+      "marker": "fill",
+      "note": "Amount 4 is filled after trying every coin against the smaller amounts. The answer so far is ?.",
+      "vars": {
+        "fewest": {
+          "t": "arr",
+          "id": "fewest",
+          "items": [
+            {
+              "t": "str",
+              "v": "0"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            }
+          ]
+        },
+        "amountNow": {
+          "t": "num",
+          "v": 4
+        },
+        "answer": {
+          "t": "str",
+          "v": "?"
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 7,
+      "marker": "fill",
+      "note": "Amount 5 is filled after trying every coin against the smaller amounts. The answer so far is ?.",
+      "vars": {
+        "fewest": {
+          "t": "arr",
+          "id": "fewest",
+          "items": [
+            {
+              "t": "str",
+              "v": "0"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            }
+          ]
+        },
+        "amountNow": {
+          "t": "num",
+          "v": 5
+        },
+        "answer": {
+          "t": "str",
+          "v": "?"
+        }
+      }
+    },
+    {
+      "i": 6,
+      "line": 7,
+      "marker": "fill",
+      "note": "Amount 6 is filled after trying every coin against the smaller amounts. The answer so far is ?.",
+      "vars": {
+        "fewest": {
+          "t": "arr",
+          "id": "fewest",
+          "items": [
+            {
+              "t": "str",
+              "v": "0"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            }
+          ]
+        },
+        "amountNow": {
+          "t": "num",
+          "v": 6
+        },
+        "answer": {
+          "t": "str",
+          "v": "?"
+        }
+      }
+    },
+    {
+      "i": 7,
+      "line": 7,
+      "marker": "fill",
+      "note": "Amount 7 is filled after trying every coin against the smaller amounts. The answer so far is ?.",
+      "vars": {
+        "fewest": {
+          "t": "arr",
+          "id": "fewest",
+          "items": [
+            {
+              "t": "str",
+              "v": "0"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            }
+          ]
+        },
+        "amountNow": {
+          "t": "num",
+          "v": 7
+        },
+        "answer": {
+          "t": "str",
+          "v": "?"
+        }
+      }
+    },
+    {
+      "i": 8,
+      "line": 7,
+      "marker": "fill",
+      "note": "Amount 8 is filled after trying every coin against the smaller amounts. The answer so far is ?.",
+      "vars": {
+        "fewest": {
+          "t": "arr",
+          "id": "fewest",
+          "items": [
+            {
+              "t": "str",
+              "v": "0"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            }
+          ]
+        },
+        "amountNow": {
+          "t": "num",
+          "v": 8
+        },
+        "answer": {
+          "t": "str",
+          "v": "?"
+        }
+      }
+    },
+    {
+      "i": 9,
+      "line": 7,
+      "marker": "fill",
+      "note": "Amount 9 is filled after trying every coin against the smaller amounts. The answer so far is ?.",
+      "vars": {
+        "fewest": {
+          "t": "arr",
+          "id": "fewest",
+          "items": [
+            {
+              "t": "str",
+              "v": "0"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            }
+          ]
+        },
+        "amountNow": {
+          "t": "num",
+          "v": 9
+        },
+        "answer": {
+          "t": "str",
+          "v": "?"
+        }
+      }
+    },
+    {
+      "i": 10,
+      "line": 7,
+      "marker": "fill",
+      "note": "Amount 10 is filled after trying every coin against the smaller amounts. The answer so far is ?.",
+      "vars": {
+        "fewest": {
+          "t": "arr",
+          "id": "fewest",
+          "items": [
+            {
+              "t": "str",
+              "v": "0"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            }
+          ]
+        },
+        "amountNow": {
+          "t": "num",
+          "v": 10
+        },
+        "answer": {
+          "t": "str",
+          "v": "?"
+        }
+      }
+    },
+    {
+      "i": 11,
+      "line": 7,
+      "marker": "fill",
+      "note": "Amount 11 is filled after trying every coin against the smaller amounts. The answer so far is 3.",
+      "vars": {
+        "fewest": {
+          "t": "arr",
+          "id": "fewest",
+          "items": [
+            {
+              "t": "str",
+              "v": "0"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "1"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            },
+            {
+              "t": "str",
+              "v": "2"
+            },
+            {
+              "t": "str",
+              "v": "3"
+            }
+          ]
+        },
+        "amountNow": {
+          "t": "num",
+          "v": 11
+        },
+        "answer": {
+          "t": "str",
+          "v": "3"
+        }
+      }
+    }
+  ]
+}

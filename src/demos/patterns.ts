@@ -20,7 +20,10 @@ export const PATTERNS: Pattern[] = [
   { name: "Recursion", problems: ["fibonacci-509"] },
   { name: "Backtracking", problems: ["permutations-46"] },
   { name: "Divide and Conquer", problems: ["max-subarray-53"] },
-  { name: "Dynamic Programming", problems: ["unique-paths-62", "climbing-stairs-70"] },
+  {
+    name: "Dynamic Programming",
+    problems: ["unique-paths-62", "climbing-stairs-70", "coin-change-322"],
+  },
   { name: "Greedy", problems: ["jump-game-55", "best-time-to-buy-and-sell-stock-121"] },
   { name: "Breadth First Search", problems: ["rotting-oranges-994", "level-order-102"] },
   { name: "Depth First Search", problems: ["path-sum-112", "number-of-islands-200"] },
