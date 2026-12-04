@@ -42,6 +42,7 @@ import { demo as coinChange322 } from "./coinChange322";
 import { demo as editDistance72 } from "./editDistance72";
 import { demo as minimumWindowSubstring76 } from "./minimumWindowSubstring76";
 import { demo as slidingWindowMaximum239 } from "./slidingWindowMaximum239";
+import { demo as mergeIntervals56 } from "./mergeIntervals56";
 
 /** The folder each problem lives in. A folder with no entry here is an orphan. */
 const BY_FOLDER: Record<string, (typeof PROBLEMS)[number]> = {
@@ -85,6 +86,7 @@ const BY_FOLDER: Record<string, (typeof PROBLEMS)[number]> = {
   editDistance72: editDistance72,
   minimumWindowSubstring76: minimumWindowSubstring76,
   slidingWindowMaximum239: slidingWindowMaximum239,
+  mergeIntervals56: mergeIntervals56,
 };
 
 /**

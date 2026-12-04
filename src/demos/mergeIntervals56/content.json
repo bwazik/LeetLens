@@ -1,0 +1,15 @@
+{
+  "number": 56,
+  "slug": "merge-intervals",
+  "difficulty": "medium",
+  "statement": [
+    "Given an array of intervals where intervals[i] = [starti, endi], merge all overlapping intervals, and return an array of the non-overlapping intervals that cover all the intervals in the input."
+  ],
+  "constraints": [
+    "1 <= intervals.length <= 10^4",
+    "intervals[i].length == 2",
+    "0 <= starti <= endi <= 10^4"
+  ],
+  "source": "https://leetcode.com/problems/merge-intervals/",
+  "fetchedAt": "2026-12-04"
+}

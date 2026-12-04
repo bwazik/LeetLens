@@ -19,7 +19,7 @@ export const PATTERNS: Pattern[] = [
     problems: ["longest-substring-3", "minimum-window-substring-76", "sliding-window-maximum-239"],
   },
   { name: "Binary Search", problems: ["search-rotated-33", "search-in-a-bst-700"] },
-  { name: "Sorting", problems: ["sort-array-912"] },
+  { name: "Sorting", problems: ["sort-array-912", "merge-intervals-56"] },
   { name: "Recursion", problems: ["fibonacci-509"] },
   { name: "Backtracking", problems: ["permutations-46"] },
   { name: "Divide and Conquer", problems: ["max-subarray-53"] },
