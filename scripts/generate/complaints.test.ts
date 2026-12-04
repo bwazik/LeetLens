@@ -155,7 +155,7 @@ describe("execute", () => {
       "running the SOURCE on the default input failed with: countt is not defined",
     );
     const flat = message(SPEC, "execute", {
-      sourceOverride: { [ID]: FIRST.run.source.replace(/\s*\/\/ @step clear/, "") },
+      sourceOverride: { [ID]: FIRST.run.source.replace(/\s*\/\/ @step clear.*/, "") },
     });
     expect(flat).toMatch(/beats when run on the default input, outside 5-16/);
   });

@@ -9,9 +9,13 @@ export const VIEWS: ViewSpec[] = [
   { kind: "stack", id: "items", label: "values", source: "items", hint: "bottom to top" },
   { kind: "stack", id: "mins", label: "minimums so far", source: "mins" },
   { kind: "scalar", id: "min", label: "min", source: "min", emphasis: true },
+  { kind: "array", id: "answers", label: "answers", source: "answers" },
 ];
 
 export const LAYOUT: PlanLayout = {
   canvas: "items",
-  panels: [{ id: "mins-panel", views: ["mins", "min"] }],
+  panels: [
+    { id: "mins-panel", views: ["mins", "min"] },
+    { id: "answers-panel", views: ["answers"] },
+  ],
 };

@@ -16,7 +16,14 @@ export const VIEWS: ViewSpec[] = [
     source: "path",
     tonesSource: "tones",
   },
-  { kind: "map", id: "found", label: "found", source: "found", hint: "in order" },
+  {
+    kind: "map",
+    id: "found",
+    label: "found",
+    source: "found",
+    statesSource: "mapStates",
+    hint: "in order",
+  },
   {
     kind: "scalar",
     id: "count",

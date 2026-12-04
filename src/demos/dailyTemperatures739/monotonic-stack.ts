@@ -24,9 +24,9 @@ export const SOURCE = `function dailyTemperatures(temperatures) {
       // @step pop
     }
     stack.push(i);
-    // @step push
+    // @step push if i < temperatures.length - 1
+    // @step done if i === temperatures.length - 1
   }
-  // @step done
   return answer;
 }`;
 

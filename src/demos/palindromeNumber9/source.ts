@@ -52,6 +52,15 @@ export const WATCH: WatchEntry[] = [
       "String(start).length > 1 && String(start).length % 2 === 1 ? ' The middle digit is the one that gets dropped.' : ''",
   },
   {
+    name: "palindrome",
+    expr:
+      "beat === 'compare' ? (rev === " +
+      REST +
+      " || Math.floor(rev / 10) === " +
+      REST +
+      " ? 'yes' : 'no') : ''",
+  },
+  {
     name: "verdict",
     expr:
       "rev === " +

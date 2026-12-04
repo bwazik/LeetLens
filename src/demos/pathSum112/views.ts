@@ -34,6 +34,7 @@ export const VIEWS: ViewSpec[] = [
     hint: "bool",
     emphasis: true,
   },
+  { kind: "scalar", id: "value", label: "hands back", source: "value", hint: "bool" },
   { kind: "scalar", id: "calls", label: "calls", source: "calls", hint: "made" },
 ];
 
@@ -41,6 +42,6 @@ export const LAYOUT: PlanLayout = {
   canvas: "input",
   panels: [
     { id: "stack", views: ["frames"] },
-    { id: "reads", views: ["answer", "calls"] },
+    { id: "reads", views: ["answer", "value", "calls"] },
   ],
 };

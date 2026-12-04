@@ -24,9 +24,9 @@ export const SOURCE = `function recentCalls(pings) {
     // @step expire if q.length < k + 1
     count = q.length;
     counts.push(count);
-    // @step count
+    // @step count if k < pings.length - 1
+    // @step done if k === pings.length - 1
   }
-  // @step done
   return counts;
 }`;
 

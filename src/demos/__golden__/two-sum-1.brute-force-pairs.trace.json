@@ -55,6 +55,11 @@
         "sum": {
           "t": "num",
           "v": 0
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
         }
       }
     },
@@ -109,6 +114,11 @@
         "sum": {
           "t": "num",
           "v": 0
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
         }
       }
     },
@@ -163,6 +173,11 @@
         "sum": {
           "t": "num",
           "v": 13
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
         }
       }
     },
@@ -217,6 +232,11 @@
         "sum": {
           "t": "num",
           "v": 13
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
         }
       }
     },
@@ -271,6 +291,11 @@
         "sum": {
           "t": "num",
           "v": 17
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
         }
       }
     },
@@ -325,6 +350,11 @@
         "sum": {
           "t": "num",
           "v": 17
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
         }
       }
     },
@@ -379,6 +409,11 @@
         "sum": {
           "t": "num",
           "v": 9
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
         }
       }
     },
@@ -433,6 +468,20 @@
         "sum": {
           "t": "num",
           "v": 9
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 0
+            },
+            {
+              "t": "num",
+              "v": 3
+            }
+          ]
         }
       }
     }

@@ -18,7 +18,7 @@ describe("102 trace shape", () => {
       pop: "level.push(node.value);",
       "push-children": "if (node.right) queue.push(node.right);",
       "close-level": "remaining = queue.length;",
-      done: "while (queue.length > 0) {",
+      done: "remaining = queue.length;",
     };
     for (const step of plan.steps) {
       expect(plan.code[step.line - 1].trim(), step.marker).toBe(statementOf[step.marker]);
@@ -35,7 +35,7 @@ describe("102 trace shape", () => {
     expect(statusAt(1)).toEqual(["current", "unvisited", "unvisited", "unvisited", "unvisited"]);
     expect(statusAt(2)).toEqual(["visited", "queued", "queued", "unvisited", "unvisited"]);
     expect(statusAt(3)).toEqual(["visited", "queued", "queued", "unvisited", "unvisited"]);
-    expect(statusAt(11)).toEqual(["visited", "visited", "visited", "visited", "visited"]);
+    expect(statusAt(10)).toEqual(["visited", "visited", "visited", "visited", "visited"]);
   });
 
   it("keeps the queue and its ids in step, and the level array as the algorithm left it", () => {
@@ -57,7 +57,7 @@ describe("102 trace shape", () => {
     expect(NOTES.pop).toBe("Pop {popped} from the front: level = {level}.");
     expect(plan.steps[2].note).toBe("3 has children [9, 20]: push them at the back.");
     expect(plan.steps[3].note).toBe("Level done: [3]. Queue now holds 2.");
-    expect(plan.steps[11].note).toBe("Done: [[3], [9, 20], [15, 7]].");
+    expect(plan.steps[10].note).toBe("Done: [[3], [9, 20], [15, 7]].");
   });
 
   it("still draws a single node and a deeper tree", () => {

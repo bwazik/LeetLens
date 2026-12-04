@@ -53,6 +53,10 @@ export const WATCH: WatchEntry[] = [
     expr: "new Map(found.map((row, i) => [i + 1, row.join(',')]))",
   },
   { name: "count", expr: "found.length" },
+  {
+    name: "mapStates",
+    expr: "Array.from(found.keys()).map(() => (beat === 'done' ? 'hit' : ''))",
+  },
   { name: "at", expr: "path.length === 0 ? 'nothing' : path.join(',')" },
   { name: "free", expr: "nums.filter((value, i) => !used[i]).join(', ') || 'none'" },
   { name: "pick", expr: "path.length === 0 ? 'none' : path[path.length - 1]" },

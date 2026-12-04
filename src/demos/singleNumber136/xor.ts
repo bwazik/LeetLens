@@ -21,6 +21,7 @@ export const SOURCE = `function singleNumber(nums) {
     answer = answer ^ nums[i];
     // @step fold
   }
+  pos = -1;
   // @step done
   return answer;
 }`;

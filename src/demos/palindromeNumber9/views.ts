@@ -16,9 +16,10 @@ export const VIEWS: ViewSpec[] = [
   },
   { kind: "array", id: "built", label: "rev, built from the tail", source: "built" },
   { kind: "scalar", id: "rev", label: "rev", source: "rev", emphasis: true },
+  { kind: "scalar", id: "palindrome", label: "palindrome", source: "palindrome", hint: "bool" },
 ];
 
 export const LAYOUT: PlanLayout = {
   canvas: "digits",
-  panels: [{ id: "built-panel", views: ["built", "rev"] }],
+  panels: [{ id: "built-panel", views: ["built", "rev", "palindrome"] }],
 };

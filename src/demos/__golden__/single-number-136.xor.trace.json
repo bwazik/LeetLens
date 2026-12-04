@@ -142,7 +142,7 @@
     },
     {
       "i": 4,
-      "line": 4,
+      "line": 8,
       "marker": "done",
       "note": "Every number has been folded in, so the value left is the one that appears once: 1.",
       "vars": {
@@ -166,7 +166,7 @@
         },
         "pos": {
           "t": "num",
-          "v": 2
+          "v": -1
         },
         "answer": {
           "t": "num",

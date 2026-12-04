@@ -28,6 +28,7 @@ export const SCAN_VIEWS: ViewSpec[] = [
     pointers: [
       { name: "day", indexSource: "dayAt" },
       { name: "look", indexSource: "lookAt" },
+      { name: "no warmer", indexSource: "noneAt" },
     ],
   },
   { kind: "scalar", id: "today", label: "temperature today", source: "todayTemp", emphasis: true },

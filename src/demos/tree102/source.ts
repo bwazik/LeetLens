@@ -29,10 +29,10 @@ export const SOURCE = `function levelOrder(root) {
       levels.push(level);
       level = [];
       remaining = queue.length;
-      // @step close-level
+      // @step close-level if queue.length > 0
+      // @step done if queue.length === 0
     }
   }
-  // @step done
   return levels;
 }`;
 

@@ -20,7 +20,6 @@ export const SOURCE = `function twoSum(numbers, target) {
     sum = numbers[l] + numbers[r];
     if (sum === target) {
       // @step found
-      // @step done
       return [l + 1, r + 1];
     }
     if (sum < target) {
@@ -70,8 +69,8 @@ export const WATCH: WatchEntry[] = [
 /** One sentence per beat; `{name}` is filled from the captured values. */
 export const NOTES: Record<string, string> = {
   init: "Start at both ends: l = 0, r = {r}.",
-  found: "sum = {a} + {b} = {sum} matches {target}.",
-  done: "Return the 1-based positions {i1} and {i2}.",
+  found:
+    "sum = {a} + {b} = {sum} matches {target}. Return the 1-based positions {i1} and {i2}.",
   compare: "sum = {a} + {b} = {sum}, {side} {target}.",
   "move-l": "{sum} is too small, so l moves right to {l}.",
   "move-r": "{sum} is too big, so r moves left to {r}.",

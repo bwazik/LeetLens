@@ -48,6 +48,7 @@ export const WATCH: WatchEntry[] = [
   { name: "rootIndex", expr: "rootIndex" },
   { name: "at", expr: "node ? node.value : 'none'" },
   { name: "from", expr: "parent ? parent.value : 'none'" },
+  { name: "answer", expr: "beat === 'found' ? node.value : ''" },
   {
     name: "states",
     expr: `(() => {

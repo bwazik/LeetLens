@@ -60,6 +60,7 @@ export const WATCH: WatchEntry[] = [
   { name: "atOuter", expr: "nums[outerIndex]" },
   { name: "atInner", expr: "innerIndex < nums.length ? nums[innerIndex] : -1" },
   "sum",
+  { name: "answer", expr: "beat === 'found' ? [outerIndex, innerIndex] : []" },
 ];
 
 /** One sentence per beat, named exactly by its marker key; `{name}` comes from WATCH. */
@@ -95,11 +96,13 @@ export const VIEWS: ViewSpec[] = [
     ],
   },
   { kind: "scalar", id: "outerIndex", label: "outerIndex", source: "outerIndex" },
+  { kind: "scalar", id: "sum", label: "sum", source: "sum", emphasis: true },
+  { kind: "scalar", id: "answer", label: "answer", source: "answer", hint: "int[]" },
 ];
 
 export const LAYOUT: PlanLayout = {
   canvas: "nums",
-  panels: [{ id: "reads", views: ["outerIndex"] }],
+  panels: [{ id: "reads", views: ["outerIndex", "sum", "answer"] }],
 };
 
 /** How an answer reads: like the worked examples. Change it when the answer is not a list. */

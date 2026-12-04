@@ -57,6 +57,7 @@ export const WATCH: WatchEntry[] = [
   { name: "lookTemp", expr: "i < n && i + d < n ? temperatures[i + d] : 'none'" },
   { name: "gap", expr: "d" },
   { name: "checked", expr: "i + d - 1" },
+  { name: "noneAt", expr: "beat === 'none' ? i : -1" },
 ];
 
 export const NOTES: Record<string, string> = {

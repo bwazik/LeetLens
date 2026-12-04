@@ -17,9 +17,10 @@ export const VIEWS: ViewSpec[] = [
   },
   { kind: "scalar", id: "k", label: "k", source: "k", hint: "int", emphasis: true },
   { kind: "scalar", id: "root", label: "root", source: "root", hint: "int" },
+  { kind: "scalar", id: "answer", label: "answer", source: "answer", hint: "int", emphasis: true },
 ];
 
 export const LAYOUT: PlanLayout = {
   canvas: "h",
-  panels: [{ id: "scalars", views: ["k", "root"] }],
+  panels: [{ id: "scalars", views: ["k", "root", "answer"] }],
 };

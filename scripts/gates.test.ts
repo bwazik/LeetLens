@@ -21,6 +21,7 @@ import {
   expectedMarkerLine,
   runGates,
   examplesGate,
+  visibleGate,
   VIEW_VALUE_KEYS,
 } from "./gates-core";
 import { scanStatements, statementBefore } from "../src/lib/trace/markers";
@@ -115,7 +116,7 @@ describe("the gates pass on the real problems", () => {
       const gates = runGates(spec, { samples: 6 });
       const failed = gates.filter((gate) => !gate.ok);
       expect(failed.map((gate) => gate.gate + ": " + gate.message)).toEqual([]);
-      expect(gates).toHaveLength(12);
+      expect(gates).toHaveLength(13);
     });
   }
 });
@@ -616,5 +617,46 @@ describe("the gates that would have caught the 739 picture", () => {
     const keys = [...source.matchAll(/\b([a-zA-Z]+Source)\??:/g)].map((match) => match[1]);
     const missing = [...new Set(keys)].filter((key) => !VIEW_VALUE_KEYS.has(key ?? ""));
     expect(missing).toEqual([]);
+  });
+});
+
+describe("the gate that would have caught a beat that changes nothing", () => {
+  const SPEC = SPECS["best-time-to-buy-and-sell-stock-121"] as DemoSpec;
+
+  /** The same problem, with a beat that only rewords the caption after the last one. */
+  function withRestatement(spec: DemoSpec): DemoSpec {
+    return {
+      ...spec,
+      approaches: spec.approaches.map((approach) => ({
+        ...approach,
+        build: (values: Record<string, string>) => {
+          const plan = approach.build(values);
+          const last = plan.steps[plan.steps.length - 1];
+          return {
+            ...plan,
+            steps: [
+              ...plan.steps,
+              { ...last, i: plan.steps.length, note: "And that is the best profit." },
+            ],
+          };
+        },
+      })),
+    };
+  }
+
+  it("catches a beat that draws exactly what the beat before it drew", () => {
+    // The 121 defect: the caption changed and nothing on the canvas did, so the
+    // Next button looked broken for that click.
+    const gate = visibleGate(withRestatement(SPEC));
+    expect(gate.ok).toBe(false);
+    expect(gate.message).toContain("beat 10 of 10");
+    expect(gate.message).toContain("none of the drawn values changed");
+    expect(gate.message).toContain("fold it into the beat that moves");
+  });
+
+  it("passes on the real problem, and counts the beats it looked at", () => {
+    const gate = visibleGate(SPEC);
+    expect(gate.ok).toBe(true);
+    expect(gate.message).toContain("every one changes a value the picture draws");
   });
 });

@@ -62,6 +62,7 @@ export const WATCH: WatchEntry[] = [
   { name: "at", expr: "nums[n]" },
   { name: "child", expr: "h[i]" },
   { name: "root", expr: "h.length > 0 ? h[0] : 'none'" },
+  { name: "answer", expr: "beat === 'answer' ? h[0] : ''" },
   {
     name: "states",
     expr: "h.map((_, idx) => (idx === i || idx === parent ? 'compare' : ''))",

@@ -21,9 +21,9 @@ export const SOURCE = `function hammingWeight(n) {
     bit = n & 1;
     count = count + bit;
     n = n >>> 1;
-    // @step shift
+    // @step shift if n !== 0
+    // @step done if n === 0
   }
-  // @step done
   return count;
 }`;
 
@@ -44,7 +44,7 @@ export const NOTES: Record<string, string> = {
   open: "n = {nValue}, which is {left} set bits. Each beat reads the last bit and shifts the whole number right, so this takes one beat per bit position, zeros included.",
   shift:
     "The last bit was {bit}, so count is {count}. After the shift n is {nValue} and the row has moved one cell right.",
-  done: "n has run out of bits, so the answer is {count}.",
+  done: "n is {nValue} now, so no bits are left to read. The answer is {count}.",
 };
 
 /**

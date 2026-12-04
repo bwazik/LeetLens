@@ -273,29 +273,8 @@
     {
       "i": 9,
       "line": 18,
-      "marker": "return",
-      "note": "ways(4) comes off the stack with 5, the sum of the two answers below it.",
-      "vars": {
-        "callStack": {
-          "t": "arr",
-          "id": "callStack",
-          "items": []
-        },
-        "currentStep": {
-          "t": "num",
-          "v": 4
-        },
-        "returned": {
-          "t": "num",
-          "v": 5
-        }
-      }
-    },
-    {
-      "i": 10,
-      "line": 21,
       "marker": "done",
-      "note": "The top call returned 5, so the stack is empty and the answer is ready.",
+      "note": "ways(4) is the top call: it comes off the stack with 5, so that is the answer.",
       "vars": {
         "callStack": {
           "t": "arr",

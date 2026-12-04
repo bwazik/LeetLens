@@ -81,6 +81,14 @@ export function writeRules(input: {
       " to " +
       String(MAX_BEATS) +
       " beats per approach when run on the default input, so the default input must be small. One clear action per beat. Never raise this band.",
+    "- Every beat has to change something the viewer can SEE. A beat is visible when at least one value",
+    "  the picture is made of differs from the beat before it: a view's `source`, or a pointer index,",
+    "  tone, state or edge list a view reads beside it. The note and the code highlight are not the",
+    "  picture, so a beat that only rewords the note draws the same picture twice and is rejected by",
+    "  the visible check. Give it its own visible action - a value that changes, a pointer that moves,",
+    "  a tone that lights up - or fold it into the beat that does move, with one marker instead of",
+    "  two. `// @step key if <expression>` keeps a beat to the one case it is about. The first beat is",
+    "  the starting picture and is exempt.",
     "- NOTES is an object with one entry for every `// @step key`, the entry named by the key. A key with no entry is rejected.",
     "- Every name in WATCH, every `{name}` in NOTES and every view `source` must have a value at EVERY",
     "  beat. A name declared inside a loop is undefined at the beats before it, and a name SOURCE never",

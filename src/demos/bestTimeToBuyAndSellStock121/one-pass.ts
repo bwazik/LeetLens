@@ -15,24 +15,31 @@ import { formatText as format } from "../../lib/format";
 
 export const SOURCE = `function maxProfit(prices) {
   let lowest = prices[0];
+  let buyDay = 1;
+  let sellDay = 1;
   let best = 0;
   let day = 2;
+  let cell = 1;
   // @step open
   while (day <= prices.length) {
     const price = prices[day - 1];
     if (price < lowest) {
       lowest = price;
+      buyDay = day;
       // @step newLow
     }
     const gain = price - lowest;
     if (gain > best) {
       best = gain;
+      sellDay = day;
+      // @step profit
     }
-    // @step profit
     if (day >= prices.length) break;
     day = day + 1;
+    cell = day - 1;
     // @step advance
   }
+  cell = sellDay - 1;
   // @step done
   return best;
 }`;
@@ -43,17 +50,19 @@ export const ENTRY = "maxProfit";
 export const WATCH: WatchEntry[] = [
   { name: "prices", expr: "texts(prices)" },
   { name: "day", expr: "day" },
-  { name: "cell", expr: "day - 1" },
+  { name: "cell", expr: "cell" },
   { name: "lowest", expr: "lowest" },
   { name: "best", expr: "best" },
+  { name: "buyDay", expr: "buyDay" },
+  { name: "sellDay", expr: "sellDay" },
 ];
 
 export const NOTES: Record<string, string> = {
   open: "Day 1 sets the lowest price so far: {lowest}. The best profit so far is {best}.",
   newLow: "Day {day} is a new low, so buying there is the best chance: lowest is now {lowest}.",
-  profit: "After day {day}, the best profit so far is {best}.",
+  profit: "Day {day} beats the best so far: selling there gives {best}.",
   advance: "Move on to day {day}.",
-  done: "No days left. The best profit is {best}.",
+  done: "No days left. Buy on day {buyDay} at {lowest} and sell on day {sellDay} for the best profit, {best}.",
 };
 
 /**

@@ -41,9 +41,9 @@ export const SOURCE = `function orangesRotting(grid) {
     // through the queue can find nothing fresh, and that is not a minute.
     if (rotted === 0) break;
     minutes += 1;
-    // @step minute
+    // @step minute if fresh > 0 && queue.length > 0
+    // @step done if fresh === 0 || queue.length === 0
   }
-  // @step done
   return fresh === 0 ? minutes : -1;
 }`;
 

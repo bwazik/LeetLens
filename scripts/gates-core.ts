@@ -1376,6 +1376,71 @@ function beatsGate(spec: DemoSpec, options: GateOptions): GateResult {
 }
 
 /* -------------------------------------------------------------------------
+   Gate: visible - every beat changes the picture
+   ---------------------------------------------------------------------- */
+
+/**
+ * The player has one button. Pressing Next has to change what is on the canvas,
+ * or the click looks like it did nothing and the walk reads as broken.
+ *
+ * "Visible" is not a matter of taste: a beat is visible when at least one value
+ * the picture is made of differs from the beat before it. That is every `source`
+ * a view draws, plus the parallel values a view reads beside it - a pointer
+ * index, a tone or state per item, an edge list, a heap's size. The note and the
+ * highlighted code line are not the picture: a beat that only rewords the
+ * caption, or only moves the highlight, fails here. The first beat is the
+ * starting picture, with nothing before it to differ from.
+ */
+export function visibleGate(spec: DemoSpec): GateResult {
+  const problems: string[] = [];
+  const values = initialValues(spec);
+  let checked = 0;
+  for (const approach of spec.approaches) {
+    let plan;
+    try {
+      plan = approach.build(values);
+    } catch {
+      continue; // the contract gate already says why the plan does not build
+    }
+    const names = [...drawnSources(plan).keys()].sort();
+    if (names.length === 0) continue;
+    for (let index = 1; index < plan.steps.length; index += 1) {
+      const before = plan.steps[index - 1];
+      const now = plan.steps[index];
+      checked += 1;
+      const moved = names.filter(
+        (name) => JSON.stringify(before.vars[name]) !== JSON.stringify(now.vars[name]),
+      );
+      if (moved.length > 0) continue;
+      const note = now.note.length > 60 ? now.note.slice(0, 57) + "..." : now.note;
+      problems.push(
+        approach.id +
+          ": beat " +
+          String(index + 1) +
+          " of " +
+          String(plan.steps.length) +
+          ' ("' +
+          note +
+          '") draws exactly what beat ' +
+          String(index) +
+          " drew: none of the drawn values changed (" +
+          names.join(", ") +
+          "). Give the beat its own visible action, or fold it into the beat that moves",
+      );
+    }
+  }
+  return {
+    gate: "visible",
+    ok: problems.length === 0,
+    message:
+      problems.length === 0
+        ? String(checked) + " beats: every one changes a value the picture draws"
+        : problems.slice(0, 3).join("; ") +
+          (problems.length > 3 ? " (+" + String(problems.length - 3) + " more)" : ""),
+  };
+}
+
+/* -------------------------------------------------------------------------
    Gate: readable - what is drawn is a real value, and the words say what moved
    ---------------------------------------------------------------------- */
 
@@ -1594,6 +1659,7 @@ export function runGates(spec: DemoSpec, options: GateOptions = {}): GateResult[
     examplesGate(spec, options),
     markerGate(spec, options),
     readableGate(spec, options),
+    visibleGate(spec),
     reachGate(spec, options),
     goldenGate(spec, options),
     csharpGate(spec, options),

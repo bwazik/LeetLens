@@ -194,197 +194,9 @@
     },
     {
       "i": 1,
-      "line": 15,
+      "line": 19,
       "marker": "same",
-      "note": "n and n match, so both pointers move in.",
-      "vars": {
-        "chars": {
-          "t": "arr",
-          "id": "chars",
-          "items": [
-            {
-              "t": "str",
-              "v": "n"
-            },
-            {
-              "t": "str",
-              "v": "e"
-            },
-            {
-              "t": "str",
-              "v": "v"
-            },
-            {
-              "t": "str",
-              "v": "e"
-            },
-            {
-              "t": "str",
-              "v": "r"
-            },
-            {
-              "t": "str",
-              "v": " "
-            },
-            {
-              "t": "str",
-              "v": "o"
-            },
-            {
-              "t": "str",
-              "v": "d"
-            },
-            {
-              "t": "str",
-              "v": "d"
-            },
-            {
-              "t": "str",
-              "v": " "
-            },
-            {
-              "t": "str",
-              "v": "o"
-            },
-            {
-              "t": "str",
-              "v": "r"
-            },
-            {
-              "t": "str",
-              "v": " "
-            },
-            {
-              "t": "str",
-              "v": "e"
-            },
-            {
-              "t": "str",
-              "v": "v"
-            },
-            {
-              "t": "str",
-              "v": "e"
-            },
-            {
-              "t": "str",
-              "v": "n"
-            }
-          ]
-        },
-        "tones": {
-          "t": "arr",
-          "id": "tones",
-          "items": [
-            {
-              "t": "str",
-              "v": "hot"
-            },
-            {
-              "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
-              "v": "out"
-            },
-            {
-              "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
-              "v": "out"
-            },
-            {
-              "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
-              "v": "out"
-            },
-            {
-              "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
-              "v": "hot"
-            }
-          ]
-        },
-        "l": {
-          "t": "num",
-          "v": 0
-        },
-        "r": {
-          "t": "num",
-          "v": 16
-        },
-        "pl": {
-          "t": "num",
-          "v": 0
-        },
-        "pr": {
-          "t": "num",
-          "v": 16
-        },
-        "at": {
-          "t": "str",
-          "v": "0,16"
-        },
-        "pair": {
-          "t": "str",
-          "v": "n and n"
-        },
-        "verdict": {
-          "t": "str",
-          "v": "so far"
-        },
-        "letters": {
-          "t": "num",
-          "v": 14
-        }
-      }
-    },
-    {
-      "i": 2,
-      "line": 15,
-      "marker": "same",
-      "note": "e and e match, so both pointers move in.",
+      "note": "Those two match, so both pointers move in.",
       "vars": {
         "chars": {
           "t": "arr",
@@ -569,10 +381,10 @@
       }
     },
     {
-      "i": 3,
-      "line": 15,
+      "i": 2,
+      "line": 19,
       "marker": "same",
-      "note": "v and v match, so both pointers move in.",
+      "note": "Those two match, so both pointers move in.",
       "vars": {
         "chars": {
           "t": "arr",
@@ -757,10 +569,10 @@
       }
     },
     {
-      "i": 4,
-      "line": 15,
+      "i": 3,
+      "line": 19,
       "marker": "same",
-      "note": "e and e match, so both pointers move in.",
+      "note": "Those two match, so both pointers move in.",
       "vars": {
         "chars": {
           "t": "arr",
@@ -933,6 +745,194 @@
         "pair": {
           "t": "str",
           "v": "e and e"
+        },
+        "verdict": {
+          "t": "str",
+          "v": "so far"
+        },
+        "letters": {
+          "t": "num",
+          "v": 14
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 19,
+      "marker": "same",
+      "note": "Those two match, so both pointers move in.",
+      "vars": {
+        "chars": {
+          "t": "arr",
+          "id": "chars",
+          "items": [
+            {
+              "t": "str",
+              "v": "n"
+            },
+            {
+              "t": "str",
+              "v": "e"
+            },
+            {
+              "t": "str",
+              "v": "v"
+            },
+            {
+              "t": "str",
+              "v": "e"
+            },
+            {
+              "t": "str",
+              "v": "r"
+            },
+            {
+              "t": "str",
+              "v": " "
+            },
+            {
+              "t": "str",
+              "v": "o"
+            },
+            {
+              "t": "str",
+              "v": "d"
+            },
+            {
+              "t": "str",
+              "v": "d"
+            },
+            {
+              "t": "str",
+              "v": " "
+            },
+            {
+              "t": "str",
+              "v": "o"
+            },
+            {
+              "t": "str",
+              "v": "r"
+            },
+            {
+              "t": "str",
+              "v": " "
+            },
+            {
+              "t": "str",
+              "v": "e"
+            },
+            {
+              "t": "str",
+              "v": "v"
+            },
+            {
+              "t": "str",
+              "v": "e"
+            },
+            {
+              "t": "str",
+              "v": "n"
+            }
+          ]
+        },
+        "tones": {
+          "t": "arr",
+          "id": "tones",
+          "items": [
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "hot"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "hot"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
+              "v": "letter"
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 4
+        },
+        "r": {
+          "t": "num",
+          "v": 12
+        },
+        "pl": {
+          "t": "num",
+          "v": 4
+        },
+        "pr": {
+          "t": "num",
+          "v": 12
+        },
+        "at": {
+          "t": "str",
+          "v": "4,12"
+        },
+        "pair": {
+          "t": "str",
+          "v": "r and  "
         },
         "verdict": {
           "t": "str",
@@ -1134,9 +1134,9 @@
     },
     {
       "i": 6,
-      "line": 15,
+      "line": 19,
       "marker": "same",
-      "note": "r and r match, so both pointers move in.",
+      "note": "Those two match, so both pointers move in.",
       "vars": {
         "chars": {
           "t": "arr",
@@ -1234,7 +1234,23 @@
             },
             {
               "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
               "v": "hot"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
             },
             {
               "t": "str",
@@ -1242,27 +1258,11 @@
             },
             {
               "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
-              "v": "out"
-            },
-            {
-              "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
               "v": "hot"
+            },
+            {
+              "t": "str",
+              "v": "letter"
             },
             {
               "t": "str",
@@ -1288,27 +1288,27 @@
         },
         "l": {
           "t": "num",
-          "v": 4
+          "v": 5
         },
         "r": {
           "t": "num",
-          "v": 11
+          "v": 10
         },
         "pl": {
           "t": "num",
-          "v": 4
+          "v": 5
         },
         "pr": {
           "t": "num",
-          "v": 11
+          "v": 10
         },
         "at": {
           "t": "str",
-          "v": "4,11"
+          "v": "5,10"
         },
         "pair": {
           "t": "str",
-          "v": "r and r"
+          "v": "  and o"
         },
         "verdict": {
           "t": "str",
@@ -1510,9 +1510,9 @@
     },
     {
       "i": 8,
-      "line": 15,
+      "line": 19,
       "marker": "same",
-      "note": "o and o match, so both pointers move in.",
+      "note": "Those two match, so both pointers move in.",
       "vars": {
         "chars": {
           "t": "arr",
@@ -1618,6 +1618,10 @@
             },
             {
               "t": "str",
+              "v": "letter"
+            },
+            {
+              "t": "str",
               "v": "hot"
             },
             {
@@ -1626,15 +1630,11 @@
             },
             {
               "t": "str",
-              "v": ""
-            },
-            {
-              "t": "str",
-              "v": "out"
-            },
-            {
-              "t": "str",
               "v": "hot"
+            },
+            {
+              "t": "str",
+              "v": "letter"
             },
             {
               "t": "str",
@@ -1664,27 +1664,27 @@
         },
         "l": {
           "t": "num",
-          "v": 6
+          "v": 7
         },
         "r": {
           "t": "num",
-          "v": 10
+          "v": 9
         },
         "pl": {
           "t": "num",
-          "v": 6
+          "v": 7
         },
         "pr": {
           "t": "num",
-          "v": 10
+          "v": 9
         },
         "at": {
           "t": "str",
-          "v": "6,10"
+          "v": "7,9"
         },
         "pair": {
           "t": "str",
-          "v": "o and o"
+          "v": "d and  "
         },
         "verdict": {
           "t": "str",
@@ -1886,9 +1886,9 @@
     },
     {
       "i": 10,
-      "line": 15,
+      "line": 19,
       "marker": "same",
-      "note": "d and d match, so both pointers move in.",
+      "note": "Those two match, so both pointers move in.",
       "vars": {
         "chars": {
           "t": "arr",
@@ -2040,27 +2040,27 @@
         },
         "l": {
           "t": "num",
-          "v": 7
+          "v": 8
         },
         "r": {
           "t": "num",
-          "v": 8
+          "v": 7
         },
         "pl": {
           "t": "num",
-          "v": 7
+          "v": -1
         },
         "pr": {
           "t": "num",
-          "v": 8
+          "v": -1
         },
         "at": {
           "t": "str",
-          "v": "7,8"
+          "v": "none"
         },
         "pair": {
           "t": "str",
-          "v": "d and d"
+          "v": "none"
         },
         "verdict": {
           "t": "str",

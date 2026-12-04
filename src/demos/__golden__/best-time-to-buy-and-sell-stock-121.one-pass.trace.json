@@ -6,7 +6,7 @@
   "steps": [
     {
       "i": 0,
-      "line": 4,
+      "line": 7,
       "marker": "open",
       "note": "Day 1 sets the lowest price so far: 7. The best profit so far is 0.",
       "vars": {
@@ -55,12 +55,20 @@
         "best": {
           "t": "num",
           "v": 0
+        },
+        "buyDay": {
+          "t": "num",
+          "v": 1
+        },
+        "sellDay": {
+          "t": "num",
+          "v": 1
         }
       }
     },
     {
       "i": 1,
-      "line": 8,
+      "line": 12,
       "marker": "newLow",
       "note": "Day 2 is a new low, so buying there is the best chance: lowest is now 1.",
       "vars": {
@@ -109,66 +117,20 @@
         "best": {
           "t": "num",
           "v": 0
+        },
+        "buyDay": {
+          "t": "num",
+          "v": 2
+        },
+        "sellDay": {
+          "t": "num",
+          "v": 1
         }
       }
     },
     {
       "i": 2,
-      "line": 11,
-      "marker": "profit",
-      "note": "After day 2, the best profit so far is 0.",
-      "vars": {
-        "prices": {
-          "t": "arr",
-          "id": "prices",
-          "items": [
-            {
-              "t": "str",
-              "v": "7"
-            },
-            {
-              "t": "str",
-              "v": "1"
-            },
-            {
-              "t": "str",
-              "v": "5"
-            },
-            {
-              "t": "str",
-              "v": "3"
-            },
-            {
-              "t": "str",
-              "v": "6"
-            },
-            {
-              "t": "str",
-              "v": "4"
-            }
-          ]
-        },
-        "day": {
-          "t": "num",
-          "v": 2
-        },
-        "cell": {
-          "t": "num",
-          "v": 1
-        },
-        "lowest": {
-          "t": "num",
-          "v": 1
-        },
-        "best": {
-          "t": "num",
-          "v": 0
-        }
-      }
-    },
-    {
-      "i": 3,
-      "line": 15,
+      "line": 21,
       "marker": "advance",
       "note": "Move on to day 3.",
       "vars": {
@@ -217,14 +179,22 @@
         "best": {
           "t": "num",
           "v": 0
+        },
+        "buyDay": {
+          "t": "num",
+          "v": 2
+        },
+        "sellDay": {
+          "t": "num",
+          "v": 1
         }
       }
     },
     {
-      "i": 4,
-      "line": 11,
+      "i": 3,
+      "line": 17,
       "marker": "profit",
-      "note": "After day 3, the best profit so far is 4.",
+      "note": "Day 3 beats the best so far: selling there gives 4.",
       "vars": {
         "prices": {
           "t": "arr",
@@ -271,12 +241,20 @@
         "best": {
           "t": "num",
           "v": 4
+        },
+        "buyDay": {
+          "t": "num",
+          "v": 2
+        },
+        "sellDay": {
+          "t": "num",
+          "v": 3
         }
       }
     },
     {
-      "i": 5,
-      "line": 15,
+      "i": 4,
+      "line": 21,
       "marker": "advance",
       "note": "Move on to day 4.",
       "vars": {
@@ -325,66 +303,20 @@
         "best": {
           "t": "num",
           "v": 4
-        }
-      }
-    },
-    {
-      "i": 6,
-      "line": 11,
-      "marker": "profit",
-      "note": "After day 4, the best profit so far is 4.",
-      "vars": {
-        "prices": {
-          "t": "arr",
-          "id": "prices",
-          "items": [
-            {
-              "t": "str",
-              "v": "7"
-            },
-            {
-              "t": "str",
-              "v": "1"
-            },
-            {
-              "t": "str",
-              "v": "5"
-            },
-            {
-              "t": "str",
-              "v": "3"
-            },
-            {
-              "t": "str",
-              "v": "6"
-            },
-            {
-              "t": "str",
-              "v": "4"
-            }
-          ]
         },
-        "day": {
+        "buyDay": {
           "t": "num",
-          "v": 4
+          "v": 2
         },
-        "cell": {
+        "sellDay": {
           "t": "num",
           "v": 3
-        },
-        "lowest": {
-          "t": "num",
-          "v": 1
-        },
-        "best": {
-          "t": "num",
-          "v": 4
         }
       }
     },
     {
-      "i": 7,
-      "line": 15,
+      "i": 5,
+      "line": 21,
       "marker": "advance",
       "note": "Move on to day 5.",
       "vars": {
@@ -433,14 +365,22 @@
         "best": {
           "t": "num",
           "v": 4
+        },
+        "buyDay": {
+          "t": "num",
+          "v": 2
+        },
+        "sellDay": {
+          "t": "num",
+          "v": 3
         }
       }
     },
     {
-      "i": 8,
-      "line": 11,
+      "i": 6,
+      "line": 17,
       "marker": "profit",
-      "note": "After day 5, the best profit so far is 5.",
+      "note": "Day 5 beats the best so far: selling there gives 5.",
       "vars": {
         "prices": {
           "t": "arr",
@@ -487,12 +427,20 @@
         "best": {
           "t": "num",
           "v": 5
+        },
+        "buyDay": {
+          "t": "num",
+          "v": 2
+        },
+        "sellDay": {
+          "t": "num",
+          "v": 5
         }
       }
     },
     {
-      "i": 9,
-      "line": 15,
+      "i": 7,
+      "line": 21,
       "marker": "advance",
       "note": "Move on to day 6.",
       "vars": {
@@ -541,68 +489,22 @@
         "best": {
           "t": "num",
           "v": 5
-        }
-      }
-    },
-    {
-      "i": 10,
-      "line": 11,
-      "marker": "profit",
-      "note": "After day 6, the best profit so far is 5.",
-      "vars": {
-        "prices": {
-          "t": "arr",
-          "id": "prices",
-          "items": [
-            {
-              "t": "str",
-              "v": "7"
-            },
-            {
-              "t": "str",
-              "v": "1"
-            },
-            {
-              "t": "str",
-              "v": "5"
-            },
-            {
-              "t": "str",
-              "v": "3"
-            },
-            {
-              "t": "str",
-              "v": "6"
-            },
-            {
-              "t": "str",
-              "v": "4"
-            }
-          ]
         },
-        "day": {
+        "buyDay": {
           "t": "num",
-          "v": 6
+          "v": 2
         },
-        "cell": {
-          "t": "num",
-          "v": 5
-        },
-        "lowest": {
-          "t": "num",
-          "v": 1
-        },
-        "best": {
+        "sellDay": {
           "t": "num",
           "v": 5
         }
       }
     },
     {
-      "i": 11,
-      "line": 5,
+      "i": 8,
+      "line": 23,
       "marker": "done",
-      "note": "No days left. The best profit is 5.",
+      "note": "No days left. Buy on day 2 at 1 and sell on day 5 for the best profit, 5.",
       "vars": {
         "prices": {
           "t": "arr",
@@ -640,13 +542,21 @@
         },
         "cell": {
           "t": "num",
-          "v": 5
+          "v": 4
         },
         "lowest": {
           "t": "num",
           "v": 1
         },
         "best": {
+          "t": "num",
+          "v": 5
+        },
+        "buyDay": {
+          "t": "num",
+          "v": 2
+        },
+        "sellDay": {
           "t": "num",
           "v": 5
         }

@@ -91,6 +91,10 @@
           "t": "str",
           "v": " The middle digit is the one that gets dropped."
         },
+        "palindrome": {
+          "t": "str",
+          "v": ""
+        },
         "verdict": {
           "t": "str",
           "v": "They read differently"
@@ -188,6 +192,10 @@
         "middle": {
           "t": "str",
           "v": " The middle digit is the one that gets dropped."
+        },
+        "palindrome": {
+          "t": "str",
+          "v": ""
         },
         "verdict": {
           "t": "str",
@@ -290,6 +298,10 @@
         "middle": {
           "t": "str",
           "v": " The middle digit is the one that gets dropped."
+        },
+        "palindrome": {
+          "t": "str",
+          "v": ""
         },
         "verdict": {
           "t": "str",
@@ -397,6 +409,10 @@
           "t": "str",
           "v": " The middle digit is the one that gets dropped."
         },
+        "palindrome": {
+          "t": "str",
+          "v": ""
+        },
         "verdict": {
           "t": "str",
           "v": "They read the same both ways"
@@ -502,6 +518,10 @@
         "middle": {
           "t": "str",
           "v": " The middle digit is the one that gets dropped."
+        },
+        "palindrome": {
+          "t": "str",
+          "v": "yes"
         },
         "verdict": {
           "t": "str",

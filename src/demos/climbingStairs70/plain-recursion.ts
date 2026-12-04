@@ -32,12 +32,11 @@ export const SOURCE = `function climbingStairs(n) {
     returned = total;
     currentStep = step;
     callStack.pop();
-    // @step return
+    // @step return if step < n
+    // @step done if step >= n
     return total;
   }
-  const answer = ways(n);
-  // @step done
-  return answer;
+  return ways(n);
 }`;
 
 /** Function declared in SOURCE. */
@@ -53,7 +52,7 @@ export const NOTES: Record<string, string> = {
   enter: "ways({currentStep}) goes onto the call stack and asks the two steps below it.",
   base: "ways({currentStep}) is a base case: it asks nothing further and returns {returned}.",
   return: "ways({currentStep}) comes off the stack with {returned}, the sum of the two answers below it.",
-  done: "The top call returned {returned}, so the stack is empty and the answer is ready.",
+  done: "ways({currentStep}) is the top call: it comes off the stack with {returned}, so that is the answer.",
 };
 
 /**

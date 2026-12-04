@@ -371,77 +371,7 @@
     },
     {
       "i": 6,
-      "line": 17,
-      "marker": "min",
-      "note": "min() reads the top of the second stack: 3, in one step, with 2 values on the stack.",
-      "vars": {
-        "items": {
-          "t": "arr",
-          "id": "items",
-          "items": [
-            {
-              "t": "num",
-              "v": 5
-            },
-            {
-              "t": "num",
-              "v": 3
-            }
-          ]
-        },
-        "mins": {
-          "t": "arr",
-          "id": "mins",
-          "items": [
-            {
-              "t": "num",
-              "v": 5
-            },
-            {
-              "t": "num",
-              "v": 3
-            }
-          ]
-        },
-        "op": {
-          "t": "str",
-          "v": "min"
-        },
-        "answers": {
-          "t": "arr",
-          "id": "answers",
-          "items": [
-            {
-              "t": "num",
-              "v": 3
-            },
-            {
-              "t": "num",
-              "v": 3
-            }
-          ]
-        },
-        "pushed": {
-          "t": "str",
-          "v": "none"
-        },
-        "min": {
-          "t": "num",
-          "v": 3
-        },
-        "onTop": {
-          "t": "num",
-          "v": 3
-        },
-        "depth": {
-          "t": "num",
-          "v": 2
-        }
-      }
-    },
-    {
-      "i": 7,
-      "line": 5,
+      "line": 7,
       "marker": "done",
       "note": "The values the reads returned, in the order they were asked for: [3, 3].",
       "vars": {
@@ -474,7 +404,8 @@
           ]
         },
         "op": {
-          "t": "undef"
+          "t": "str",
+          "v": "min"
         },
         "answers": {
           "t": "arr",

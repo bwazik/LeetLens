@@ -1562,16 +1562,7 @@
         "answer": {
           "t": "arr",
           "id": "answer",
-          "items": [
-            {
-              "t": "num",
-              "v": 4
-            },
-            {
-              "t": "num",
-              "v": 5
-            }
-          ]
+          "items": []
         },
         "a": {
           "t": "num",
@@ -1599,129 +1590,7 @@
       "i": 14,
       "line": 10,
       "marker": "found",
-      "note": "19 is 19.",
-      "vars": {
-        "numbers": {
-          "t": "arr",
-          "id": "numbers",
-          "items": [
-            {
-              "t": "num",
-              "v": 1
-            },
-            {
-              "t": "num",
-              "v": 3
-            },
-            {
-              "t": "num",
-              "v": 5
-            },
-            {
-              "t": "num",
-              "v": 8
-            },
-            {
-              "t": "num",
-              "v": 11
-            },
-            {
-              "t": "num",
-              "v": 15
-            }
-          ]
-        },
-        "i": {
-          "t": "num",
-          "v": 3
-        },
-        "j": {
-          "t": "num",
-          "v": 4
-        },
-        "sum": {
-          "t": "num",
-          "v": 19
-        },
-        "target": {
-          "t": "num",
-          "v": 19
-        },
-        "n": {
-          "t": "num",
-          "v": 6
-        },
-        "done": {
-          "t": "arr",
-          "id": "done",
-          "items": [
-            {
-              "t": "str",
-              "v": "out"
-            },
-            {
-              "t": "str",
-              "v": "out"
-            },
-            {
-              "t": "str",
-              "v": "out"
-            },
-            {
-              "t": "str",
-              "v": "pair"
-            },
-            {
-              "t": "str",
-              "v": "pair"
-            },
-            {
-              "t": "str",
-              "v": ""
-            }
-          ]
-        },
-        "answer": {
-          "t": "arr",
-          "id": "answer",
-          "items": [
-            {
-              "t": "num",
-              "v": 4
-            },
-            {
-              "t": "num",
-              "v": 5
-            }
-          ]
-        },
-        "a": {
-          "t": "num",
-          "v": 8
-        },
-        "b": {
-          "t": "num",
-          "v": 11
-        },
-        "i1": {
-          "t": "num",
-          "v": 4
-        },
-        "i2": {
-          "t": "num",
-          "v": 5
-        },
-        "tried": {
-          "t": "num",
-          "v": 12
-        }
-      }
-    },
-    {
-      "i": 15,
-      "line": 10,
-      "marker": "done",
-      "note": "Return the 1-based positions 4 and 5, after 12 pairs.",
+      "note": "19 is 19. Return the 1-based positions 4 and 5, after 12 pairs.",
       "vars": {
         "numbers": {
           "t": "arr",

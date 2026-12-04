@@ -18,20 +18,20 @@ export const SOURCE = `function runMinStack(ops) {
       const x = Number(op.split(" ")[1]);
       items.push(x);
       mins.push(mins.length === 0 ? x : Math.min(x, mins[mins.length - 1]));
-      // @step push
+      // @step push if k < ops.length - 1
     } else if (op === "pop") {
       items.pop();
       mins.pop();
-      // @step pop
+      // @step pop if k < ops.length - 1
     } else if (op === "top") {
       answers.push(items[items.length - 1]);
-      // @step top
+      // @step top if k < ops.length - 1
     } else {
       answers.push(mins[mins.length - 1]);
-      // @step min
+      // @step min if k < ops.length - 1
     }
+    // @step done if k === ops.length - 1
   }
-  // @step done
   return answers;
 }`;
 

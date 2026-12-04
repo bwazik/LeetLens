@@ -19,9 +19,9 @@ export const SOURCE = `function hammingWeight(n) {
   while (n !== 0) {
     count = count + 1;
     n = n & (n - 1);
-    // @step clear
+    // @step clear if n !== 0
+    // @step done if n === 0
   }
-  // @step done
   return count;
 }`;
 
@@ -40,7 +40,7 @@ export const WATCH: WatchEntry[] = [
 export const NOTES: Record<string, string> = {
   open: "n = {nValue}, which is {left} set bits. Each beat takes the lowest 1 off, so the walk is as long as the number of 1s, not the number of bits.",
   clear: "The lowest 1 comes off: n is {nValue} now and count is {count}. Set bits left: {left}.",
-  done: "n is 0, so there is nothing left to take off. The answer is {count}.",
+  done: "n is {nValue}, so there is nothing left to take off. The answer is {count}.",
 };
 
 /**

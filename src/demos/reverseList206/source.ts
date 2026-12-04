@@ -20,9 +20,9 @@ export const SOURCE = `function reverseList(head) {
     // @step flip
     prev = curr;
     curr = upcoming;
-    // @step move
+    // @step move if curr !== null
+    // @step done if curr === null
   }
-  // @step done
   return prev;
 }`;
 

@@ -23,7 +23,6 @@ export const SOURCE = `function twoSum(numbers, target) {
       // @step compare
       if (sum === target) {
         // @step found
-        // @step done
         return [i + 1, j + 1];
       }
       j = j + 1;
@@ -51,7 +50,7 @@ export const WATCH: WatchEntry[] = [
   },
   {
     name: "answer",
-    expr: "sum === target && numbers[i] + numbers[j] === target ? [i + 1, j + 1] : []",
+    expr: 'beat === "found" ? [i + 1, j + 1] : []',
   },
   { name: "a", expr: "numbers[i]" },
   { name: "b", expr: "numbers[j]" },
@@ -64,8 +63,7 @@ export const WATCH: WatchEntry[] = [
 export const NOTES: Record<string, string> = {
   init: "Start at the first pair: i = 0, j = 1, so {a} + {b} comes first.",
   compare: "Try {a} + {b} = {sum}.",
-  found: "{sum} is {target}.",
-  done: "Return the 1-based positions {i1} and {i2}, after {tried|pair}.",
+  found: "{sum} is {target}. Return the 1-based positions {i1} and {i2}, after {tried|pair}.",
   none: "Every pair has been tried and none adds to {target}.",
 };
 

@@ -44,7 +44,7 @@ export const WATCH: WatchEntry[] = [
   { name: "rightEdge", expr: "typeof right === 'undefined' ? -1 : right" },
   { name: "height", expr: "typeof i === 'undefined' ? 0 : heights[i]" },
   { name: "width", expr: "typeof right === 'undefined' ? 0 : right - left + 1" },
-  { name: "area", expr: "typeof right === 'undefined' ? 0 : heights[i] * (right - left + 1)" },
+  { name: "area", expr: "beat === 'bar' ? heights[i] * (right - left + 1) : ''" },
 ];
 
 export const NOTES: Record<string, string> = {
@@ -77,11 +77,12 @@ const VIEWS: ViewSpec[] = [
     ],
   },
   { kind: "scalar", id: "best", label: "best", source: "best", emphasis: true },
+  { kind: "scalar", id: "area", label: "area", source: "area", hint: "this bar" },
 ];
 
 const LAYOUT: PlanLayout = {
   canvas: "bars",
-  panels: [{ id: "reads", views: ["best"] }],
+  panels: [{ id: "reads", views: ["best", "area"] }],
 };
 
 export function buildPlan(heightsText: string = INPUT_HEIGHTS): Plan {

@@ -71,7 +71,7 @@ export const WATCH: WatchEntry[] = [
         const r = Math.floor(index / cols);
         const c = index % cols;
         if (value !== '1') return 'water';
-        if (r + ',' + c === here) return 'current';
+        if (r + ',' + c === here) return beat === 'flood' ? 'flooded' : 'current';
         return flooded[r][c] ? 'flooded' : 'land';
       });
     })()`,
