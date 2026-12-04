@@ -49,11 +49,12 @@ function place(nodes: TrieNodeSpec[]): Placement {
     if (node.parent >= 0 && node.parent < nodes.length) kids[node.parent].push(index);
   });
 
+  // xs holds column numbers; the render multiplies by COL for pixels.
   let cursor = 0;
   const walk = (index: number, level: number): number => {
     depth[index] = level;
     if (kids[index].length === 0) {
-      xs[index] = cursor * COL;
+      xs[index] = cursor;
       cursor += 1;
       return xs[index];
     }
@@ -67,7 +68,7 @@ function place(nodes: TrieNodeSpec[]): Placement {
   let deepest = 0;
   for (const level of depth) deepest = Math.max(deepest, level);
   const right = nodes.reduce((far, _node, index) => Math.max(far, xs[index]), 0);
-  return { xs, depth, width: right + COL, height: (deepest + 1) * ROW };
+  return { xs, depth, width: (right + 1) * COL, height: (deepest + 1) * ROW };
 }
 
 /**
