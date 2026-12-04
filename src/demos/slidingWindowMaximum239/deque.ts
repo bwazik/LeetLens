@@ -45,7 +45,7 @@ export const ENTRY = "maxSlidingWindow";
 export const WATCH: WatchEntry[] = [
   { name: "nums", expr: "nums" },
   { name: "window", expr: "window" },
-  { name: "best", expr: "window.length > 0 ? nums[window[0]] : 0" },
+  { name: "best", expr: "window.length > 0 ? nums[window[0]] : popped < 0 ? 0 : nums[popped]" },
   { name: "i", expr: "i" },
   { name: "text", expr: "text" },
   { name: "size", expr: "window.length" },

@@ -49,9 +49,9 @@ export const WATCH: WatchEntry[] = [
 ];
 
 export const NOTES: Record<string, string> = {
-  open: "Interval {at} starts after {end}, so it opens a new merged interval: cell {cellIndex} of merged now reads {cellText}.",
+  open: "Interval {at} starts after the old end, {end}, so it opens a new merged interval: cell {cellIndex} of merged now reads {cellText}. End catches up on the next beat.",
   stretch:
-    "Interval {at} starts at or before {end}, so cell {cellIndex} of merged stretches to {cellText}.",
+    "Interval {at} starts at or before the old end, {end}, so cell {cellIndex} of merged stretches to {cellText}. End catches up on the next beat.",
   end: "end is now {end}, the furthest point the last merged interval reaches.",
 };
 
