@@ -184,7 +184,10 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
             const named = targets.filter((name) => feedback?.includes(name));
             return named.length > 0 ? named : targets;
           })();
+    // In a merge the folder's files are the shape the model copies, but index.ts has to
+    // be written again: it is where the new approach is registered in demo.approaches.
     const files: Record<string, string> = merge ? { ...seed } : {};
+    if (merge) delete files["index.ts"];
     for (const [name, code] of Object.entries(current)) {
       if (!redo.includes(name)) files[name] = code;
     }
@@ -304,7 +307,8 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
       writeProvenance(scaffold.dir, names, {
         number: input.problem.number,
         title: input.problem.title,
-        approaches: approachIds,
+        // A merge adds to the record; it never drops the approaches the folder already had.
+        approaches: merge ? allApproachIds : approachIds,
         verified: input.today,
         generated: {
           model: lastReply?.model ?? "unknown",
