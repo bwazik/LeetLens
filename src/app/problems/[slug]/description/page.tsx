@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { TopicsChip, TopicsSection } from "@/components/problem/Topics";
+import { ProblemSource } from "@/components/problem/Attribution";
 import { getProblem } from "@/lib/problems/queries";
 
 export default async function DescriptionTab({
@@ -18,6 +19,7 @@ export default async function DescriptionTab({
         <h1 className="work__title">
           {problem.number}. {problem.title}
         </h1>
+        <ProblemSource url={problem.leetcodeUrl} />
         <div className="work__metarow">
           {problem.difficulty ? (
             <span className={`pill pill--${problem.difficulty} work__pill`}>{problem.difficulty}</span>

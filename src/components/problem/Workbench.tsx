@@ -7,6 +7,7 @@ import { KeyboardModeContext } from "@/components/problem/KeyboardMode";
 import { RailSplitContext } from "@/components/problem/RailSplit";
 import { TopLinks } from "@/components/problem/TopLinks";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { WorkFoot } from "@/components/problem/Attribution";
 import { AiButton } from "@/components/site/AiButton";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 
@@ -209,7 +210,10 @@ export function Workbench({
               );
             })}
           </nav>
-          <div className="work__scroll">{left}</div>
+          <div className="work__scroll">
+            {left}
+            <WorkFoot />
+          </div>
         </section>
 
         <div
