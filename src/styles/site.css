@@ -2683,3 +2683,203 @@ input.tc__box:focus {
 .about p {
   margin: 0 0 16px;
 }
+
+/* ---------------------------------------------------------------- AI panel
+   Matched to leetcode.com's Leet panel, measured at 1568 wide: a third column
+   (511 / 511 / 510 with the panes), a 36px tab bar, a 31px toolbar row with
+   24px buttons, an empty state centred in the body and a composer 16px from the
+   sides and 10px from the bottom: 8px outer radius with a 1px border that turns
+   blue on focus, 7px inner card, 10px 12px padding, 3 rows of 14px text and a
+   24px round send button. */
+.ai-panel {
+  --ai-border: rgba(0, 0, 0, 0.08);
+  --ai-muted: #737373;
+  --ai-send-bg: #1a1a1a;
+  --ai-send-fg: #fafafa;
+  --ai-blue: #007bff;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+}
+html.dark .ai-panel {
+  --ai-border: rgba(255, 255, 255, 0.1);
+  --ai-muted: #a8a8a8;
+  --ai-send-bg: #f5f5f5;
+  --ai-send-fg: #1a1a1a;
+}
+.ai-panel__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px 0 10px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text-strong);
+}
+.ai-panel__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-left: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: #777;
+  cursor: pointer;
+}
+.ai-panel__close:hover {
+  background: var(--fill-strong);
+  color: var(--text-strong);
+}
+.ai-panel__bar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  height: 31px;
+  padding: 0 9px 0 8px;
+  border-bottom: 1px solid var(--ai-border);
+}
+.ai-panel__tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ai-muted);
+  cursor: pointer;
+}
+.ai-panel__tool:hover:not(:disabled) {
+  background: var(--fill-strong);
+  color: var(--text-strong);
+}
+.ai-panel__tool:disabled {
+  cursor: default;
+}
+.ai-panel__body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 16px 0;
+}
+.ai-panel__empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+}
+.ai-panel__emoji {
+  margin: 0 0 10px;
+  font-size: 32px;
+  line-height: 20px;
+}
+.ai-panel__hint {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ai-muted);
+}
+.ai-panel__thread {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ai-panel__msg {
+  margin: 0;
+  max-width: 85%;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ai-muted);
+}
+.ai-panel__msg--you {
+  align-self: flex-end;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--fill-strong);
+  color: var(--text-strong);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ai-panel__composer {
+  flex: 0 0 auto;
+  padding: 0 16px 10px;
+}
+.ai-panel__box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--ai-border);
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px transparent;
+}
+.ai-panel__box:focus-within {
+  border-color: var(--ai-blue);
+}
+.ai-panel__input {
+  display: block;
+  width: 100%;
+  height: 57.5px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: transparent;
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 14px;
+  line-height: 17.5px;
+}
+.ai-panel__input::placeholder {
+  color: var(--ai-muted);
+}
+.ai-panel__row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 26px;
+}
+.ai-panel__send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--ai-send-bg);
+  color: var(--ai-send-fg);
+  cursor: pointer;
+}
+.ai-panel__send:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.work__divider--static {
+  cursor: default;
+}
+.work--full .ai-panel,
+.work--full .work__divider--static {
+  display: none;
+}

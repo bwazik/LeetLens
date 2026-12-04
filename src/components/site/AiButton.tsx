@@ -6,7 +6,15 @@ import { useEffect, useRef, useState } from "react";
  * The AI button. There is no AI feature behind it yet, so a click only says so
  * instead of pretending to do something.
  */
-export function AiButton({ variant = "text" }: { variant?: "text" | "icon" }) {
+export function AiButton({
+  variant = "text",
+  panelOpen,
+  onPanelToggle,
+}: {
+  variant?: "text" | "icon";
+  panelOpen?: boolean;
+  onPanelToggle?: () => void;
+}) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLSpanElement | null>(null);
   useEffect(() => {
@@ -24,7 +32,7 @@ export function AiButton({ variant = "text" }: { variant?: "text" | "icon" }) {
   return (
     <span className={variant === "icon" ? "ai ai--icon" : "ai"} ref={box}>
       {variant === "icon" ? (
-        <button type="button" className="ai__icon" aria-label="AI" title="AI" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        <button type="button" className={panelOpen ? "ai__icon ai__icon--on" : "ai__icon"} aria-label="AI" title="AI" aria-pressed={panelOpen ?? false} onClick={() => (onPanelToggle ? onPanelToggle() : setOpen((v) => !v))}>
           <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="ai-sparkle" x1="0.5" y1="3" x2="28" y2="15.5" gradientUnits="userSpaceOnUse">
