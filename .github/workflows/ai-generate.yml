@@ -1,0 +1,80 @@
+# The background gate job for LeetLens AI.
+#
+# The panel asks the model for a proposal (see src/app/api/ai/route.ts). Saving it
+# is this workflow's job: it runs the same generator the repo already has
+# (`npm run generate -- run`), which writes the problem folder, executes the
+# generated solution in a child process, checks the examples and the differential
+# reference, retries at most twice and enters the registry only on a pass. A push
+# then rebuilds the site, so the approach appears on the problem page.
+#
+# Free on a public repo, and it keeps the gates exactly where they already run.
+name: LeetLens AI generate
+
+on:
+  workflow_dispatch:
+    inputs:
+      number:
+        description: LeetCode number
+        required: true
+      title:
+        description: Problem title
+        required: true
+      proposal:
+        description: The proposal JSON the panel received
+        required: true
+      examples:
+        description: The worked examples JSON
+        required: true
+      pick:
+        description: Comma-separated approach ids to build
+        required: true
+      pattern:
+        description: Pattern to register under (e.g. "Bit Manipulation")
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Write the request to files
+        env:
+          PROPOSAL: ${{ inputs.proposal }}
+          EXAMPLES: ${{ inputs.examples }}
+        run: |
+          printf '%s' "$PROPOSAL" > /tmp/proposal.json
+          printf '%s' "$EXAMPLES" > /tmp/examples.json
+      - name: Run the generator and its gates
+        env:
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          npm run generate -- run \
+            --number "${{ inputs.number }}" \
+            --title "${{ inputs.title }}" \
+            --proposal /tmp/proposal.json \
+            --pick "${{ inputs.pick }}" \
+            --examples /tmp/examples.json \
+            --pattern "${{ inputs.pattern }}" \
+            --live-go-ahead
+      - name: Commit what passed
+        run: |
+          git config user.name "leetlens-ai"
+          git config user.email "ai@leetlens.local"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit: the gates did not produce a folder"
+            exit 0
+          fi
+          git commit -m "LeetLens AI: ${{ inputs.title }} (${{ inputs.pick }})"
+          git push
