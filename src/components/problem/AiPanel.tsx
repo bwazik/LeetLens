@@ -41,6 +41,7 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
   const [busy, setBusy] = useState(false);
   const [saveable, setSaveable] = useState<unknown>(null);
   const [run, setRun] = useState<{ id: number | null; url: string } | null>(null);
+  const [landing, setLanding] = useState(false);
   const nextId = useRef(1);
   const area = useRef<HTMLTextAreaElement | null>(null);
 
@@ -138,6 +139,7 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
         body: JSON.stringify({ slug: scope === "approach" ? slug : undefined, proposal: saveable }),
       });
       const data = (await reply.json()) as { ok: boolean; error?: string; runId?: number | null; url?: string };
+      setLanding(false);
       if (!data.ok) {
         say("ai", data.error ?? "The gate job did not start.");
       } else {
@@ -156,15 +158,34 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
     setBusy(true);
     try {
       const reply = await fetch("/api/ai/apply?run=" + String(run.id));
-      const data = (await reply.json()) as { ok: boolean; error?: string; status?: string; conclusion?: string | null };
+      const data = (await reply.json()) as {
+        ok: boolean;
+        error?: string;
+        status?: string;
+        conclusion?: string | null;
+        stage?: "gates" | "landing" | null;
+        reason?: string | null;
+      };
       if (!data.ok) {
         say("ai", data.error ?? "That run could not be read.");
       } else if (data.status !== "completed") {
         say("ai", "Still running (" + (data.status ?? "queued") + ").");
       } else if (data.conclusion === "success") {
+        setLanding(false);
         say("ai", "The gates passed and the change is on main. It shows on the problem page once the site rebuilds.");
+      } else if (data.stage === "landing") {
+        setLanding(true);
+        say(
+          "ai",
+          "The work passed the gates, but it could not land on main: someone else's push got there first. Nothing was saved and the repo is untouched. Retry sends the same proposal through the gates again.",
+        );
       } else {
-        say("ai", "The gates rejected it, so nothing was saved. The run page has the gate's own message: " + run.url);
+        setLanding(false);
+        say(
+          "ai",
+          "The gates rejected it, so nothing was saved and the repo is untouched." +
+            (data.reason ? " The gate said: " + data.reason : " The run page has the gate's own message: " + run.url),
+        );
       }
     } catch {
       say("ai", "That run could not be read.");
@@ -232,6 +253,11 @@ export function AiPanel({ scope, slug, onClose }: { scope: AiScope; slug?: strin
             {run?.id ? (
               <button type="button" className="ai-panel__save" onClick={check} disabled={busy}>
                 Check the run
+              </button>
+            ) : null}
+            {landing && saveable ? (
+              <button type="button" className="ai-panel__save" onClick={save} disabled={busy}>
+                Retry the save
               </button>
             ) : null}
           </div>

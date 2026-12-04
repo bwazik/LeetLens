@@ -162,10 +162,57 @@ export async function GET(request: Request) {
   if (!res.ok)
     return Response.json({ ok: false, error: "GitHub could not read that run." }, { status: 502 });
   const run = (await res.json()) as { status: string; conclusion: string | null; html_url: string };
+
+  // A failed run can mean two very different things: the gates said no, and the
+  // model's output was thrown away, or the work passed and only the landing on
+  // main failed. The panel has to tell them apart, so read which step failed and
+  // carry the reason back with it.
+  let stage: "gates" | "landing" | null = null;
+  let reason: string | null = null;
+  if (run.conclusion === "failure") {
+    const jobsRes = await fetch(`https://api.github.com/repos/${REPO}/actions/runs/${id}/jobs`, {
+      headers: headers(key),
+    });
+    if (jobsRes.ok) {
+      const jobs = (await jobsRes.json()) as {
+        jobs?: {
+          id: number;
+          conclusion: string | null;
+          steps?: { name: string; conclusion: string | null }[];
+        }[];
+      };
+      const job = jobs.jobs?.find((one) => one.conclusion === "failure") ?? jobs.jobs?.[0];
+      const step = job?.steps?.find((one) => one.conclusion === "failure");
+      stage = step?.name === "Commit what passed" ? "landing" : "gates";
+      reason = step?.name ?? null;
+      if (stage === "gates" && job?.id) {
+        const logRes = await fetch(
+          `https://api.github.com/repos/${REPO}/actions/jobs/${String(job.id)}/logs`,
+          { headers: headers(key) },
+        );
+        if (logRes.ok) {
+          const text = await logRes.text();
+          const lines = text.split("\n").map((line) => line.replace(/\u001b\[[0-9;]*m/g, "").trim());
+          const hit = [...lines]
+            .reverse()
+            .find(
+              (line) =>
+                line.length > 0 &&
+                !line.startsWith("##[") &&
+                /gate|reject|✗|not saved|failed/i.test(line),
+            );
+          if (hit) reason = hit.replace(/^\S+Z\s*/, "").slice(0, 400);
+        }
+      }
+    }
+  }
+
   return Response.json({
     ok: true,
     status: run.status,
     conclusion: run.conclusion,
+    stage,
+    reason,
     url: run.html_url,
   });
 }
