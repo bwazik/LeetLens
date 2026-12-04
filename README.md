@@ -34,7 +34,7 @@ npm run llm:smoke    # one live call per configured provider tier
 
 <!-- problems:start -->
 
-**37 problems, 45 approaches, 17 patterns.** Built from the registry by `src/demos/readme-block.ts`; rewrite it with `UPDATE_README=1 npx vitest run src/demos/readme.test.ts`.
+**38 problems, 46 approaches, 17 patterns.** Built from the registry by `src/demos/readme-block.ts`; rewrite it with `UPDATE_README=1 npx vitest run src/demos/readme.test.ts`.
 
 - **1. Two Pointers** - 125 Valid Palindrome, 167 Two Sum II
 - **2. Sliding Window** - 3 Longest Substring Without Repeating
@@ -43,7 +43,7 @@ npm run llm:smoke    # one live call per configured provider tier
 - **5. Recursion** - 509 Fibonacci Number
 - **6. Backtracking** - 46 Permutations
 - **7. Divide and Conquer** - 53 Maximum Subarray
-- **8. Dynamic Programming** - 62 Unique Paths, 70 Climbing Stairs, 322 Coin Change
+- **8. Dynamic Programming** - 62 Unique Paths, 70 Climbing Stairs, 322 Coin Change, 72 Edit Distance
 - **9. Greedy** - 55 Jump Game, 121 Best Time to Buy and Sell Stock
 - **10. Breadth First Search** - 994 Rotting Oranges, 102 Level Order
 - **11. Depth First Search** - 112 Path Sum, 200 Number of Islands

@@ -41,6 +41,7 @@ import { demo as climbingStairs70 } from "./climbingStairs70";
 import { demo as bestTimeToBuyAndSellStock121 } from "./bestTimeToBuyAndSellStock121";
 import { demo as singleNumber136 } from "./singleNumber136";
 import { demo as coinChange322 } from "./coinChange322";
+import { demo as editDistance72 } from "./editDistance72";
 import type { DemoSpec } from "../lib/demo";
 
 export const PROBLEMS: DemoSpec[] = [
@@ -81,4 +82,5 @@ export const PROBLEMS: DemoSpec[] = [
   bestTimeToBuyAndSellStock121,
   singleNumber136,
   coinChange322,
+  editDistance72,
 ];

@@ -1,0 +1,932 @@
+{
+  "schema": 2,
+  "demo": "edit-distance-72",
+  "input": "horse -> ros",
+  "result": "3",
+  "steps": [
+    {
+      "i": 0,
+      "line": 7,
+      "marker": "row",
+      "note": "Row 0 is filled from left to right. Each cell takes the cheapest of delete, insert or replace, or copies the diagonal when the letters match. The bottom-right cell is  so far.",
+      "vars": {
+        "table": {
+          "t": "arr",
+          "id": "table",
+          "items": [
+            {
+              "t": "arr",
+              "id": "table.0",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.1",
+              "items": [
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.2",
+              "items": [
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.3",
+              "items": [
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.4",
+              "items": [
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.5",
+              "items": [
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                }
+              ]
+            }
+          ]
+        },
+        "answer": {
+          "t": "str",
+          "v": ""
+        },
+        "rowDone": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 7,
+      "marker": "row",
+      "note": "Row 1 is filled from left to right. Each cell takes the cheapest of delete, insert or replace, or copies the diagonal when the letters match. The bottom-right cell is  so far.",
+      "vars": {
+        "table": {
+          "t": "arr",
+          "id": "table",
+          "items": [
+            {
+              "t": "arr",
+              "id": "table.0",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.1",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.2",
+              "items": [
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.3",
+              "items": [
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.4",
+              "items": [
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.5",
+              "items": [
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                }
+              ]
+            }
+          ]
+        },
+        "answer": {
+          "t": "str",
+          "v": ""
+        },
+        "rowDone": {
+          "t": "num",
+          "v": 1
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 7,
+      "marker": "row",
+      "note": "Row 2 is filled from left to right. Each cell takes the cheapest of delete, insert or replace, or copies the diagonal when the letters match. The bottom-right cell is  so far.",
+      "vars": {
+        "table": {
+          "t": "arr",
+          "id": "table",
+          "items": [
+            {
+              "t": "arr",
+              "id": "table.0",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.1",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.2",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.3",
+              "items": [
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.4",
+              "items": [
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.5",
+              "items": [
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                }
+              ]
+            }
+          ]
+        },
+        "answer": {
+          "t": "str",
+          "v": ""
+        },
+        "rowDone": {
+          "t": "num",
+          "v": 2
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 7,
+      "marker": "row",
+      "note": "Row 3 is filled from left to right. Each cell takes the cheapest of delete, insert or replace, or copies the diagonal when the letters match. The bottom-right cell is  so far.",
+      "vars": {
+        "table": {
+          "t": "arr",
+          "id": "table",
+          "items": [
+            {
+              "t": "arr",
+              "id": "table.0",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.1",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.2",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.3",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 3
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.4",
+              "items": [
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.5",
+              "items": [
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                }
+              ]
+            }
+          ]
+        },
+        "answer": {
+          "t": "str",
+          "v": ""
+        },
+        "rowDone": {
+          "t": "num",
+          "v": 3
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 7,
+      "marker": "row",
+      "note": "Row 4 is filled from left to right. Each cell takes the cheapest of delete, insert or replace, or copies the diagonal when the letters match. The bottom-right cell is  so far.",
+      "vars": {
+        "table": {
+          "t": "arr",
+          "id": "table",
+          "items": [
+            {
+              "t": "arr",
+              "id": "table.0",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.1",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.2",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.3",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 3
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.4",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 4
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.5",
+              "items": [
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                },
+                {
+                  "t": "str",
+                  "v": ""
+                }
+              ]
+            }
+          ]
+        },
+        "answer": {
+          "t": "str",
+          "v": ""
+        },
+        "rowDone": {
+          "t": "num",
+          "v": 4
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 7,
+      "marker": "row",
+      "note": "Row 5 is filled from left to right. Each cell takes the cheapest of delete, insert or replace, or copies the diagonal when the letters match. The bottom-right cell is 3 so far.",
+      "vars": {
+        "table": {
+          "t": "arr",
+          "id": "table",
+          "items": [
+            {
+              "t": "arr",
+              "id": "table.0",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 0
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.1",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.2",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 1
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.3",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 3
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.4",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 4
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                },
+                {
+                  "t": "num",
+                  "v": 2
+                }
+              ]
+            },
+            {
+              "t": "arr",
+              "id": "table.5",
+              "items": [
+                {
+                  "t": "num",
+                  "v": 5
+                },
+                {
+                  "t": "num",
+                  "v": 4
+                },
+                {
+                  "t": "num",
+                  "v": 4
+                },
+                {
+                  "t": "num",
+                  "v": 3
+                }
+              ]
+            }
+          ]
+        },
+        "answer": {
+          "t": "num",
+          "v": 3
+        },
+        "rowDone": {
+          "t": "num",
+          "v": 5
+        }
+      }
+    }
+  ]
+}

@@ -22,7 +22,7 @@ export const PATTERNS: Pattern[] = [
   { name: "Divide and Conquer", problems: ["max-subarray-53"] },
   {
     name: "Dynamic Programming",
-    problems: ["unique-paths-62", "climbing-stairs-70", "coin-change-322"],
+    problems: ["unique-paths-62", "climbing-stairs-70", "coin-change-322", "edit-distance-72"],
   },
   { name: "Greedy", problems: ["jump-game-55", "best-time-to-buy-and-sell-stock-121"] },
   { name: "Breadth First Search", problems: ["rotting-oranges-994", "level-order-102"] },

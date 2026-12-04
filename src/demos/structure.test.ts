@@ -39,6 +39,7 @@ import { demo as climbingStairs70 } from "./climbingStairs70";
 import { demo as bestTimeToBuyAndSellStock121 } from "./bestTimeToBuyAndSellStock121";
 import { demo as singleNumber136 } from "./singleNumber136";
 import { demo as coinChange322 } from "./coinChange322";
+import { demo as editDistance72 } from "./editDistance72";
 
 /** The folder each problem lives in. A folder with no entry here is an orphan. */
 const BY_FOLDER: Record<string, (typeof PROBLEMS)[number]> = {
@@ -79,6 +80,7 @@ const BY_FOLDER: Record<string, (typeof PROBLEMS)[number]> = {
   bestTimeToBuyAndSellStock121: bestTimeToBuyAndSellStock121,
   singleNumber136: singleNumber136,
   coinChange322: coinChange322,
+  editDistance72: editDistance72,
 };
 
 /**
