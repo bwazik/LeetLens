@@ -32,7 +32,10 @@ export function checkReference(values: Record<string, string>, result: string): 
   const said = (result.match(/-?\d+/g) ?? []).join(",");
   if (said !== answers.join(",")) {
     return (
-      "said " + result.trim() + ", but taking the smallest of everything on the stack says " + expected
+      "said " +
+      result.trim() +
+      ", but taking the smallest of everything on the stack says " +
+      expected
     );
   }
   return null;

@@ -41,7 +41,11 @@ export function parseOps(raw: string): string[] {
     if (op.startsWith("push")) depth += 1;
     else if (depth === 0) {
       throw new Error(
-        "Call " + String(index + 1) + " is " + op + " on an empty stack; the problem only calls it when a value is there.",
+        "Call " +
+          String(index + 1) +
+          " is " +
+          op +
+          " on an empty stack; the problem only calls it when a value is there.",
       );
     } else if (op === "pop") depth -= 1;
   });

@@ -14,6 +14,7 @@ import { checkReference } from "./reference";
 import { examples } from "./examples";
 import { provenance } from "./provenance";
 import { formatList as format } from "../../lib/format";
+import { approach as pairStack } from "./pair-stack";
 
 export function buildPlan(opsText: string = INPUT_OPS): Plan {
   const ops = parseOps(opsText);
@@ -60,7 +61,7 @@ export const demo: DemoSpec = {
       wide: true,
     },
   ],
-  approaches: [approach],
+  approaches: [approach, pairStack],
   defaultApproach: approach.id,
   provenance,
   examples,
