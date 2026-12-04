@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { FullscreenContext, PickedApproachContext } from "@/components/problem/Fullscreen";
+import { KeyboardModeContext } from "@/components/problem/KeyboardMode";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { AiButton } from "@/components/site/AiButton";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
@@ -73,14 +74,21 @@ export function Workbench({
   const pathname = usePathname();
   const split = useRef<HTMLDivElement | null>(null);
   const [full, setFull] = useState(false);
+  // The keyboard mode: every player's controls row gives way to the shortcut
+  // strip, and the drawings take the room. Escape leaves it, and the button that
+  // starts it says so while it is on.
+  const [keys, setKeys] = useState(false);
   useEffect(() => {
-    if (!full) return;
+    if (!full && !keys) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setFull(false);
+      if (e.key === "Escape") {
+        setFull(false);
+        setKeys(false);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [full]);
+  }, [full, keys]);
   // The split stays at the stylesheet's share until the reader drags the divider:
   // a wide screen hands more width to the variables column, and the CSS owns that
   // number so the first paint is already right.
@@ -104,6 +112,7 @@ export function Workbench({
 
   return (
     <FullscreenContext.Provider value={{ full, toggle: () => setFull((v) => !v) }}>
+    <KeyboardModeContext.Provider value={{ keys, toggle: () => setKeys((v) => !v) }}>
     <div className={full ? "work work--full" : "work"} data-tab={pathname.split("/").pop()} data-cases={caseTrace.map((ok) => (ok ? 1 : 0)).join("")}>
       <div className="work__bar">
         <Link href="/" className="work__logo" aria-label="LeetLens home">
@@ -212,6 +221,7 @@ export function Workbench({
         </section>
       </div>
     </div>
+    </KeyboardModeContext.Provider>
     </FullscreenContext.Provider>
   );
 }
