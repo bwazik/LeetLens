@@ -14,6 +14,8 @@ import { checkReference } from "./reference";
 import { VIEWS, LAYOUT } from "./views";
 import { examples } from "./examples";
 import { provenance } from "./provenance";
+import { approach as bruteForcePairs } from "./brute-force-pairs";
+import { approach as bruteForcePairs2 } from "./brute-force-pairs";
 
 export function buildPlan(nums: number[] = INPUT_NUMBERS, target: number = INPUT_TARGET): Plan {
   const input = "[" + nums.join(", ") + "], target = " + String(target);
@@ -64,7 +66,7 @@ export const demo: DemoSpec = {
     },
     { name: "target", label: "target", hint: "int", value: String(INPUT_TARGET), placeholder: "9" },
   ],
-  approaches: [approach],
+  approaches: [approach, bruteForcePairs, bruteForcePairs2],
   defaultApproach: approach.id,
   provenance,
   examples,

@@ -1,0 +1,440 @@
+{
+  "schema": 2,
+  "demo": "two-sum-1",
+  "input": "numbers = 2, 11, 15, 7, target = 9",
+  "result": "[0, 3]",
+  "steps": [
+    {
+      "i": 0,
+      "line": 5,
+      "marker": "init",
+      "note": "Start with the outer pointer at index 0.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "outerIndex": {
+          "t": "num",
+          "v": 0
+        },
+        "innerIndex": {
+          "t": "num",
+          "v": 0
+        },
+        "target": {
+          "t": "num",
+          "v": 9
+        },
+        "atOuter": {
+          "t": "num",
+          "v": 2
+        },
+        "atInner": {
+          "t": "num",
+          "v": 2
+        },
+        "sum": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 7,
+      "marker": "start-inner",
+      "note": "Start the inner pointer right after outerIndex at 1.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "outerIndex": {
+          "t": "num",
+          "v": 0
+        },
+        "innerIndex": {
+          "t": "num",
+          "v": 1
+        },
+        "target": {
+          "t": "num",
+          "v": 9
+        },
+        "atOuter": {
+          "t": "num",
+          "v": 2
+        },
+        "atInner": {
+          "t": "num",
+          "v": 11
+        },
+        "sum": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 9,
+      "marker": "check",
+      "note": "At indices 0 and 1, the values are 2 and 11, giving sum 13.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "outerIndex": {
+          "t": "num",
+          "v": 0
+        },
+        "innerIndex": {
+          "t": "num",
+          "v": 1
+        },
+        "target": {
+          "t": "num",
+          "v": 9
+        },
+        "atOuter": {
+          "t": "num",
+          "v": 2
+        },
+        "atInner": {
+          "t": "num",
+          "v": 11
+        },
+        "sum": {
+          "t": "num",
+          "v": 13
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 13,
+      "marker": "next-inner",
+      "note": "The sum does not match target 9, so advance the inner pointer to 2.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "outerIndex": {
+          "t": "num",
+          "v": 0
+        },
+        "innerIndex": {
+          "t": "num",
+          "v": 2
+        },
+        "target": {
+          "t": "num",
+          "v": 9
+        },
+        "atOuter": {
+          "t": "num",
+          "v": 2
+        },
+        "atInner": {
+          "t": "num",
+          "v": 15
+        },
+        "sum": {
+          "t": "num",
+          "v": 13
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 9,
+      "marker": "check",
+      "note": "At indices 0 and 2, the values are 2 and 15, giving sum 17.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "outerIndex": {
+          "t": "num",
+          "v": 0
+        },
+        "innerIndex": {
+          "t": "num",
+          "v": 2
+        },
+        "target": {
+          "t": "num",
+          "v": 9
+        },
+        "atOuter": {
+          "t": "num",
+          "v": 2
+        },
+        "atInner": {
+          "t": "num",
+          "v": 15
+        },
+        "sum": {
+          "t": "num",
+          "v": 17
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 13,
+      "marker": "next-inner",
+      "note": "The sum does not match target 9, so advance the inner pointer to 3.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "outerIndex": {
+          "t": "num",
+          "v": 0
+        },
+        "innerIndex": {
+          "t": "num",
+          "v": 3
+        },
+        "target": {
+          "t": "num",
+          "v": 9
+        },
+        "atOuter": {
+          "t": "num",
+          "v": 2
+        },
+        "atInner": {
+          "t": "num",
+          "v": 7
+        },
+        "sum": {
+          "t": "num",
+          "v": 17
+        }
+      }
+    },
+    {
+      "i": 6,
+      "line": 9,
+      "marker": "check",
+      "note": "At indices 0 and 3, the values are 2 and 7, giving sum 9.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "outerIndex": {
+          "t": "num",
+          "v": 0
+        },
+        "innerIndex": {
+          "t": "num",
+          "v": 3
+        },
+        "target": {
+          "t": "num",
+          "v": 9
+        },
+        "atOuter": {
+          "t": "num",
+          "v": 2
+        },
+        "atInner": {
+          "t": "num",
+          "v": 7
+        },
+        "sum": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    },
+    {
+      "i": 7,
+      "line": 10,
+      "marker": "found",
+      "note": "Found a matching pair at indices 0 and 3.",
+      "vars": {
+        "nums": {
+          "t": "arr",
+          "id": "nums",
+          "items": [
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "outerIndex": {
+          "t": "num",
+          "v": 0
+        },
+        "innerIndex": {
+          "t": "num",
+          "v": 3
+        },
+        "target": {
+          "t": "num",
+          "v": 9
+        },
+        "atOuter": {
+          "t": "num",
+          "v": 2
+        },
+        "atInner": {
+          "t": "num",
+          "v": 7
+        },
+        "sum": {
+          "t": "num",
+          "v": 9
+        }
+      }
+    }
+  ]
+}
