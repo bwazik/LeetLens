@@ -17,7 +17,7 @@ export default async function EditorialTab({
     return (
       <EmptyState
         title="No editorial yet"
-        body="This problem has no editorial in the database. The admin writes it in step 22."
+        body="No editorial has been written for this problem yet. The Description tab has the statement, and the Solutions tab has the approaches."
       />
     );
   }
