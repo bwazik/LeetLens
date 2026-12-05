@@ -139,12 +139,14 @@ function pointerEvents(
   if (view.kind !== "array" || !view.pointers) return [];
   const out: Event[] = [];
   for (const p of view.pointers) {
-    // Two overlays on one variable are one move: say it once.
-    if (reported.has(p.indexSource)) continue;
-    reported.add(p.indexSource);
     const to = plain(cur.vars[p.indexSource]);
     const from = prev ? plain(prev.vars[p.indexSource]) : undefined;
     if (prev && same(from, to)) continue;
+    // Two overlays that move the same way (one variable drawn on two views,
+    // each clamped on its own) are one move: say it once.
+    const key = p.name + "|" + String(from) + "|" + String(to);
+    if (reported.has(key)) continue;
+    reported.add(key);
     if (isIndex(to))
       out.push({
         type: "move",
