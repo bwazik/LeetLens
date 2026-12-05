@@ -29,6 +29,7 @@ describe("adapters", () => {
     expect(r).toEqual({
       ok: true,
       value: {
+        context: [],
         watch: ["height", "l", "r", "best"],
         views: [
           {
@@ -94,7 +95,49 @@ describe("adapters", () => {
     ]);
     expect(clash.ok).toBe(false);
   });
-  it("reports overlays and tone rules that have no slot yet", () => {
+  it("writes a tone entry that calls the compiler-owned rule", () => {
+    const r = adapt([rv({ name: "waits", kind: "array", view: "array", tones: "zero-out" })]);
+    expect(r).toMatchObject({
+      ok: true,
+      value: {
+        watch: ["waits", { name: "waits$tones", expr: "__toneZeroOut(waits)" }],
+        views: [{ kind: "array", tonesSource: "waits$tones" }],
+        context: ["__toneZeroOut"],
+      },
+    });
+  });
+  it("applies a tone rule to the computed value when the watch has an expr", () => {
+    const r = adapt([
+      rv({ name: "chars", kind: "array", view: "array", expr: "s.split('')", tones: "char-class" }),
+    ]);
+    expect(r.ok && r.value.watch).toEqual([
+      { name: "chars", expr: "s.split('')" },
+      { name: "chars$tones", expr: "__toneCharClass(s.split(''))" },
+    ]);
+  });
+  it("clamps a pointer only when asked, onto the host's length", () => {
+    const plainPtr = adapt([
+      rv({ name: "temps", kind: "array", view: "array", overlays: [pointer("i")] }),
+    ]);
+    expect(plainPtr.ok && plainPtr.value.context).toEqual([]);
+    const clamped = adapt([
+      rv({
+        name: "temps",
+        kind: "array",
+        view: "array",
+        overlays: [{ role: "pointer", var: "i", label: "day", clamp: true, vars: ["i"] }],
+      }),
+    ]);
+    expect(clamped).toMatchObject({
+      ok: true,
+      value: {
+        watch: ["temps", { name: "temps$i$clamp", expr: "__clamp(i, (temps).length)" }],
+        views: [{ pointers: [{ name: "day", indexSource: "temps$i$clamp" }] }],
+        context: ["__clamp"],
+      },
+    });
+  });
+  it("reports overlays that have no slot yet", () => {
     const r = adapt([
       rv({
         name: "a",
@@ -111,6 +154,6 @@ describe("adapters", () => {
       }),
     ]);
     expect(r.ok).toBe(false);
-    expect(!r.ok && r.errors.length).toBe(3);
+    expect(!r.ok && r.errors.length).toBe(2);
   });
 });
