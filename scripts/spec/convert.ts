@@ -17,6 +17,8 @@ export interface Conversion {
   ids: Record<string, string>;
   /** One sentence of meaning per beat marker, written once per approach. No digits: the numbers come from the run. */
   whys: Record<string, string>;
+  /** Optional sentence per marker over tracked values: `{name}` placeholders, no typed digits. */
+  details?: Record<string, string>;
 }
 
 const pointer = (v: string, label?: string, clamp?: boolean) => ({
@@ -67,7 +69,19 @@ CONVERSIONS["largest-rectangle-in-histogram-84/monotonic-stack"] = {
     { name: "heights", overlays: [pointer("i", "bar"), pointer("top", "popped")] },
     { name: "indexStack", as: "stack" },
     "best",
+    // Tracked, not drawn: legacy draws no height, width or area card either.
+    { name: "height", expr: "typeof top === 'undefined' ? 0 : heights[top]", draw: false },
+    { name: "width", expr: "typeof top === 'undefined' ? 0 : i - left", draw: false },
+    {
+      name: "area",
+      expr: "typeof top === 'undefined' ? 0 : heights[top] * (i - left)",
+      draw: false,
+    },
   ],
+  details: {
+    "pop-area": "{height} tall and {width} wide: {height} × {width} = {area}",
+    flush: "{height} tall and {width} wide: {height} × {width} = {area}",
+  },
   whys: {
     push: "A bar waits on the stack while bars to its right may still reach back to it.",
     "pop-area": "A lower bar ends the one on top, so its widest rectangle can be measured now.",
@@ -153,7 +167,10 @@ export function convertApproach(demo: DemoSpec, approach: ApproachSpec): WalkSpe
     code: approach.run.source.split("\n"),
     watch: titled,
     notes: Object.fromEntries(
-      Object.entries(conversion.whys).map(([marker, why]) => [marker, { why }]),
+      Object.entries(conversion.whys).map(([marker, why]) => [
+        marker,
+        { why, ...(conversion.details?.[marker] ? { detail: conversion.details[marker] } : {}) },
+      ]),
     ),
   });
 }

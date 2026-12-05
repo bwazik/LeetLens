@@ -139,3 +139,37 @@ describe("the five problems", () => {
     expect(Object.keys(NOT_CONVERTED)).toHaveLength(3);
   });
 });
+
+describe("84 states its arithmetic as legacy does", () => {
+  const demo = PROBLEMS.find((p) => p.id === "largest-rectangle-in-histogram-84")!;
+  const approach = demo.approaches.find((a) => a.id === "monotonic-stack")!;
+  it("every pop and flush beat names the same height, width and area as legacy, on every input", () => {
+    const spec = convertApproach(demo, approach);
+    const inputs = [initialValues(demo), ...demo.examples.map((e) => e.input)];
+    let checked = 0;
+    for (const values of inputs) {
+      const legacy = approach.build(values);
+      const setup = approach.setup(values);
+      const r = compileWalk(spec, {
+        entry: approach.run.entry,
+        args: setup.args,
+        title: legacy.title,
+        input: legacy.input,
+        format: setup.format,
+        maxSteps: 5000,
+      });
+      if (!r.ok) throw new Error(r.errors.join());
+      expect(r.plan.views.map((v) => v.id).sort()).toEqual(["best", "heights", "indexStack"]);
+      legacy.steps.forEach((s, i) => {
+        if (s.marker !== "pop-area" && s.marker !== "flush") return;
+        const m = /(\d+) tall and (\d+) wide/.exec(s.note);
+        const a = /(?:= |area )(\d+)/.exec(s.note);
+        expect(m && a, s.note).toBeTruthy();
+        const [, h, w] = m!;
+        expect(r.plan.steps[i].note).toContain(`${h} tall and ${w} wide: ${h} × ${w} = ${a![1]}`);
+        checked += 1;
+      });
+    }
+    expect(checked).toBeGreaterThan(5);
+  });
+});
