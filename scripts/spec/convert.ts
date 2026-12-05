@@ -15,6 +15,8 @@ export interface Conversion {
   complexity: { time: string; space: string };
   watch: Watch[];
   ids: Record<string, string>;
+  /** One sentence of meaning per beat marker, written once per approach. No digits: the numbers come from the run. */
+  whys: Record<string, string>;
 }
 
 const pointer = (v: string, label?: string, clamp?: boolean) => ({
@@ -28,6 +30,14 @@ export const CONVERSIONS: Record<string, Conversion> = {
   "container-with-most-water-two-pointers-11/two-pointers": {
     complexity: { time: "O(n)", space: "O(1)" },
     watch: [{ name: "height", overlays: [pointer("left"), pointer("right")] }, "maxArea"],
+    whys: {
+      init: "Start with the widest container, since the width can only shrink from here.",
+      "move-left":
+        "The left wall is the shorter one, so moving it is the only way to raise the water level.",
+      "move-right":
+        "The right wall is no taller, so moving it inward is the only way to find a higher level.",
+      done: "The pointers met, so every container worth checking has been seen.",
+    },
     ids: { heights: "height", maxArea: "maxArea" },
   },
 };
@@ -42,6 +52,12 @@ CONVERSIONS["sliding-window-maximum-239/deque"] = {
       expr: "window.length > 0 ? nums[window[0]] : popped < 0 ? 0 : nums[popped]",
     },
   ],
+  whys: {
+    open: "The window keeps indexes whose values fall from front to back, so the front is always the largest.",
+    add: "Every new position joins the back of the window.",
+    drop: "A smaller value at the back can never be the maximum again, so it leaves.",
+    emit: "The front holds the largest value in the window, so it is the answer for this position.",
+  },
   ids: { nums: "nums", window: "window", best: "best" },
 };
 
@@ -52,6 +68,12 @@ CONVERSIONS["largest-rectangle-in-histogram-84/monotonic-stack"] = {
     { name: "indexStack", as: "stack" },
     "best",
   ],
+  whys: {
+    push: "A bar waits on the stack while bars to its right may still reach back to it.",
+    "pop-area": "A lower bar ends the one on top, so its widest rectangle can be measured now.",
+    flush: "Bars still waiting never met a lower bar, so each one reaches to the end of the row.",
+    done: "Every bar has been pushed and popped, so the best rectangle seen is the largest.",
+  },
   ids: { bars: "heights", pending: "indexStack", best: "best" },
 };
 
@@ -62,6 +84,11 @@ CONVERSIONS["daily-temperatures-739/monotonic-stack"] = {
     { name: "temperatures", overlays: [pointer("i", "day", true)] },
     { name: "stack", as: "stack" },
   ],
+  whys: {
+    push: "Nothing colder waits on top, so this day goes on and waits for a warmer one.",
+    pop: "A warmer day answers every colder day waiting on top of the stack.",
+    done: "Days still waiting never met a warmer day, so their answers stay at zero.",
+  },
   ids: { waits: "answer", temps: "temperatures", waiting: "stack" },
 };
 
@@ -74,6 +101,14 @@ CONVERSIONS["decode-string-394/stack"] = {
     { name: "counts", as: "stack" },
     { name: "pieces", as: "stack" },
   ],
+  whys: {
+    init: "Start with empty stacks and read the string from left to right.",
+    digit: "Digits build up the repeat count one place at a time.",
+    open: "An open bracket saves the count and the text so far, then starts fresh inside.",
+    letters: "Letters inside a bracket pile up as the text to repeat.",
+    close: "A close bracket repeats the text by the saved count and joins it to what came before.",
+    done: "The whole string has been read, so the text is the decoded answer.",
+  },
   ids: { input: "chars", number: "number", text: "text", counts: "counts", pieces: "pieces" },
 };
 
@@ -112,5 +147,8 @@ export function convertApproach(demo: DemoSpec, approach: ApproachSpec): WalkSpe
     ...(approach.beats ? { beats: approach.beats } : {}),
     code: approach.run.source.split("\n"),
     watch: titled,
+    notes: Object.fromEntries(
+      Object.entries(conversion.whys).map(([marker, why]) => [marker, { why }]),
+    ),
   });
 }

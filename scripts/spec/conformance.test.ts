@@ -14,6 +14,26 @@ for (const key of Object.keys(CONVERSIONS)) {
     const inputs = [initialValues(demo), ...demo.examples.map((e) => e.input)];
     const spec = convertApproach(demo, approach);
 
+    it("carries a why for every beat marker, and the note ends with it", () => {
+      const first = approach.setup(inputs[0]);
+      const legacy = approach.build(inputs[0]);
+      const result = compileWalk(spec, {
+        entry: approach.run.entry,
+        args: first.args,
+        title: legacy.title,
+        input: legacy.input,
+        format: first.format,
+        maxSteps: 5000,
+      });
+      if (!result.ok) throw new Error(result.stage + ": " + result.errors.join(" | "));
+      const markers = new Set(result.plan.steps.map((st) => st.marker));
+      expect([...markers].sort()).toEqual(Object.keys(spec.notes ?? {}).sort());
+      for (const st of result.plan.steps) {
+        const why = spec.notes?.[st.marker]?.why;
+        expect(why, st.marker).toBeTruthy();
+        expect(st.note.endsWith(". " + why), st.marker).toBe(true);
+      }
+    });
     it("is a valid spec with no analysis errors", () => {
       expect(spec.code.length).toBeGreaterThan(3);
     });
