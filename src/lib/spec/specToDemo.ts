@@ -22,6 +22,7 @@ import type {
   StateEntry,
   StructureKind,
 } from "../demo";
+import { sameUnder } from "../answer-modes";
 import { formatText } from "../format";
 import type { Provenance } from "../provenance";
 import { runProgram } from "../trace";
@@ -116,6 +117,7 @@ function approachOf(
     if (!compiled.ok)
       throw new Error(
         problem.number + " " + walk.id + ": " + compiled.stage + ": " + compiled.errors.join(" | "),
+        { cause: compiled.cause },
       );
     settled = compiled;
     return compiled;
@@ -128,7 +130,9 @@ function approachOf(
     build: (values) => {
       const compiled = buildWalk(walk, compileInput(values));
       if (!compiled.ok)
-        throw new Error("This input cannot be drawn: " + compiled.errors.join(" | "));
+        throw new Error("This input cannot be drawn: " + compiled.errors.join(" | "), {
+          cause: compiled.cause,
+        });
       return compiled.plan;
     },
     setup: (values): RunSetup => ({
@@ -154,21 +158,29 @@ function approachOf(
 }
 
 /** The reference answer for a set of values, by running the spec's own reference code. */
+export function referenceAnswer(
+  problem: ProblemSpec,
+  facts: ProblemFacts,
+  values: Record<string, string>,
+): string {
+  const { trace } = runProgram({
+    title: "reference",
+    input: "",
+    source: problem.reference.join("\n"),
+    entry: facts.signature.name,
+    args: argsOf(facts, values),
+    watch: [],
+    notes: {},
+    format: resultText,
+  });
+  return trace.meta.result;
+}
+
+/** The differential check: the solution's answer against the reference's, under the spec's `compare` mode. */
 function referenceCheck(problem: ProblemSpec, facts: ProblemFacts): DemoSpec["checkReference"] {
-  const entry = facts.signature.name;
   return (values, result) => {
-    const { trace } = runProgram({
-      title: "reference",
-      input: "",
-      source: problem.reference.join("\n"),
-      entry,
-      args: argsOf(facts, values),
-      watch: [],
-      notes: {},
-      format: resultText,
-    });
-    const expected = trace.meta.result;
-    return result.trim() === expected
+    const expected = referenceAnswer(problem, facts, values);
+    return sameUnder(problem.compare, result, expected)
       ? null
       : "said " + result.trim() + ", but the reference says " + expected;
   };

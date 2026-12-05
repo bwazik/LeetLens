@@ -45,6 +45,8 @@ export type Compiled =
       stage: "analyze" | "resolve" | "adapt" | "layout" | "run";
       errors: string[];
       analysis?: Analysis;
+      /** The error a run threw, kept so a caller can read its stack (which guard threw). */
+      cause?: unknown;
     };
 
 const nameOf = (w: WalkSpec["watch"][number]) => (typeof w === "string" ? w : w.name);
@@ -70,7 +72,14 @@ function probeEntries(spec: WalkSpec): WatchEntry[] {
 export function buildWalk(
   spec: WalkSpec,
   input: CompileInput,
-  analysis: Analysis = { markers: [], keys: [], declared: [], unwatched: [], errors: [], issues: [] },
+  analysis: Analysis = {
+    markers: [],
+    keys: [],
+    declared: [],
+    unwatched: [],
+    errors: [],
+    issues: [],
+  },
 ): Compiled {
   const source = spec.code.join("\n");
   const base = {
@@ -91,7 +100,13 @@ export function buildWalk(
       for (const [name, value] of Object.entries(step.vars))
         (observed[name] ??= []).push(value as TaggedValue);
   } catch (error) {
-    return { ok: false, stage: "run", errors: [String((error as Error).message)], analysis };
+    return {
+      ok: false,
+      stage: "run",
+      errors: [String((error as Error).message)],
+      analysis,
+      cause: error,
+    };
   }
 
   const resolved: ResolvedVar[] = [];
@@ -155,6 +170,12 @@ export function buildWalk(
       run: { watch: [...adapted.value.watch, ...hidden], context: adapted.value.context },
     };
   } catch (error) {
-    return { ok: false, stage: "run", errors: [String((error as Error).message)], analysis };
+    return {
+      ok: false,
+      stage: "run",
+      errors: [String((error as Error).message)],
+      analysis,
+      cause: error,
+    };
   }
 }
