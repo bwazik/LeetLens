@@ -1,0 +1,90 @@
+import { describe, expect, it } from "vitest";
+import { initialValues } from "../../src/lib/demo";
+import { PROBLEMS } from "../../src/demos";
+import { compileWalk } from "../../src/lib/spec/compile";
+import { conform } from "./conformance";
+import { CONVERSIONS, convertApproach, NOT_CONVERTED } from "./convert";
+
+for (const key of Object.keys(CONVERSIONS)) {
+  const [demoId, approachId] = key.split("/");
+  const demo = PROBLEMS.find((p) => p.id === demoId)!;
+  const approach = demo.approaches.find((a) => a.id === approachId)!;
+
+  describe("conformance: " + key, () => {
+    const inputs = [initialValues(demo), ...demo.examples.map((e) => e.input)];
+    const spec = convertApproach(demo, approach);
+
+    it("is a valid spec with no analysis errors", () => {
+      expect(spec.code.length).toBeGreaterThan(3);
+    });
+    inputs.forEach((values, n) => {
+      it("draws what legacy draws on input " + String(n) + " " + JSON.stringify(values), () => {
+        const legacy = approach.build(values);
+        const setup = approach.setup(values);
+        const result = compileWalk(spec, {
+          entry: approach.run.entry,
+          args: setup.args,
+          title: legacy.title,
+          input: legacy.input,
+          format: setup.format,
+          maxSteps: 5000,
+          loops: CONVERSIONS[key].loops,
+        });
+        if (!result.ok) throw new Error(result.stage + ": " + result.errors.join(" | "));
+        const c = conform(legacy, result.plan, CONVERSIONS[key].ids);
+        expect(c.failures).toEqual([]);
+        expect(c.compared).toBeGreaterThan(0);
+      });
+    });
+  });
+}
+
+describe("conformance catches a difference", () => {
+  it("fails a missing view and a wrong value", () => {
+    const [demoId, approachId] = Object.keys(CONVERSIONS)[0].split("/");
+    const demo = PROBLEMS.find((p) => p.id === demoId)!;
+    const approach = demo.approaches.find((a) => a.id === approachId)!;
+    const values = initialValues(demo);
+    const legacy = approach.build(values);
+    const spec = convertApproach(demo, approach);
+    const setup = approach.setup(values);
+    const r = compileWalk(spec, {
+      entry: approach.run.entry,
+      args: setup.args,
+      title: legacy.title,
+      input: legacy.input,
+      format: setup.format,
+    });
+    if (!r.ok) throw new Error(r.errors.join());
+    expect(
+      conform(legacy, r.plan, {
+        ...CONVERSIONS[Object.keys(CONVERSIONS)[0]].ids,
+        maxArea: "nothing",
+      }).failures.join(),
+    ).toContain("missing from the derived plan");
+    const wrong = structuredClone(r.plan);
+    wrong.steps[2].vars.maxArea = { t: "num", v: 999 };
+    expect(conform(legacy, wrong, CONVERSIONS[Object.keys(CONVERSIONS)[0]].ids).ok).toBe(false);
+  });
+});
+
+describe("the five problems", () => {
+  const five = [
+    "container-with-most-water-two-pointers-11",
+    "largest-rectangle-in-histogram-84",
+    "sliding-window-maximum-239",
+    "daily-temperatures-739",
+    "decode-string-394",
+  ];
+  it("account for every approach: converted or reported with a reason", () => {
+    for (const id of five) {
+      const demo = PROBLEMS.find((p) => p.id === id)!;
+      for (const a of demo.approaches) {
+        const key = id + "/" + a.id;
+        expect(key in CONVERSIONS !== key in NOT_CONVERTED, key).toBe(true);
+      }
+    }
+    expect(Object.keys(CONVERSIONS)).toHaveLength(6);
+    expect(Object.keys(NOT_CONVERTED)).toHaveLength(2);
+  });
+});

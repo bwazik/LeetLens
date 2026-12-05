@@ -36,6 +36,13 @@ export interface Analysis {
   /** Collections the code keeps that no watch entry draws. A warning, not a failure. */
   unwatched: string[];
   errors: string[];
+  /** Problems the options let through: loops that change watched state between beats. */
+  warnings: string[];
+}
+
+export interface AnalyzeOptions {
+  /** What a loop that changes watched state without a marker is: an error (default) or a warning. */
+  loops?: "error" | "warn";
 }
 
 /** Names an expression may read without declaring them. */
@@ -76,6 +83,8 @@ const BANNED = [
   "__hit",
   "__ctx",
 ];
+/** Banned even when the walk declares a variable of that name. */
+const ALWAYS_BANNED = ["eval", "Function", "__hit", "__ctx"];
 const BANNED_PROPS = ["constructor", "__proto__", "prototype"];
 const MUTATORS = [
   "push",
@@ -156,13 +165,14 @@ function watchNames(watch: Watch[]): { name: string; expr?: string; overlayVars:
   });
 }
 
-function bannedProblems(file: ts.SourceFile): string[] {
+function bannedProblems(file: ts.SourceFile, declared: Set<string>): string[] {
   const problems: string[] = [];
   const walk = (node: ts.Node): void => {
     const line = file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1;
     if (
       ts.isIdentifier(node) &&
       BANNED.includes(node.text) &&
+      !(declared.has(node.text) && !ALWAYS_BANNED.includes(node.text)) &&
       !(ts.isPropertyAccessExpression(node.parent) && node.parent.name === node)
     )
       problems.push("line " + String(line) + ": " + node.text + " is not allowed in a walk");
@@ -243,8 +253,13 @@ function lintUndefined(source: string): string[] {
 }
 
 /** Checks A2 (names), A3 (scope) and A4 (markers). Collects every problem instead of stopping at the first. */
-export function analyzeWalk(spec: WalkSpec, entry?: string): Analysis {
+export function analyzeWalk(
+  spec: WalkSpec,
+  entry?: string,
+  options: AnalyzeOptions = {},
+): Analysis {
   const errors: string[] = [];
+  const warnings: string[] = [];
   const source = spec.code.join("\n");
   const lines = spec.code;
 
@@ -265,10 +280,9 @@ export function analyzeWalk(spec: WalkSpec, entry?: string): Analysis {
           ts.flattenDiagnosticMessageText(d.messageText, " "),
       );
     }
-    return { markers: [], keys: [], declared: [], unwatched: [], errors };
+    return { markers: [], keys: [], declared: [], unwatched: [], errors, warnings };
   }
   errors.push(...lintUndefined(source).map((m) => "undefined name, " + m));
-  errors.push(...bannedProblems(file));
 
   const fn = file.statements.find(
     (s): s is ts.FunctionDeclaration =>
@@ -276,10 +290,11 @@ export function analyzeWalk(spec: WalkSpec, entry?: string): Analysis {
   );
   if (!fn) {
     errors.push(entry ? "code has no function named " + entry : "code has no function declaration");
-    return { markers: [], keys: [], declared: [], unwatched: [], errors };
+    return { markers: [], keys: [], declared: [], unwatched: [], errors, warnings };
   }
   const declared = declaredIn(fn);
   declared.add(fn.name?.text ?? "");
+  errors.push(...bannedProblems(file, declared));
 
   // A4: markers.
   const scan = scanStatements(lines);
@@ -379,27 +394,32 @@ export function analyzeWalk(spec: WalkSpec, entry?: string): Analysis {
     watched.flatMap((w) => (w.expr ? identifiersOf(w.expr).names : [w.name, ...w.overlayVars])),
   );
   const markerLines = markers.map((m) => m.line);
-  const walk = (node: ts.Node): void => {
+  // A loop nested inside a loop that holds a marker is covered: the beat comes
+  // once per outer iteration, so the inner loop is one beat's worth of work.
+  const walk = (node: ts.Node, covered: boolean): void => {
+    let inside = covered;
     if (ts.isIterationStatement(node, false)) {
       const first = file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1;
       const last = file.getLineAndCharacterOfPosition(node.end).line + 1;
+      const holds = markerLines.some((l) => l > first && l < last);
       const touched = [...mutatedNames(node.statement)].filter((n) => watchedSet.has(n));
-      if (touched.length > 0 && !markerLines.some((l) => l > first && l < last))
-        errors.push(
+      if (touched.length > 0 && !holds && !covered)
+        (options.loops === "warn" ? warnings : errors).push(
           "the loop on line " +
             String(first) +
             " changes " +
             touched.join(", ") +
             " but holds no `// @step` marker",
         );
+      inside = covered || holds;
     }
-    ts.forEachChild(node, walk);
+    ts.forEachChild(node, (child) => walk(child, inside));
   };
-  walk(fn);
+  walk(fn, false);
 
   // Collections the code keeps but no watch draws.
   const unwatched = [...keptStructures(source).keys()].filter(
     (n) => !watchedSet.has(n) && !watched.some((w) => w.name === n),
   );
-  return { markers, keys, declared: [...declared].filter(Boolean), unwatched, errors };
+  return { markers, keys, declared: [...declared].filter(Boolean), unwatched, errors, warnings };
 }

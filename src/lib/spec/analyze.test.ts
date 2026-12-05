@@ -120,6 +120,32 @@ describe("analyzeWalk", () => {
       "the loop on line 6 changes",
     );
   });
+  it("accepts an inner loop inside a loop that holds a marker, but not a bare one", () => {
+    const inner = analyzeWalk(
+      withCode((c) => [
+        ...c.slice(0, 5),
+        "  while (left < right) {",
+        "    for (let k = 0; k < 2; k += 1) { best = best + k; }",
+        "    left = left + 1;",
+        "    // @step move",
+        "  }",
+        "  return best;",
+        "}",
+      ]),
+      "maxArea",
+    );
+    expect(inner.errors).toEqual([]);
+    const bare = analyzeWalk(
+      withCode((c) => [
+        ...c.slice(0, 5),
+        "  for (let k = 0; k < 2; k += 1) { best = best + k; }",
+        "  return best;",
+        "}",
+      ]),
+      "maxArea",
+    );
+    expect(bare.errors.join()).toContain("changes best");
+  });
   it("lists a collection the code keeps that nothing draws, as a warning", () => {
     const a = analyzeWalk(
       withCode((c) => [...c.slice(0, 4), "  const seen = [];", "  seen.push(0);", ...c.slice(4)]),
