@@ -114,6 +114,17 @@ async function runSpec(input: {
     console.log(JSON.stringify(outcome, null, 2));
     process.exit(1);
   }
+  const checks = checkOutcomes(outcome.report);
+  // The plan's `generated` block (Q8). No run id yet: the spec path writes no telemetry
+  // row, so the field is empty rather than made up.
+  const generated = {
+    runId: "",
+    calls: outcome.records,
+    checks: {
+      passed: checks.filter((check) => check.outcome === "pass").length,
+      skipped: checks.filter((check) => check.outcome === "skipped").length,
+    },
+  };
   let landed: ReturnType<typeof landProblem>;
   try {
     landed = landProblem({
@@ -127,6 +138,7 @@ async function runSpec(input: {
       ...(input.acceptSkips && input.acceptSkips.length > 0
         ? { acceptSkips: input.acceptSkips }
         : {}),
+      generated,
       today: new Date().toISOString().slice(0, 10),
     });
   } catch (error) {
@@ -139,7 +151,7 @@ async function runSpec(input: {
           reason: String((error as Error).message ?? error),
           attempts: outcome.attempts,
           calls: outcome.calls,
-          checks: checkOutcomes(outcome.report),
+          checks,
           skipped: checkOutcomes(outcome.report)
             .filter((check) => check.outcome === "skipped")
             .map((check) => check.id),

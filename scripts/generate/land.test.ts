@@ -172,6 +172,51 @@ describe("landing a problem", () => {
     ]);
   });
 
+  it("writes the generated block when the run has one, and leaves it out otherwise", () => {
+    const withRecord = repo();
+    landProblem({
+      root: withRecord,
+      number: 11,
+      slug: "container-with-most-water",
+      bundle,
+      facts,
+      today: "2026-12-06",
+      generated: {
+        runId: "",
+        calls: [{ provider: "p", model: "m", attempt: 1 }],
+        checks: { passed: 9, skipped: 0 },
+      },
+      check: () => passing,
+    });
+    const spec = JSON.parse(
+      readFileSync(
+        path.join(withRecord, "src", "problems", "11-container-with-most-water", "spec.json"),
+        "utf8",
+      ),
+    );
+    expect(spec.generated.calls).toEqual([{ provider: "p", model: "m", attempt: 1 }]);
+    expect(spec.generated.checks).toEqual({ passed: 9, skipped: 0 });
+
+    const without = repo();
+    landProblem({
+      root: without,
+      number: 11,
+      slug: "container-with-most-water",
+      bundle,
+      facts,
+      today: "2026-12-06",
+      check: () => passing,
+    });
+    expect(
+      JSON.parse(
+        readFileSync(
+          path.join(without, "src", "problems", "11-container-with-most-water", "spec.json"),
+          "utf8",
+        ),
+      ).generated,
+    ).toBeUndefined();
+  });
+
   it("keeps LeetCode's words beside the problem, so the seed step can fill the row", () => {
     const root = repo();
     landProblem({

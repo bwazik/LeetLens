@@ -52,6 +52,12 @@ export interface LandInput {
    * skipped either way.
    */
   acceptSkips?: readonly string[];
+  /**
+   * The plan's `generated` block (Q8): the run id, one record per model call, and how
+   * many checks passed and were skipped. Its presence is what makes the problem a
+   * generated folder, so the gates that only apply to those run on it.
+   */
+  generated?: Record<string, unknown>;
   /** Replaceable so a test need not start a child process. */
   check?: (dir: string, options: { record: boolean }) => SpecReport;
 }
@@ -199,7 +205,12 @@ export function landProblem(input: LandInput): LandResult {
   writeProblemDir(
     input.root,
     dir,
-    { schema: 1, number: input.number, ...specFromDraft(input.bundle) },
+    {
+      schema: 1,
+      number: input.number,
+      ...specFromDraft(input.bundle),
+      ...(input.generated ? { generated: input.generated } : {}),
+    },
     input.facts,
   );
   if (input.text) writeContentJson(full, input.text);
