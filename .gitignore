@@ -45,3 +45,4 @@ next-env.d.ts
 
 # generator working folder
 .generate-debug/
+.scratch/

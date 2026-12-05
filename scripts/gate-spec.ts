@@ -3,7 +3,8 @@
  * The B-tier for a spec problem, run in a child process with an empty environment
  * (the spec's code is a model's, and it runs here).
  *
- *   tsx scripts/gate-spec.ts src/problems/<number>-<slug> [--record]
+ *   tsx scripts/gate-spec.ts <src/problems or .scratch>/<number>-<slug> [--record]
+ *   (a draft is checked in .scratch, which git ignores, and moves to src/problems only after it passes)
  *
  * It reads `spec.json` and `facts.json` from that folder, builds the same DemoSpec
  * the site builds, and runs:
@@ -35,8 +36,10 @@ import type { ProblemFacts } from "./leetcode/facts";
 
 const dir = process.argv[2] ?? "";
 const record = process.argv.includes("--record");
-if (!/^src\/problems\/[0-9]+-[a-z0-9-]+$/.test(dir)) {
-  console.error("usage: tsx scripts/gate-spec.ts src/problems/<number>-<slug> [--record]");
+if (!/^(src\/problems|\.scratch)\/[0-9]+-[a-z0-9-]+$/.test(dir)) {
+  console.error(
+    "usage: tsx scripts/gate-spec.ts <src/problems|.scratch>/<number>-<slug> [--record]",
+  );
   process.exit(2);
 }
 

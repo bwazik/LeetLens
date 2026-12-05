@@ -15,7 +15,7 @@ import {
 } from "./execute";
 
 const root = path.resolve(__dirname, "..", "..");
-const DIR = "src/problems/998-test-fixture";
+const DIR = ".scratch/998-test-fixture";
 afterEach(() => removeProblemDir(root, DIR));
 
 type Spec = typeof spec11;
