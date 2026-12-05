@@ -65,6 +65,14 @@ for (const key of Object.keys(CONVERSIONS)) {
           if (was?.kind === "scalar")
             expect(now?.kind === "scalar" && !!now.emphasis).toBe(!!was.emphasis);
         }
+        // The hint under each title is legacy's hint.
+        for (const [legacyId, derivedId] of Object.entries(CONVERSIONS[key].ids)) {
+          const was = legacy.views.find((v) => v.id === legacyId);
+          const now = result.plan.views.find((v) => v.id === derivedId);
+          expect(now && "hint" in now ? now.hint : undefined).toBe(
+            was && "hint" in was ? was.hint : undefined,
+          );
+        }
         // Titles read as legacy titles do.
         for (const [legacyId, derivedId] of Object.entries(CONVERSIONS[key].ids))
           expect(result.plan.views.find((v) => v.id === derivedId)?.label).toBe(

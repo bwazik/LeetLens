@@ -78,9 +78,10 @@ export function adaptOne(v: ResolvedVar): Adaptation {
   const views: ViewSpec[] = [];
   const context = new Set<string>();
   const base = { id: v.name, label: v.label, source: v.name };
+  const hint = v.hint ? { hint: v.hint } : {};
   switch (v.kind) {
     case "scalar":
-      views.push({ kind: "scalar", ...base, ...(v.emphasis ? { emphasis: true } : {}) });
+      views.push({ kind: "scalar", ...base, ...hint, ...(v.emphasis ? { emphasis: true } : {}) });
       break;
     case "array": {
       const { pointers, entries } = pointersOf(v.overlays, errors, v, context);
@@ -104,10 +105,10 @@ export function adaptOne(v: ResolvedVar): Adaptation {
       break;
     }
     case "stack":
-      views.push({ kind: "stack", ...base });
+      views.push({ kind: "stack", ...base, ...hint });
       break;
     case "queue":
-      views.push({ kind: "queue", ...base });
+      views.push({ kind: "queue", ...base, ...hint });
       break;
     case "map":
     case "set":
@@ -115,7 +116,7 @@ export function adaptOne(v: ResolvedVar): Adaptation {
         errors.push(
           v.name + ": the " + o.role + " overlay on a " + v.kind + " has no slot yet (needs-view)",
         );
-      views.push({ kind: "map", ...base, shape: v.kind === "set" ? "set" : "map" });
+      views.push({ kind: "map", ...base, ...hint, shape: v.kind === "set" ? "set" : "map" });
       break;
   }
   if (errors.length > 0) return { ok: false, errors };

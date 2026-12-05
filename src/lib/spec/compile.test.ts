@@ -127,3 +127,26 @@ describe("a beat's reason", () => {
     expect(why).not.toMatch(/\d/);
   });
 });
+
+describe("view hints", () => {
+  const hinted = (spec: WalkSpec, id: string) => {
+    const v = run(spec, [heights]).views.find((x) => x.id === id);
+    return v && "hint" in v ? v.hint : undefined;
+  };
+  it("shows no hint unless the spec gives one", () => {
+    expect(hinted(water, "best")).toBeUndefined();
+  });
+  it("carries the spec's hint to the view", () => {
+    const spec: WalkSpec = { ...water, watch: [water.watch[0], { name: "best", hint: "int" }] };
+    expect(hinted(spec, "best")).toBe("int");
+  });
+  it("refuses a hint on an array, which has no slot for one", () => {
+    const spec: WalkSpec = {
+      ...water,
+      watch: [{ ...(water.watch[0] as object), hint: "ints" } as never, "best"],
+    };
+    expect(
+      compileWalk(spec, { entry: "maxArea", args: [heights], title: "t", input: "i" }).ok,
+    ).toBe(false);
+  });
+});

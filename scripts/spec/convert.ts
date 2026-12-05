@@ -138,6 +138,7 @@ export function convertApproach(demo: DemoSpec, approach: ApproachSpec): WalkSpe
     if (!view) return w;
     const extra = {
       label: view.label,
+      ...("hint" in view && view.hint ? { hint: view.hint } : {}),
       ...(view.kind === "scalar" && view.emphasis ? { emphasis: true } : {}),
     };
     return typeof w === "string" ? { name: w, ...extra } : { ...w, ...extra };

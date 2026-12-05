@@ -53,6 +53,8 @@ export const WatchObjectSchema = z.strictObject({
   label: z.string().min(1).max(40).optional(),
   /** Draw a scalar large: the one value the walk is working out. Off unless the spec says so. */
   emphasis: z.boolean().optional(),
+  /** The small note beside the title: what the values are ("int", "numbers", "day numbers"). Not on an array. */
+  hint: z.string().min(1).max(30).optional(),
 });
 export type WatchObject = z.infer<typeof WatchObjectSchema>;
 

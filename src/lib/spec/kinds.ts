@@ -76,6 +76,7 @@ export interface ResolvedVar {
   /** The title over the view. */
   label: string;
   emphasis?: boolean;
+  hint?: string;
 }
 
 /** "maxArea" to "Max area", "index_stack" to "Index stack": the title a variable gets when the spec gives none. */
@@ -239,6 +240,8 @@ export function resolveWatch(watch: Watch, observed: Observed): Resolution {
   }
 
   if (object.expr && !object.expr.trim()) errors.push(name + ": expr is empty");
+  if (object.hint && kind === "array")
+    errors.push(name + ": an array view has no hint slot; drop the hint");
   if (object.emphasis && kind && kind !== "scalar")
     errors.push(name + ": emphasis belongs to a scalar, not a " + kind);
   if (object.tones && kind && !KINDS[kind].tones)
@@ -260,6 +263,7 @@ export function resolveWatch(watch: Watch, observed: Observed): Resolution {
       tones: object.tones,
       label: object.label ?? humanize(name),
       ...(object.emphasis ? { emphasis: true } : {}),
+      ...(object.hint ? { hint: object.hint } : {}),
     },
   };
 }
