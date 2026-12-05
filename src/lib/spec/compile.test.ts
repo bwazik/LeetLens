@@ -78,3 +78,18 @@ describe("the header quote flag", () => {
     expect(run(echo, ["abc"], { quote: false }).quote).toBe(false);
   });
 });
+
+describe("scalar emphasis", () => {
+  it("draws a scalar the run changes large, and one it never changes plain", () => {
+    const plan = run(water, [heights]);
+    const best = plan.views.find((v) => v.id === "best");
+    expect(best?.kind === "scalar" && best.emphasis).toBe(true);
+    const still: WalkSpec = {
+      ...echo,
+      code: [...echo.code.slice(0, 1), "  const n = s.length;", ...echo.code.slice(1)],
+      watch: ["out", "n"],
+    };
+    const n = run(still, ["abc"]).views.find((v) => v.id === "n");
+    expect(n?.kind === "scalar" && n.emphasis).toBeFalsy();
+  });
+});
