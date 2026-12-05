@@ -94,20 +94,48 @@ export function noteFor(
   cur: Step,
   views: ViewSpec[],
   why?: string,
+  detail?: string,
 ): string {
   const what = whatChanged(prev, cur, views, false);
-  if (what) return what + "." + (why ? " " + why : "");
-  if (why) return why;
+  const more = detail ? detail + "." + (why ? " " + why : "") : why;
+  if (what) return what + "." + (more ? " " + more : "");
+  if (more) return more;
   const moves = whatChanged(prev, cur, views, true);
   if (moves) return moves + ".";
   return prev ? "Nothing drawn changes here." : "Start.";
 }
 
-/** The derived note for every step, using each marker's `why`. */
+/**
+ * A detail template filled from the step's tracked values. Every name must have a
+ * scalar recorded at this step; otherwise there is no detail, never a made-up one.
+ */
+export function fillDetail(template: string, vars: Step["vars"]): string | undefined {
+  let ok = true;
+  const text = template.replace(/\{([A-Za-z_$][A-Za-z0-9_$]*)\}/g, (_w, name: string) => {
+    const v = vars[name];
+    if (!v || (v.t !== "num" && v.t !== "str")) {
+      ok = false;
+      return "";
+    }
+    return String(v.v);
+  });
+  return ok ? text : undefined;
+}
+
+/** The derived note for every step, using each marker's `why` and `detail`. */
 export function derivedNotes(
   steps: Step[],
   views: ViewSpec[],
-  whys: Record<string, { why?: string }> = {},
+  whys: Record<string, { why?: string; detail?: string }> = {},
 ): string[] {
-  return steps.map((step, i) => noteFor(steps[i - 1], step, views, whys[step.marker]?.why));
+  return steps.map((step, i) => {
+    const d = whys[step.marker]?.detail;
+    return noteFor(
+      steps[i - 1],
+      step,
+      views,
+      whys[step.marker]?.why,
+      d ? fillDetail(d, step.vars) : undefined,
+    );
+  });
 }

@@ -41,11 +41,13 @@ export type Compiled =
     };
 
 const nameOf = (w: WalkSpec["watch"][number]) => (typeof w === "string" ? w : w.name);
+const isHidden = (w: WalkSpec["watch"][number]) => typeof w !== "string" && w.draw === false;
 
 /** Every name the first run must record: each watch name (or its expr) and each overlay variable. */
 function probeEntries(spec: WalkSpec): WatchEntry[] {
   const out = new Map<string, WatchEntry>();
   for (const w of spec.watch) {
+    if (isHidden(w)) continue;
     const name = nameOf(w);
     if (typeof w === "string") out.set(name, name);
     else {
@@ -87,6 +89,7 @@ export function compileWalk(spec: WalkSpec, input: CompileInput): Compiled {
   const resolved: ResolvedVar[] = [];
   const errors: string[] = [];
   for (const w of spec.watch) {
+    if (isHidden(w)) continue;
     const r = resolveWatch(w, observed);
     if (r.ok) resolved.push(r.value);
     else errors.push(...r.errors);
@@ -96,6 +99,19 @@ export function compileWalk(spec: WalkSpec, input: CompileInput): Compiled {
 
   const adapted = adapt(resolved);
   if (!adapted.ok) return { ok: false, stage: "adapt", errors: adapted.errors, analysis };
+  // Tracked-only values: recorded each beat, drawn nowhere.
+  const hidden: WatchEntry[] = [];
+  for (const w of spec.watch) {
+    if (!isHidden(w) || typeof w === "string") continue;
+    if (adapted.value.watch.some((e) => (typeof e === "string" ? e : e.name) === w.name))
+      return {
+        ok: false,
+        stage: "adapt",
+        errors: [w.name + ": the name is already recorded for a drawn view"],
+        analysis,
+      };
+    hidden.push({ name: w.name, expr: w.expr ?? w.name });
+  }
   const placed = layoutOf(adapted.value.views);
   if (!placed.ok) return { ok: false, stage: "layout", errors: placed.errors, analysis };
 
@@ -104,7 +120,7 @@ export function compileWalk(spec: WalkSpec, input: CompileInput): Compiled {
     const { trace } = runProgram({
       ...base,
       args: structuredClone(input.args),
-      watch: adapted.value.watch,
+      watch: [...adapted.value.watch, ...hidden],
       context: contextFor(adapted.value.context),
       format: (value) => {
         returned = value;

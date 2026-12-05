@@ -377,6 +377,26 @@ export function analyzeWalk(spec: WalkSpec, entry?: string): Analysis {
         errors.push(w.name + ": overlay variable " + v + " is not declared in the function");
   }
 
+  // A2b: a tracked-only entry has an expression and nothing to draw; detail names are watched.
+  for (const w of spec.watch) {
+    if (typeof w === "string" || w.draw !== false) continue;
+    if (!w.expr) errors.push(w.name + ": draw: false needs an expr");
+    for (const k of ["as", "overlays", "tones", "label", "emphasis", "hint"] as const)
+      if (w[k] !== undefined) errors.push(w.name + ": " + k + " has no meaning with draw: false");
+  }
+  const watchedNames = new Set(watched.map((w) => w.name));
+  for (const [key, note] of Object.entries(spec.notes ?? {}))
+    for (const m of (note.detail ?? "").matchAll(/\{([A-Za-z_$][A-Za-z0-9_$]*)\}/g))
+      if (!watchedNames.has(m[1] ?? ""))
+        errors.push(
+          "notes." +
+            key +
+            ".detail uses {" +
+            (m[1] ?? "") +
+            "}, which is not a watch entry; the names are " +
+            [...watchedNames].join(", "),
+        );
+
   // A4: a loop that changes watched state holds a marker.
   const watchedSet = new Set(
     watched.flatMap((w) => (w.expr ? identifiersOf(w.expr).names : [w.name, ...w.overlayVars])),

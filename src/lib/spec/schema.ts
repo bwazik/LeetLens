@@ -55,6 +55,8 @@ export const WatchObjectSchema = z.strictObject({
   emphasis: z.boolean().optional(),
   /** The small note beside the title: what the values are ("int", "numbers", "day numbers"). Not on an array. */
   hint: z.string().min(1).max(30).optional(),
+  /** `false`: record the value at every beat but draw nothing, so a note's `detail` can cite it. Needs `expr`. */
+  draw: z.boolean().optional(),
 });
 export type WatchObject = z.infer<typeof WatchObjectSchema>;
 
@@ -80,6 +82,24 @@ export const BeatNoteSchema = z.strictObject({
     .max(140, "why is at most 140 characters")
     .refine((s) => !/\d/.test(s), "why must not contain digits: the numbers come from the run")
     .refine((s) => !/[{}]/.test(s), "why must not contain braces")
+    .optional(),
+  /**
+   * A sentence over tracked values, `{name}` for each, filled from the run. Digits are not
+   * allowed outside a placeholder: a number typed here would go stale. Each name must be a
+   * watch entry (drawn or not); analysis checks it.
+   */
+  detail: z
+    .string()
+    .min(1)
+    .max(200, "detail is at most 200 characters")
+    .refine(
+      (s) => !/\d/.test(s.replace(/\{[A-Za-z_$][A-Za-z0-9_$]*\}/g, "")),
+      "detail must not contain digits outside a {name} placeholder: the numbers come from the run",
+    )
+    .refine(
+      (s) => !/[{}]/.test(s.replace(/\{[A-Za-z_$][A-Za-z0-9_$]*\}/g, "")),
+      "detail braces must be a {name} placeholder",
+    )
     .optional(),
 });
 export type BeatNote = z.infer<typeof BeatNoteSchema>;
