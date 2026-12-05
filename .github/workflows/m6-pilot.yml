@@ -1,18 +1,32 @@
 # The M6 pilot: one real problem through the spec path, on a branch, with no push.
 #
-# The third run: #20 Valid Parentheses, Easy, a flat stack problem. No --pattern: the
-# closed list in patterns.ts has no plain Stack (Monotonic Stack is another technique),
-# so the problem lands unregistered rather than under a pattern that misdescribes it.
-# No --accept-skips either: a skipped check refuses the landing until the owner names it.
+# It drafts, checks and lands the problem in the runner's own checkout, draws the
+# landed picture with the site's own renderer, and uploads the diff, the run's
+# JSON and the pictures. It commits nothing and pushes nothing, and it never
+# writes a database row.
 #
-# It drafts, checks and lands the problem in the runner's own checkout and uploads
-# the diff plus the run's JSON, so a person can apply and review it. It commits
-# nothing and pushes nothing, and it never writes a database row.
+# Run it by hand (Actions -> M6 pilot -> Run workflow) with a problem number and,
+# when the closed list in patterns.ts has one that fits, a pattern name. A push
+# no longer starts a run: the branch is pushed for the workflow itself, and a run
+# spends real model calls.
+#
+# The picture: /preview hands the landed plan to the same ViewSpecRenderer the
+# site uses, at a fixed step, and the runner screenshots that page. It is not a
+# second renderer and must never become one - a hand-written page reported a flat
+# chip row as a stack, because it drew every view the same way.
 name: M6 pilot
 
 on:
-  push:
-    branches: [m6-pilot]
+  workflow_dispatch:
+    inputs:
+      number:
+        description: "LeetCode number to draft"
+        required: true
+        default: "217"
+      pattern:
+        description: "Pattern from the closed list in patterns.ts (leave empty to land unregistered)"
+        required: false
+        default: "Hashing"
 
 permissions:
   contents: read
@@ -29,13 +43,41 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Draft, check and land
         env:
-          NUMBER: "217"
-          PATTERN: Hashing
+          NUMBER: ${{ inputs.number }}
+          PATTERN: ${{ inputs.pattern }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
         run: |
-          npm run generate -- run --mode spec --number "$NUMBER" --pattern "$PATTERN" --live-go-ahead | tee /tmp/land.json
+          args=(--number "$NUMBER" --live-go-ahead)
+          if [ -n "$PATTERN" ]; then args+=(--pattern "$PATTERN"); fi
+          npm run generate -- run --mode spec "${args[@]}" | tee /tmp/land.json
+      - name: Report the landed picture
+        if: always()
+        run: |
+          if [ -z "$(ls -d src/problems/"$NUMBER"-* 2>/dev/null)" ]; then
+            echo "nothing landed for #$NUMBER, so there is no picture to draw"
+            exit 0
+          fi
+          chrome=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)
+          if [ -z "$chrome" ]; then
+            echo "no chrome on this runner, so no picture"
+            exit 0
+          fi
+          npx next dev -p 3123 > /tmp/next.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf "http://localhost:3123/preview?number=$NUMBER&step=0" > /dev/null; then break; fi
+            sleep 2
+          done
+          for shot in "step0:step=0" "mid:mid=1"; do
+            name=${shot%%:*}
+            query=${shot#*:}
+            "$chrome" --headless=new --disable-gpu --hide-scrollbars \
+              --window-size=980,760 --virtual-time-budget=4000 \
+              --screenshot="/tmp/preview-$NUMBER-$name.png" \
+              "http://localhost:3123/preview?number=$NUMBER&$query" || true
+          done
+          ls -l /tmp/preview-"$NUMBER"-*.png
       - name: Collect the diff
         if: always()
         run: |
@@ -49,3 +91,5 @@ jobs:
           path: |
             /tmp/pilot.patch
             /tmp/land.json
+            /tmp/preview-*.png
+            /tmp/next.log
