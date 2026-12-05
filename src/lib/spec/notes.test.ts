@@ -104,7 +104,7 @@ describe("derived notes", () => {
     const sv: ViewSpec[] = [{ kind: "map", id: "s", label: "set", source: "s", shape: "set" }];
     expect(noteFor(s[0], s[1], sv)).toBe("add 7 to set.");
   });
-  it("shortens a long beat and names a string with quotes", () => {
+  it("names every change in a long beat, never a count, and names a string with quotes", () => {
     const v: ViewSpec[] = ["a", "b", "c", "d", "e"].map((n) => ({
       kind: "scalar",
       id: n,
@@ -112,7 +112,7 @@ describe("derived notes", () => {
       source: n,
     }));
     expect(note({ a: 0, b: 0, c: 0, d: 0, e: 0 }, { a: 1, b: 1, c: 1, d: 1, e: 1 }, v)).toBe(
-      "a 0 → 1, b 0 → 1, c 0 → 1, d 0 → 1, and 1 more.",
+      "a 0 → 1, b 0 → 1, c 0 → 1, d 0 → 1, e 0 → 1.",
     );
     expect(
       note({ t: "a" }, { t: "ab" }, [{ kind: "scalar", id: "t", label: "text", source: "t" }]),

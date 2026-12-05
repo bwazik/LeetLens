@@ -10,8 +10,6 @@ import type { ViewSpec } from "../plan";
 import type { Step } from "../trace/values";
 import { eventsFor, type Event } from "./events";
 
-const MAX_EVENTS = 4;
-
 export function show(value: unknown): string {
   if (typeof value === "string") return JSON.stringify(value);
   if (value === undefined) return "nothing";
@@ -61,9 +59,8 @@ export function whatChanged(prev: Step | undefined, cur: Step, views: ViewSpec[]
   const labelOf = (id: string) => views.find((v) => v.id === id)?.label ?? id;
   const events = eventsFor(prev, cur, views);
   if (events.length === 0) return prev ? "Nothing drawn changes here" : "Start";
-  const shown = events.slice(0, MAX_EVENTS).map((e) => sentence(e, labelOf));
-  const extra = events.length - shown.length;
-  const text = shown.join(", ") + (extra > 0 ? ", and " + String(extra) + " more" : "");
+  // Every change is named. A count of the ones left out would be a shrug.
+  const text = events.map((e) => sentence(e, labelOf)).join(", ");
   return prev ? text : "Start: " + text;
 }
 
