@@ -63,6 +63,10 @@ async function runSpec(input: {
 }): Promise<void> {
   const row = slugFor(input.number);
   const facts = factsFromQuestion(await fetchQuestion(row.slug), new Date().toISOString());
+  // LeetCode's own words, fetched once: the statement goes into the draft prompt, and
+  // the same text lands as content.json for the row. A failed fetch costs the prompt
+  // its prose, not the run.
+  const text = await fetchLeetCodeText(row.slug);
   const dir = "src/problems/" + String(input.number) + "-" + row.slug;
   if (!input.live && !input.replay) {
     const tiers = chainFromEnv(process.env as unknown as Parameters<typeof chainFromEnv>[0]);
@@ -89,7 +93,13 @@ async function runSpec(input: {
     : selectClient(process.env as unknown as Parameters<typeof selectClient>[0]);
   const outcome = await runLoop({
     client,
-    facts: { ...facts, number: input.number, slug: row.slug },
+    facts: {
+      ...facts,
+      number: input.number,
+      slug: row.slug,
+      statement: text?.statement,
+      explanations: text?.explanations,
+    },
     root: input.root,
     callBudget: RUN_CALL_BUDGET,
   });
@@ -97,9 +107,6 @@ async function runSpec(input: {
     console.log(JSON.stringify(outcome, null, 2));
     process.exit(1);
   }
-  // The statement, constraints and difficulty the seed step needs. Best effort by
-  // design: a fetch that fails leaves the row's text empty, and the landing stands.
-  const text = await fetchLeetCodeText(row.slug);
   const landed = landProblem({
     root: input.root,
     number: input.number,

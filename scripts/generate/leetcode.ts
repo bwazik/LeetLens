@@ -42,6 +42,8 @@ export interface LeetCodeText {
   difficulty: "easy" | "medium" | "hard";
   /** The statement's paragraphs, in order, as plain text. */
   statement: string[];
+  /** LeetCode's own "Explanation:" line under each example, in order. Often the rule in words. */
+  explanations: string[];
   /** The lines under "Constraints:", as plain text. */
   constraints: string[];
   /** Where it came from, for the record and for the page's attribution. */
@@ -90,6 +92,17 @@ export function textOf(html: string): string {
  * `<p><strong>Constraints:</strong></p>` followed by a `<ul>`. The examples are
  * not taken from here: the repo writes its own, and the gates check against them.
  */
+/** The "Explanation:" lines under the examples, in order. splitContent drops them with the rest of the example blocks. */
+export function explanationsOf(html: string): string[] {
+  const found: string[] = [];
+  for (const block of html.matchAll(/<(p|pre)\b[^>]*>([\s\S]*?)<\/\1>/gi)) {
+    const text = textOf(block[2]);
+    const match = /^explanation\s*:\s*(.+)$/i.exec(text);
+    if (match?.[1]) found.push(match[1].trim());
+  }
+  return found;
+}
+
 export function splitContent(html: string): { statement: string[]; constraints: string[] } {
   const statement: string[] = [];
   const constraints: string[] = [];
@@ -190,6 +203,7 @@ export async function fetchLeetCodeText(
         slug,
         difficulty,
         statement,
+        explanations: explanationsOf(question.content),
         constraints,
         source: "https://leetcode.com/problems/" + slug + "/",
         fetchedAt: new Date().toISOString().slice(0, 10),

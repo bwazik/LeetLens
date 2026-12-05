@@ -3,11 +3,22 @@ import facts11 from "../../src/problems/11-container-with-most-water/facts.json"
 import reply136 from "./fixtures/draft-136.reply.json";
 import facts136 from "./fixtures/draft-136.facts.json";
 import { DraftBundleSchema, type DraftBundle } from "../../src/lib/spec/schema";
-import { exampleBundle } from "./draft";
+import spec11 from "../../src/problems/11-container-with-most-water/spec.json";
 import { checkStatic, digestOf, signatureOf } from "./static";
 
 const sig11 = facts11.signature;
-const base = (): DraftBundle => exampleBundle();
+// The real #11 spec, not the teaching example: the rules below are checked against a draft
+// that uses every shape a spec can (a hidden expr value, two branches of guarded markers, a
+// note detail), so the cases stay as rich as the checks themselves.
+const base = (): DraftBundle =>
+  structuredClone(
+    DraftBundleSchema.parse({
+      pattern: spec11.pattern,
+      compare: spec11.compare,
+      approaches: spec11.approaches,
+      reference: spec11.reference,
+    }),
+  );
 const rules = (b: DraftBundle, sig = sig11) =>
   checkStatic(b, sig).issues.map((i) => i.check + ":" + i.rule + "@" + i.where);
 
@@ -19,7 +30,7 @@ function edit(fn: (b: DraftBundle) => void): DraftBundle {
 const walk = (b: DraftBundle) => b.approaches[0];
 
 describe("a clean draft passes", () => {
-  it("the worked example passes with no issue and an empty signature", () => {
+  it("the real #11 spec passes with no issue and an empty signature", () => {
     const r = checkStatic(base(), sig11);
     expect(r.issues).toEqual([]);
     expect(r.ok).toBe(true);

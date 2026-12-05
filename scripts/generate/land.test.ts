@@ -123,6 +123,7 @@ describe("landing a problem", () => {
         slug: "container-with-most-water",
         difficulty: "medium",
         statement: ["You are given an integer array height."],
+        explanations: ["The max area is 49."],
         constraints: ["2 <= height.length <= 105"],
         source: "https://leetcode.com/problems/container-with-most-water/",
         fetchedAt: "2026-12-06T00:00:00.000Z",

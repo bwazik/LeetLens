@@ -16,12 +16,11 @@
  */
 import { z } from "zod";
 import { PATTERNS } from "../../src/demos/patterns";
-import example from "../../src/problems/11-container-with-most-water/spec.json";
+import { KINDS, type Kind, type KindInfo } from "../../src/lib/spec/kinds";
 import {
   AS_KINDS,
   COMPARE_MODES,
   DraftBundleSchema,
-  ROLES,
   TONE_RULES,
   issuesOf,
   type DraftBundle,
@@ -36,24 +35,141 @@ export type Facts = {
   signature: { name: string; params: { name: string; type: string }[]; returns: string };
   constraints: string[];
   examples: { args: Record<string, unknown>; expected: unknown }[];
+  /**
+   * LeetCode's own statement, in paragraphs. It comes from the live fetch and is not
+   * stored in facts.json, which keeps the statement as a link. Without it the model
+   * has to infer the rule from the examples alone: #3561 was drafted that way, and it
+   * guessed a different rule than the circular alphabet the statement describes.
+   */
+  statement?: string[];
+  /** LeetCode's "Explanation:" lines, one per example: the rule in the author's words. */
+  explanations?: string[];
 };
 
 export const DRAFT_SYSTEM =
   "You write one JSON document that describes how to teach a LeetCode problem as an animated walk-through. " +
   "Reply with that JSON and nothing else: no prose, no code fences.";
 
-/** The worked spec, shown to the model as the shape of a good reply. It is the real #11 spec, not a copy. */
+/**
+ * The worked spec, shown to the model as the shape of a good reply.
+ *
+ * Written by hand and kept plain on purpose: one approach, two watched values, pointer
+ * overlays, and notes that carry only `why`. It shows no `detail`, no `draw`, no `expr`
+ * and no repeated marker key, because a model copies the example it is shown: the real
+ * #11 spec taught a shape that cost a run.
+ */
 export function exampleBundle(): DraftBundle {
-  // A copy: the json import is shared, and a caller that edits it must not change the prompt.
-  return structuredClone({
-    pattern: example.pattern,
-    compare: example.compare as DraftBundle["compare"],
-    reference: example.reference,
-    approaches: example.approaches as DraftBundle["approaches"],
-  });
+  return {
+    pattern: "Two Pointers",
+    compare: "exact",
+    approaches: [
+      {
+        schema: 1,
+        id: "two-pointers",
+        label: "Two Pointers",
+        summary:
+          "Start at both ends and move the shorter wall inward, keeping the best area seen so far.",
+        complexity: { time: "O(n)", space: "O(1)" },
+        code: [
+          "function maxArea(height) {",
+          "  let left = 0;",
+          "  let right = height.length - 1;",
+          "  let best = 0;",
+          "  // @step start",
+          "  while (left < right) {",
+          "    const area = Math.min(height[left], height[right]) * (right - left);",
+          "    if (area > best) {",
+          "      best = area;",
+          "    }",
+          "    if (height[left] < height[right]) {",
+          "      left = left + 1;",
+          "    } else {",
+          "      right = right - 1;",
+          "    }",
+          "    // @step shrink",
+          "  }",
+          "  return best;",
+          "}",
+        ],
+        watch: [
+          {
+            name: "height",
+            label: "Heights",
+            overlays: [
+              { role: "pointer", var: "left" },
+              { role: "pointer", var: "right" },
+            ],
+          },
+          { name: "best", label: "Best area" },
+        ],
+        notes: {
+          start: {
+            why: "The widest container is the only place to start, because the width can only shrink from here.",
+          },
+          shrink: {
+            why: "The shorter wall sets the water level, so moving it inward is the only way to find a higher one.",
+          },
+        },
+      },
+    ],
+    reference: [
+      "function maxArea(height) {",
+      "  let best = 0;",
+      "  for (let i = 0; i < height.length; i += 1) {",
+      "    for (let j = i + 1; j < height.length; j += 1) {",
+      "      best = Math.max(best, Math.min(height[i], height[j]) * (j - i));",
+      "    }",
+      "  }",
+      "  return best;",
+      "}",
+    ],
+  };
 }
 
 const list = (items: readonly string[]) => items.join(", ");
+
+/** The value tags a kind can be, in words a person reads. */
+const TAG_WORDS: Record<string, string> = {
+  num: "number",
+  str: "string",
+  bool: "boolean",
+  arr: "array",
+  map: "object or Map",
+  set: "Set",
+  nan: "NaN",
+  inf: "Infinity",
+};
+
+/**
+ * The drawable-vocabulary table, generated from kinds.ts so the prompt cannot drift
+ * from the code that judges the reply. A model that reads this knows what an array
+ * takes before it writes one.
+ */
+/** The overlay roles some v1 kind accepts: the only ones a reply can use. */
+export function rolesInV1(): string[] {
+  const roles = new Set<string>();
+  for (const info of Object.values(KINDS)) for (const role of info.roles) roles.add(role);
+  return [...roles].sort();
+}
+
+export function kindTable(): string {
+  const rows = (Object.entries(KINDS) as [Kind, KindInfo][]).map(([kind, info]) => [
+    kind,
+    info.tags.map((tag) => TAG_WORDS[tag] ?? tag).join(" or "),
+    info.roles.length > 0 ? info.roles.join(", ") : "none",
+    info.tones ? "yes" : "no",
+    info.needsAs ? "yes" : "no",
+  ]);
+  const head = ["kind", "records", "overlays", "tones", "as"];
+  const widths = head.map((h, i) => Math.max(h.length, ...rows.map((r) => r[i].length)));
+  const line = (cells: string[]) =>
+    "  " +
+    cells
+      .map((c, i) => c.padEnd(widths[i]))
+      .join(" | ")
+      .trimEnd();
+  return [line(head), ...rows.map(line)].join("\n");
+}
 
 export function factsBlock(facts: Facts): string {
   const params = facts.signature.params.map((p) => p.name + ": " + p.type).join(", ");
@@ -63,6 +179,20 @@ export function factsBlock(facts: Facts): string {
   return [
     "PROBLEM " + facts.number + ": " + facts.title + " (" + facts.difficulty + ")",
     "Function: " + facts.signature.name + "(" + params + ") returns " + facts.signature.returns,
+    ...(facts.statement && facts.statement.length > 0
+      ? [
+          "STATEMENT (from LeetCode, read-only; reason from it, never copy it into a field)",
+          ...facts.statement.map((paragraph) => "  " + paragraph),
+        ]
+      : []),
+    ...(facts.explanations && facts.explanations.length > 0
+      ? [
+          "Example explanations (LeetCode's own words, read-only):",
+          ...facts.explanations.map(
+            (line, index) => "  Example " + String(index + 1) + ": " + line,
+          ),
+        ]
+      : []),
     "Constraints:",
     ...facts.constraints.map((c) => "  " + c),
     "Examples (arguments -> expected result):",
@@ -72,20 +202,39 @@ export function factsBlock(facts: Facts): string {
 
 export const RULES = [
   "THE REPLY",
-  "One JSON object with exactly these keys: pattern, compare, reference, approaches.",
+  "One JSON object with exactly these keys, in this order: pattern, compare, approaches, reference.",
   "Do not write number, schema at the top level, generated, layout, views, input or examples. Code derives them.",
   "",
   "CLOSED VOCABULARY (any other value is rejected)",
   "pattern: one of " + list(PATTERNS.map((p) => p.name)),
   "compare: one of " + list(COMPARE_MODES) + " (how two answers are judged equal)",
-  "watch overlay role: one of " + list(ROLES),
+  "watch overlay role: one of " +
+    list(rolesInV1()) +
+    " (which kind takes which is the table below)",
   "watch as: one of " +
     list(AS_KINDS) +
     " (only a stack or a queue needs it; arrays, maps and sets are inferred)",
   "watch tones: one of " + list(TONE_RULES) + " (leave out unless one fits exactly)",
   "",
-  "reference",
-  "A plain JavaScript brute force with the same function name and parameters as the solution, one string per line. It is the independent second answer, so do not copy the solution's approach.",
+  "WHAT EACH KIND MAY CARRY (generated from kinds.ts, the same table that judges you)",
+  kindTable(),
+  "",
+  "An overlay hangs on the array it indexes: a pointer's var is the index variable, never the array.",
+  "An index variable lives in an overlay, never in watch as well.",
+  "visited needs a boolean array or a Set, not a number.",
+  "Every name in watch is a variable the code declares. A value the code computes (a mid, a sum, a length) is not watchable: watch the declared variables it comes from.",
+  "A name is drawn once.",
+  "The picture holds one canvas plus at most two panels of at most three views each, so at most seven drawn entries in all.",
+  "",
+  "THE FOUR MISTAKES REAL RUNS MADE (each was rejected; do not repeat them)",
+  '1. an array with a current overlay: { name: "nums", overlays: [{ role: "current", var: "mid" }] }. An array takes pointer, range or visited, never current.',
+  '   RIGHT: { role: "pointer", var: "mid" }.',
+  '2. visited on a number: { role: "visited", var: "mid" } where mid is a number. visited needs a boolean array or a Set.',
+  '   RIGHT: watch the boolean array or the Set you keep, or use { role: "pointer", var: "mid" } for one index.',
+  '3. watching a value the code does not declare: watch: ["mid"] where mid is computed inside the loop. Only declared variables are watchable.',
+  "   RIGHT: watch the declared variables mid comes from, and name them with pointer overlays.",
+  '4. an index variable in watch as well as in an overlay: watch: ["left", { name: "nums", overlays: [{ role: "pointer", var: "left" }] }]. A name is drawn once.',
+  "   RIGHT: left stays in the overlay only.",
   "",
   "approaches (one to three, each a different strategy, schema 1)",
   "id: kebab-case, unique in the problem. label: 3 to 60 characters. summary: 10 to 300 characters, shown on the page. complexity: { time, space }.",
@@ -95,13 +244,14 @@ export const RULES = [
   "Every loop that changes a watched value must hold a marker. A marker must not follow return, throw, break or continue.",
   "",
   "watch (1 to 12 entries, the variables worth drawing)",
-  "A string is a variable name; its kind is inferred from the value. An object adds: as, overlays [{ role, var, label?, clamp? }], expr (a computed value, then name is only a label), tones, label, emphasis, hint, draw.",
+  "A string is a variable name; its kind is inferred from the value. An object adds: as, overlays [{ role, var, label?, clamp? }], tones, label, emphasis, hint.",
   "overlays attach to the array they index: a pointer's var is the index variable. clamp draws an out-of-range index on the nearest cell.",
-  "draw: false records a value at every beat without drawing it, so a note's detail can cite it. It needs expr.",
   "",
   "notes (optional, keyed by marker key; every key must be a marker in code)",
   "why: at most 140 characters. It must contain NO digits and NO braces. Say why the step is taken, never a number.",
-  "detail: at most 200 characters. Digits are not allowed outside a placeholder. Write {name} where a tracked value goes (name is a watch entry); the run fills it in.",
+  "",
+  "reference (write it last, after the solution)",
+  "A plain JavaScript brute force with the same function name and parameters as the solution, one string per line. Write it from the statement, not from the solution you just wrote: it is the second answer the differential check compares against, and a copy of the solution agrees with it for the same wrong reason.",
   "",
   "Never write a number into text. Numbers come from the run, so a typed one goes stale.",
 ].join("\n");
@@ -117,7 +267,7 @@ export function draftPrompt(facts: Facts, options: DraftOptions = {}): string {
   const parts = [
     RULES,
     "",
-    "WORKED EXAMPLE (problem 11, one approach; your reply has this shape)",
+    "WORKED EXAMPLE (one approach; your reply has this shape)",
     JSON.stringify(exampleBundle(), null, 1),
     "",
     factsBlock(facts),

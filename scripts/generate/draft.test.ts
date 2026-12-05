@@ -1,14 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { PATTERNS } from "../../src/demos/patterns";
 import facts11 from "../../src/problems/11-container-with-most-water/facts.json";
+import { AS_KINDS, COMPARE_MODES, DraftBundleSchema, TONE_RULES } from "../../src/lib/spec/schema";
+import { KINDS } from "../../src/lib/spec/kinds";
 import {
-  AS_KINDS,
-  COMPARE_MODES,
-  DraftBundleSchema,
-  ROLES,
-  TONE_RULES,
-} from "../../src/lib/spec/schema";
-import { draft, draftPrompt, exampleBundle, parseDraft } from "./draft";
+  draft,
+  draftPrompt,
+  exampleBundle,
+  factsBlock,
+  kindTable,
+  parseDraft,
+  rolesInV1,
+} from "./draft";
+import { checkStatic } from "./static";
 import type { LlmClient, LlmRequest } from "../llm/types";
 
 const facts = facts11 as Parameters<typeof draftPrompt>[0];
@@ -17,7 +21,12 @@ describe("the draft prompt", () => {
   const prompt = draftPrompt(facts);
 
   it("shows every value of every closed list, read from the schema", () => {
-    for (const v of [...ROLES, ...AS_KINDS, ...TONE_RULES, ...COMPARE_MODES])
+    // Roles are listed as the ones a v1 kind accepts: a role no kind takes would be a
+    // value the schema allows and the compiler rejects.
+    expect(rolesInV1()).toEqual(
+      [...new Set(Object.values(KINDS).flatMap((info) => info.roles))].sort(),
+    );
+    for (const v of [...rolesInV1(), ...AS_KINDS, ...TONE_RULES, ...COMPARE_MODES])
       expect(prompt).toContain(v);
     for (const p of PATTERNS) expect(prompt).toContain(p.name);
   });
@@ -47,6 +56,47 @@ describe("the draft prompt", () => {
 describe("the worked example", () => {
   it("is itself a valid reply, so the example can never teach a rejected shape", () => {
     expect(DraftBundleSchema.safeParse(exampleBundle()).success).toBe(true);
+  });
+
+  it("passes A2 to A4 too, so the shape it teaches is one the checks accept", () => {
+    const stat = checkStatic(exampleBundle(), facts11.signature);
+    expect(stat.issues.map((issue) => issue.check + "/" + issue.rule)).toEqual([]);
+    expect(stat.ok).toBe(true);
+  });
+});
+
+describe("the drawable vocabulary", () => {
+  it("lists every kind with the overlays it may carry, generated from kinds.ts", () => {
+    const table = kindTable();
+    for (const kind of ["scalar", "array", "stack", "queue", "map", "set"])
+      expect(table).toContain(kind.padEnd(7));
+    expect(table).toContain("pointer, range, visited");
+    expect(table).toMatch(/scalar\s+\| number or string/);
+  });
+
+  it("is in the prompt, with the four mistakes real runs made", () => {
+    const prompt = draftPrompt(facts);
+    expect(prompt).toContain("WHAT EACH KIND MAY CARRY");
+    expect(prompt).toContain("THE FOUR MISTAKES REAL RUNS MADE");
+    expect(prompt).toContain("An array takes pointer, range or visited, never current");
+    expect(prompt).toContain("visited needs a boolean array or a Set, not a number");
+    expect(prompt).toContain("Only declared variables are watchable");
+    expect(prompt).toContain("A name is drawn once");
+  });
+});
+
+describe("the statement", () => {
+  it("goes into the facts block when the fetch brought it", () => {
+    const block = factsBlock({
+      ...facts,
+      statement: ["Remove the leftmost adjacent pair that is consecutive in the alphabet."],
+    });
+    expect(block).toContain("STATEMENT (from LeetCode, read-only");
+    expect(block).toContain("consecutive in the alphabet");
+  });
+
+  it("is left out, not faked, when there is none", () => {
+    expect(factsBlock(facts)).not.toContain("STATEMENT (");
   });
 });
 
