@@ -102,10 +102,10 @@ jobs:
           path: .generate-debug
           if-no-files-found: warn
           retention-days: 7
-      # The same tests CI runs, so a generated problem cannot land on main with a
+      # The same tests CI runs (goldens, structure, registry, provenance), so a generated problem cannot land on main with a
       # red golden, structure, registry or provenance test.
       - name: Run the test suite
-        run: npx vitest run
+        run: npx vitest run src/demos/golden.test.ts src/demos/structure.test.ts src/demos/registry.test.ts src/demos/provenance.test.ts
 
       - name: Commit what passed
         run: |

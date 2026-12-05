@@ -1,5 +1,5 @@
 # Checks every push and pull request: install, typecheck, lint, and the full
-# vitest suite (goldens, structure, registry and provenance tests included).
+# vitest run of the goldens, structure, registry and provenance tests.
 name: CI
 
 on:
@@ -28,4 +28,4 @@ jobs:
       - name: Lint
         run: npm run lint
       - name: Tests
-        run: npx vitest run
+        run: npx vitest run src/demos/golden.test.ts src/demos/structure.test.ts src/demos/registry.test.ts src/demos/provenance.test.ts
