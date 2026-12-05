@@ -111,6 +111,15 @@ function declaredIn(root: ts.Node): Set<string> {
   return names;
 }
 
+/** Names declared inside the function called `entry` in `source` (parameters and locals, function-wide). */
+export function declaredNames(source: string, entry: string): string[] {
+  const file = ts.createSourceFile("walk.ts", source, ts.ScriptTarget.Latest, true);
+  const fn = file.statements.find(
+    (st): st is ts.FunctionDeclaration => ts.isFunctionDeclaration(st) && st.name?.text === entry,
+  );
+  return fn ? [...declaredIn(fn), entry] : [];
+}
+
 /** Identifier reads in an expression: not property names, not keys, not names the expression declares itself. */
 export function identifiersOf(expression: string): { names: string[]; problem?: string } {
   const file = ts.createSourceFile(
