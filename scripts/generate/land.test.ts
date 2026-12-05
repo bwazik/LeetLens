@@ -109,6 +109,52 @@ describe("landing a problem", () => {
     expect(landed.registered).toBe(false);
   });
 
+  it("keeps LeetCode's words beside the problem, so the seed step can fill the row", () => {
+    const root = repo();
+    landProblem({
+      root,
+      number: 11,
+      slug: "container-with-most-water",
+      bundle,
+      facts,
+      today: "2026-12-06",
+      text: {
+        number: 11,
+        slug: "container-with-most-water",
+        difficulty: "medium",
+        statement: ["You are given an integer array height."],
+        constraints: ["2 <= height.length <= 105"],
+        source: "https://leetcode.com/problems/container-with-most-water/",
+        fetchedAt: "2026-12-06T00:00:00.000Z",
+      },
+      check: () => passing,
+    });
+    const written = JSON.parse(
+      readFileSync(
+        path.join(root, "src", "problems", "11-container-with-most-water", "content.json"),
+        "utf8",
+      ),
+    );
+    expect(written.statement).toEqual(["You are given an integer array height."]);
+    expect(written.difficulty).toBe("medium");
+  });
+
+  it("leaves no content.json when LeetCode gave no words", () => {
+    const root = repo();
+    landProblem({
+      root,
+      number: 11,
+      slug: "container-with-most-water",
+      bundle,
+      facts,
+      today: "2026-12-06",
+      check: () => passing,
+    });
+    expect(
+      readdirSync(path.join(root, "src", "problems", "11-container-with-most-water")).sort(),
+    ).toEqual(["facts.json", "spec.json"]);
+  });
+
   it("leaves nothing behind when the goldens cannot be recorded", () => {
     const root = repo();
     expect(() =>

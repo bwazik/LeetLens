@@ -17,6 +17,7 @@ import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync 
 import path from "node:path";
 import type { DraftBundle } from "../../src/lib/spec/schema";
 import type { ProblemFacts } from "../leetcode/facts";
+import { writeContentJson, type LeetCodeText } from "./leetcode";
 import {
   executeSpec,
   problemDir,
@@ -40,6 +41,11 @@ export interface LandInput {
   pattern?: string;
   /** yyyy-mm-dd, the day this spec was verified. */
   today: string;
+  /**
+   * LeetCode's own words for the problem. The seed step reads them from here to
+   * fill the row the pages load, so a landed problem needs no legacy folder.
+   */
+  text?: LeetCodeText | null;
   /** Replaceable so a test need not start a child process. */
   check?: (dir: string, options: { record: boolean }) => SpecReport;
 }
@@ -165,6 +171,7 @@ export function landProblem(input: LandInput): LandResult {
     { schema: 1, number: input.number, ...input.bundle },
     input.facts,
   );
+  if (input.text) writeContentJson(full, input.text);
   try {
     const recorded = check(dir, { record: true });
     if (!recorded.ok)

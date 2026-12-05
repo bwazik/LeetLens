@@ -45,6 +45,7 @@ import { Examples } from "./generate/examples";
 import { namesFor, scaffoldProblem } from "./generate/scaffold";
 import { propose } from "./generate/propose";
 import { fetchQuestion } from "./leetcode/facts-cli";
+import { fetchLeetCodeText } from "./generate/leetcode";
 import { factsFromQuestion } from "./leetcode/facts";
 import { slugFor } from "./leetcode/slugs";
 
@@ -96,18 +97,28 @@ async function runSpec(input: {
     console.log(JSON.stringify(outcome, null, 2));
     process.exit(1);
   }
+  // The statement, constraints and difficulty the seed step needs. Best effort by
+  // design: a fetch that fails leaves the row's text empty, and the landing stands.
+  const text = await fetchLeetCodeText(row.slug);
   const landed = landProblem({
     root: input.root,
     number: input.number,
     slug: row.slug,
     bundle: outcome.bundle,
     facts,
+    text,
     ...(input.pattern ? { pattern: input.pattern } : {}),
     today: new Date().toISOString().slice(0, 10),
   });
   console.log(
     JSON.stringify(
-      { status: "landed", attempts: outcome.attempts, calls: outcome.calls, ...landed },
+      {
+        status: "landed",
+        attempts: outcome.attempts,
+        calls: outcome.calls,
+        ...landed,
+        report: outcome.report,
+      },
       null,
       2,
     ),

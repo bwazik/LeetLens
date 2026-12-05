@@ -53,19 +53,23 @@ export function loadFolderContent(
   root = process.cwd(),
 ): Map<number, FolderContent & { file: string }> {
   const found = new Map<number, FolderContent & { file: string }>();
-  const demos = path.join(root, "src", "demos");
-  if (!existsSync(demos)) return found;
-  for (const entry of readdirSync(demos, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
-    const file = path.join(demos, entry.name, "content.json");
-    if (!existsSync(file)) continue;
-    try {
-      const parsed = JSON.parse(readFileSync(file, "utf8")) as FolderContent;
-      if (typeof parsed.number === "number" && Array.isArray(parsed.statement)) {
-        found.set(parsed.number, { ...parsed, file: path.relative(root, file) });
+  // LeetCode's words sit beside the demo that plays them. A legacy demo folder keeps
+  // them in src/demos; a problem written as data keeps them in src/problems, and the
+  // row builder reads either, so a spec problem's row is not written half empty.
+  for (const base of [path.join(root, "src", "demos"), path.join(root, "src", "problems")]) {
+    if (!existsSync(base)) continue;
+    for (const entry of readdirSync(base, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const file = path.join(base, entry.name, "content.json");
+      if (!existsSync(file)) continue;
+      try {
+        const parsed = JSON.parse(readFileSync(file, "utf8")) as FolderContent;
+        if (typeof parsed.number === "number" && Array.isArray(parsed.statement)) {
+          found.set(parsed.number, { ...parsed, file: path.relative(root, file) });
+        }
+      } catch {
+        // A broken file is not worth failing a seed over; the row keeps its empty fields.
       }
-    } catch {
-      // A broken file is not worth failing a seed over; the row keeps its empty fields.
     }
   }
   return found;
