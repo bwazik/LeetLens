@@ -1,0 +1,184 @@
+import { describe, expect, it } from "vitest";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import facts11 from "../../src/problems/11-container-with-most-water/facts.json";
+import { exampleBundle } from "./draft";
+import { INDEX_FILE, goldenNames, landProblem, renderIndex } from "./land";
+import { withIdInPattern } from "./register";
+import type { SpecReport } from "./execute";
+
+const passing: SpecReport = {
+  id: "container-with-most-water-11",
+  ok: true,
+  gates: [{ id: "B11", gate: "goldens", ok: true, message: "match" }],
+  diagnosis: { kind: "good", findings: [] },
+};
+const failing = (message: string): SpecReport => ({
+  id: "container-with-most-water-11",
+  ok: false,
+  gates: [{ id: "B11", gate: "goldens", ok: false, message }],
+  diagnosis: { kind: "solution-bug", findings: [] },
+});
+
+const facts = facts11 as unknown as Parameters<typeof landProblem>[0]["facts"];
+const bundle = exampleBundle();
+
+function repo(folders: string[] = [], index = ""): string {
+  const root = mkdtempSync(path.join(tmpdir(), "land-"));
+  mkdirSync(path.join(root, "src", "problems"), { recursive: true });
+  for (const folder of folders) {
+    mkdirSync(path.join(root, "src", "problems", folder), { recursive: true });
+    writeFileSync(path.join(root, "src", "problems", folder, "spec.json"), "{}\n");
+    writeFileSync(path.join(root, "src", "problems", folder, "facts.json"), "{}\n");
+  }
+  if (index) writeFileSync(path.join(root, INDEX_FILE), index);
+  return root;
+}
+
+const entry = (n: number, date: string) =>
+  "  specToDemo(ProblemSpecSchema.parse(spec" +
+  String(n) +
+  "), FactsSchema.parse(facts" +
+  String(n) +
+  '), {\n    verified: "' +
+  date +
+  '",\n  }),\n';
+
+describe("the index", () => {
+  it("is the committed file, entry for entry", () => {
+    // The writer and src/problems/index.generated.ts must agree, or a landing
+    // silently rewrites a file a person is looking at.
+    expect(renderIndex(process.cwd(), { today: "2000-01-01" })).toBe(
+      readFileSync(path.join(process.cwd(), INDEX_FILE), "utf8"),
+    );
+  });
+
+  it("sorts by number and keeps the date a problem already had", () => {
+    const root = repo(
+      ["11-container-with-most-water", "3-longest-substring"],
+      entry(11, "2026-12-05"),
+    );
+    const text = renderIndex(root, { today: "2026-12-06" });
+    expect(text.indexOf('from "./3-longest-substring/facts.json"')).toBeLessThan(
+      text.indexOf('from "./11-container-with-most-water/facts.json"'),
+    );
+    expect(text).toContain('verified: "2026-12-06"');
+    expect(text).toContain('verified: "2026-12-05"');
+  });
+
+  it("ignores a folder with no spec or no facts", () => {
+    const root = repo(["11-container-with-most-water"]);
+    mkdirSync(path.join(root, "src", "problems", "12-half-there"));
+    writeFileSync(path.join(root, "src", "problems", "12-half-there", "facts.json"), "{}\n");
+    expect(renderIndex(root, { today: "2026-12-06" })).not.toContain("12-half-there");
+  });
+});
+
+describe("landing a problem", () => {
+  it("writes the folder, records the goldens, checks again, then lists it", () => {
+    const root = repo([], "");
+    const calls: boolean[] = [];
+    const landed = landProblem({
+      root,
+      number: 11,
+      slug: "container-with-most-water",
+      bundle,
+      facts,
+      today: "2026-12-06",
+      check: (_dir, options) => {
+        calls.push(options.record);
+        return passing;
+      },
+    });
+    expect(calls).toEqual([true, false]);
+    expect(
+      readdirSync(path.join(root, "src", "problems", "11-container-with-most-water")).sort(),
+    ).toEqual(["facts.json", "spec.json"]);
+    expect(readFileSync(path.join(root, INDEX_FILE), "utf8")).toContain(
+      "./11-container-with-most-water/spec.json",
+    );
+    expect(landed.goldens).toEqual(goldenNames("container-with-most-water-11", bundle));
+    expect(landed.registered).toBe(false);
+  });
+
+  it("leaves nothing behind when the goldens cannot be recorded", () => {
+    const root = repo();
+    expect(() =>
+      landProblem({
+        root,
+        number: 11,
+        slug: "container-with-most-water",
+        bundle,
+        facts,
+        today: "2026-12-06",
+        check: () => failing("no golden files"),
+      }),
+    ).toThrow(/could not be recorded: B11 goldens: no golden files/);
+    expect(existsSync(path.join(root, "src", "problems", "11-container-with-most-water"))).toBe(
+      false,
+    );
+    expect(existsSync(path.join(root, INDEX_FILE))).toBe(false);
+  });
+
+  it("refuses a pattern that does not exist before it writes anything", () => {
+    const root = repo();
+    expect(() =>
+      landProblem({
+        root,
+        number: 11,
+        slug: "container-with-most-water",
+        bundle,
+        facts,
+        pattern: "Astrology",
+        today: "2026-12-06",
+        check: () => passing,
+      }),
+    ).toThrow(/no pattern named "Astrology"/);
+    expect(existsSync(path.join(root, "src", "problems", "11-container-with-most-water"))).toBe(
+      false,
+    );
+  });
+
+  it("refuses a folder that is already there", () => {
+    const root = repo(["11-container-with-most-water"]);
+    expect(() =>
+      landProblem({
+        root,
+        number: 11,
+        slug: "container-with-most-water",
+        bundle,
+        facts,
+        today: "2026-12-06",
+        check: () => passing,
+      }),
+    ).toThrow(/already there/);
+  });
+});
+
+describe("the pattern list", () => {
+  const text =
+    'export const PATTERNS: Pattern[] = [\n  {\n    name: "Two Pointers",\n    problems: ["a-1"],\n  },\n];\n';
+
+  it("adds the id to the named pattern", () =>
+    expect(withIdInPattern(text, { id: "b-2", pattern: "Two Pointers" })).toContain(
+      'problems: ["a-1", "b-2"]',
+    ));
+
+  it("fills an empty list without a leading comma", () =>
+    expect(
+      withIdInPattern('name: "Design", problems: []', { id: "b-2", pattern: "Design" }),
+    ).toContain('problems: ["b-2"]'));
+
+  it("names a pattern that is not there", () =>
+    expect(() => withIdInPattern(text, { id: "b-2", pattern: "Astrology" })).toThrow(
+      /no pattern named "Astrology"/,
+    ));
+});

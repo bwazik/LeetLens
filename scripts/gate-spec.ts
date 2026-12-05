@@ -20,7 +20,7 @@
  * `--record` writes the golden for each approach first, as gate-folder does.
  * Prints one JSON object on the last line of stdout.
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { initialValues } from "../src/lib/demo";
 import { runGates, type GateResult } from "./gates-core";
@@ -28,7 +28,7 @@ import { mutationGate } from "./generate/mutate";
 import { compileProgram } from "../src/lib/trace/run";
 import { TRACE_SCHEMA } from "../src/lib/trace/index";
 import { FactsSchema, ProblemSpecSchema } from "../src/lib/spec/schema";
-import { argsOf, referenceAnswer, specToDemo } from "../src/lib/spec/specToDemo";
+import { referenceAnswer, specToDemo } from "../src/lib/spec/specToDemo";
 import { sameUnder } from "../src/lib/answer-modes";
 import { runInSandbox } from "./sandbox";
 import { diagnose, type Answer, type ExampleAnswers } from "./generate/diagnose";
@@ -50,6 +50,8 @@ export interface SpecGate {
   message: string;
   /** For B1: which rule, so a signature does not depend on the wording. */
   rule?: string;
+  /** True when the check could not run yet. That is not a failure and not a pass. */
+  skipped?: boolean;
 }
 
 const MIN_BEATS = 5;
@@ -254,12 +256,31 @@ function main(): void {
     message: repro.length ? repro.join("; ") : "two builds are byte-identical",
   });
 
+  // B11 for a new problem: no golden exists until the land step records one, after
+  // the owner's go ahead. Missing is skipped, not failed. A partial set is a real
+  // failure, because a golden for one approach and not another means drift.
+  const goldens = demo.approaches.map((approach) => demo.id + "." + approach.id + ".trace.json");
+  const onDisk = goldens.filter((file) =>
+    existsSync(join(root, "src", "demos", "__golden__", file)),
+  );
+  const noGolden = !record && onDisk.length === 0;
+
   const legacy: GateResult[] = [
-    ...runGates(demo, {}).filter((g) => !REPLACED.has(g.gate)),
+    ...runGates(demo, {}).filter(
+      (g) => !REPLACED.has(g.gate) && !(noGolden && g.gate === "goldens"),
+    ),
     mutationGate(demo),
   ];
   for (const g of legacy)
     gates.push({ id: BY_NAME[g.gate] ?? "legacy", gate: g.gate, ok: g.ok, message: g.message });
+  if (noGolden)
+    gates.push({
+      id: "B11",
+      gate: "goldens",
+      ok: true,
+      skipped: true,
+      message: "no golden recorded yet: the land step records it after the owner says go",
+    });
 
   const diagnosis = diagnose(rows, problem.compare);
   const failed = gates.filter((g) => !g.ok);

@@ -19,6 +19,8 @@ export interface SpecGate {
   ok: boolean;
   message: string;
   rule?: string;
+  /** True when the check could not run yet. That is not a failure and not a pass. */
+  skipped?: boolean;
 }
 
 export interface SpecReport {

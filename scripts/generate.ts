@@ -19,6 +19,13 @@
  * --replay it answers from a recording and spends nothing. With neither it prints
  * what it would do. Keys come from OPENCODE_API_KEY, GEMINI_API_KEY and
  * GROQ_API_KEY in the environment.
+ *
+ * `run --mode spec` is the spec path and the old flow above stays the default. It
+ * fetches the problem's facts from LeetCode, drafts and repairs through the
+ * controller, and lands the verified draft: facts.json and spec.json in
+ * src/problems/<number>-<slug>, the recorded goldens, and the generated index.
+ * Without --live-go-ahead it fetches the facts and prints what it would do, so a
+ * dry run spends nothing.
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -27,6 +34,8 @@ import { replayClient } from "./llm/replay";
 import { RUN_CALL_BUDGET, selectClient } from "./llm/select";
 import { supabaseRest, supabaseTelemetry } from "./llm/telemetry";
 import type { CallRecord } from "./llm/router";
+import { runLoop } from "./generate/controller";
+import { landProblem } from "./generate/land";
 import { runPipeline, type GatesEvent } from "./generate/pipeline";
 import { isolatedGates } from "./generate/isolated";
 import { exampleFolder, MODEL_FOLDER } from "./generate/write";
@@ -35,6 +44,75 @@ import { Proposal } from "./generate/proposal";
 import { Examples } from "./generate/examples";
 import { namesFor, scaffoldProblem } from "./generate/scaffold";
 import { propose } from "./generate/propose";
+import { fetchQuestion } from "./leetcode/facts-cli";
+import { factsFromQuestion } from "./leetcode/facts";
+import { slugFor } from "./leetcode/slugs";
+
+/**
+ * `run --mode spec`: facts from LeetCode, the controller, then the land step. The
+ * facts fetch is a public read and happens even in a dry run; the model is only
+ * called with --live-go-ahead, and nothing is written until the draft verifies.
+ */
+async function runSpec(input: {
+  root: string;
+  number: number;
+  pattern?: string;
+  replay?: string;
+  live: boolean;
+}): Promise<void> {
+  const row = slugFor(input.number);
+  const facts = factsFromQuestion(await fetchQuestion(row.slug), new Date().toISOString());
+  const dir = "src/problems/" + String(input.number) + "-" + row.slug;
+  if (!input.live && !input.replay) {
+    const tiers = chainFromEnv(process.env as unknown as Parameters<typeof chainFromEnv>[0]);
+    console.log(
+      "dry run, nothing sent. Would draft " +
+        row.slug +
+        "-" +
+        String(input.number) +
+        " (" +
+        facts.title +
+        ") from " +
+        String(facts.examples.length) +
+        " examples through " +
+        (tiers.map((tier) => tier.name).join(" > ") || "no configured tier") +
+        ", check it, then land " +
+        dir +
+        (input.pattern ? " under " + input.pattern : " with no pattern") +
+        ". Add --live-go-ahead only after the owner has said go, or --replay <file> to use a recording.",
+    );
+    process.exit(3);
+  }
+  const client = input.replay
+    ? replayClient(JSON.parse(readFileSync(input.replay, "utf8")))
+    : selectClient(process.env as unknown as Parameters<typeof selectClient>[0]);
+  const outcome = await runLoop({
+    client,
+    facts: { ...facts, number: input.number, slug: row.slug },
+    root: input.root,
+    callBudget: RUN_CALL_BUDGET,
+  });
+  if (outcome.status !== "verified") {
+    console.log(JSON.stringify(outcome, null, 2));
+    process.exit(1);
+  }
+  const landed = landProblem({
+    root: input.root,
+    number: input.number,
+    slug: row.slug,
+    bundle: outcome.bundle,
+    facts,
+    ...(input.pattern ? { pattern: input.pattern } : {}),
+    today: new Date().toISOString().slice(0, 10),
+  });
+  console.log(
+    JSON.stringify(
+      { status: "landed", attempts: outcome.attempts, calls: outcome.calls, ...landed },
+      null,
+      2,
+    ),
+  );
+}
 
 async function main() {
   const [command, ...rest] = process.argv.slice(2);
@@ -43,10 +121,23 @@ async function main() {
     return at >= 0 ? rest[at + 1] : undefined;
   };
   const number = Number(flag("number"));
-  const title = flag("title");
-  if (!["propose", "scaffold", "scope", "run"].includes(command) || !number || !title) {
+  // Empty rather than undefined, so a spec run needs no --title: LeetCode has it.
+  const title = flag("title") ?? "";
+  const mode = flag("mode") ?? "legacy";
+  if (mode !== "legacy" && mode !== "spec") {
+    console.error('--mode takes "spec". The old flow is the default and needs no flag.');
+    process.exit(2);
+  }
+  // On the spec path the title is LeetCode's own, so --title is not asked for.
+  const needsTitle = !(command === "run" && mode === "spec");
+  if (
+    !["propose", "scaffold", "scope", "run"].includes(command) ||
+    !number ||
+    (needsTitle && !title)
+  ) {
     console.error(
-      'usage: npm run generate -- <propose|scaffold|scope|run> --number N --title "Title"',
+      'usage: npm run generate -- <propose|scaffold|scope|run> --number N --title "Title"' +
+        '\n       npm run generate -- run --mode spec --number N [--pattern "Pattern"] --live-go-ahead',
     );
     process.exit(2);
   }
@@ -74,6 +165,14 @@ async function main() {
         verified: new Date().toISOString().slice(0, 10),
       });
       console.log("created " + made.dir + " for " + made.id);
+    } else if (command === "run" && mode === "spec") {
+      await runSpec({
+        root: process.cwd(),
+        number,
+        live: rest.includes("--live-go-ahead"),
+        ...(flag("pattern") ? { pattern: flag("pattern") as string } : {}),
+        ...(flag("replay") ? { replay: flag("replay") as string } : {}),
+      });
     } else if (command === "run") {
       const proposal = Proposal.parse(JSON.parse(readFileSync(flag("proposal") ?? "", "utf8")));
       if (proposal.status !== "proposal")

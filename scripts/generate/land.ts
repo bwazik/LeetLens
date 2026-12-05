@@ -1,0 +1,189 @@
+/**
+ * land.ts - the last step on the spec path: a verified draft becomes a problem in
+ * the repo.
+ *
+ * Git landing is the storage (plan Q8): `facts.json` and `spec.json` in
+ * `src/problems/<number>-<slug>`, an entry in the generated index, and the goldens
+ * in `src/demos/__golden__` beside the legacy ones. The goldens are recorded here
+ * and not by the draft loop, because this step runs only after the controller
+ * verified the draft and the owner said go. A golden taken from the model's own
+ * output catches later drift; it never proves the draft (plan, risk 7).
+ *
+ * A failure at any point leaves the repo as it was: the problem folder and any
+ * goldens recorded for it are removed, and the index is written only after the
+ * checks pass again with the goldens in place.
+ */
+import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import type { DraftBundle } from "../../src/lib/spec/schema";
+import type { ProblemFacts } from "../leetcode/facts";
+import {
+  executeSpec,
+  problemDir,
+  removeProblemDir,
+  writeProblemDir,
+  type SpecReport,
+} from "./execute";
+import { refreshReadme } from "./housekeeping";
+import { addToPattern } from "./register";
+
+/** The generated index the site reads: one entry per problem written as data. */
+export const INDEX_FILE = "src/problems/index.generated.ts";
+
+export interface LandInput {
+  root: string;
+  number: number;
+  slug: string;
+  bundle: DraftBundle;
+  facts: ProblemFacts;
+  /** The pattern the problem teaches. Without it the problem lands but no pattern lists it. */
+  pattern?: string;
+  /** yyyy-mm-dd, the day this spec was verified. */
+  today: string;
+  /** Replaceable so a test need not start a child process. */
+  check?: (dir: string, options: { record: boolean }) => SpecReport;
+}
+
+export interface LandResult {
+  dir: string;
+  indexPath: string;
+  goldens: string[];
+  registered: boolean;
+}
+
+/** The golden files this problem owns, named the way `golden.test.ts` reads them. */
+export function goldenNames(id: string, bundle: DraftBundle): string[] {
+  return bundle.approaches.map((approach) => id + "." + approach.id + ".trace.json");
+}
+
+function firstFailure(report: SpecReport): string {
+  const gate = report.gates.find((entry) => !entry.ok);
+  return gate ? gate.id + " " + gate.gate + ": " + gate.message : "no gate failed";
+}
+
+function numberOf(folder: string): number {
+  return Number(folder.split("-")[0]);
+}
+
+/** The verified date each listed problem already had, keyed by number. */
+function datesIn(text: string): Map<number, string> {
+  const dates = new Map<number, string>();
+  for (const match of text.matchAll(
+    /ProblemSpecSchema\.parse\(spec([0-9]+)\)[\s\S]{0,200}?verified: "([^"]+)"/g,
+  ))
+    dates.set(Number(match[1]), match[2] ?? "");
+  return dates;
+}
+
+const HEAD = [
+  "/**",
+  " * Generated. Rewritten by the land step, sorted by number, never hand-edited.",
+  " *",
+  " * Each entry is a problem written as data (facts.json, spec.json) and adapted to",
+  " * the DemoSpec the site already reads. The legacy folders in src/demos are not",
+  " * listed here.",
+  " */",
+  'import type { DemoSpec } from "../lib/demo";',
+  'import { FactsSchema, ProblemSpecSchema } from "../lib/spec/schema";',
+  'import { specToDemo } from "../lib/spec/specToDemo";',
+].join("\n");
+
+/**
+ * The index as text. A problem that is already listed keeps the date it had, so
+ * landing a second problem never re-dates the first.
+ */
+export function renderIndex(root: string, options: { today: string }): string {
+  const problems = path.join(root, "src", "problems");
+  const folders = existsSync(problems)
+    ? readdirSync(problems)
+        .filter((name) => statSync(path.join(problems, name)).isDirectory())
+        .filter((name) => /^[0-9]+-[a-z0-9-]+$/.test(name))
+        .filter(
+          (name) =>
+            existsSync(path.join(problems, name, "spec.json")) &&
+            existsSync(path.join(problems, name, "facts.json")),
+        )
+        .sort((a, b) => numberOf(a) - numberOf(b) || a.localeCompare(b))
+    : [];
+  const indexPath = path.join(root, INDEX_FILE);
+  const dates = datesIn(existsSync(indexPath) ? readFileSync(indexPath, "utf8") : "");
+  const lines = [HEAD];
+  for (const folder of folders)
+    lines.push("import facts" + String(numberOf(folder)) + ' from "./' + folder + '/facts.json";');
+  for (const folder of folders)
+    lines.push("import spec" + String(numberOf(folder)) + ' from "./' + folder + '/spec.json";');
+  lines.push("", "export const specProblems: DemoSpec[] = [");
+  for (const folder of folders) {
+    const n = String(numberOf(folder));
+    lines.push(
+      "  specToDemo(ProblemSpecSchema.parse(spec" + n + "), FactsSchema.parse(facts" + n + "), {",
+      '    verified: "' + (dates.get(numberOf(folder)) ?? options.today) + '",',
+      "  }),",
+    );
+  }
+  lines.push("];", "");
+  return lines.join("\n");
+}
+
+export function writeIndex(root: string, options: { today: string }): string {
+  writeFileSync(path.join(root, INDEX_FILE), renderIndex(root, options));
+  return INDEX_FILE;
+}
+
+function patternExists(root: string, pattern: string): boolean {
+  const file = path.join(root, "src", "demos", "patterns.ts");
+  return existsSync(file) && readFileSync(file, "utf8").includes('name: "' + pattern + '"');
+}
+
+/**
+ * Writes the problem, records its goldens, checks it again against them, then lists
+ * it. Nothing is written unless the checks pass with the goldens in place.
+ */
+export function landProblem(input: LandInput): LandResult {
+  const dir = problemDir(input.number, input.slug);
+  const full = path.join(input.root, dir);
+  const id = input.slug + "-" + String(input.number);
+  const goldens = goldenNames(id, input.bundle);
+  const goldenDir = path.join(input.root, "src", "demos", "__golden__");
+
+  // Everything that can refuse the landing is refused before the first write.
+  if (existsSync(full)) throw new Error(dir + " is already there: landing writes a new problem");
+  if (input.pattern && !patternExists(input.root, input.pattern))
+    throw new Error('no pattern named "' + input.pattern + '" in src/demos/patterns.ts');
+
+  const check =
+    input.check ??
+    ((where: string, options: { record: boolean }) => executeSpec(input.root, where, options));
+  const undo = (): void => {
+    removeProblemDir(input.root, dir);
+    for (const file of goldens) rmSync(path.join(goldenDir, file), { force: true });
+  };
+
+  writeProblemDir(
+    input.root,
+    dir,
+    { schema: 1, number: input.number, ...input.bundle },
+    input.facts,
+  );
+  try {
+    const recorded = check(dir, { record: true });
+    if (!recorded.ok)
+      throw new Error("the goldens could not be recorded: " + firstFailure(recorded));
+    const verified = check(dir, { record: false });
+    if (!verified.ok)
+      throw new Error(
+        "the problem failed its checks with the goldens in place: " + firstFailure(verified),
+      );
+  } catch (error) {
+    undo();
+    throw error;
+  }
+
+  const indexPath = writeIndex(input.root, { today: input.today });
+  const registered = Boolean(input.pattern);
+  if (input.pattern) {
+    addToPattern(input.root, { id, pattern: input.pattern });
+    refreshReadme(input.root);
+  }
+  return { dir, indexPath, goldens, registered };
+}

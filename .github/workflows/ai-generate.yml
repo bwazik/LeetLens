@@ -33,7 +33,7 @@ on:
         description: Pattern to register under (e.g. "Bit Manipulation")
         required: true
       mode:
-        description: "merge adds approaches to the problem folder that already exists"
+        description: "merge adds approaches to the problem folder that already exists; spec runs the spec path (facts, controller, landing)"
         required: false
         default: merge
 
@@ -69,7 +69,9 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
           merge=""
+          spec=""
           if [ "$MODE" = "merge" ]; then merge="--merge"; fi
+          if [ "$MODE" = "spec" ]; then spec="--mode spec"; fi
           npm run generate -- run \
             --number "$NUMBER" \
             --title "$TITLE" \
@@ -78,6 +80,7 @@ jobs:
             --examples /tmp/examples.json \
             --pattern "$PATTERN" \
             $merge \
+            $spec \
             --live-go-ahead
       # The pages read Supabase, not the repo, so a problem the gates accepted is
       # invisible until its row exists. Write it here, after the gates and before

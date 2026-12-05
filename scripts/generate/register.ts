@@ -7,6 +7,27 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { formatFiles, refreshReadme } from "./housekeeping";
 
+/** The named pattern's list with this id appended. Text in, text out, so it can be tested alone. */
+export function withIdInPattern(text: string, input: { id: string; pattern: string }): string {
+  const entry = new RegExp(
+    '(name: "' +
+      input.pattern.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+      '",\\s*problems: \\[)([^\\]]*)(\\])',
+  );
+  if (!entry.test(text)) throw new Error('no pattern named "' + input.pattern + '" in patterns.ts');
+  return text.replace(entry, (_all, open: string, body: string, close: string) => {
+    const trimmed = body.trim().replace(/,$/, "");
+    return open + (trimmed ? trimmed + ", " : "") + '"' + input.id + '"' + close;
+  });
+}
+
+/** Adds a problem id to the named pattern in src/demos/patterns.ts, and formats it. */
+export function addToPattern(root: string, input: { id: string; pattern: string }): void {
+  const patternsPath = path.join(root, "src", "demos", "patterns.ts");
+  writeFileSync(patternsPath, withIdInPattern(readFileSync(patternsPath, "utf8"), input));
+  formatFiles(root, [patternsPath]);
+}
+
 export function registerProblem(
   root: string,
   input: { folder: string; id: string; pattern: string },
@@ -34,17 +55,7 @@ export function registerProblem(
   if (end < 0) throw new Error("could not find the end of the PROBLEMS list");
   index = index.slice(0, end) + eol + "  " + input.folder + "," + index.slice(end);
 
-  const entry = new RegExp(
-    '(name: "' +
-      input.pattern.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
-      '",\\s*problems: \\[)([^\\]]*)(\\])',
-  );
-  if (!entry.test(patterns))
-    throw new Error('no pattern named "' + input.pattern + '" in patterns.ts');
-  patterns = patterns.replace(entry, (_all, open: string, body: string, close: string) => {
-    const trimmed = body.trim().replace(/,$/, "");
-    return open + (trimmed ? trimmed + ", " : "") + '"' + input.id + '"' + close;
-  });
+  patterns = withIdInPattern(patterns, input);
 
   // structure.test.ts keeps its own folder-to-demo map; an unmapped folder is an orphan there.
   const structurePath = path.join(root, "src", "demos", "structure.test.ts");
