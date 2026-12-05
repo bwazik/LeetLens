@@ -93,3 +93,31 @@ describe("scalar emphasis", () => {
     expect(n?.kind === "scalar" && n.emphasis).toBeFalsy();
   });
 });
+
+describe("a beat's reason", () => {
+  const why = "The water level is set by the shorter wall.";
+  const withWhy: WalkSpec = { ...water, notes: { move: { why } } };
+
+  it("follows what changed, on every beat of that marker, and only those", () => {
+    const plan = run(withWhy, [heights]);
+    const moves = plan.steps.filter((s) => s.marker === "move");
+    expect(moves.length).toBeGreaterThan(0);
+    for (const s of moves) expect(s.note.endsWith(". " + why)).toBe(true);
+    // The first move beat is "best 0 → 8" and the reason, in that order.
+    expect(moves[0].note).toBe("left moves 0 → 1, best 0 → 8. " + why);
+    for (const s of plan.steps.filter((s) => s.marker !== "move"))
+      expect(s.note).not.toContain(why);
+  });
+  it("is just what changed when the spec carries no reason", () => {
+    const plan = run(water, [heights]);
+    const moves = plan.steps.filter((s) => s.marker === "move");
+    expect(moves[0].note).toBe("left moves 0 → 1, best 0 → 8.");
+    for (const s of plan.steps) expect(s.note).not.toContain("water level");
+  });
+  it("keeps the numbers in the note from the run, never from the reason", () => {
+    const plan = run(withWhy, [heights]);
+    const last = plan.steps[plan.steps.length - 1];
+    expect(last.note).toMatch(/\d/);
+    expect(why).not.toMatch(/\d/);
+  });
+});
