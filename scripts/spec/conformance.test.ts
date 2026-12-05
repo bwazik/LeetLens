@@ -58,6 +58,13 @@ for (const key of Object.keys(CONVERSIONS)) {
         // The colour key is the legacy colour key.
         expect(result.plan.legend).toEqual(legacy.legend);
         expect(result.plan.legendLabel).toEqual(legacy.legendLabel);
+        // A scalar is large exactly where legacy draws it large.
+        for (const [legacyId, derivedId] of Object.entries(CONVERSIONS[key].ids)) {
+          const was = legacy.views.find((v) => v.id === legacyId);
+          const now = result.plan.views.find((v) => v.id === derivedId);
+          if (was?.kind === "scalar")
+            expect(now?.kind === "scalar" && !!now.emphasis).toBe(!!was.emphasis);
+        }
         // Titles read as legacy titles do.
         for (const [legacyId, derivedId] of Object.entries(CONVERSIONS[key].ids))
           expect(result.plan.views.find((v) => v.id === derivedId)?.label).toBe(

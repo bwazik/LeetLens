@@ -75,6 +75,7 @@ export interface ResolvedVar {
   tones?: (typeof TONE_RULES)[number];
   /** The title over the view. */
   label: string;
+  emphasis?: boolean;
 }
 
 /** "maxArea" to "Max area", "index_stack" to "Index stack": the title a variable gets when the spec gives none. */
@@ -238,6 +239,8 @@ export function resolveWatch(watch: Watch, observed: Observed): Resolution {
   }
 
   if (object.expr && !object.expr.trim()) errors.push(name + ": expr is empty");
+  if (object.emphasis && kind && kind !== "scalar")
+    errors.push(name + ": emphasis belongs to a scalar, not a " + kind);
   if (object.tones && kind && !KINDS[kind].tones)
     errors.push(name + ": tones belong to an array, not a " + kind);
 
@@ -256,6 +259,7 @@ export function resolveWatch(watch: Watch, observed: Observed): Resolution {
       expr: object.expr,
       tones: object.tones,
       label: object.label ?? humanize(name),
+      ...(object.emphasis ? { emphasis: true } : {}),
     },
   };
 }

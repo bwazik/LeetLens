@@ -80,17 +80,24 @@ describe("the header quote flag", () => {
 });
 
 describe("scalar emphasis", () => {
-  it("draws a scalar the run changes large, and one it never changes plain", () => {
-    const plan = run(water, [heights]);
-    const best = plan.views.find((v) => v.id === "best");
-    expect(best?.kind === "scalar" && best.emphasis).toBe(true);
-    const still: WalkSpec = {
-      ...echo,
-      code: [...echo.code.slice(0, 1), "  const n = s.length;", ...echo.code.slice(1)],
-      watch: ["out", "n"],
+  const big = (spec: WalkSpec, id: string, args: unknown[]) => {
+    const v = run(spec, args).views.find((x) => x.id === id);
+    return v?.kind === "scalar" && v.emphasis === true;
+  };
+  it("is off unless the spec asks, even for a scalar the run changes", () => {
+    expect(big(water, "best", [heights])).toBe(false);
+  });
+  it("draws the scalar the spec names large", () => {
+    const spec: WalkSpec = { ...water, watch: [water.watch[0], { name: "best", emphasis: true }] };
+    expect(big(spec, "best", [heights])).toBe(true);
+  });
+  it("is refused on anything but a scalar", () => {
+    const spec: WalkSpec = {
+      ...water,
+      watch: [{ ...(water.watch[0] as object), emphasis: true } as never, "best"],
     };
-    const n = run(still, ["abc"]).views.find((v) => v.id === "n");
-    expect(n?.kind === "scalar" && n.emphasis).toBeFalsy();
+    const r = compileWalk(spec, { entry: "maxArea", args: [heights], title: "t", input: "i" });
+    expect(r.ok).toBe(false);
   });
 });
 

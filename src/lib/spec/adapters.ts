@@ -80,7 +80,7 @@ export function adaptOne(v: ResolvedVar): Adaptation {
   const base = { id: v.name, label: v.label, source: v.name };
   switch (v.kind) {
     case "scalar":
-      views.push({ kind: "scalar", ...base });
+      views.push({ kind: "scalar", ...base, ...(v.emphasis ? { emphasis: true } : {}) });
       break;
     case "array": {
       const { pointers, entries } = pointersOf(v.overlays, errors, v, context);

@@ -134,9 +134,13 @@ export function convertApproach(demo: DemoSpec, approach: ApproachSpec): WalkSpe
   const titled = conversion.watch.map((w): Watch => {
     const name = typeof w === "string" ? w : w.name;
     const legacyId = Object.keys(conversion.ids).find((k) => conversion.ids[k] === name);
-    const label = legacy.views.find((v) => v.id === legacyId)?.label;
-    if (!label) return w;
-    return typeof w === "string" ? { name: w, label } : { ...w, label };
+    const view = legacy.views.find((v) => v.id === legacyId);
+    if (!view) return w;
+    const extra = {
+      label: view.label,
+      ...(view.kind === "scalar" && view.emphasis ? { emphasis: true } : {}),
+    };
+    return typeof w === "string" ? { name: w, ...extra } : { ...w, ...extra };
   });
   return WalkSpecSchema.parse({
     schema: 1,

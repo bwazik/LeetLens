@@ -7,14 +7,13 @@
  * notes are derived (what changed, then the model's reason). Both use
  * `runProgram` unchanged: the text that runs is the text on screen.
  */
-import { toPlan, type Plan, type ViewSpec } from "../plan";
+import { toPlan, type Plan } from "../plan";
 import { runProgram, type WatchEntry } from "../trace";
-import type { Step, TaggedValue } from "../trace/values";
+import type { TaggedValue } from "../trace/values";
 import { adapt } from "./adapters";
 import { analyzeWalk, type Analysis } from "./analyze";
 import { resolveWatch, type Observed, type ResolvedVar } from "./kinds";
 import { layout as layoutOf } from "./layout";
-import { plain } from "./events";
 import { derivedNotes } from "./notes";
 import type { WalkSpec } from "./schema";
 import { contextFor, legendFor } from "./tones";
@@ -40,24 +39,6 @@ export type Compiled =
       errors: string[];
       analysis?: Analysis;
     };
-
-/**
- * A scalar the run changes is the thing the walk is working out, so it is drawn
- * large. Emphasis is a property of the view, not of one beat: the card is large
- * for the whole walk and its value pulses in the beats where it changes.
- */
-export function emphasizeChanging(views: ViewSpec[], steps: Step[]): ViewSpec[] {
-  return views.map((view) => {
-    if (view.kind !== "scalar") return view;
-    const changes = steps.some(
-      (step, i) =>
-        i > 0 &&
-        JSON.stringify(plain(step.vars[view.source])) !==
-          JSON.stringify(plain(steps[i - 1].vars[view.source])),
-    );
-    return changes ? { ...view, emphasis: true } : view;
-  });
-}
 
 const nameOf = (w: WalkSpec["watch"][number]) => (typeof w === "string" ? w : w.name);
 
@@ -137,7 +118,7 @@ export function compileWalk(spec: WalkSpec, input: CompileInput): Compiled {
     });
     const plan = toPlan(trace, {
       id: spec.id,
-      views: emphasizeChanging(adapted.value.views, trace.steps),
+      views: adapted.value.views,
       layout: placed.layout,
       quote: input.quote ?? (typeof input.args[0] === "string" && typeof returned === "string"),
       ...(legend.length ? { legend } : {}),

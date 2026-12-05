@@ -51,6 +51,8 @@ export const WatchObjectSchema = z.strictObject({
   tones: z.enum(TONE_RULES).optional(),
   /** The title over the view. Default: the name, split into words ("maxArea" is "Max area"). */
   label: z.string().min(1).max(40).optional(),
+  /** Draw a scalar large: the one value the walk is working out. Off unless the spec says so. */
+  emphasis: z.boolean().optional(),
 });
 export type WatchObject = z.infer<typeof WatchObjectSchema>;
 
