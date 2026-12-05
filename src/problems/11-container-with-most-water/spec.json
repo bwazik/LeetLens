@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "number": 11,
+  "pattern": "Two Pointers",
+  "compare": "exact",
+  "reference": [
+    "function maxArea(height) {",
+    "  let best = 0;",
+    "  for (let i = 0; i < height.length; i += 1) {",
+    "    for (let j = i + 1; j < height.length; j += 1) {",
+    "      best = Math.max(best, Math.min(height[i], height[j]) * (j - i));",
+    "    }",
+    "  }",
+    "  return best;",
+    "}"
+  ],
+  "approaches": [
+    {
+      "schema": 1,
+      "id": "two-pointers",
+      "label": "Two Pointers",
+      "summary": "Start with pointers at both ends and move the shorter line inward, tracking the maximum area formed.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "code": [
+        "function maxArea(height) {",
+        "  let left = 0;",
+        "  let right = height.length - 1;",
+        "  let maxArea = 0;",
+        "  let area = 0;",
+        "  // @step init",
+        "  while (left < right) {",
+        "    area = Math.min(height[left], height[right]) * (right - left);",
+        "    if (area > maxArea) {",
+        "      maxArea = area;",
+        "    }",
+        "    if (height[left] < height[right]) {",
+        "      left = left + 1;",
+        "      // @step move-left if left < right",
+        "      // @step done if left >= right",
+        "    } else {",
+        "      right = right - 1;",
+        "      // @step move-right if left < right",
+        "      // @step done if left >= right",
+        "    }",
+        "  }",
+        "  return maxArea;",
+        "}"
+      ],
+      "watch": [
+        {
+          "name": "height",
+          "overlays": [
+            {
+              "role": "pointer",
+              "var": "left"
+            },
+            {
+              "role": "pointer",
+              "var": "right"
+            }
+          ],
+          "label": "Heights"
+        },
+        {
+          "name": "maxArea",
+          "label": "Max Area"
+        },
+        {
+          "name": "area",
+          "expr": "area",
+          "draw": false
+        }
+      ],
+      "notes": {
+        "init": {
+          "why": "Start with the widest container, since the width can only shrink from here."
+        },
+        "move-left": {
+          "why": "The left wall is the shorter one, so moving it is the only way to raise the water level.",
+          "detail": "area was {area}"
+        },
+        "move-right": {
+          "why": "The right wall is no taller, so moving it inward is the only way to find a higher level.",
+          "detail": "area was {area}"
+        },
+        "done": {
+          "why": "The pointers met, so every container worth checking has been seen."
+        }
+      }
+    }
+  ]
+}

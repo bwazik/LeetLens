@@ -32,7 +32,14 @@ export interface CompileInput {
 }
 
 export type Compiled =
-  | { ok: true; plan: Plan; resolved: ResolvedVar[]; analysis: Analysis }
+  | {
+      ok: true;
+      plan: Plan;
+      resolved: ResolvedVar[];
+      analysis: Analysis;
+      /** What the second run recorded and the compiler-owned context keys it called: enough to run the same walk elsewhere (the gates). */
+      run: { watch: WatchEntry[]; context: string[] };
+    }
   | {
       ok: false;
       stage: "analyze" | "resolve" | "adapt" | "layout" | "run";
@@ -139,7 +146,13 @@ export function compileWalk(spec: WalkSpec, input: CompileInput): Compiled {
       quote: input.quote ?? (typeof input.args[0] === "string" && typeof returned === "string"),
       ...(legend.length ? { legend } : {}),
     });
-    return { ok: true, plan, resolved, analysis };
+    return {
+      ok: true,
+      plan,
+      resolved,
+      analysis,
+      run: { watch: [...adapted.value.watch, ...hidden], context: adapted.value.context },
+    };
   } catch (error) {
     return { ok: false, stage: "run", errors: [String((error as Error).message)], analysis };
   }

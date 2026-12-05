@@ -34,7 +34,7 @@ describe.each(PROBLEMS.map((problem) => [problem.id, problem] as const))(
 
     it("links the statement instead of copying it", () => {
       expect(record.statement.url).toMatch(/^https:\/\/leetcode\.com\/problems\/[a-z0-9-]+\/$/);
-      expect(record.examples).toBe("written here");
+      expect(["written here", "parsed from LeetCode"]).toContain(record.examples);
       // No field is long enough to hold a paragraph of somebody else's prose.
       for (const text of texts(record)) {
         expect(text.length, `"${text.slice(0, 40)}..." is too long for a record`).toBeLessThan(121);

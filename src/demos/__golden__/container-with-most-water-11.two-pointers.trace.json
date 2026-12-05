@@ -1,0 +1,602 @@
+{
+  "schema": 2,
+  "demo": "two-pointers",
+  "input": "[1,8,6,2,5,4,8,3,7]",
+  "result": "49",
+  "steps": [
+    {
+      "i": 0,
+      "line": 5,
+      "marker": "init",
+      "note": "Start: max area = 0. Start with the widest container, since the width can only shrink from here.",
+      "vars": {
+        "height": {
+          "t": "arr",
+          "id": "height",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 0
+        },
+        "right": {
+          "t": "num",
+          "v": 8
+        },
+        "maxArea": {
+          "t": "num",
+          "v": 0
+        },
+        "area": {
+          "t": "num",
+          "v": 0
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 12,
+      "marker": "move-left",
+      "note": "max area 0 → 8. area was 8. The left wall is the shorter one, so moving it is the only way to raise the water level.",
+      "vars": {
+        "height": {
+          "t": "arr",
+          "id": "height",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 1
+        },
+        "right": {
+          "t": "num",
+          "v": 8
+        },
+        "maxArea": {
+          "t": "num",
+          "v": 8
+        },
+        "area": {
+          "t": "num",
+          "v": 8
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 14,
+      "marker": "move-right",
+      "note": "max area 8 → 49. area was 49. The right wall is no taller, so moving it inward is the only way to find a higher level.",
+      "vars": {
+        "height": {
+          "t": "arr",
+          "id": "height",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 1
+        },
+        "right": {
+          "t": "num",
+          "v": 7
+        },
+        "maxArea": {
+          "t": "num",
+          "v": 49
+        },
+        "area": {
+          "t": "num",
+          "v": 49
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 14,
+      "marker": "move-right",
+      "note": "area was 18. The right wall is no taller, so moving it inward is the only way to find a higher level.",
+      "vars": {
+        "height": {
+          "t": "arr",
+          "id": "height",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 1
+        },
+        "right": {
+          "t": "num",
+          "v": 6
+        },
+        "maxArea": {
+          "t": "num",
+          "v": 49
+        },
+        "area": {
+          "t": "num",
+          "v": 18
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 14,
+      "marker": "move-right",
+      "note": "area was 40. The right wall is no taller, so moving it inward is the only way to find a higher level.",
+      "vars": {
+        "height": {
+          "t": "arr",
+          "id": "height",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 1
+        },
+        "right": {
+          "t": "num",
+          "v": 5
+        },
+        "maxArea": {
+          "t": "num",
+          "v": 49
+        },
+        "area": {
+          "t": "num",
+          "v": 40
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 14,
+      "marker": "move-right",
+      "note": "area was 16. The right wall is no taller, so moving it inward is the only way to find a higher level.",
+      "vars": {
+        "height": {
+          "t": "arr",
+          "id": "height",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 1
+        },
+        "right": {
+          "t": "num",
+          "v": 4
+        },
+        "maxArea": {
+          "t": "num",
+          "v": 49
+        },
+        "area": {
+          "t": "num",
+          "v": 16
+        }
+      }
+    },
+    {
+      "i": 6,
+      "line": 14,
+      "marker": "move-right",
+      "note": "area was 15. The right wall is no taller, so moving it inward is the only way to find a higher level.",
+      "vars": {
+        "height": {
+          "t": "arr",
+          "id": "height",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 1
+        },
+        "right": {
+          "t": "num",
+          "v": 3
+        },
+        "maxArea": {
+          "t": "num",
+          "v": 49
+        },
+        "area": {
+          "t": "num",
+          "v": 15
+        }
+      }
+    },
+    {
+      "i": 7,
+      "line": 14,
+      "marker": "move-right",
+      "note": "area was 4. The right wall is no taller, so moving it inward is the only way to find a higher level.",
+      "vars": {
+        "height": {
+          "t": "arr",
+          "id": "height",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 1
+        },
+        "right": {
+          "t": "num",
+          "v": 2
+        },
+        "maxArea": {
+          "t": "num",
+          "v": 49
+        },
+        "area": {
+          "t": "num",
+          "v": 4
+        }
+      }
+    },
+    {
+      "i": 8,
+      "line": 14,
+      "marker": "done",
+      "note": "The pointers met, so every container worth checking has been seen.",
+      "vars": {
+        "height": {
+          "t": "arr",
+          "id": "height",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 6
+            },
+            {
+              "t": "num",
+              "v": 2
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 7
+            }
+          ]
+        },
+        "left": {
+          "t": "num",
+          "v": 1
+        },
+        "right": {
+          "t": "num",
+          "v": 1
+        },
+        "maxArea": {
+          "t": "num",
+          "v": 49
+        },
+        "area": {
+          "t": "num",
+          "v": 6
+        }
+      }
+    }
+  ]
+}
