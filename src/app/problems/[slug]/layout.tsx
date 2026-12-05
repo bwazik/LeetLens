@@ -118,7 +118,9 @@ export default async function ProblemLayout({
       left={children}
       caseTrace={shown.map((item) => item.approaches.length > 0)}
       right={
-        shown.some((item) => item.approaches.length > 0) || fallback.length > 0 ? (
+        shown.some((item) => item.approaches.length > 0 || (item.failures?.length ?? 0) > 0) ||
+        fallback.length > 0 ||
+        fallbackRun.failures.length > 0 ? (
           <CaseWorkbench
             slug={problem.slug}
             fields={demo ? demo.fields : null}
