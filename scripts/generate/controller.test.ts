@@ -27,6 +27,24 @@ const failing = (rule = "throws"): SpecReport => ({
   },
 });
 
+const suspectReport = (): SpecReport => ({
+  id: "x",
+  ok: false,
+  gates: [{ id: "B2", gate: "examples", ok: false, message: "returned abc, LeetCode says c" }],
+  diagnosis: {
+    kind: "facts-suspect",
+    findings: [
+      {
+        kind: "facts-suspect",
+        example: 1,
+        approach: "stack-simulation",
+        detail:
+          "example 1: solution and reference agree on abc but LeetCode's expected result is c",
+      },
+    ],
+  },
+});
+
 type Reply = { text: string; tier?: string } | Error;
 function scripted(replies: Reply[]): LlmClient & { calls: LlmRequest[] } {
   const calls: LlmRequest[] = [];
@@ -143,6 +161,34 @@ describe("the loop", () => {
     expect(client.calls[1].prompt).toContain("YOUR EARLIER DRAFT");
   });
 
+  it("a facts-suspect diagnosis from a model-written reference is repaired, not a stop", async () => {
+    const client = scripted([{ text: good() }, { text: good() }]);
+    let seen = 0;
+    const out = await runLoop({
+      ...deps(client),
+      runChecks: () => (seen++ === 0 ? suspectReport() : passing),
+    });
+    expect(out.status).toBe("verified");
+    expect(client.calls).toHaveLength(2);
+    expect(client.calls[1].meta?.stage).toBe("repair");
+  });
+
+  it("an exhausted ladder on that disagreement reports the signature and the disagreement", async () => {
+    const client = scripted([
+      { text: good(), tier: "t1" },
+      { text: good(), tier: "t1" },
+      { text: good(), tier: "t2" },
+    ]);
+    const out = await runLoop({ ...deps(client), runChecks: () => suspectReport() });
+    expect(out.status).toBe("failed");
+    if (out.status === "failed") {
+      expect(out.reason).toBe("same-signature-on-two-tiers");
+      expect(out.detail).toMatch(/[0-9a-f]{12}/);
+      expect(out.detail).toContain("the solution and the reference agree against LeetCode");
+      expect(out.detail).toContain("LeetCode's expected result is c");
+    }
+  });
+
   it("the same A2 failure twice goes to another tier with a digest", async () => {
     const client = scripted([
       { text: brokenA2(), tier: "t1" },
@@ -196,7 +242,9 @@ describe("the loop", () => {
       diagnosis: { kind: "facts-suspect", findings: [] },
     };
     const client = scripted([{ text: good() }, { text: "never sent" }]);
-    const out = await runLoop(deps(client, { runChecks: () => suspect }));
+    const out = await runLoop(
+      deps(client, { runChecks: () => suspect, referenceIsIndependent: true }),
+    );
     expect(out.status).toBe("needs-owner");
     expect(client.calls).toHaveLength(1);
   });

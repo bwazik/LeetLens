@@ -53,6 +53,12 @@ export interface Attempt {
   check: "A1" | "A2-A4" | "B";
   sig: string;
   digest: string[];
+  /**
+   * The places where the solution and the reference agree and LeetCode's examples do
+   * not. Only when the reference is not independent of the reply (see
+   * ControllerDeps.referenceIsIndependent) is that worth a person's time.
+   */
+  disagreement?: string[];
 }
 
 export type Step =
@@ -79,6 +85,32 @@ export function ladder(history: Attempt[], hasDraft = true): Step {
   if (prev.tier !== last.tier) return { stop: true, reason: "same-signature-on-two-tiers" };
   if (n >= 3) return { stop: true, reason: "degrade-not-built" };
   return { stop: false, stage: "redraft", avoid: [last.tier] };
+}
+
+/**
+ * What the owner is shown when the ladder stops: which signature, and when the
+ * solution and the reference agree against LeetCode, the places they disagree with it,
+ * so a person can look at the facts rather than only at the hash.
+ */
+export function stopDetail(
+  reason: "same-signature-on-two-tiers" | "degrade-not-built",
+  history: Attempt[],
+): string {
+  const last = history.at(-1);
+  const lines = [
+    reason === "same-signature-on-two-tiers"
+      ? "the same failure (" + (last?.sig ?? "") + ") on two tiers"
+      : "three check failures; the degraded draft (markers placed by code) is not built",
+  ];
+  if (last?.disagreement?.length)
+    lines.push(
+      "signature " +
+        last.sig +
+        ", and the solution and the reference agree against LeetCode: " +
+        last.disagreement.slice(0, 3).join("; "),
+    );
+  lines.push(...(last?.digest ?? []).slice(0, 8));
+  return lines.join("\n");
 }
 
 export type Outcome =
@@ -108,6 +140,16 @@ export interface ControllerDeps {
   /** The most model calls this run may send. */
   callBudget: number;
   telemetry?: Telemetry;
+  /**
+   * Whether the draft's `reference` came from somewhere other than the reply that
+   * wrote the solution. It decides what a facts-suspect diagnosis means: with an
+   * independent reference, the two agreeing against LeetCode is evidence about the
+   * facts, and the run stops for the owner. With the model writing both halves, the
+   * same misreading appears twice, so their agreement proves nothing and the failure
+   * is repaired like any other (plan risk R3). The spec path writes both in one
+   * reply, so this defaults to false.
+   */
+  referenceIsIndependent?: boolean;
   /** Replaceable so a test need not start a child process. */
   runChecks?: (bundle: DraftBundle) => SpecReport;
 }
@@ -165,13 +207,7 @@ export async function runLoop(deps: ControllerDeps): Promise<Outcome> {
       return finish({
         status: "failed",
         reason: step.reason,
-        detail:
-          step.reason === "same-signature-on-two-tiers"
-            ? "the same failure (" +
-              (history.at(-1)?.sig ?? "") +
-              ") on two tiers: " +
-              (history.at(-1)?.digest[0] ?? "")
-            : "three check failures; the degraded draft (markers placed by code) is not built",
+        detail: stopDetail(step.reason, history),
         history,
         calls,
       });
@@ -225,8 +261,21 @@ export async function runLoop(deps: ControllerDeps): Promise<Outcome> {
     calls += 1;
     const tier = result.llm.tier ?? result.llm.provider + "/" + result.llm.model;
     const stage: Stage = step.stage;
-    const failed = (check: Attempt["check"], sig: string, lines: string[]) =>
-      history.push({ n, stage, tier, check, sig, digest: lines });
+    const failed = (
+      check: Attempt["check"],
+      sig: string,
+      lines: string[],
+      disagreement?: string[],
+    ) =>
+      history.push({
+        n,
+        stage,
+        tier,
+        check,
+        sig,
+        digest: lines,
+        ...(disagreement && disagreement.length > 0 ? { disagreement } : {}),
+      });
 
     // A1
     if (!result.parse.ok) {
@@ -259,7 +308,8 @@ export async function runLoop(deps: ControllerDeps): Promise<Outcome> {
     for (const g of report.gates)
       await gate(n, g.id + ":" + g.gate, g.ok, undefined, g.ok ? undefined : g.message);
     if (report.ok) return finish({ status: "verified", bundle, report, attempts: n, calls });
-    if (report.diagnosis?.kind === "facts-suspect")
+    const suspect = report.diagnosis?.kind === "facts-suspect";
+    if (suspect && deps.referenceIsIndependent === true)
       return finish({
         status: "needs-owner",
         reason: "facts-suspect",
@@ -268,6 +318,13 @@ export async function runLoop(deps: ControllerDeps): Promise<Outcome> {
         attempts: n,
         calls,
       });
-    failed("B", reportSignature(report), reportDigest(report));
+    failed(
+      "B",
+      reportSignature(report),
+      reportDigest(report),
+      suspect
+        ? (report.diagnosis?.findings ?? []).map((finding) => finding.detail).filter(Boolean)
+        : undefined,
+    );
   }
 }
