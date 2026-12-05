@@ -25,7 +25,7 @@ import type {
 import { formatText } from "../format";
 import type { Provenance } from "../provenance";
 import { runProgram } from "../trace";
-import { compileWalk, type CompileInput } from "./compile";
+import { buildWalk, type CompileInput } from "./build";
 import type { ProblemSpec, WalkSpec } from "./schema";
 import { contextFor } from "./tones";
 
@@ -109,10 +109,10 @@ function approachOf(
 
   // One compile on the default input settles what the run records and what is
   // drawn. It runs on first use, so importing the registry still runs nothing.
-  let settled: Extract<ReturnType<typeof compileWalk>, { ok: true }> | undefined;
+  let settled: Extract<ReturnType<typeof buildWalk>, { ok: true }> | undefined;
   const first = () => {
     if (settled) return settled;
-    const compiled = compileWalk(walk, compileInput(firstValues));
+    const compiled = buildWalk(walk, compileInput(firstValues));
     if (!compiled.ok)
       throw new Error(
         problem.number + " " + walk.id + ": " + compiled.stage + ": " + compiled.errors.join(" | "),
@@ -126,7 +126,7 @@ function approachOf(
     label: walk.label,
     summary: walk.summary,
     build: (values) => {
-      const compiled = compileWalk(walk, compileInput(values));
+      const compiled = buildWalk(walk, compileInput(values));
       if (!compiled.ok)
         throw new Error("This input cannot be drawn: " + compiled.errors.join(" | "));
       return compiled.plan;
