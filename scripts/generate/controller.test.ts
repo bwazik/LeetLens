@@ -187,6 +187,20 @@ describe("the blind reference", () => {
     expect(client.calls).toHaveLength(2);
   });
 
+  it("keeps one record per call, so the landed spec can say what wrote it", async () => {
+    const client = scripted([
+      { text: good() },
+      { text: JSON.stringify({ reference: ["function maxArea(height) {", "  return 0;", "}"] }) },
+    ]);
+    const out = await runLoop(deps(client, { blindReference: true }));
+    expect(out.status).toBe("verified");
+    if (out.status === "verified")
+      expect(out.records).toEqual([
+        { provider: "p", model: "m", attempt: 1 },
+        { provider: "p", model: "m", attempt: 1 },
+      ]);
+  });
+
   it("asks once, not once per attempt", async () => {
     let n = 0;
     const client = scripted([

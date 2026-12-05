@@ -163,8 +163,23 @@ export function stopDetail(reason: StopReason, history: Attempt[]): string {
   return lines.join("\n");
 }
 
+/** One model call, as the landed spec's `generated` block records it (plan, Q8). */
+export interface CallRecord {
+  provider: string;
+  model: string;
+  attempt: number;
+}
+
 export type Outcome =
-  | { status: "verified"; bundle: DraftBundle; report: SpecReport; attempts: number; calls: number }
+  | {
+      status: "verified";
+      bundle: DraftBundle;
+      report: SpecReport;
+      attempts: number;
+      calls: number;
+      /** Every call this run sent, in order. The landing writes it into `generated`. */
+      records: CallRecord[];
+    }
   | {
       status: "needs-owner";
       reason: "facts-suspect";
@@ -220,6 +235,7 @@ export async function runLoop(deps: ControllerDeps): Promise<Outcome> {
   const history: Attempt[] = [];
   let bundle: DraftBundle | undefined;
   let calls = 0;
+  const records: CallRecord[] = [];
   const runId = telemetry
     ? await telemetry.startRun({ number: facts.number, mode: "new", callBudget })
     : undefined;
@@ -320,6 +336,7 @@ export async function runLoop(deps: ControllerDeps): Promise<Outcome> {
       throw error;
     }
     calls += 1;
+    records.push({ provider: result.llm.provider, model: result.llm.model, attempt: n });
     const tier = result.llm.tier ?? result.llm.provider + "/" + result.llm.model;
     const stage: Stage = step.stage;
     const failed = (
@@ -398,6 +415,7 @@ export async function runLoop(deps: ControllerDeps): Promise<Outcome> {
       try {
         const ref = await draftReference(client, facts, n);
         calls += 1;
+        records.push({ provider: ref.provider, model: ref.model, attempt: n });
         if (ref.parse.ok) {
           bundle = { ...bundle, reference: ref.parse.lines };
           blindDone = true;
@@ -434,7 +452,8 @@ export async function runLoop(deps: ControllerDeps): Promise<Outcome> {
     const report = runChecks(bundle);
     for (const g of report.gates)
       await gate(n, g.id + ":" + g.gate, g.ok, undefined, g.ok ? undefined : g.message);
-    if (report.ok) return finish({ status: "verified", bundle, report, attempts: n, calls });
+    if (report.ok)
+      return finish({ status: "verified", bundle, report, attempts: n, calls, records });
     const suspect = report.diagnosis?.kind === "facts-suspect";
     if (suspect && deps.referenceIsIndependent === true)
       return finish({

@@ -61,7 +61,7 @@ export async function draftReference(
   client: LlmClient,
   facts: Facts,
   attempt: number,
-): Promise<{ parse: ReferenceParse; tier: string }> {
+): Promise<{ parse: ReferenceParse; tier: string; provider: string; model: string }> {
   const llm = await client.generate({
     system: REFERENCE_SYSTEM,
     prompt: referencePrompt(facts),
@@ -72,5 +72,7 @@ export async function draftReference(
   return {
     parse: parseReference(llm.text, llm.finishReason),
     tier: llm.tier ?? llm.provider + "/" + llm.model,
+    provider: llm.provider,
+    model: llm.model,
   };
 }
