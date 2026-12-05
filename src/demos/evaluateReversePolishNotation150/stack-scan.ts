@@ -60,7 +60,7 @@ export const NOTES: Record<string, string> = {
 export function contextFor() {
   return {
     tonesOf: (list: string[], at: number): string[] =>
-      list.map((_unused, cell) => (cell === at ? "now" : cell < at ? "out" : "")),
+      list.map((_unused, cell) => (cell === at ? "hot" : cell < at ? "out" : "")),
   };
 }
 

@@ -271,3 +271,33 @@ export function changedSources(prev: Step | undefined, current: Step, views: Vie
 export function varOf(step: Step, source: string) {
   return step.vars[source];
 }
+
+/**
+ * The closed set of tone names an array view may draw. Each has a `.cell--<tone>`
+ * rule in views.css; the empty string is the neutral cell. A name outside this
+ * set draws nothing, so the plan-level check below rejects it.
+ */
+export const TONES = ["digit", "bracket", "letter", "hot", "out", "pair"] as const;
+export type Tone = (typeof TONES)[number];
+
+/** Every tone a plan draws that is neither empty nor in TONES, once each, with the first beat it appears at. */
+export function toneProblems(plan: Pick<Plan, "views" | "steps">): string[] {
+  const allowed: readonly string[] = TONES;
+  const found = new Map<string, string>();
+  for (const view of plan.views) {
+    if (view.kind !== "array" || !view.tonesSource) continue;
+    for (const step of plan.steps) {
+      const value = step.vars[view.tonesSource];
+      if (!value || value.t !== "arr") continue;
+      for (const item of value.items) {
+        if (item.t !== "str" || item.v === "" || allowed.includes(item.v)) continue;
+        const key = view.id + ": " + JSON.stringify(item.v);
+        if (!found.has(key)) found.set(key, "beat " + String(step.i));
+      }
+    }
+  }
+  return [...found].map(
+    ([key, at]) =>
+      "view " + key + " is not a tone (first at " + at + "); the tones are " + TONES.join(", "),
+  );
+}

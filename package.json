@@ -9,7 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-  "test:ci": "vitest run src/demos/golden.test.ts src/demos/structure.test.ts src/demos/registry.test.ts src/demos/provenance.test.ts src/lib/ai-input.test.ts scripts/gate-folder.test.ts scripts/llm/llm.test.ts scripts/generate/reply.test.ts scripts/gates.test.ts src/lib/demo.test.ts && vitest run scripts/generate/complaints.test.ts",
+  "test:ci": "vitest run src/demos/golden.test.ts src/demos/structure.test.ts src/demos/registry.test.ts src/demos/provenance.test.ts src/lib/ai-input.test.ts scripts/gate-folder.test.ts scripts/llm/llm.test.ts scripts/generate/reply.test.ts scripts/gates.test.ts src/lib/demo.test.ts src/demos/tones.test.ts && vitest run scripts/generate/complaints.test.ts",
     "gates": "tsx scripts/gates.ts",
     "gates:folder": "tsx scripts/gate-folder.ts",
     "generate": "tsx scripts/generate.ts",

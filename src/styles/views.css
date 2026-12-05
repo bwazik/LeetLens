@@ -683,6 +683,14 @@
     opacity: 0.38;
   }
 
+  /* The two cells that are the answer pair, apart from the cell under the cursor. */
+  .cell--pair {
+    border-color: var(--tone-letter);
+    background: var(--tone-letter-soft);
+    color: var(--tone-letter);
+    box-shadow: 0 0 0 2px var(--tone-letter-soft);
+  }
+
   .pointer {
     position: absolute;
     top: -30px;
