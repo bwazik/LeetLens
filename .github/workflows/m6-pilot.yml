@@ -28,7 +28,12 @@ on:
         required: false
         default: "Hashing"
       gemini:
-        description: "Offer the Gemini tier. Off sends the run to Groq, so two runs compare two models."
+        description: "Offer the Gemini tier. Off sends the run down the chain, so runs can compare models."
+        type: boolean
+        required: false
+        default: true
+      groq:
+        description: "Offer the two Groq tiers. Off with Gemini off leaves the OpenCode (Claude) tier."
         type: boolean
         required: false
         default: true
@@ -51,7 +56,7 @@ jobs:
           NUMBER: ${{ inputs.number }}
           PATTERN: ${{ inputs.pattern }}
           GEMINI_API_KEY: ${{ inputs.gemini && secrets.GEMINI_API_KEY || '' }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY: ${{ inputs.groq && secrets.GROQ_API_KEY || '' }}
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
         run: |
           args=(--number "$NUMBER" --live-go-ahead)
