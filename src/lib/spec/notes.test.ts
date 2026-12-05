@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { ViewSpec } from "../plan";
 import { Recorder, type Step } from "../trace/values";
 import { eventsFor, EVENT_TYPES, plain } from "./events";
-import { derivedNotes, noteFor, sentence } from "./notes";
+import { derivedNotes, inSentence, noteFor, sentence } from "./notes";
 
 function steps(...frames: Record<string, unknown>[]): Step[] {
   const r = new Recorder({ title: "t", code: ["x"], input: "" });
@@ -133,21 +133,21 @@ describe("derived notes", () => {
   it("covers push and pop on a stack, enqueue and dequeue on a queue", () => {
     const st = steps({ s: [] }, { s: [2] }, { s: [2, 4] }, { s: [2] });
     const sv: ViewSpec[] = [{ kind: "stack", id: "s", label: "stack", source: "s" }];
-    expect(noteFor(st[1], st[2], sv)).toBe("push 4 onto s.");
-    expect(noteFor(st[2], st[3], sv)).toBe("pop 4 off s.");
+    expect(noteFor(st[1], st[2], sv)).toBe("push 4 onto stack.");
+    expect(noteFor(st[2], st[3], sv)).toBe("pop 4 off stack.");
     const q = steps({ q: [1, 2] }, { q: [1, 2, 3] }, { q: [2, 3] });
     const qv: ViewSpec[] = [{ kind: "queue", id: "q", label: "window", source: "q" }];
-    expect(noteFor(q[0], q[1], qv)).toBe("enqueue 3 onto q.");
-    expect(noteFor(q[1], q[2], qv)).toBe("dequeue 1 off q.");
+    expect(noteFor(q[0], q[1], qv)).toBe("enqueue 3 onto window.");
+    expect(noteFor(q[1], q[2], qv)).toBe("dequeue 1 off window.");
   });
   it("covers put and remove on a map and a set", () => {
     const m = steps({ m: new Map<string, number>() }, { m: new Map([["a", 1]]) }, { m: new Map() });
     const mv: ViewSpec[] = [{ kind: "map", id: "m", label: "seen", source: "m", shape: "map" }];
-    expect(noteFor(m[0], m[1], mv)).toBe('m["a"] = 1.');
-    expect(noteFor(m[1], m[2], mv)).toBe('remove "a" from m.');
+    expect(noteFor(m[0], m[1], mv)).toBe('seen["a"] = 1.');
+    expect(noteFor(m[1], m[2], mv)).toBe('remove "a" from seen.');
     const s = steps({ s: new Set<number>() }, { s: new Set([7]) });
     const sv: ViewSpec[] = [{ kind: "map", id: "s", label: "set", source: "s", shape: "set" }];
-    expect(noteFor(s[0], s[1], sv)).toBe("add 7 to s.");
+    expect(noteFor(s[0], s[1], sv)).toBe("add 7 to set.");
   });
   it("names every change in a long beat, never a count, and names a string with quotes", () => {
     const v: ViewSpec[] = ["a", "b", "c", "d", "e"].map((n) => ({
@@ -161,7 +161,7 @@ describe("derived notes", () => {
     );
     expect(
       note({ t: "a" }, { t: "ab" }, [{ kind: "scalar", id: "t", label: "text", source: "t" }]),
-    ).toBe('t "a" → "ab".');
+    ).toBe('text "a" → "ab".');
   });
   it("derives a note for every step with the whys keyed by marker", () => {
     const s = steps({ best: 0 }, { best: 2 });
@@ -179,5 +179,21 @@ describe("derived notes", () => {
     const [s] = steps({ a: [1, [2]], n: NaN });
     expect(plain(s.vars.a)).toEqual([1, [2]]);
     expect(plain(s.vars.n)).toBeNaN();
+  });
+});
+
+describe("titles in a sentence", () => {
+  it("lowercases a title so a note does not capitalise mid-sentence", () => {
+    expect(inSentence("Best")).toBe("best");
+    expect(inSentence("Max Area")).toBe("max area");
+    expect(inSentence("index stack")).toBe("index stack");
+  });
+  it("keeps an acronym", () => {
+    expect(inSentence("DP table")).toBe("DP table");
+  });
+  it("names the view by its title, lowercased, in a note", () => {
+    const v: ViewSpec[] = [{ kind: "scalar", id: "maxArea", label: "Max Area", source: "maxArea" }];
+    const [p, c] = steps({ maxArea: 3 }, { maxArea: 8 });
+    expect(noteFor(p, c, v)).toBe("max area 3 → 8.");
   });
 });

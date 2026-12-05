@@ -17,7 +17,16 @@ export function show(value: unknown): string {
   return String(value);
 }
 
-/** One event as one sentence. `label` turns a view id into the name the sentence uses: the variable, as the code spells it. */
+/**
+ * A view's title as a sentence names it: "Max Area" is "max area", so a note
+ * does not capitalise mid-sentence. A title with an acronym ("DP table") keeps
+ * its capitals.
+ */
+export function inSentence(label: string): string {
+  return /[A-Z]{2}/.test(label) ? label : label.toLowerCase();
+}
+
+/** One event as one sentence. `label` turns a view id into the name the sentence uses: the title on screen. */
 export function sentence(event: Event, label: (view: string) => string): string {
   const name = label(event.view);
   switch (event.type) {
@@ -68,8 +77,9 @@ export function whatChanged(
   withMoves = true,
 ): string {
   const events = eventsFor(prev, cur, views).filter((e) => withMoves || e.type !== "move");
+  const labelOf = (id: string) => inSentence(views.find((v) => v.id === id)?.label ?? id);
   // Every change is named. A count of the ones left out would be a shrug.
-  const text = events.map((e) => sentence(e, (id) => id)).join(", ");
+  const text = events.map((e) => sentence(e, labelOf)).join(", ");
   return text === "" ? "" : prev ? text : "Start: " + text;
 }
 
