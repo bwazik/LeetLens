@@ -1,0 +1,52 @@
+# The M6 pilot: one real problem through the spec path, on a branch, with no push.
+#
+# It drafts, checks and lands the problem in the runner's own checkout and uploads
+# the diff plus the run's JSON, so a person can apply and review it. It commits
+# nothing and pushes nothing, and it never writes a database row.
+name: M6 pilot
+
+on:
+  workflow_dispatch:
+    inputs:
+      number:
+        description: LeetCode number
+        required: true
+      pattern:
+        description: Pattern to land the problem under
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - name: Draft, check and land
+        env:
+          NUMBER: ${{ inputs.number }}
+          PATTERN: ${{ inputs.pattern }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+        run: |
+          npm run generate -- run --mode spec --number "$NUMBER" --pattern "$PATTERN" --live-go-ahead | tee /tmp/land.json
+      - name: Collect the diff
+        if: always()
+        run: |
+          git add -A
+          git diff --cached --binary > /tmp/pilot.patch
+          wc -c /tmp/pilot.patch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pilot
+          path: |
+            /tmp/pilot.patch
+            /tmp/land.json
