@@ -24,8 +24,8 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Draft, check and land
         env:
-          NUMBER: "3561"
-          PATTERN: Simulation
+          NUMBER: "704"
+          PATTERN: Binary Search
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
