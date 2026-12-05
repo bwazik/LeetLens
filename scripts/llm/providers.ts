@@ -18,14 +18,37 @@ export const REQUEST_TIMEOUT_MS = 300_000;
 const QUOTA_WORDS =
   /rate limit|free usage limit|insufficient balance|quota|resource_exhausted|tpm|rpd/i;
 
+/** A limit the provider names as daily, or spent credit: waiting a minute will not help. */
+const DAY_WORDS =
+  /per[ -]?day|requests per day|tokens per day|\brpd\b|\btpd\b|daily|insufficient balance|free usage limit|credit/i;
+
+/** Retry-After as milliseconds: whole seconds, or an HTTP date. Undefined when absent or unreadable. */
+export function retryAfterMs(
+  header: string | null | undefined,
+  now = Date.now(),
+): number | undefined {
+  if (!header) return undefined;
+  const seconds = Number(header);
+  if (Number.isFinite(seconds) && seconds >= 0) return Math.round(seconds * 1000);
+  const at = Date.parse(header);
+  return Number.isNaN(at) ? undefined : Math.max(0, at - now);
+}
+
 /** Sort an HTTP failure into the right error class. Exported for tests. */
-export function classify(provider: string, status: number, body: string): Error {
+export function classify(
+  provider: string,
+  status: number,
+  body: string,
+  retryAfter?: string | null,
+): Error {
   const said = body.slice(0, 300).replace(/\s+/g, " ");
   if (status === 429 || status === 402 || QUOTA_WORDS.test(body)) {
     return new LlmRateLimitError(
       provider + " rate or quota limit (HTTP " + String(status) + "): " + said,
       provider,
       status,
+      status === 402 || DAY_WORDS.test(body) ? "day" : "minute",
+      retryAfterMs(retryAfter),
     );
   }
   return new LlmServiceError(provider + " HTTP " + String(status) + ": " + said, provider, status);
@@ -92,7 +115,8 @@ async function post(
       500,
     );
   }
-  if (!response.ok) throw classify(provider, response.status, raw);
+  if (!response.ok)
+    throw classify(provider, response.status, raw, response.headers.get("retry-after"));
   try {
     return JSON.parse(raw);
   } catch {

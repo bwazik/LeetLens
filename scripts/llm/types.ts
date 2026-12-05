@@ -32,6 +32,10 @@ export class LlmRateLimitError extends Error {
     message: string,
     readonly provider: string,
     readonly status: number,
+    /** "day" when the provider names a daily limit or spent credit; otherwise a per-minute limit. */
+    readonly scope: "minute" | "day" = "minute",
+    /** How long the provider asked us to wait, from Retry-After, when it said. */
+    readonly retryAfterMs?: number,
   ) {
     super(message);
     this.name = "LlmRateLimitError";
