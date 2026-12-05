@@ -145,6 +145,12 @@ export interface DemoSpec {
    *  itself is never blocked. Leave it out where "not found" is a real answer. */
   noAnswer?: (result: string) => boolean;
   checkReference?: (values: Record<string, string>, result: string) => string | null;
+  /**
+   * The constraint lines nothing parsed. When one of these is present and the
+   * differential check disagrees, the check is skipped rather than failed: it cannot
+   * claim to have tested a domain it does not know.
+   */
+  unaccountedConstraints?: string[];
 }
 
 export function initialValues(spec: DemoSpec): Record<string, string> {

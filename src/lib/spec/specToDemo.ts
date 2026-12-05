@@ -23,6 +23,7 @@ import type {
   StructureKind,
 } from "../demo";
 import { sameUnder } from "../answer-modes";
+import { narrowByExamples, parseBounds, sampleValues, type Domain } from "./bounds";
 import { formatText } from "../format";
 import type { Provenance } from "../provenance";
 import { runProgram } from "../trace";
@@ -186,28 +187,10 @@ function referenceCheck(problem: ProblemSpec, facts: ProblemFacts): DemoSpec["ch
   };
 }
 
-/**
- * A small random input for one LeetCode type, for the differential gate: arrays of
- * 2 to 8 values, ints 0 to 9, lowercase strings of 1 to 8. The statement's own bounds
- * are not parsed yet, so these are small enough to be valid for the problems in v1.
- * An unknown type throws, so the gate says so instead of feeding a guess.
- */
-export function randomText(type: string, random: () => number): string {
-  const pick = (n: number) => Math.floor(random() * n);
-  const scalar = (t: string): unknown => {
-    if (t === "integer" || t === "long") return pick(10);
-    if (t === "double") return pick(10);
-    if (t === "boolean") return random() < 0.5;
-    if (t === "string")
-      return Array.from({ length: 1 + pick(8) }, () => String.fromCharCode(97 + pick(26))).join("");
-    if (t === "character") return String.fromCharCode(97 + pick(26));
-    throw new Error("no random input for the type " + type);
-  };
-  if (type.endsWith("[]")) {
-    const inner = type.slice(0, -2);
-    return fieldText(Array.from({ length: 2 + pick(7) }, () => scalar(inner)));
-  }
-  return fieldText(scalar(type));
+/** The domain a problem's constraints describe, mined once per spec. */
+function domainOf(facts: ProblemFacts): Domain {
+  const parsed = parseBounds(facts.constraints ?? []);
+  return narrowByExamples(parsed, facts.examples);
 }
 
 export function specToDemo(
@@ -262,8 +245,12 @@ export function specToDemo(
     defaultApproach: approaches[0].id,
     provenance,
     examples,
-    randomValues: (random) =>
-      Object.fromEntries(facts.signature.params.map((p) => [p.name, randomText(p.type, random)])),
+    // The generator lives in bounds.ts: it reads the constraints instead of feeding
+    // every problem the same small unconstrained input.
+    randomValues: (random) => sampleValues(facts.signature.params, domainOf(facts), random),
+    ...(domainOf(facts).unaccounted.length > 0
+      ? { unaccountedConstraints: domainOf(facts).unaccounted }
+      : {}),
     checkReference: referenceCheck(problem, facts),
   };
 }

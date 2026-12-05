@@ -273,7 +273,13 @@ function main(): void {
     mutationGate(demo),
   ];
   for (const g of legacy)
-    gates.push({ id: BY_NAME[g.gate] ?? "legacy", gate: g.gate, ok: g.ok, message: g.message });
+    gates.push({
+      id: BY_NAME[g.gate] ?? "legacy",
+      gate: g.gate,
+      ok: g.ok,
+      message: g.message,
+      ...(g.skipped ? { skipped: true } : {}),
+    });
   if (noGolden)
     gates.push({
       id: "B11",

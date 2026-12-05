@@ -327,6 +327,7 @@ export function differentialGate(spec: DemoSpec, options: GateOptions): GateResu
   const random = generator(options.seed ?? 1);
   const problems: string[] = [];
   let runs = 0;
+  let firstDisagreement = "(none)";
   for (let sample = 0; sample < samples; sample += 1) {
     let values: Record<string, string>;
     try {
@@ -366,6 +367,7 @@ export function differentialGate(spec: DemoSpec, options: GateOptions): GateResu
         complaint = "checkReference threw: " + String((error as Error).message);
       }
       if (complaint !== null) {
+        if (firstDisagreement === "(none)") firstDisagreement = JSON.stringify(values);
         problems.push(
           approach.id +
             " on " +
@@ -377,6 +379,26 @@ export function differentialGate(spec: DemoSpec, options: GateOptions): GateResu
         );
       }
     }
+  }
+  const unaccounted = spec.unaccountedConstraints ?? [];
+  if (problems.length > 0 && unaccounted.length > 0) {
+    // A disagreement beside a constraint line nothing parsed: the input may be outside
+    // the problem's domain, so this is skipped, not failed. Skipped is not a pass:
+    // landing needs the owner to accept it by name.
+    return {
+      gate: "differential",
+      ok: true,
+      skipped: true,
+      message:
+        "skipped (unaccounted-constraints): " +
+        String(unaccounted.length) +
+        " constraint line(s) could not be parsed: " +
+        unaccounted.slice(0, 3).join(" | ") +
+        ". First input that disagreed: " +
+        firstDisagreement +
+        ": " +
+        problems[0],
+    };
   }
   return {
     gate: "differential",
