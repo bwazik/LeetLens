@@ -89,6 +89,7 @@ async function post(
   url: string,
   headers: Record<string, string>,
   payload: unknown,
+  timeoutMs: number = REQUEST_TIMEOUT_MS,
 ): Promise<unknown> {
   let response: Response;
   try {
@@ -96,7 +97,7 @@ async function post(
       method: "POST",
       headers: { "Content-Type": "application/json", ...headers },
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (error) {
     throw new LlmServiceError(
@@ -219,6 +220,7 @@ export function openAiCompatible(config: OpenAiCompatibleConfig): LlmClient {
           ...(config.reasoningEffort ? { reasoning_effort: config.reasoningEffort } : {}),
           ...(request.json ? { response_format: { type: "json_object" } } : {}),
         },
+        request.timeoutMs,
       )) as {
         model?: unknown;
         choices?: Array<{ message?: { content?: unknown }; finish_reason?: unknown }>;
@@ -264,6 +266,7 @@ export function gemini(config: GeminiConfig): LlmClient {
             ...(request.json ? { responseMimeType: "application/json" } : {}),
           },
         },
+        request.timeoutMs,
       );
       const meta = (
         body as { usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number } }

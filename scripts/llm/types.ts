@@ -9,6 +9,10 @@ export interface LlmRequest {
   maxTokens?: number;
   /** Ask for a JSON object where the provider supports it. The caller still validates. */
   json?: boolean;
+  /** How long this one call may run before it is cut off. The router sets it from the run's deadline. */
+  timeoutMs?: number;
+  /** What the call is for, so telemetry rows can say. The adapters ignore it. */
+  meta?: { stage?: string; attempt?: number; promptHash?: string };
 }
 
 export interface LlmResult {
