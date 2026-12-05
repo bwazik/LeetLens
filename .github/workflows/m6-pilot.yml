@@ -54,7 +54,13 @@ jobs:
           npm run generate -- run --mode spec "${args[@]}" | tee /tmp/land.json
       - name: Report the landed picture
         if: always()
+        env:
+          NUMBER: ${{ inputs.number }}
         run: |
+          if [ -z "$NUMBER" ]; then
+            echo "no problem number reached this step, so there is no picture to draw"
+            exit 0
+          fi
           if [ -z "$(ls -d src/problems/"$NUMBER"-* 2>/dev/null)" ]; then
             echo "nothing landed for #$NUMBER, so there is no picture to draw"
             exit 0
