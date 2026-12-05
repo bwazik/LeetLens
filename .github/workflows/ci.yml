@@ -29,3 +29,12 @@ jobs:
         run: npm run lint
       - name: Tests
         run: npm run test:ci
+      # Compile-only build: bundles every route and catches config and compile breaks
+      # (the class that failed on Vercel). It does NOT cover page generation or data
+      # reads, which need the real Supabase service-role key, so a green CI is not a
+      # proof that the full `next build` works. The env values are placeholders only.
+      - name: Build (compile only)
+        run: npx next build --experimental-build-mode=compile
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:9
+          SUPABASE_SERVICE_ROLE_KEY: dummy-build-placeholder
