@@ -11,6 +11,7 @@ import { cookies } from "next/headers";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/admin/session";
 import { getProblem } from "@/lib/problems/queries";
 import { chain, chainFromEnv } from "../../../../scripts/llm/chain";
+import { selectClient } from "../../../../scripts/llm/select";
 import { propose } from "../../../../scripts/generate/propose";
 
 export const maxDuration = 120;
@@ -104,8 +105,23 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "No provider key is set." }, { status: 503 });
   }
 
+  // ROUTER=v2 routes through the router instead of the plain chain. The route's
+  // own budget is 120 s, so its deadline, not the run's 8 minutes, binds here.
+  const client =
+    env.ROUTER === "v2"
+      ? selectClient(process.env as unknown as Parameters<typeof selectClient>[0], {
+          routerOptions: {
+            deadlineAt: Date.now() + 110_000,
+            onCall: (record) => {
+              if (record.errorText)
+                failed.push(record.tier.name + ": " + record.errorText.slice(0, 120));
+            },
+          },
+        })
+      : chain(watched);
+
   try {
-    const outcome = await propose(chain(watched), ref);
+    const outcome = await propose(client, ref);
     return Response.json({
       ok: true,
       provider: outcome.provider,

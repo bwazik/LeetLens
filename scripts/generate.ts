@@ -22,8 +22,9 @@
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { chain, chainFromEnv } from "./llm/chain";
+import { chainFromEnv } from "./llm/chain";
 import { replayClient } from "./llm/replay";
+import { selectClient } from "./llm/select";
 import { runPipeline } from "./generate/pipeline";
 import { isolatedGates } from "./generate/isolated";
 import { exampleFolder, MODEL_FOLDER } from "./generate/write";
@@ -57,7 +58,10 @@ async function main() {
       }
       const file = flag("statement-file");
       const statement = file ? readFileSync(file, "utf8") : undefined;
-      const outcome = await propose(chain(tiers), { number, title, statement });
+      const outcome = await propose(
+        selectClient(process.env as unknown as Parameters<typeof selectClient>[0]),
+        { number, title, statement },
+      );
       console.log(JSON.stringify(outcome, null, 2));
     } else if (command === "scaffold") {
       const approaches = (flag("approaches") ?? "").split(",").filter(Boolean);
@@ -101,12 +105,9 @@ async function main() {
         process.exit(3);
       }
       const merge = rest.includes("--merge");
-      const tiers = chainFromEnv(
-        process.env as unknown as Parameters<typeof chainFromEnv>[0],
-        undefined,
-        { merge },
-      );
-      const client = replay ? replayClient(JSON.parse(readFileSync(replay, "utf8"))) : chain(tiers);
+      const client = replay
+        ? replayClient(JSON.parse(readFileSync(replay, "utf8")))
+        : selectClient(process.env as unknown as Parameters<typeof selectClient>[0]);
       const result = await runPipeline({
         root,
         client,
