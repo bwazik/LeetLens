@@ -191,6 +191,9 @@ async function main() {
             ],
           }),
         );
+        // The folder is not what was asked for: nothing after this means anything, and
+        // recording goldens for it would write files for the wrong problem.
+        process.exit(0);
       }
     }
 
