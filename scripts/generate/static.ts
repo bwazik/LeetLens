@@ -108,10 +108,17 @@ export function checkStatic(bundle: DraftBundle, signature: Signature): StaticRe
   };
 }
 
+/** A signature from "check:rule" pairs: the same pairs give the same hash, in any order. */
+export function hashPairs(pairs: string[]): string {
+  return createHash("sha1")
+    .update([...new Set(pairs)].sort().join("|"))
+    .digest("hex")
+    .slice(0, 12);
+}
+
 /** The same failures give the same signature, however the message is worded. */
 export function signatureOf(issues: Issue[]): string {
-  const pairs = [...new Set(issues.map((i) => i.check + ":" + i.rule))].sort();
-  return createHash("sha1").update(pairs.join("|")).digest("hex").slice(0, 12);
+  return hashPairs(issues.map((i) => i.check + ":" + i.rule));
 }
 
 /** One line per failure for a re-draft prompt: what failed, where, and the allowed names the message holds. */

@@ -1,0 +1,252 @@
+import { describe, expect, it } from "vitest";
+import facts11 from "../../src/problems/11-container-with-most-water/facts.json";
+import { memoryTelemetry } from "../llm/telemetry";
+import { RouterStopped } from "../llm/router";
+import { LlmExhaustedError, type LlmClient, type LlmRequest, type LlmResult } from "../llm/types";
+import { exampleBundle } from "./draft";
+import { ladder, runLoop, type Attempt } from "./controller";
+import type { SpecReport } from "./execute";
+
+const facts = facts11 as Parameters<typeof runLoop>[0]["facts"];
+const good = () => JSON.stringify(exampleBundle());
+const passing: SpecReport = {
+  id: "x",
+  ok: true,
+  gates: [{ id: "B1", gate: "execute", ok: true, message: "" }],
+  diagnosis: { kind: "good", findings: [] },
+};
+const failing = (rule = "throws"): SpecReport => ({
+  id: "x",
+  ok: false,
+  gates: [{ id: "B1", gate: "execute", ok: false, message: "it threw", rule }],
+  diagnosis: {
+    kind: "solution-bug",
+    findings: [
+      { kind: "solution-bug", example: 1, approach: "two-pointers", detail: "solution gave 1" },
+    ],
+  },
+});
+
+type Reply = { text: string; tier?: string } | Error;
+function scripted(replies: Reply[]): LlmClient & { calls: LlmRequest[] } {
+  const calls: LlmRequest[] = [];
+  return {
+    calls,
+    async generate(request) {
+      calls.push(request);
+      const next = replies.shift();
+      if (!next) throw new Error("the script ran out");
+      if (next instanceof Error) throw next;
+      const result: LlmResult = {
+        text: next.text,
+        provider: "p",
+        model: "m",
+        tier: next.tier ?? "t1",
+        finishReason: "stop",
+      };
+      return result;
+    },
+  };
+}
+const attempt = (n: number, tier: string, sig: string): Attempt => ({
+  n,
+  stage: "draft",
+  tier,
+  check: "B",
+  sig,
+  digest: ["B1 execute: x"],
+});
+const deps = (client: LlmClient, extra: Partial<Parameters<typeof runLoop>[0]> = {}) => ({
+  client,
+  facts,
+  root: "/unused",
+  callBudget: 6,
+  runChecks: () => passing,
+  ...extra,
+});
+/** A draft that breaks A2: it watches a name the function does not declare. */
+const brokenA2 = () => {
+  const b = exampleBundle();
+  b.approaches[0].watch[1] = "ghost";
+  return JSON.stringify(b);
+};
+
+describe("the ladder", () => {
+  it("starts with a draft", () => expect(ladder([])).toEqual({ stop: false, stage: "draft" }));
+  it("repairs after the first failure", () =>
+    expect(ladder([attempt(1, "t1", "a")])).toMatchObject({ stage: "repair" }));
+  it("repairs again while the failure keeps changing: that is progress", () =>
+    expect(ladder([attempt(1, "t1", "a"), attempt(2, "t1", "b")])).toMatchObject({
+      stage: "repair",
+    }));
+  it("re-drafts instead of repairing while no reply has parsed", () =>
+    expect(ladder([attempt(1, "t1", "a")], false)).toEqual({
+      stop: false,
+      stage: "redraft",
+      avoid: [],
+    }));
+  it("re-drafts on another tier when the same failure comes back on the same tier", () =>
+    expect(ladder([attempt(1, "t1", "a"), attempt(2, "t1", "a")])).toEqual({
+      stop: false,
+      stage: "redraft",
+      avoid: ["t1"],
+    }));
+  it("stops when the same failure shows on two tiers", () =>
+    expect(ladder([attempt(1, "t1", "a"), attempt(2, "t1", "a"), attempt(3, "t2", "a")])).toEqual({
+      stop: true,
+      reason: "same-signature-on-two-tiers",
+    }));
+  it("stops at the degraded draft, which is not built", () =>
+    expect(ladder([attempt(1, "t1", "b"), attempt(2, "t1", "a"), attempt(3, "t1", "a")])).toEqual({
+      stop: true,
+      reason: "degrade-not-built",
+    }));
+});
+
+describe("the loop", () => {
+  it("a good first draft is verified with one call", async () => {
+    const client = scripted([{ text: good() }]);
+    const out = await runLoop(deps(client));
+    expect(out.status).toBe("verified");
+    expect(out.calls).toBe(1);
+    expect(client.calls[0].meta?.stage).toBe("draft");
+  });
+
+  it("an A1 failure with no earlier draft is re-drafted, with the parse failure in the prompt", async () => {
+    const bad = JSON.parse(good());
+    bad.pattern = "Dynamic Magic";
+    const client = scripted([{ text: JSON.stringify(bad) }, { text: good() }]);
+    const out = await runLoop(deps(client));
+    expect(out.status).toBe("verified");
+    expect(client.calls).toHaveLength(2);
+    // The first reply never parsed, so there is no draft to patch: the second call is a
+    // fresh draft, and it carries the parse failure.
+    expect(client.calls[1].meta?.stage).toBe("redraft");
+    expect(client.calls[1].prompt).toContain("AN EARLIER ATTEMPT FAILED");
+    expect(client.calls[1].prompt).toContain("A1");
+  });
+
+  it("an A2 failure is repaired by patching only the failing field", async () => {
+    const client = scripted([
+      { text: brokenA2() },
+      {
+        text: JSON.stringify({
+          approaches: [{ id: "two-pointers", watch: exampleBundle().approaches[0].watch }],
+        }),
+      },
+    ]);
+    const out = await runLoop(deps(client));
+    expect(out.status).toBe("verified");
+    expect(out.calls).toBe(2);
+    expect(client.calls[1].meta?.stage).toBe("repair");
+    expect(client.calls[1].prompt).toContain("A2 watch-undeclared");
+    expect(client.calls[1].prompt).toContain("YOUR EARLIER DRAFT");
+  });
+
+  it("the same A2 failure twice goes to another tier with a digest", async () => {
+    const client = scripted([
+      { text: brokenA2(), tier: "t1" },
+      { text: JSON.stringify({}), tier: "t1" },
+      { text: good(), tier: "t2" },
+    ]);
+    const out = await runLoop(deps(client));
+    expect(out.status).toBe("verified");
+    expect(client.calls[2].meta?.stage).toBe("redraft");
+    expect(client.calls[2].avoidTiers).toEqual(["t1"]);
+    expect(client.calls[2].prompt).toContain("AN EARLIER ATTEMPT FAILED");
+  });
+
+  it("the same failure on two tiers stops the run and names the signature", async () => {
+    const client = scripted([
+      { text: brokenA2(), tier: "t1" },
+      { text: JSON.stringify({}), tier: "t1" },
+      { text: brokenA2(), tier: "t2" },
+    ]);
+    const out = await runLoop(deps(client));
+    expect(out.status).toBe("failed");
+    if (out.status === "failed") {
+      expect(out.reason).toBe("same-signature-on-two-tiers");
+      expect(out.detail).toMatch(/[0-9a-f]{12}/);
+    }
+  });
+
+  it("a B failure is repaired with the check digest and diagnosis", async () => {
+    let n = 0;
+    const client = scripted([
+      { text: good() },
+      {
+        text: JSON.stringify({
+          approaches: [
+            { id: "two-pointers", summary: "A different summary of the same approach." },
+          ],
+        }),
+      },
+    ]);
+    const out = await runLoop(deps(client, { runChecks: () => (++n === 1 ? failing() : passing) }));
+    expect(out.status).toBe("verified");
+    expect(client.calls[1].prompt).toContain("B1 execute: it threw");
+    expect(client.calls[1].prompt).toContain("diagnosis: solution-bug");
+  });
+
+  it("facts-suspect ends the run with no more spend", async () => {
+    const suspect: SpecReport = {
+      id: "x",
+      ok: false,
+      gates: [{ id: "B2", gate: "examples", ok: false, message: "m" }],
+      diagnosis: { kind: "facts-suspect", findings: [] },
+    };
+    const client = scripted([{ text: good() }, { text: "never sent" }]);
+    const out = await runLoop(deps(client, { runChecks: () => suspect }));
+    expect(out.status).toBe("needs-owner");
+    expect(client.calls).toHaveLength(1);
+  });
+
+  it("stops when the call budget is spent", async () => {
+    const client = scripted([
+      { text: brokenA2() },
+      { text: JSON.stringify({ pattern: "Two Pointers" }) },
+    ]);
+    const out = await runLoop(deps(client, { callBudget: 2 }));
+    expect(out.status).toBe("failed");
+    if (out.status === "failed") expect(out.reason).toBe("budget");
+    expect(client.calls).toHaveLength(2);
+  });
+
+  it("a provider that has nothing left ends the run as a provider failure, not a check failure", async () => {
+    const client = scripted([new LlmExhaustedError(["a: 503"])]);
+    const out = await runLoop(deps(client));
+    expect(out.status).toBe("failed");
+    if (out.status === "failed") {
+      expect(out.reason).toBe("provider");
+      expect(out.history).toEqual([]);
+    }
+  });
+
+  it("the router's own stop (deadline) is reported as such", async () => {
+    const client = scripted([new RouterStopped("deadline", "too close")]);
+    const out = await runLoop(deps(client));
+    if (out.status === "failed") expect(out.reason).toBe("deadline");
+    else throw new Error("expected a failure");
+  });
+
+  it("records the run and each check in telemetry", async () => {
+    const telemetry = memoryTelemetry();
+    const client = scripted([
+      { text: brokenA2() },
+      {
+        text: JSON.stringify({
+          approaches: [{ id: "two-pointers", watch: exampleBundle().approaches[0].watch }],
+        }),
+      },
+    ]);
+    await runLoop(deps(client, { telemetry }));
+    expect(telemetry.runs.size).toBe(1);
+    const run = [...telemetry.runs.values()][0];
+    expect(run.status).toBe("verified");
+    expect(run.callsUsed).toBe(2);
+    const checks = telemetry.gates.map((g) => String(g.check_id) + ":" + String(g.ok));
+    expect(checks).toContain("A2-A4:false");
+    expect(checks).toContain("A2-A4:true");
+    expect(checks).toContain("B1:execute:true");
+  });
+});

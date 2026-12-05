@@ -29,7 +29,7 @@ import {
 import type { LlmClient, LlmResult } from "../llm/types";
 import { MODE_TOKENS } from "../llm/modes";
 
-type Facts = {
+export type Facts = {
   number: number;
   title: string;
   difficulty: string;
@@ -55,7 +55,7 @@ export function exampleBundle(): DraftBundle {
 
 const list = (items: readonly string[]) => items.join(", ");
 
-function factsBlock(facts: Facts): string {
+export function factsBlock(facts: Facts): string {
   const params = facts.signature.params.map((p) => p.name + ": " + p.type).join(", ");
   const examples = facts.examples
     .map((e) => "  " + JSON.stringify(e.args) + " -> " + JSON.stringify(e.expected))
@@ -70,7 +70,7 @@ function factsBlock(facts: Facts): string {
   ].join("\n");
 }
 
-const RULES = [
+export const RULES = [
   "THE REPLY",
   "One JSON object with exactly these keys: pattern, compare, reference, approaches.",
   "Do not write number, schema at the top level, generated, layout, views, input or examples. Code derives them.",
@@ -109,6 +109,8 @@ const RULES = [
 /** What an earlier attempt learned, for a re-draft on another tier. One line per failure. */
 export interface DraftOptions {
   digest?: string[];
+  /** Router tiers to try last, for a re-draft on another tier. */
+  avoidTiers?: string[];
 }
 
 export function draftPrompt(facts: Facts, options: DraftOptions = {}): string {
@@ -135,7 +137,7 @@ export type DraftParse =
   { ok: true; bundle: DraftBundle } | { ok: false; check: "A1"; issues: string[] };
 
 /** The JSON object in a reply, with a code fence or stray prose around it tolerated. */
-function jsonOf(text: string): unknown {
+export function jsonOf(text: string): unknown {
   let body = text.trim();
   const fence = /^```[a-z]*\s*([\s\S]*?)\s*```$/i.exec(body);
   if (fence) body = fence[1];
@@ -189,6 +191,7 @@ export async function draft(
     prompt,
     maxTokens: MODE_TOKENS.draft,
     json: true,
+    ...(options.avoidTiers ? { avoidTiers: options.avoidTiers } : {}),
     meta: { stage: options.digest ? "redraft" : "draft", attempt: options.attempt ?? 1 },
   });
   return { parse: parseDraft(llm.text, llm.finishReason), llm, prompt };
