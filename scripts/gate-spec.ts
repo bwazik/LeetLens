@@ -98,7 +98,16 @@ function main(): void {
   const facts = FactsSchema.parse(
     JSON.parse(readFileSync(join(root, dir, "facts.json"), "utf8")),
   ) as unknown as ProblemFacts;
-  const demo = specToDemo(problem, facts, { verified: new Date().toISOString().slice(0, 10) });
+  // A draft in .scratch is a new problem: the picker chooses its default input. A
+  // problem already in src/problems keeps the first example's values, so no golden moves.
+  // A draft in .scratch whose run asked for the picker is a new problem, and the picker
+  // chooses its default input. A problem already in src/problems keeps the first
+  // example's values, so no golden moves; the generator sets the variable for a draft.
+  const pickInput = dir.startsWith(".scratch") && process.env.LEETLENS_PICK_INPUT === "1";
+  const demo = specToDemo(problem, facts, {
+    verified: new Date().toISOString().slice(0, 10),
+    pickInput,
+  });
 
   if (record) {
     const goldenDir = join(root, "src", "demos", "__golden__");

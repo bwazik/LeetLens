@@ -23,7 +23,16 @@ import type {
   StructureKind,
 } from "../demo";
 import { sameUnder } from "../answer-modes";
-import { narrowByExamples, parseBounds, sampleValues, type Domain } from "./bounds";
+import { narrowByExamples, parseBounds, pickInput, sampleValues, type Domain } from "./bounds";
+
+/** A small deterministic generator, so a picked default input is the same on every build. */
+function seededRandom(seed: number): () => number {
+  let state = (seed % 2147483647) + 1;
+  return () => {
+    state = (state * 16807) % 2147483647;
+    return (state - 1) / 2147483646;
+  };
+}
 import { formatText } from "../format";
 import type { Provenance } from "../provenance";
 import { runProgram } from "../trace";
@@ -34,6 +43,12 @@ import { contextFor } from "./tones";
 export interface SpecToDemoOptions {
   /** The date the gates last passed on this problem (provenance). */
   verified: string;
+  /**
+   * Choose the default input with the picker instead of taking the first example's
+   * values. On for a new spec draft only: turning it on for a problem already in the
+   * repo changes its default input and therefore its recorded golden.
+   */
+  pickInput?: boolean;
 }
 
 /** LeetCode's type name as the short hint beside a field: "integer[]" is "int[]". */
@@ -205,18 +220,41 @@ export function specToDemo(
   const first = facts.examples[0];
   if (!first) throw new Error(String(facts.number) + ": the facts hold no example to start from");
 
-  const fields: DemoField[] = facts.signature.params.map((param) => ({
-    name: param.name,
-    label: param.name,
-    hint: hintOf(param.type),
-    value: fieldText(first.args[param.name]),
-    placeholder: fieldText(first.args[param.name]),
-  }));
-  const firstValues = Object.fromEntries(fields.map((f) => [f.name, f.value]));
+  const firstValues = Object.fromEntries(
+    facts.signature.params.map((param) => [param.name, fieldText(first.args[param.name])]),
+  );
 
   const approaches = problem.approaches.map((walk) =>
     approachOf(walk, problem, facts, firstValues),
   );
+
+  // The default input: the first example's values, unless this is a new draft and the
+  // picker is on. The picker asks the walk how many beats a candidate input produces.
+  let defaults = firstValues;
+  let inputShort = false;
+  if (options.pickInput === true) {
+    const firstParam = facts.signature.params[0]?.name ?? "";
+    const exampleArray = first.args[firstParam];
+    const picked = pickInput(
+      facts.signature.params,
+      domainOf(facts),
+      (values) => approaches[0]?.build(values).steps.length ?? 0,
+      seededRandom(facts.number),
+      Array.isArray(exampleArray) ? exampleArray.length : undefined,
+    );
+    if (picked.size > 0) {
+      defaults = picked.values;
+      inputShort = picked.short;
+    }
+  }
+
+  const fields: DemoField[] = facts.signature.params.map((param) => ({
+    name: param.name,
+    label: param.name,
+    hint: hintOf(param.type),
+    value: defaults[param.name] ?? fieldText(first.args[param.name]),
+    placeholder: fieldText(first.args[param.name]),
+  }));
   const examples: DemoExample[] = facts.examples.map((example) => ({
     input: Object.fromEntries(
       facts.signature.params.map((p) => [p.name, fieldText(example.args[p.name])]),
@@ -252,5 +290,6 @@ export function specToDemo(
       ? { unaccountedConstraints: domainOf(facts).unaccounted }
       : {}),
     checkReference: referenceCheck(problem, facts),
+    ...(options.pickInput === true ? { inputShort } : {}),
   };
 }

@@ -274,7 +274,7 @@ export function pickInput(
   domain: Domain,
   steps: (values: Record<string, string>) => number,
   random: () => number,
-  exampleSize = PICK_SIZES[0],
+  exampleSize: number = PICK_SIZES[0],
 ): PickedInput {
   let best: PickedInput | null = null;
   for (const size of PICK_SIZES) {

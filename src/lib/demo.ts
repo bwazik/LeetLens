@@ -151,6 +151,8 @@ export interface DemoSpec {
    * claim to have tested a domain it does not know.
    */
   unaccountedConstraints?: string[];
+  /** True when the picker could not reach the preferred beat count: the walk is short, not padded. */
+  inputShort?: boolean;
 }
 
 export function initialValues(spec: DemoSpec): Record<string, string> {

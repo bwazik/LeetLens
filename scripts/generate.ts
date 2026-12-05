@@ -91,6 +91,8 @@ async function runSpec(input: {
   const client = input.replay
     ? replayClient(JSON.parse(readFileSync(input.replay, "utf8")))
     : selectClient(process.env as unknown as Parameters<typeof selectClient>[0]);
+  // A new draft gets its default input from the picker; the gate child reads this.
+  process.env.LEETLENS_PICK_INPUT = "1";
   const outcome = await runLoop({
     client,
     facts: {
