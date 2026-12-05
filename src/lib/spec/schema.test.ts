@@ -48,11 +48,11 @@ describe("WalkSpec", () => {
   it("accepts the plan's problem 11 example", () => {
     expect(WalkSpecSchema.safeParse(problem11).success).toBe(true);
   });
-  it("holds beats to a ceiling of 5..40", () => {
+  it("holds beats to a ceiling of 3..40", () => {
     expect(bad({ beats: 40 }).success).toBe(true);
-    expect(bad({ beats: 5 }).success).toBe(true);
+    expect(bad({ beats: 3 }).success).toBe(true);
     expect(bad({ beats: 41 }).success).toBe(false);
-    expect(bad({ beats: 4 }).success).toBe(false);
+    expect(bad({ beats: 2 }).success).toBe(false);
     expect(bad({ beats: 12.5 }).success).toBe(false);
   });
   it("bounds the text fields", () => {

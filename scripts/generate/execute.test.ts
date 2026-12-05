@@ -105,12 +105,17 @@ describe("each B check fails on a draft that breaks it", () => {
     expect(gate(r, "B1")?.ok).toBe(false);
   }, 120_000);
 
-  it("too few beats: B5 reports the measured count against the band", () => {
-    const r = runWith({ schema: 1, number: 136, ...reply136 }, facts136);
+  it("beats over the ceiling: B5 reports the measured count, the band and the remedy", () => {
+    // The floor is 3 now, so the band is tested from above: #136 runs 4 beats, and an
+    // approach that declares `beats: 3` is one over its own ceiling.
+    const approaches = structuredClone(reply136.approaches) as { beats?: number }[];
+    approaches[0]!.beats = 3;
+    const r = runWith({ schema: 1, number: 136, ...reply136, approaches }, facts136);
     expect(r.id).not.toBeNull();
     const b5 = gate(r, "B5");
     expect(b5?.ok).toBe(false);
-    expect(b5?.message).toContain("4 beats on the demo input, outside 5-16");
+    expect(b5?.message).toContain("4 beats on the demo input, outside 3-3");
+    expect(b5?.message).toContain("Place a marker after each visible state change");
     expect(gate(r, "B2")?.ok).toBe(true);
     expect(r.diagnosis?.kind).toBe("good");
   }, 120_000);

@@ -57,7 +57,8 @@ export interface GateOptions {
   exempt?: string[];
 }
 
-const MIN_BEATS = 5;
+/** The hard floor: three beats is a walk-through, and B6 stops anyone padding to reach it. */
+const MIN_BEATS = 3;
 const MAX_BEATS = 16;
 
 /** A small deterministic generator, so a failing sample can be reproduced. */
@@ -124,7 +125,7 @@ function contractGate(spec: DemoSpec): GateResult {
           String(ceiling) +
           (plan.steps.length > MAX_BEATS
             ? ". Merge beats: fewer `// @step` lines on the loop body, or a smaller default input"
-            : ". Add beats: a `// @step` line after each action that changes what the viewer sees"),
+            : ". Place a marker after each visible state change: a pointer that moves and a bound that follows are two beats"),
       );
     }
     const views = plan.views.map((view) => view.id);
@@ -286,7 +287,8 @@ export function executeGate(spec: DemoSpec, options: GateOptions): GateResult {
             " beats when run on the default input, outside " +
             String(MIN_BEATS) +
             "-" +
-            String(ceiling),
+            String(ceiling) +
+            ". Place a marker after each visible state change",
         );
       }
     } catch (error) {

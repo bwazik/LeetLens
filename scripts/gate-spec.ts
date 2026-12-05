@@ -54,7 +54,7 @@ export interface SpecGate {
   skipped?: boolean;
 }
 
-const MIN_BEATS = 5;
+const MIN_BEATS = 3;
 const MAX_BEATS = 16;
 
 const BY_NAME: Record<string, string> = {
@@ -157,7 +157,8 @@ function main(): void {
               " beats on the demo input, outside " +
               String(MIN_BEATS) +
               "-" +
-              String(ceiling),
+              String(ceiling) +
+              ". Place a marker after each visible state change",
           );
       }
       return { ok: true, text: out.result };

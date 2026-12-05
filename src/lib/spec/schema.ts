@@ -110,8 +110,8 @@ export const WalkSpecSchema = z.strictObject({
   label: z.string().min(3).max(60),
   summary: z.string().min(10).max(300),
   complexity: z.strictObject({ time: z.string().min(1).max(40), space: z.string().min(1).max(40) }),
-  /** Ceiling of the beat band; the default is 16. */
-  beats: z.number().int().min(5).max(40).optional(),
+  /** Ceiling of the beat band; the default is 16. The floor is 3, set by the checks, not here. */
+  beats: z.number().int().min(3).max(40).optional(),
   code: z.array(z.string()).min(1).max(120),
   watch: z.array(WatchSchema).min(1).max(12),
   notes: z.record(z.string().regex(/^[A-Za-z0-9_-]+$/), BeatNoteSchema).optional(),

@@ -23,7 +23,7 @@ export const VIEW_KINDS = [
 export type ViewKind = (typeof VIEW_KINDS)[number];
 
 /** The beat bound per approach. Policy, not an architectural limit: do not raise it. */
-export const MIN_BEATS = 5;
+export const MIN_BEATS = 3;
 export const MAX_BEATS = 16;
 
 /**

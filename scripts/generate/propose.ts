@@ -43,7 +43,7 @@ export function buildPrompt(problem: ProblemRef, feedback?: string): string {
       : "Propose one to three approaches a learner should see, simplest honest ones first.",
     "Each approach is drawn with these views only, and each can draw only what its note says:",
     ...VIEW_KINDS.map((kind) => "- " + kind + ": " + VIEW_NOTES[kind]),
-    "Pick one canvas view (drawn large) and at most four rail views. Each approach is 5 to 16 beats,",
+    "Pick one canvas view (drawn large) and at most four rail views. Each approach is 3 to 16 beats,",
     "and each beat is one clear action that changes what the drawing shows: a beat that only rewords",
     "the caption is not a beat.",
     "",

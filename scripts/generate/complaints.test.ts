@@ -74,7 +74,7 @@ describe("contract", () => {
       withPlan((plan) => ({ ...plan, steps: plan.steps.slice(0, 2) })),
       "contract",
     );
-    expect(few).toMatch(/2 beats on the default input, outside 5-16\. Add beats/);
+    expect(few).toMatch(/2 beats on the default input, outside 3-16\. Place a marker/);
     const many = message(
       withPlan((plan) => ({
         ...plan,
@@ -82,7 +82,7 @@ describe("contract", () => {
       })),
       "contract",
     );
-    expect(many).toMatch(/outside 5-16\. Merge beats/);
+    expect(many).toMatch(/outside 3-16\. Merge beats/);
   });
 
   it("names a view that is not placed, and a third panel", () => {
@@ -156,7 +156,7 @@ describe("execute", () => {
     const flat = message(SPEC, "execute", {
       sourceOverride: { [ID]: FIRST.run.source.replace(/\s*\/\/ @step clear.*/, "") },
     });
-    expect(flat).toMatch(/beats when run on the default input, outside 5-16/);
+    expect(flat).toMatch(/beats when run on the default input, outside 3-16/);
   });
 });
 
@@ -382,7 +382,7 @@ describe("the write prompt states every rule the checks enforce", () => {
     ["the id", 'id exactly "x-9"'],
     ["the field names", "named exactly nums, k"],
     ["the approach ids", "exactly the ids a, b in that order"],
-    ["the beat band", "5 to 16 beats"],
+    ["the beat band", "3 to 16 beats"],
     ["the marker form", "`// @step key if <expression>`"],
     ["marker placement", "directly AFTER the whole statement"],
     ["NOTES keys", "one entry for every `// @step key`"],
