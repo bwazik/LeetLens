@@ -32,6 +32,16 @@ export interface Issue {
   check: "A2" | "A3" | "A4";
   rule: string;
   message: string;
+  /** Where in the draft the failure sits, as a path the model can find: "watch[0]", "notes.init". */
+  path?: string;
+  /** The name the failure is about, when there is one: the watched variable, the marker key. */
+  subject?: string;
+  /** The value found at that path, when it is one value worth naming. */
+  found?: string;
+  /** What the rule allows instead, as a clause: "on an array: pointer, range, visited". */
+  allowed?: string;
+  /** One sentence that says the fix, in the draft's own names. */
+  fix?: string;
 }
 
 export interface Analysis {
@@ -258,9 +268,14 @@ function lintUndefined(source: string): string[] {
 export function analyzeWalk(spec: WalkSpec, entry?: string): Analysis {
   const errors: string[] = [];
   const issues: Issue[] = [];
-  const fail = (check: Issue["check"], rule: string, message: string): void => {
+  const fail = (
+    check: Issue["check"],
+    rule: string,
+    message: string,
+    parts: Pick<Issue, "path" | "subject" | "found" | "allowed" | "fix"> = {},
+  ): void => {
     errors.push(message);
-    issues.push({ check, rule, message });
+    issues.push({ check, rule, message, ...parts });
   };
   const source = spec.code.join("\n");
   const lines = spec.code;
@@ -272,6 +287,12 @@ export function analyzeWalk(spec: WalkSpec, entry?: string): Analysis {
         "A3",
         "line-length",
         "line " + String(i + 1) + " is longer than " + String(MAX_LINE) + " characters",
+        {
+          path: "code line " + String(i + 1),
+          found: String(line.length) + " characters",
+          allowed: String(MAX_LINE) + " characters or fewer",
+          fix: "Split the statement over two lines.",
+        },
       );
   });
   const syntax = ts.transpileModule(source, { reportDiagnostics: true }).diagnostics ?? [];
@@ -286,11 +307,23 @@ export function analyzeWalk(spec: WalkSpec, entry?: string): Analysis {
           String(at) +
           ": " +
           ts.flattenDiagnosticMessageText(d.messageText, " "),
+        {
+          path: "code line " + String(at),
+          fix:
+            "Write the line as JavaScript: " + ts.flattenDiagnosticMessageText(d.messageText, " "),
+        },
       );
     }
     return { markers: [], keys: [], declared: [], unwatched: [], errors, issues };
   }
-  for (const m of lintUndefined(source)) fail("A3", "undefined-name", "undefined name, " + m);
+  for (const m of lintUndefined(source)) {
+    const name = /\b([A-Za-z_$][A-Za-z0-9_$]*)\b(?=[^A-Za-z0-9_$]*$)/.exec(m)?.[1];
+    fail("A3", "undefined-name", "undefined name, " + m, {
+      path: "code",
+      ...(name ? { found: name } : {}),
+      fix: "Declare it in the function before it is read.",
+    });
+  }
 
   const fn = file.statements.find(
     (s): s is ts.FunctionDeclaration =>
@@ -301,12 +334,22 @@ export function analyzeWalk(spec: WalkSpec, entry?: string): Analysis {
       "A3",
       "no-function",
       entry ? "code has no function named " + entry : "code has no function declaration",
+      {
+        path: "code",
+        ...(entry ? { found: "no function named " + entry } : {}),
+        ...(entry ? { allowed: "one function named " + entry } : {}),
+        fix: "Declare it exactly as the signature says.",
+      },
     );
     return { markers: [], keys: [], declared: [], unwatched: [], errors, issues };
   }
   const declared = declaredIn(fn);
   declared.add(fn.name?.text ?? "");
-  for (const m of bannedProblems(file, declared)) fail("A3", "banned", m);
+  for (const m of bannedProblems(file, declared))
+    fail("A3", "banned", m, {
+      path: "code",
+      fix: "Write the step out with plain JavaScript instead.",
+    });
 
   // A4: markers.
   const scan = scanStatements(lines);
@@ -321,6 +364,12 @@ export function analyzeWalk(spec: WalkSpec, entry?: string): Analysis {
           "line " +
             String(index + 1) +
             ": a marker is `// @step <key>` with an optional `if <expression>`",
+          {
+            path: "code line " + String(index + 1),
+            found: text.trim(),
+            allowed: "`// @step <key>` with an optional `if <expression>`",
+            fix: "Write the key after @step, using letters, digits, - and _.",
+          },
         );
       return;
     }
@@ -335,6 +384,12 @@ export function analyzeWalk(spec: WalkSpec, entry?: string): Analysis {
           " on line " +
           String(index + 1) +
           " follows no statement; put it after the statement it describes",
+        {
+          path: "code line " + String(index + 1),
+          subject: m[1],
+          found: "a marker with no statement above it",
+          fix: "Move it under the statement whose result it shows.",
+        },
       );
       return;
     }
@@ -362,23 +417,46 @@ export function analyzeWalk(spec: WalkSpec, entry?: string): Analysis {
           " sits after a " +
           (lines[expected - 1] ?? "").trim().split(/\W/)[0] +
           ", so it can never fire",
+        {
+          path: "code line " + String(index + 1),
+          subject: m[1],
+          found: "a marker after " + (lines[expected - 1] ?? "").trim(),
+          fix: "Put the marker before the return, on the last statement the loop runs.",
+        },
       );
     if (m[2]) {
       const ids = identifiersOf(m[2]);
-      if (ids.problem) fail("A4", "guard-parse", "marker " + m[1] + " guard " + ids.problem);
+      if (ids.problem)
+        fail("A4", "guard-parse", "marker " + m[1] + " guard " + ids.problem, {
+          path: "marker " + m[1],
+          subject: m[1],
+          found: m[2] ?? "",
+          fix: "Write the guard as a JavaScript expression.",
+        });
       for (const id of ids.names)
         if (!declared.has(id) && !GLOBALS.includes(id))
           fail(
             "A4",
             "guard-undeclared",
             "marker " + m[1] + " guard reads " + id + ", which the function does not declare",
+            {
+              path: "marker " + m[1],
+              subject: m[1],
+              found: id,
+              allowed: "declared names: " + [...declared].filter(Boolean).join(", "),
+              fix: "Guard on a name the function declares.",
+            },
           );
     }
     markers.push({ key: m[1] ?? "", line: index + 1, after: expected, guard: m[2] });
   });
   const keys = [...new Set(markers.map((m) => m.key))];
   if (markers.length === 0)
-    fail("A4", "no-markers", "code has no `// @step <key>` marker, so there are no beats");
+    fail("A4", "no-markers", "code has no `// @step <key>` marker, so there are no beats", {
+      path: "code",
+      found: "no markers",
+      fix: "Add a `// @step <key>` line after each statement that changes what the viewer sees.",
+    });
   for (const key of Object.keys(spec.notes ?? {}))
     if (!keys.includes(key))
       fail(
@@ -388,20 +466,46 @@ export function analyzeWalk(spec: WalkSpec, entry?: string): Analysis {
           key +
           " is not a marker key in code; the keys are " +
           (keys.join(", ") || "(none)"),
+        {
+          path: "notes." + key,
+          subject: key,
+          found: key,
+          allowed: "the marker keys: " + (keys.join(", ") || "(none)"),
+          fix: "Key the note by a marker that is in the code.",
+        },
       );
+
+  // Where a watch entry sits, so a failure names a path the model can find in its own draft.
+  const atWatch = (name: string): string => {
+    const at = spec.watch.findIndex((w) => (typeof w === "string" ? w : w.name) === name);
+    return at >= 0 ? "watch[" + String(at) + "]" : "watch";
+  };
 
   // A2: watched names exist.
   const watched = watchNames(spec.watch);
   for (const w of watched) {
     if (w.expr) {
       const ids = identifiersOf(w.expr);
-      if (ids.problem) fail("A2", "expr-parse", w.name + ": expr " + ids.problem);
+      if (ids.problem)
+        fail("A2", "expr-parse", w.name + ": expr " + ids.problem, {
+          path: atWatch(w.name) + ".expr",
+          subject: w.name,
+          found: w.expr,
+          fix: "Write the expression as JavaScript over the names the function declares.",
+        });
       for (const id of ids.names)
         if (!declared.has(id) && !GLOBALS.includes(id))
           fail(
             "A2",
             "expr-undeclared",
             w.name + ": expr reads " + id + ", which the function does not declare",
+            {
+              path: atWatch(w.name) + ".expr",
+              subject: w.name,
+              found: id,
+              allowed: "declared names: " + [...declared].filter(Boolean).join(", "),
+              fix: "Read a name the function declares.",
+            },
           );
     } else if (!declared.has(w.name))
       fail(
@@ -413,6 +517,13 @@ export function analyzeWalk(spec: WalkSpec, entry?: string): Analysis {
           (fn.name?.text ?? "the function") +
           "; declared: " +
           [...declared].filter(Boolean).join(", "),
+        {
+          path: atWatch(w.name),
+          subject: w.name,
+          found: w.name,
+          allowed: "declared names: " + [...declared].filter(Boolean).join(", "),
+          fix: "Watch a name the function declares.",
+        },
       );
     for (const v of w.overlayVars)
       if (!declared.has(v))
@@ -420,16 +531,35 @@ export function analyzeWalk(spec: WalkSpec, entry?: string): Analysis {
           "A2",
           "overlay-undeclared",
           w.name + ": overlay variable " + v + " is not declared in the function",
+          {
+            path: atWatch(w.name) + ".overlays",
+            subject: w.name,
+            found: v,
+            allowed: "declared names: " + [...declared].filter(Boolean).join(", "),
+            fix: "An overlay's var is the index variable the code declares.",
+          },
         );
   }
 
   // A2b: a tracked-only entry has an expression and nothing to draw; detail names are watched.
   for (const w of spec.watch) {
     if (typeof w === "string" || w.draw !== false) continue;
-    if (!w.expr) fail("A2", "hidden-needs-expr", w.name + ": draw: false needs an expr");
+    if (!w.expr)
+      fail("A2", "hidden-needs-expr", w.name + ": draw: false needs an expr", {
+        path: atWatch(w.name),
+        subject: w.name,
+        found: "draw: false",
+        fix: "Drop draw: false, or give the entry an expr.",
+      });
     for (const k of ["as", "overlays", "tones", "label", "emphasis", "hint"] as const)
       if (w[k] !== undefined)
-        fail("A2", "hidden-extra", w.name + ": " + k + " has no meaning with draw: false");
+        fail("A2", "hidden-extra", w.name + ": " + k + " has no meaning with draw: false", {
+          path: atWatch(w.name) + "." + k,
+          subject: w.name,
+          found: k,
+          allowed: "name and expr only, with draw: false",
+          fix: "Remove " + k + " from a tracked-only entry.",
+        });
   }
   const watchedNames = new Set(watched.map((w) => w.name));
   for (const [key, note] of Object.entries(spec.notes ?? {}))
@@ -444,6 +574,13 @@ export function analyzeWalk(spec: WalkSpec, entry?: string): Analysis {
             (m[1] ?? "") +
             "}, which is not a watch entry; the names are " +
             [...watchedNames].join(", "),
+          {
+            path: "notes." + key + ".detail",
+            subject: key,
+            found: "{" + (m[1] ?? "") + "}",
+            allowed: "the watch names: " + [...watchedNames].join(", "),
+            fix: "Cite a name that is in watch.",
+          },
         );
 
   // A4: a loop that changes watched state holds a marker.
@@ -469,6 +606,11 @@ export function analyzeWalk(spec: WalkSpec, entry?: string): Analysis {
             " changes " +
             touched.join(", ") +
             " but holds no `// @step` marker",
+          {
+            path: "code line " + String(first),
+            found: "a loop that changes " + touched.join(", "),
+            fix: "Add a `// @step <key>` line inside the loop, after the statement that changes it.",
+          },
         );
       inside = covered || holds;
     }

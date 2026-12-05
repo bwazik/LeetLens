@@ -20,6 +20,7 @@ import { createHash } from "node:crypto";
 import ts from "typescript";
 import { analyzeWalk, type Analysis, type Issue } from "../../src/lib/spec/analyze";
 import type { DraftBundle } from "../../src/lib/spec/schema";
+import { formatViolation } from "./violation";
 
 type Signature = { name: string; params: { name: string }[] };
 
@@ -121,11 +122,12 @@ export function signatureOf(issues: Issue[]): string {
   return hashPairs(issues.map((i) => i.check + ":" + i.rule));
 }
 
-/** One line per failure for a re-draft prompt: what failed, where, and the allowed names the message holds. */
+/**
+ * One line per failure for a repair prompt: the rule, where in the draft it sits, what
+ * was found there, what the rule allows, and the fix. See violation.ts for the shape.
+ */
 export function digestOf(issues: StaticIssue[], limit = 8): string[] {
-  const lines = issues
-    .slice(0, limit)
-    .map((i) => i.check + " " + i.rule + " (" + i.where + "): " + i.message.slice(0, 220));
+  const lines = issues.slice(0, limit).map(formatViolation);
   if (issues.length > limit) lines.push("and " + String(issues.length - limit) + " more");
   return lines;
 }

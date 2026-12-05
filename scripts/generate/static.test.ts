@@ -5,6 +5,7 @@ import facts136 from "./fixtures/draft-136.facts.json";
 import { DraftBundleSchema, type DraftBundle } from "../../src/lib/spec/schema";
 import spec11 from "../../src/problems/11-container-with-most-water/spec.json";
 import { checkStatic, digestOf, signatureOf } from "./static";
+import { formatViolation, MAX_LINE } from "./violation";
 
 const sig11 = facts11.signature;
 // The real #11 spec, not the teaching example: the rules below are checked against a draft
@@ -210,16 +211,59 @@ describe("the signature", () => {
 });
 
 describe("the digest", () => {
-  it("is one line per failure with check, rule and where, and caps its length", () => {
+  it("is one line per failure, and caps how many lines it sends", () => {
     const r = checkStatic(
       edit((b) => (walk(b).watch[1] = "totally")),
       sig11,
     );
     const lines = digestOf(r.issues);
-    expect(lines[0]).toMatch(/^A2 watch-undeclared \(approach two-pointers\): /);
+    expect(lines[0]).toMatch(
+      /^A2\/watch-undeclared at watch\[1\] \(totally\) in approach two-pointers: /,
+    );
     const many = Array.from({ length: 12 }, () => r.issues[0]);
     expect(digestOf(many)).toHaveLength(9);
     expect(digestOf(many).at(-1)).toBe("and 4 more");
+  });
+
+  it("carries the four facts a repair needs: path, found, allowed and the fix", () => {
+    const r = checkStatic(
+      edit(
+        (b) =>
+          (walk(b).watch[0] = { name: "height", overlays: [{ role: "pointer", var: "ghost" }] }),
+      ),
+      sig11,
+    );
+    const line = digestOf(r.issues)[0] ?? "";
+    expect(line).toContain(
+      "A2/overlay-undeclared at watch[0].overlays (height) in approach two-pointers:",
+    );
+    expect(line).toContain("found 'ghost'.");
+    expect(line).toContain("Allowed declared names:");
+    expect(line).toContain("height");
+    expect(line).toMatch(/\. [A-Z].*\.$/);
+  });
+
+  it("names the note key and the marker keys a note may use", () => {
+    const r = checkStatic(
+      edit((b) => (walk(b).notes = { nope: { why: "x" } })),
+      sig11,
+    );
+    const line = digestOf(r.issues)[0] ?? "";
+    expect(line).toContain("A4/note-key at notes.nope (nope)");
+    expect(line).toContain("found 'nope'.");
+    expect(line).toContain("Allowed the marker keys: init, move-left");
+  });
+
+  it("falls back to the message when a rule has no parts, and never runs long", () => {
+    const long = formatViolation({
+      check: "A3",
+      rule: "banned",
+      where: "approach a",
+      message: "x".repeat(400),
+    });
+    expect(long.startsWith("A3/banned at approach a in approach a: ")).toBe(true);
+    expect(long.length).toBe(MAX_LINE);
+    expect(long.endsWith("...")).toBe(true);
   });
 });
 

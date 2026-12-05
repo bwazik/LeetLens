@@ -157,7 +157,7 @@ describe("the loop", () => {
     expect(out.status).toBe("verified");
     expect(out.calls).toBe(2);
     expect(client.calls[1].meta?.stage).toBe("repair");
-    expect(client.calls[1].prompt).toContain("A2 watch-undeclared");
+    expect(client.calls[1].prompt).toContain("A2/watch-undeclared at watch[");
     expect(client.calls[1].prompt).toContain("YOUR EARLIER DRAFT");
   });
 
