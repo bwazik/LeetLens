@@ -88,21 +88,21 @@ describe("derived notes", () => {
   it("covers push and pop on a stack, enqueue and dequeue on a queue", () => {
     const st = steps({ s: [] }, { s: [2] }, { s: [2, 4] }, { s: [2] });
     const sv: ViewSpec[] = [{ kind: "stack", id: "s", label: "stack", source: "s" }];
-    expect(noteFor(st[1], st[2], sv)).toBe("push 4 · stack is [2, 4].");
-    expect(noteFor(st[2], st[3], sv)).toBe("pop 4 · stack is [2].");
+    expect(noteFor(st[1], st[2], sv)).toBe("push 4 · s is [2, 4].");
+    expect(noteFor(st[2], st[3], sv)).toBe("pop 4 · s is [2].");
     const q = steps({ q: [1, 2] }, { q: [1, 2, 3] }, { q: [2, 3] });
     const qv: ViewSpec[] = [{ kind: "queue", id: "q", label: "window", source: "q" }];
-    expect(noteFor(q[0], q[1], qv)).toBe("enqueue 3 · window is [1, 2, 3].");
-    expect(noteFor(q[1], q[2], qv)).toBe("dequeue 1 · window is [2, 3].");
+    expect(noteFor(q[0], q[1], qv)).toBe("enqueue 3 · q is [1, 2, 3].");
+    expect(noteFor(q[1], q[2], qv)).toBe("dequeue 1 · q is [2, 3].");
   });
   it("covers put and remove on a map and a set", () => {
     const m = steps({ m: new Map<string, number>() }, { m: new Map([["a", 1]]) }, { m: new Map() });
     const mv: ViewSpec[] = [{ kind: "map", id: "m", label: "seen", source: "m", shape: "map" }];
-    expect(noteFor(m[0], m[1], mv)).toBe('seen["a"] = 1.');
-    expect(noteFor(m[1], m[2], mv)).toBe('remove "a" from seen.');
+    expect(noteFor(m[0], m[1], mv)).toBe('m["a"] = 1.');
+    expect(noteFor(m[1], m[2], mv)).toBe('remove "a" from m.');
     const s = steps({ s: new Set<number>() }, { s: new Set([7]) });
     const sv: ViewSpec[] = [{ kind: "map", id: "s", label: "set", source: "s", shape: "set" }];
-    expect(noteFor(s[0], s[1], sv)).toBe("add 7 to set.");
+    expect(noteFor(s[0], s[1], sv)).toBe("add 7 to s.");
   });
   it("names every change in a long beat, never a count, and names a string with quotes", () => {
     const v: ViewSpec[] = ["a", "b", "c", "d", "e"].map((n) => ({
@@ -116,7 +116,7 @@ describe("derived notes", () => {
     );
     expect(
       note({ t: "a" }, { t: "ab" }, [{ kind: "scalar", id: "t", label: "text", source: "t" }]),
-    ).toBe('text "a" → "ab".');
+    ).toBe('t "a" → "ab".');
   });
   it("derives a note for every step with the whys keyed by marker", () => {
     const s = steps({ best: 0 }, { best: 2 });

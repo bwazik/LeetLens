@@ -17,7 +17,7 @@ export function show(value: unknown): string {
   return String(value);
 }
 
-/** One event as one sentence. `label` turns a view id into the name on screen. */
+/** One event as one sentence. `label` turns a view id into the name the sentence uses: the variable, as the code spells it. */
 export function sentence(event: Event, label: (view: string) => string): string {
   const name = label(event.view);
   switch (event.type) {
@@ -56,11 +56,10 @@ export function sentence(event: Event, label: (view: string) => string): string 
 
 /** What changed at this beat, as one line of text. */
 export function whatChanged(prev: Step | undefined, cur: Step, views: ViewSpec[]): string {
-  const labelOf = (id: string) => views.find((v) => v.id === id)?.label ?? id;
   const events = eventsFor(prev, cur, views);
   if (events.length === 0) return prev ? "Nothing drawn changes here" : "Start";
   // Every change is named. A count of the ones left out would be a shrug.
-  const text = events.map((e) => sentence(e, labelOf)).join(", ");
+  const text = events.map((e) => sentence(e, (id) => id)).join(", ");
   return prev ? text : "Start: " + text;
 }
 
