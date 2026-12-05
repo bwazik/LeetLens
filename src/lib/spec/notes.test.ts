@@ -46,6 +46,27 @@ describe("derived notes", () => {
       "l moves 0 → 1.",
     );
   });
+  it("reports one move when two overlays share a variable", () => {
+    const v: ViewSpec[] = [
+      {
+        kind: "array",
+        id: "a",
+        label: "a",
+        source: "a",
+        pointers: [{ name: "day", indexSource: "i" }],
+      },
+      {
+        kind: "array",
+        id: "b",
+        label: "b",
+        source: "b",
+        pointers: [{ name: "day", indexSource: "i" }],
+      },
+    ];
+    const [p, c] = steps({ a: [1, 2], b: [3, 4], i: 0 }, { a: [1, 2], b: [3, 4], i: 1 });
+    expect(noteFor(p, c, v)).toBe("day moves 0 → 1.");
+    expect(noteFor(undefined, p, v)).toBe("Start: day at 0.");
+  });
   it("describes the first beat as the start", () => {
     const [first] = steps({ height: [1, 8], l: 0, best: 0 });
     expect(noteFor(undefined, first, views)).toBe("Start: l at 0, best = 0.");

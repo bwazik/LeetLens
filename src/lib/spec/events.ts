@@ -130,10 +130,18 @@ function valueEvents(view: ViewSpec, prev: Step | undefined, cur: Step): Event[]
 }
 
 /** Pointers named on an array view move when their index source changes. */
-function pointerEvents(view: ViewSpec, prev: Step | undefined, cur: Step): Event[] {
+function pointerEvents(
+  view: ViewSpec,
+  prev: Step | undefined,
+  cur: Step,
+  reported: Set<string>,
+): Event[] {
   if (view.kind !== "array" || !view.pointers) return [];
   const out: Event[] = [];
   for (const p of view.pointers) {
+    // Two overlays on one variable are one move: say it once.
+    if (reported.has(p.indexSource)) continue;
+    reported.add(p.indexSource);
     const to = plain(cur.vars[p.indexSource]);
     const from = prev ? plain(prev.vars[p.indexSource]) : undefined;
     if (prev && same(from, to)) continue;
@@ -155,9 +163,10 @@ export function eventsFor(prev: Step | undefined, cur: Step, views: ViewSpec[]):
     views.flatMap((v) => (v.kind === "array" ? (v.pointers ?? []).map((p) => p.indexSource) : [])),
   );
   const out: Event[] = [];
+  const reported = new Set<string>();
   for (const view of views) {
     if (view.kind === "scalar" && pointerSources.has(view.source)) continue;
-    out.push(...valueEvents(view, prev, cur), ...pointerEvents(view, prev, cur));
+    out.push(...valueEvents(view, prev, cur), ...pointerEvents(view, prev, cur, reported));
   }
   return out;
 }
