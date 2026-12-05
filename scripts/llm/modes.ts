@@ -5,9 +5,10 @@
  *
  * propose: the JSON proposal of approaches.
  * draft:   the first write of a file.
- * repair:  a file written again after a gate or a check named it.
+ * repair:  a file written again after a gate or a check named it. It rewrites the
+ *          whole file, so it gets the same cap as a draft.
  */
-export const MODE_TOKENS = { propose: 2000, draft: 3000, repair: 1500 } as const;
+export const MODE_TOKENS = { propose: 2000, draft: 3000, repair: 3000 } as const;
 
 export type Mode = keyof typeof MODE_TOKENS;
 

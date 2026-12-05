@@ -270,7 +270,7 @@ describe("the token cap per mode", () => {
   it("a file written for the first time is a draft, a rewritten one is a repair", () => {
     expect(writeMode(false)).toBe("draft");
     expect(writeMode(true)).toBe("repair");
-    expect(MODE_TOKENS).toEqual({ propose: 2000, draft: 3000, repair: 1500 });
+    expect(MODE_TOKENS).toEqual({ propose: 2000, draft: 3000, repair: 3000 });
   });
   it("sends the cap it was given, and the draft cap when none is given", async () => {
     const sent: number[] = [];
@@ -285,8 +285,8 @@ describe("the token cap per mode", () => {
       apiKey: "k",
       fetcher: capture,
     });
-    await client.generate({ prompt: "p", maxTokens: MODE_TOKENS.repair });
+    await client.generate({ prompt: "p", maxTokens: 1234 });
     await client.generate({ prompt: "p" });
-    expect(sent).toEqual([1500, 3000]);
+    expect(sent).toEqual([1234, 3000]);
   });
 });
