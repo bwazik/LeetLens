@@ -52,7 +52,12 @@ export function layout(views: ViewSpec[], limits: Limits = LIMITS): LayoutResult
   const structures = rest.filter((v) => v.kind !== "scalar").map((v) => v.id);
   const scalars = rest.filter((v) => v.kind === "scalar").map((v) => v.id);
 
-  let groups: string[][] = [...structures.map((id) => [id]), ...(scalars.length ? [scalars] : [])];
+  // One structure and its scalars read as one thing (the queue and the best so
+  // far), so they share a panel instead of leaving the structure half a column.
+  let groups: string[][] =
+    structures.length === 1 && scalars.length > 0
+      ? [[...structures, ...scalars]]
+      : [...structures.map((id) => [id]), ...(scalars.length ? [scalars] : [])];
   // Too many panels: the structures share one, the scalars keep theirs.
   if (groups.length > limits.panels)
     groups = [...(structures.length ? [structures] : []), ...(scalars.length ? [scalars] : [])];

@@ -65,6 +65,13 @@ for (const key of Object.keys(CONVERSIONS)) {
           if (was?.kind === "scalar")
             expect(now?.kind === "scalar" && !!now.emphasis).toBe(!!was.emphasis);
         }
+        // Panels group the same views in the same order as legacy. The Player
+        // sizes a panel from how many it holds, so equal grouping is equal widths.
+        const mapped = (legacy.layout?.panels ?? []).map((p) =>
+          p.views.map((id) => CONVERSIONS[key].ids[id]),
+        );
+        expect(result.plan.layout?.panels?.map((p) => p.views)).toEqual(mapped);
+        expect(result.plan.layout?.canvas).toBe(CONVERSIONS[key].ids[legacy.layout?.canvas ?? ""]);
         // The hint under each title is legacy's hint.
         for (const [legacyId, derivedId] of Object.entries(CONVERSIONS[key].ids)) {
           const was = legacy.views.find((v) => v.id === legacyId);

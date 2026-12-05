@@ -55,3 +55,24 @@ describe("layout", () => {
     expect(LIMITS.panels).toBe(2);
   });
 });
+
+describe("one structure with its scalars", () => {
+  it("shares a panel, so the structure does not sit in a half-empty column", () => {
+    expect(layout([arr("nums"), queue("window"), scalar("best")])).toEqual({
+      ok: true,
+      layout: { canvas: "nums", panels: [{ id: "panel-1", views: ["window", "best"] }] },
+    });
+  });
+  it("keeps two structures apart, each in its own panel", () => {
+    expect(layout([arr("a"), arr("b"), stack("s")])).toEqual({
+      ok: true,
+      layout: {
+        canvas: "a",
+        panels: [
+          { id: "panel-1", views: ["b"] },
+          { id: "panel-2", views: ["s"] },
+        ],
+      },
+    });
+  });
+});
