@@ -112,7 +112,12 @@ export interface ViewNode {
   state?: string;
 }
 
-function inlineValue(v: TaggedValue): string | number {
+function inlineValue(v: TaggedValue | null | undefined): string | number {
+  // A recorded array can reach a view with a hole in it: an array built by
+  // writing from the far end (`res[res.length - 1] = ...`) has no entries at the
+  // start, and the plan crosses the server/client boundary as plain JSON, where
+  // a hole arrives as null. Both draw as an empty cell, never as a crash.
+  if (v === null || v === undefined) return "";
   return v.t === "num" ? v.v : renderValue(v);
 }
 
@@ -128,13 +133,15 @@ function inlineValue(v: TaggedValue): string | number {
 export function toItems(v: TaggedValue | undefined, identity: ViewIdentity = "slot"): ViewItem[] {
   if (!v) return [];
   if (v.t === "arr" || v.t === "set") {
-    return v.items.map((item, idx) => ({
-      id:
-        v.id +
-        (identity === "value" ? ":v:" : ":") +
-        (identity === "value" ? inlineValue(item) : String(idx)),
-      value: inlineValue(item),
-    }));
+    // Array.from, not map: map skips holes, so a sparse array would come back
+    // short and every cell after the hole would sit one slot left of its index.
+    return Array.from(v.items, (item, idx) => {
+      const value = inlineValue(item);
+      return {
+        id: v.id + (identity === "value" ? ":v:" : ":") + (identity === "value" ? value : String(idx)),
+        value,
+      };
+    });
   }
   return [];
 }
@@ -148,7 +155,12 @@ export function toItems(v: TaggedValue | undefined, identity: ViewIdentity = "sl
  */
 export function toNodes(v: TaggedValue | undefined, state?: TaggedValue): ViewNode[] {
   if (!v) return [];
-  const states = state && state.t === "arr" ? state.items.map((item) => renderValue(item)) : [];
+  const states =
+    state && state.t === "arr"
+      ? Array.from(state.items, (item) =>
+          item === null || item === undefined ? "" : renderValue(item),
+        )
+      : [];
   if (v.t === "set") {
     return v.items.map((item, index) => ({
       id: v.id + ":v:" + renderValue(item),

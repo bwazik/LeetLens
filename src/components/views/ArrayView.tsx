@@ -38,10 +38,13 @@ export function ArrayView({
     <div className="row" role="list" aria-label="array">
       {items.map((item, idx) => {
         const here = (pointers ?? []).filter((pointer) => pointer.index === idx);
+        // A hole in a recorded array arrives as an undefined item. The slot is
+        // still a slot, so it draws as an empty cell and the row keeps its width.
+        const key = item?.id ?? viewId + ":hole:" + String(idx);
         const hot = here.length > 0;
         return (
           <motion.div
-            key={item.id}
+            key={key}
             layout
             transition={spring}
             role="listitem"
@@ -70,7 +73,7 @@ export function ArrayView({
                 .filter(Boolean)
                 .join(" ")}
             >
-              {String(item.value)}
+              {item === undefined || item === null ? "" : String(item.value)}
               {hot ? <Pulse token={pulseToken} transition={spring} /> : null}
             </div>
           </motion.div>

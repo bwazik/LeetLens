@@ -32,14 +32,14 @@ function tonesOf(step: Step, source: string | undefined): string[] | undefined {
   if (!source) return undefined;
   const value = step.vars[source];
   if (!value || value.t !== "arr") return undefined;
-  return value.items.map((item) => (item.t === "str" ? item.v : ""));
+  return Array.from(value.items, (item) => (item && item.t === "str" ? item.v : ""));
 }
 
 function numbersOf(step: Step, source: string | undefined): number[] {
   if (!source) return [];
   const value = step.vars[source];
   if (!value || value.t !== "arr") return [];
-  return value.items.map((item) => (item.t === "num" ? item.v : -1));
+  return Array.from(value.items, (item) => (item && item.t === "num" ? item.v : -1));
 }
 
 function numberOf(step: Step, source: string | undefined): number {
@@ -52,8 +52,8 @@ function stringsOf(step: Step, source: string | undefined): string[] {
   if (!source) return [];
   const value = step.vars[source];
   if (!value || value.t !== "arr") return [];
-  return value.items.map((item) =>
-    item.t === "str" ? item.v : item.t === "num" ? String(item.v) : "",
+  return Array.from(value.items, (item) =>
+    item && item.t === "str" ? item.v : item && item.t === "num" ? String(item.v) : "",
   );
 }
 
