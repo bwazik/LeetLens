@@ -43,3 +43,22 @@ UPDATE_README=1 npx vitest run src/demos/readme.test.ts
 ## The gates
 
 The checks run against one problem: contract, state, pointers, beats, execute, differential, examples, markers, readable, visible, reach, goldens. They are the same gates the generator runs before it is allowed to register a problem, so a generated problem and a hand-written one are held to one standard.
+
+## The spec path suites
+
+All of these are in `test:ci` (`package.json`), so CI runs them. Run one with `npx vitest run <file>`.
+
+- `src/lib/spec/schema.test.ts` — what a valid WalkSpec is, and the enum errors a repair prompt can quote.
+- `src/lib/spec/analyze.test.ts` — marker grammar, undeclared names, banned constructs, `draw: false` rules, detail names.
+- `src/lib/spec/kinds.test.ts`, `adapters.test.ts`, `tones.test.ts`, `layout.test.ts` — one test file per derived module: kind resolution, the ViewSpec an adapter writes, tone rules, panel grouping.
+- `src/lib/spec/notes.test.ts` — notes: what changed, the redundancy rule, titles lowercased mid-sentence.
+- `src/lib/spec/detail.test.ts` — `draw: false` and `detail`: schema, analysis errors, and a compile that records a value without drawing it.
+- `src/lib/spec/compile.test.ts` — a WalkSpec in, a Plan out, end to end, and each failing stage reports its errors.
+- `scripts/spec/conformance.test.ts` — the guard. For every approach in `CONVERSIONS` (`scripts/spec/convert.ts`) and on every example input: each legacy view's values equal the derived values at every step (pointers as the cell they hit, tone rows), and titles, hints, emphasis, legend, quote, panel grouping and canvas equal legacy's. It also asserts the numbers a note states (#84 height, width, area; #11 area) equal legacy's. Note text is not compared word for word, because derived notes differ on purpose. It also checks that each of the five problems' approaches is either converted or listed in `NOT_CONVERTED` with a reason.
+- `scripts/spec/context-audit.test.ts` — the conversion scoreboard: which legacy approaches pass a `context`, and whether the spec path covers each key (a derived tone rule, the opt-in `clamp`, or a computed watch). A key nothing covers keeps its problem legacy. `npm run audit:context` prints it.
+
+**The rule.** A problem converted from legacy ships with its row in `CONVERSIONS` (or an entry in `NOT_CONVERTED` with the reason). The conformance loop then covers it with no new test code, and the test must pass on every input. A new spec problem has no legacy plan to compare with, so it ships with its own compile test and passes the existing gates (`npm run gates`). `src/demos/contract.test.tsx` is not in `test:ci`, so run it with `npm test` before landing. Never loosen the conformance check, edit a golden or change a legacy file to make a conversion pass: fix the spec, or report that the approach does not convert.
+
+**Adding a test file.** Append it to the first `vitest run` list in `package.json` `test:ci`, or CI will not run it. The list is not the whole suite, so `npm test` runs more than CI does.
+
+**How CI is wired for these.** `ci.yml` is one job: `npm ci`, `next typegen`, `tsc --noEmit`, lint, `npm run test:ci`, then a compile-only `next build`. Nothing in the spec path needs a network or a key. A red CI on any of these suites is a real failure to report, not a reason to skip a test.

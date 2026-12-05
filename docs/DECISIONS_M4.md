@@ -1,6 +1,6 @@
-# Spec path: decisions
+# M4 decisions: the spec path, derived notes and presentation
 
-For a contributor (human or model) who needs to know why the spec path is built this way. Code lives in `src/lib/spec/` (schema, analyze, kinds, adapters, events, notes, layout, tones, compile) and `scripts/spec/` (convert, conformance, context-audit). Read this before changing how a note or a view is produced.
+For a contributor (human or model) who needs to know why the spec path is built this way. Start with [ARCHITECTURE.md](ARCHITECTURE.md) for how it fits together and [TESTING.md](TESTING.md) for the guard. Code lives in `src/lib/spec/` (schema, analyze, kinds, adapters, events, notes, layout, tones, compile) and `scripts/spec/` (convert, conformance, context-audit). Read this before changing how a note or a view is produced.
 
 ## 1. The note model
 
