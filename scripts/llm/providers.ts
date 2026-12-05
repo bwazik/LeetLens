@@ -3,6 +3,7 @@
  * call, turns the reply into plain text, and sorts failures into two classes:
  * rate/quota (move on) and service (also move on, but reported differently).
  */
+import { MODE_TOKENS } from "./modes";
 import {
   LlmRateLimitError,
   LlmServiceError,
@@ -99,6 +100,15 @@ async function post(
   }
 }
 
+/**
+ * The model the provider says answered. A configured name can be an alias that
+ * routes elsewhere, so a recorded reply names what the response itself reports,
+ * and falls back to the configured name when the response does not say.
+ */
+export function resolvedModel(reported: unknown, configured: string): string {
+  return typeof reported === "string" && reported.trim() ? reported.trim() : configured;
+}
+
 function nonEmpty(
   provider: string,
   model: string,
@@ -181,18 +191,19 @@ export function openAiCompatible(config: OpenAiCompatibleConfig): LlmClient {
         {
           model: config.model,
           messages,
-          max_tokens: request.maxTokens ?? 8000,
+          max_tokens: request.maxTokens ?? MODE_TOKENS.draft,
           ...(config.reasoningEffort ? { reasoning_effort: config.reasoningEffort } : {}),
           ...(request.json ? { response_format: { type: "json_object" } } : {}),
         },
       )) as {
+        model?: unknown;
         choices?: Array<{ message?: { content?: unknown }; finish_reason?: unknown }>;
         usage?: { prompt_tokens?: number; completion_tokens?: number };
       };
       const used = body.usage;
       return nonEmpty(
         config.provider,
-        config.model,
+        resolvedModel(body.model, config.model),
         openAiText(body.choices?.[0]?.message?.content),
         typeof used?.prompt_tokens === "number" && typeof used.completion_tokens === "number"
           ? { input: used.prompt_tokens, output: used.completion_tokens }
@@ -225,7 +236,7 @@ export function gemini(config: GeminiConfig): LlmClient {
           contents: [{ role: "user", parts: [{ text: request.prompt }] }],
           ...(request.system ? { systemInstruction: { parts: [{ text: request.system }] } } : {}),
           generationConfig: {
-            maxOutputTokens: request.maxTokens ?? 8000,
+            maxOutputTokens: request.maxTokens ?? MODE_TOKENS.draft,
             ...(request.json ? { responseMimeType: "application/json" } : {}),
           },
         },
@@ -235,7 +246,7 @@ export function gemini(config: GeminiConfig): LlmClient {
       ).usageMetadata;
       return nonEmpty(
         "gemini",
-        config.model,
+        resolvedModel((body as { modelVersion?: unknown }).modelVersion, config.model),
         geminiText(body),
         typeof meta?.promptTokenCount === "number"
           ? { input: meta.promptTokenCount, output: meta.candidatesTokenCount ?? 0 }

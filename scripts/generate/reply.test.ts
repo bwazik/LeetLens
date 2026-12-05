@@ -159,7 +159,7 @@ describe("a failing write reply", () => {
     ]);
     const body = readFileSync(path.join(root, ".generate-debug", saved[0] ?? ""), "utf8");
     expect(body).toMatch(/finish_reason: length/);
-    expect(body).toMatch(/max_tokens_sent: 16000/);
+    expect(body).toMatch(/max_tokens_sent: 3000/);
     expect(body).toContain('let s = "half');
   });
 

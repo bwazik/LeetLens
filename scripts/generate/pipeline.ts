@@ -5,6 +5,7 @@
  * The model client and the gate runner are passed in, so every test runs on
  * recorded replies and a stub or the real isolated gates, never a live model.
  */
+import { MODE_TOKENS, writeMode } from "../llm/modes";
 import { viewsFile } from "./slots";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -82,12 +83,11 @@ export type PipelineResult =
     }
   | { status: "failed"; id: string; attempts: number; reason: string; gates: string };
 
-const MAX_TOKENS = 16000;
-
 function captureReply(
   dir: string,
   id: string,
   label: string,
+  maxTokens: number,
   reply: {
     text: string;
     provider: string;
@@ -102,7 +102,7 @@ function captureReply(
       "provider: " + reply.provider,
       "model: " + reply.model,
       "finish_reason: " + (reply.finishReason ?? "unreported"),
-      "max_tokens_sent: " + String(MAX_TOKENS),
+      "max_tokens_sent: " + String(maxTokens),
       "chars: " + String(reply.text.length),
       reply.usage
         ? "tokens: " + String(reply.usage.input) + " in, " + String(reply.usage.output) + " out"
@@ -333,12 +333,13 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
         .update(promptHash + prompt)
         .digest("hex");
       input.onProgress?.({ stage: "asking", attempt, of: tries });
+      const maxTokens = MODE_TOKENS[writeMode(current[target] !== undefined)];
       let reply: Awaited<ReturnType<LlmClient["generate"]>>;
       try {
         reply = await input.client.generate({
           system: WRITE_SYSTEM,
           prompt,
-          maxTokens: MAX_TOKENS,
+          maxTokens,
         });
       } catch (error) {
         // No model answered: leave nothing behind, then let the caller see why.
@@ -352,6 +353,7 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
           input.captureDir,
           names.id,
           "try" + String(attempt) + (first ? "" : "-" + target),
+          maxTokens,
           reply,
         );
       }

@@ -2,6 +2,7 @@
  * Step one of the generator: ask the model for approaches, validate the reply,
  * and on a bad reply say what was wrong and ask again, a bounded number of times.
  */
+import { MODE_TOKENS } from "../llm/modes";
 import { PATTERNS } from "../../src/demos/patterns";
 import { SLOTS, SLOT_KINDS, VAR_NOTES, VAR_TYPES } from "./slots";
 import type { LlmClient } from "../llm/types";
@@ -144,7 +145,7 @@ export async function propose(
       system: SYSTEM,
       prompt: buildPrompt(problem, feedback),
       json: true,
-      maxTokens: 2000,
+      maxTokens: MODE_TOKENS.propose,
     });
     usage.input += reply.usage?.input ?? 0;
     usage.output += reply.usage?.output ?? 0;

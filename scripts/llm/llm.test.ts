@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { chain, chainFromEnv } from "./chain";
+import { MODE_TOKENS, writeMode } from "./modes";
 import { classify, gemini, geminiText, openAiCompatible, openAiText } from "./providers";
 import {
   LlmExhaustedError,
@@ -233,5 +234,59 @@ describe("finish reason and timeout", () => {
   it("allows five minutes per request", async () => {
     const { REQUEST_TIMEOUT_MS } = await import("./providers");
     expect(REQUEST_TIMEOUT_MS).toBe(300_000);
+  });
+});
+
+describe("the model a reply names", () => {
+  it("records the model the OpenAI-style response reports, not the configured alias", async () => {
+    const client = openAiCompatible({
+      provider: "groq",
+      baseUrl: "https://x",
+      model: "alias-model",
+      apiKey: "k",
+      fetcher: reply(200, { ...OPENCODE_HAIKU, model: "real-model-0613" }),
+    });
+    expect((await client.generate({ prompt: "p" })).model).toBe("real-model-0613");
+  });
+  it("records Gemini's modelVersion", async () => {
+    const client = gemini({
+      model: "gemini-2.5-flash",
+      apiKey: "k",
+      fetcher: reply(200, { ...GEMINI_OK, modelVersion: "gemini-3.5-flash-lite" }),
+    });
+    expect((await client.generate({ prompt: "p" })).model).toBe("gemini-3.5-flash-lite");
+  });
+  it("falls back to the configured name when the response does not say", async () => {
+    const client = gemini({
+      model: "gemini-2.5-flash",
+      apiKey: "k",
+      fetcher: reply(200, GEMINI_OK),
+    });
+    expect((await client.generate({ prompt: "p" })).model).toBe("gemini-2.5-flash");
+  });
+});
+
+describe("the token cap per mode", () => {
+  it("a file written for the first time is a draft, a rewritten one is a repair", () => {
+    expect(writeMode(false)).toBe("draft");
+    expect(writeMode(true)).toBe("repair");
+    expect(MODE_TOKENS).toEqual({ propose: 2000, draft: 3000, repair: 1500 });
+  });
+  it("sends the cap it was given, and the draft cap when none is given", async () => {
+    const sent: number[] = [];
+    const capture: Fetch = async (_url, init) => {
+      sent.push(JSON.parse(String(init.body)).max_tokens);
+      return new Response(JSON.stringify(OPENCODE_HAIKU), { status: 200 });
+    };
+    const client = openAiCompatible({
+      provider: "x",
+      baseUrl: "https://x",
+      model: "m",
+      apiKey: "k",
+      fetcher: capture,
+    });
+    await client.generate({ prompt: "p", maxTokens: MODE_TOKENS.repair });
+    await client.generate({ prompt: "p" });
+    expect(sent).toEqual([1500, 3000]);
   });
 });
