@@ -49,6 +49,7 @@ import {
 } from "./execute";
 import { parseRepair, repairPrompt, REPAIR_SYSTEM } from "./repair";
 import { checkStatic, digestOf, hashPairs } from "./static";
+import { draftReference } from "./reference";
 import type { DraftBundle } from "../../src/lib/spec/schema";
 
 export type Stage = "draft" | "repair" | "redraft";
@@ -198,6 +199,12 @@ export interface ControllerDeps {
    * reply, so this defaults to false.
    */
   referenceIsIndependent?: boolean;
+  /**
+   * Whether the reference is written by its own blind call after the solution passes
+   * its static checks. On, the reference never sees the solution, so B3 compares two
+   * independent answers. Off, the draft's own reference stands.
+   */
+  blindReference?: boolean;
   /** Replaceable so a test need not start a child process. */
   runChecks?: (bundle: DraftBundle) => SpecReport;
 }
@@ -237,6 +244,7 @@ export async function runLoop(deps: ControllerDeps): Promise<Outcome> {
       });
   };
 
+  let blindDone = false;
   const dir = problemDir(facts.number, facts.slug).replace("src/problems", ".scratch");
   const runChecks =
     deps.runChecks ??
@@ -364,6 +372,52 @@ export async function runLoop(deps: ControllerDeps): Promise<Outcome> {
       continue;
     }
     await gate(n, "A2-A4", true);
+
+    // The blind reference: once per run, after the solution has passed its static
+    // checks, so B3 compares two answers that never saw each other.
+    if (deps.blindReference === true && !blindDone) {
+      if (calls >= callBudget)
+        return finish({
+          status: "failed",
+          reason: "budget",
+          detail: "the call budget (" + String(callBudget) + ") is spent",
+          history,
+          calls,
+        });
+      try {
+        const ref = await draftReference(client, facts, n);
+        calls += 1;
+        if (ref.parse.ok) {
+          bundle = { ...bundle, reference: ref.parse.lines };
+          blindDone = true;
+        }
+        await gate(
+          n,
+          "reference",
+          ref.parse.ok,
+          undefined,
+          ref.parse.ok ? undefined : ref.parse.issues[0],
+        );
+      } catch (error) {
+        if (error instanceof RouterStopped)
+          return finish({
+            status: "failed",
+            reason: error.reason,
+            detail: error.message,
+            history,
+            calls,
+          });
+        if (error instanceof LlmExhaustedError)
+          return finish({
+            status: "failed",
+            reason: "provider",
+            detail: error.message,
+            history,
+            calls,
+          });
+        throw error;
+      }
+    }
 
     // B
     const report = runChecks(bundle);

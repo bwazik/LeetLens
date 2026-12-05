@@ -102,6 +102,9 @@ async function runSpec(input: {
     },
     root: input.root,
     callBudget: RUN_CALL_BUDGET,
+    // The reference is written by its own blind call: B3 compares two answers that
+    // never saw each other, instead of one reply agreeing with itself.
+    blindReference: true,
   });
   if (outcome.status !== "verified") {
     console.log(JSON.stringify(outcome, null, 2));

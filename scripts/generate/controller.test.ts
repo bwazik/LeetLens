@@ -6,6 +6,7 @@ import { LlmExhaustedError, type LlmClient, type LlmRequest, type LlmResult } fr
 import { exampleBundle } from "./draft";
 import { classOf, ladder, runLoop, type Attempt } from "./controller";
 import type { SpecReport } from "./execute";
+import type { DraftBundle } from "../../src/lib/spec/schema";
 
 const facts = facts11 as Parameters<typeof runLoop>[0]["facts"];
 const good = () => JSON.stringify(exampleBundle());
@@ -150,6 +151,57 @@ describe("the classes", () => {
     expect(classOf([{ id: "B3" }])).toBe("answer");
     // One answer failure decides it, even beside shape failures.
     expect(classOf([{ id: "B5" }, { id: "B3" }])).toBe("answer");
+  });
+});
+
+describe("the blind reference", () => {
+  it("asks for the reference in its own call, after the solution passes A2 to A4", async () => {
+    const seen: DraftBundle[] = [];
+    const client = scripted([
+      { text: good() },
+      { text: JSON.stringify({ reference: ["function maxArea(height) {", "  return 0;", "}"] }) },
+    ]);
+    const out = await runLoop(
+      deps(client, {
+        blindReference: true,
+        runChecks: (b) => {
+          seen.push(structuredClone(b));
+          return passing;
+        },
+      }),
+    );
+    expect(out.status).toBe("verified");
+    expect(client.calls).toHaveLength(2);
+    expect(client.calls[1].meta?.stage).toBe("reference");
+    expect(client.calls[1].prompt).toContain("maxArea(height: integer[])");
+    expect(client.calls[1].prompt).not.toContain("Two Pointers");
+    expect(seen[0]?.reference).toEqual(["function maxArea(height) {", "  return 0;", "}"]);
+  });
+
+  it("keeps the draft's own reference when the blind call does not parse, and goes on", async () => {
+    const own = exampleBundle().reference;
+    const client = scripted([{ text: good() }, { text: "not json at all" }]);
+    const out = await runLoop(deps(client, { blindReference: true }));
+    expect(out.status).toBe("verified");
+    if (out.status === "verified") expect(out.bundle.reference).toEqual(own);
+    expect(client.calls).toHaveLength(2);
+  });
+
+  it("asks once, not once per attempt", async () => {
+    let n = 0;
+    const client = scripted([
+      { text: good() },
+      { text: JSON.stringify({ reference: ["function maxArea(height) {", "  return 0;", "}"] }) },
+      { text: JSON.stringify({ pattern: "Two Pointers" }) },
+    ]);
+    const out = await runLoop(
+      deps(client, {
+        blindReference: true,
+        runChecks: () => (++n === 1 ? failing() : passing),
+      }),
+    );
+    expect(out.status).toBe("verified");
+    expect(client.calls.filter((c) => c.meta?.stage === "reference")).toHaveLength(1);
   });
 });
 
