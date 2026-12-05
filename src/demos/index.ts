@@ -49,8 +49,11 @@ import { demo as mergeIntervals56 } from "./mergeIntervals56";
 import { demo as containerWithMostWaterTwoPointers11 } from "./containerWithMostWaterTwoPointers11";
 import type { DemoSpec } from "../lib/demo";
 
-/** The hand-written folders, frozen. */
-export const LEGACY_PROBLEMS: DemoSpec[] = [
+/**
+ * Every problem the site can show: the legacy folders, then (last) the problems
+ * written as data. The generator edits this literal as text, so it stays one array.
+ */
+export const PROBLEMS: DemoSpec[] = [
   decodeString394,
   twoSum167,
   tree102,
@@ -93,7 +96,5 @@ export const LEGACY_PROBLEMS: DemoSpec[] = [
   slidingWindowMaximum239,
   mergeIntervals56,
   containerWithMostWaterTwoPointers11,
+  ...specProblems,
 ];
-
-/** Every problem the site can show: the legacy folders, then the problems written as data. */
-export const PROBLEMS: DemoSpec[] = [...LEGACY_PROBLEMS, ...specProblems];
