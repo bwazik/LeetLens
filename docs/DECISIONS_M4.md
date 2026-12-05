@@ -55,3 +55,10 @@ The 42 legacy plans are the reference. `scripts/spec/conformance.ts` compares a 
 - Note text is NOT compared word for word (derived notes differ on purpose). What is compared is the numbers a note must state: #84's pop and flush height, width and area, and #11's area, against legacy's own note on every input.
 
 **Rule for a contributor: every converted view and every number a note states must equal legacy's on every input. If conformance fails, fix the spec or report that the approach does not convert. Never loosen the check, edit a golden or change a legacy file to make it pass.**
+
+## 7. Known gaps in the draft checks (M6)
+
+The checks on a model's draft are in `scripts/generate/static.ts` (A2 to A4, no model code runs) and, later, the run checks (B-tier). Two places where the plan's wording of A2 is not what the code enforces:
+
+- **A kept-but-undrawn collection is a warning, not a failure.** The plan's A2 says "every collection the code keeps is watched or explicitly ignored". The schema has no way to say "ignored", so `checkStatic` reports such a collection in `warnings` and does not fail the draft. Do not read the A2 list and assume this rule is enforced. Decision (owner, 5 Dec 2026): leave it a warning. If the pilot produces a spec that keeps a collection it does not watch, add an `ignore` field to the schema then, with a test, and make it a failure.
+- **"`as` and overlays fit" and "the layout fits LIMITS" land as B1 failures, not A2.** Both need the values a run recorded: an `as` or an overlay is judged against the kind of value the variable actually held, and the layout against how many views and cells the real input draws. That is `resolve`, `adapt` and `layout` in the compile, which run the code. Running them in the A-tier would mean running model code there, and the plan keeps the A-tier free of it. So a bad `as` or an overlay on the wrong kind is reported by the first run (B1), with the compile stage as its rule id.
