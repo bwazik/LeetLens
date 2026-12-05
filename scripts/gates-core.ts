@@ -643,7 +643,14 @@ function goldenGate(spec: DemoSpec, options: GateOptions): GateResult {
 /** Every tagged value inside one recorded value, itself included. */
 function leaves(value: TaggedValue, out: TaggedValue[] = []): TaggedValue[] {
   out.push(value);
-  if (value.t === "arr" || value.t === "set") value.items.forEach((item) => leaves(item, out));
+  // A hole is walked as a null instead of being skipped: an array built by
+  // writing from the far end has empty slots at the start, and those slots draw
+  // as nothing where a value should be - the same failure as a recorded null.
+  // forEach skips them, so this walks the indexes.
+  if (value.t === "arr" || value.t === "set")
+    Array.from(value.items, (item) => item ?? ({ t: "null" } as TaggedValue)).forEach((item) =>
+      leaves(item, out),
+    );
   else if (value.t === "map") {
     value.entries.forEach(([key, inner]) => {
       leaves(key, out);

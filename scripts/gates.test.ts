@@ -499,6 +499,26 @@ describe("the gates that would have caught the 739 picture", () => {
     expect(gate?.message).toContain("`todayTemp`");
   });
 
+  it("catches a hole in a drawn array", () => {
+    // An answer array filled from the far end has empty slots at the start, and
+    // forEach skipped them, so a hole read as a clean beat. #977 landed this
+    // way and its first five steps could not be drawn.
+    const holed = withPlan((plan) => ({
+      ...plan,
+      steps: plan.steps.map((step, index) => {
+        if (index !== 1) return step;
+        const waits = step.vars.waits;
+        if (waits === undefined || waits.t !== "arr") return step;
+        const items = new Array(waits.items.length) as typeof waits.items;
+        return { ...step, vars: { ...step.vars, waits: { ...waits, items } } };
+      }),
+    }));
+    const gate = gateOf(holed, "readable");
+    expect(gate?.ok).toBe(false);
+    expect(gate?.message).toContain("a beat never renders undefined, NaN or null");
+    expect(gate?.message).toContain("`waits`");
+  });
+
   it("catches two beats that say the same thing", () => {
     // Every push beat of the old demo carried one boilerplate sentence.
     const repeated = withPlan((plan) => ({
