@@ -1,0 +1,396 @@
+/**
+ * analyze.ts - what can be known about a WalkSpec before anything runs.
+ *
+ * Authoring time only: milliseconds, no model code executed. It reads `code`
+ * with the TypeScript parser and ESLint's `no-undef`, and reuses the marker
+ * scanner `run.ts` runs on plus the parser cross-check the gates use, so a beat
+ * lands on the same line here as it does at run time. These are checks A2 to A4
+ * of the plan (the resolve check that needs recordings lives in kinds.ts).
+ *
+ * Node only: it imports the gates' parser helper.
+ */
+import { Linter } from "eslint";
+import ts from "typescript";
+import { expectedMarkerLine, keptStructures } from "../../../scripts/gates-core";
+import { scanStatements, statementBefore } from "../trace/markers";
+import type { Watch, WalkSpec } from "./schema";
+
+/** The beat line, as run.ts reads it: `// @step key`, optionally `if <expr>`. */
+const STEP_MARKER = /^\s*\/\/\s*@step\s+([A-Za-z0-9_-]+)(?:\s+if\s+(.+?))?\s*$/;
+
+export interface Marker {
+  key: string;
+  /** 1-based line of the marker comment in `code`. */
+  line: number;
+  /** 1-based line of the statement it follows, in `code`. */
+  after: number;
+  guard?: string;
+}
+
+export interface Analysis {
+  markers: Marker[];
+  /** Marker keys, once each, in order of first appearance. */
+  keys: string[];
+  /** Every name declared in the function (parameters and locals, function-wide). */
+  declared: string[];
+  /** Collections the code keeps that no watch entry draws. A warning, not a failure. */
+  unwatched: string[];
+  errors: string[];
+}
+
+/** Names an expression may read without declaring them. */
+export const GLOBALS = [
+  "Math",
+  "Number",
+  "String",
+  "Boolean",
+  "Array",
+  "Object",
+  "Map",
+  "Set",
+  "JSON",
+  "Infinity",
+  "NaN",
+  "undefined",
+  "parseInt",
+  "parseFloat",
+  "isNaN",
+  "isFinite",
+];
+
+/** Escape hatches a drawn walk never needs. */
+const BANNED = [
+  "eval",
+  "Function",
+  "require",
+  "process",
+  "globalThis",
+  "window",
+  "document",
+  "fetch",
+  "XMLHttpRequest",
+  "setTimeout",
+  "setInterval",
+  "Reflect",
+  "Proxy",
+  "__hit",
+  "__ctx",
+];
+const BANNED_PROPS = ["constructor", "__proto__", "prototype"];
+const MUTATORS = [
+  "push",
+  "pop",
+  "shift",
+  "unshift",
+  "splice",
+  "sort",
+  "reverse",
+  "fill",
+  "set",
+  "add",
+  "delete",
+  "clear",
+];
+
+const MAX_LINE = 200;
+
+function bindingNames(name: ts.BindingName, into: Set<string>): void {
+  if (ts.isIdentifier(name)) into.add(name.text);
+  else for (const el of name.elements) if (ts.isBindingElement(el)) bindingNames(el.name, into);
+}
+
+/** Names declared anywhere under `root`: parameters, let/const/var, functions, catch variables. */
+function declaredIn(root: ts.Node): Set<string> {
+  const names = new Set<string>();
+  const walk = (node: ts.Node): void => {
+    if (ts.isVariableDeclaration(node) || ts.isParameter(node)) bindingNames(node.name, names);
+    else if (ts.isFunctionDeclaration(node) && node.name) names.add(node.name.text);
+    ts.forEachChild(node, walk);
+  };
+  walk(root);
+  return names;
+}
+
+/** Identifier reads in an expression: not property names, not keys, not names the expression declares itself. */
+export function identifiersOf(expression: string): { names: string[]; problem?: string } {
+  const file = ts.createSourceFile(
+    "expr.ts",
+    "(" + expression + ");",
+    ts.ScriptTarget.Latest,
+    true,
+  );
+  const diagnostics =
+    ts.transpileModule("(" + expression + ");", { reportDiagnostics: true }).diagnostics ?? [];
+  if (diagnostics.length > 0) return { names: [], problem: "does not parse as an expression" };
+  const local = declaredIn(file);
+  const names = new Set<string>();
+  const walk = (node: ts.Node): void => {
+    if (ts.isIdentifier(node)) {
+      const parent = node.parent;
+      const isProp = ts.isPropertyAccessExpression(parent) && parent.name === node;
+      const isKey = ts.isPropertyAssignment(parent) && parent.name === node;
+      if (!isProp && !isKey && !local.has(node.text)) names.add(node.text);
+    }
+    ts.forEachChild(node, walk);
+  };
+  walk(file);
+  return { names: [...names] };
+}
+
+function watchNames(watch: Watch[]): { name: string; expr?: string; overlayVars: string[] }[] {
+  return watch.map((w) => {
+    if (typeof w === "string") return { name: w, overlayVars: [] };
+    const overlayVars = (w.overlays ?? []).flatMap((o) =>
+      o.role === "range" ? o.var.split(",").map((v) => v.trim()) : [o.var],
+    );
+    return { name: w.name, expr: w.expr, overlayVars };
+  });
+}
+
+function bannedProblems(file: ts.SourceFile): string[] {
+  const problems: string[] = [];
+  const walk = (node: ts.Node): void => {
+    const line = file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1;
+    if (
+      ts.isIdentifier(node) &&
+      BANNED.includes(node.text) &&
+      !(ts.isPropertyAccessExpression(node.parent) && node.parent.name === node)
+    )
+      problems.push("line " + String(line) + ": " + node.text + " is not allowed in a walk");
+    if (ts.isPropertyAccessExpression(node) && BANNED_PROPS.includes(node.name.text))
+      problems.push("line " + String(line) + ": ." + node.name.text + " is not allowed in a walk");
+    if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword)
+      problems.push("line " + String(line) + ": import() is not allowed in a walk");
+    ts.forEachChild(node, walk);
+  };
+  walk(file);
+  return problems;
+}
+
+/** Names a statement tree assigns or mutates: x = , x += , x++, x[i] = , x.push(). */
+function mutatedNames(root: ts.Node): Set<string> {
+  const names = new Set<string>();
+  const baseOf = (e: ts.Expression): string | null => {
+    let cur: ts.Expression = e;
+    while (
+      ts.isElementAccessExpression(cur) ||
+      ts.isPropertyAccessExpression(cur) ||
+      ts.isParenthesizedExpression(cur)
+    )
+      cur = cur.expression;
+    return ts.isIdentifier(cur) ? cur.text : null;
+  };
+  const walk = (node: ts.Node): void => {
+    if (
+      ts.isBinaryExpression(node) &&
+      node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment &&
+      node.operatorToken.kind <= ts.SyntaxKind.LastAssignment
+    ) {
+      const n = baseOf(node.left);
+      if (n) names.add(n);
+    }
+    if (
+      (ts.isPrefixUnaryExpression(node) || ts.isPostfixUnaryExpression(node)) &&
+      (node.operator === ts.SyntaxKind.PlusPlusToken ||
+        node.operator === ts.SyntaxKind.MinusMinusToken)
+    ) {
+      const n = baseOf(node.operand);
+      if (n) names.add(n);
+    }
+    if (
+      ts.isCallExpression(node) &&
+      ts.isPropertyAccessExpression(node.expression) &&
+      MUTATORS.includes(node.expression.name.text)
+    ) {
+      const n = baseOf(node.expression.expression);
+      if (n) names.add(n);
+    }
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer)
+      names.add(node.name.text);
+    ts.forEachChild(node, walk);
+  };
+  walk(root);
+  return names;
+}
+
+function lintUndefined(source: string): string[] {
+  const linter = new Linter({ configType: "flat" });
+  const globals: Record<string, "readonly"> = {};
+  for (const g of GLOBALS) globals[g] = "readonly";
+  const messages = linter.verify(
+    source,
+    [
+      {
+        files: ["**/*.js"],
+        languageOptions: { ecmaVersion: "latest", sourceType: "script", globals },
+        rules: { "no-undef": "error" },
+      },
+    ],
+    "walk.js",
+  );
+  return messages.map(
+    (m) => (m.fatal ? "syntax error on line " : "line ") + String(m.line) + ": " + m.message,
+  );
+}
+
+/** Checks A2 (names), A3 (scope) and A4 (markers). Collects every problem instead of stopping at the first. */
+export function analyzeWalk(spec: WalkSpec, entry?: string): Analysis {
+  const errors: string[] = [];
+  const source = spec.code.join("\n");
+  const lines = spec.code;
+
+  // A3: size, parse, undefined names, banned names.
+  lines.forEach((line, i) => {
+    if (line.length > MAX_LINE)
+      errors.push("line " + String(i + 1) + " is longer than " + String(MAX_LINE) + " characters");
+  });
+  const syntax = ts.transpileModule(source, { reportDiagnostics: true }).diagnostics ?? [];
+  const file = ts.createSourceFile("walk.ts", source, ts.ScriptTarget.Latest, true);
+  if (syntax.length > 0) {
+    for (const d of syntax.slice(0, 3)) {
+      const at = d.start === undefined ? 0 : file.getLineAndCharacterOfPosition(d.start).line + 1;
+      errors.push(
+        "code does not parse: line " +
+          String(at) +
+          ": " +
+          ts.flattenDiagnosticMessageText(d.messageText, " "),
+      );
+    }
+    return { markers: [], keys: [], declared: [], unwatched: [], errors };
+  }
+  errors.push(...lintUndefined(source).map((m) => "undefined name, " + m));
+  errors.push(...bannedProblems(file));
+
+  const fn = file.statements.find(
+    (s): s is ts.FunctionDeclaration =>
+      ts.isFunctionDeclaration(s) && !!s.name && (entry === undefined || s.name.text === entry),
+  );
+  if (!fn) {
+    errors.push(entry ? "code has no function named " + entry : "code has no function declaration");
+    return { markers: [], keys: [], declared: [], unwatched: [], errors };
+  }
+  const declared = declaredIn(fn);
+  declared.add(fn.name?.text ?? "");
+
+  // A4: markers.
+  const scan = scanStatements(lines);
+  const markers: Marker[] = [];
+  lines.forEach((text, index) => {
+    const m = text.match(STEP_MARKER);
+    if (!m) {
+      if (/@step\b/.test(text))
+        errors.push(
+          "line " +
+            String(index + 1) +
+            ": a marker is `// @step <key>` with an optional `if <expression>`",
+        );
+      return;
+    }
+    const above = statementBefore(scan, index);
+    const expected = expectedMarkerLine(source, index + 1);
+    if (above < 0 || expected === null) {
+      errors.push(
+        "marker " +
+          m[1] +
+          " on line " +
+          String(index + 1) +
+          " follows no statement; put it after the statement it describes",
+      );
+      return;
+    }
+    if (above + 1 !== expected)
+      errors.push(
+        "marker " +
+          m[1] +
+          " on line " +
+          String(index + 1) +
+          ": the scanner puts it after line " +
+          String(above + 1) +
+          " but the parser says line " +
+          String(expected),
+      );
+    if (/^\s*(return|throw|break|continue)\b/.test(lines[expected - 1] ?? ""))
+      errors.push(
+        "marker " +
+          m[1] +
+          " on line " +
+          String(index + 1) +
+          " sits after a " +
+          (lines[expected - 1] ?? "").trim().split(/\W/)[0] +
+          ", so it can never fire",
+      );
+    if (m[2]) {
+      const ids = identifiersOf(m[2]);
+      if (ids.problem) errors.push("marker " + m[1] + " guard " + ids.problem);
+      for (const id of ids.names)
+        if (!declared.has(id) && !GLOBALS.includes(id))
+          errors.push(
+            "marker " + m[1] + " guard reads " + id + ", which the function does not declare",
+          );
+    }
+    markers.push({ key: m[1] ?? "", line: index + 1, after: expected, guard: m[2] });
+  });
+  const keys = [...new Set(markers.map((m) => m.key))];
+  if (markers.length === 0)
+    errors.push("code has no `// @step <key>` marker, so there are no beats");
+  for (const key of Object.keys(spec.notes ?? {}))
+    if (!keys.includes(key))
+      errors.push(
+        "notes." +
+          key +
+          " is not a marker key in code; the keys are " +
+          (keys.join(", ") || "(none)"),
+      );
+
+  // A2: watched names exist.
+  const watched = watchNames(spec.watch);
+  for (const w of watched) {
+    if (w.expr) {
+      const ids = identifiersOf(w.expr);
+      if (ids.problem) errors.push(w.name + ": expr " + ids.problem);
+      for (const id of ids.names)
+        if (!declared.has(id) && !GLOBALS.includes(id))
+          errors.push(w.name + ": expr reads " + id + ", which the function does not declare");
+    } else if (!declared.has(w.name))
+      errors.push(
+        "watch " +
+          w.name +
+          " is not declared in " +
+          (fn.name?.text ?? "the function") +
+          "; declared: " +
+          [...declared].filter(Boolean).join(", "),
+      );
+    for (const v of w.overlayVars)
+      if (!declared.has(v))
+        errors.push(w.name + ": overlay variable " + v + " is not declared in the function");
+  }
+
+  // A4: a loop that changes watched state holds a marker.
+  const watchedSet = new Set(
+    watched.flatMap((w) => (w.expr ? identifiersOf(w.expr).names : [w.name, ...w.overlayVars])),
+  );
+  const markerLines = markers.map((m) => m.line);
+  const walk = (node: ts.Node): void => {
+    if (ts.isIterationStatement(node, false)) {
+      const first = file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1;
+      const last = file.getLineAndCharacterOfPosition(node.end).line + 1;
+      const touched = [...mutatedNames(node.statement)].filter((n) => watchedSet.has(n));
+      if (touched.length > 0 && !markerLines.some((l) => l > first && l < last))
+        errors.push(
+          "the loop on line " +
+            String(first) +
+            " changes " +
+            touched.join(", ") +
+            " but holds no `// @step` marker",
+        );
+    }
+    ts.forEachChild(node, walk);
+  };
+  walk(fn);
+
+  // Collections the code keeps but no watch draws.
+  const unwatched = [...keptStructures(source).keys()].filter(
+    (n) => !watchedSet.has(n) && !watched.some((w) => w.name === n),
+  );
+  return { markers, keys, declared: [...declared].filter(Boolean), unwatched, errors };
+}
