@@ -18,6 +18,11 @@ const base = (): DraftBundle =>
       compare: spec11.compare,
       approaches: spec11.approaches,
       reference: spec11.reference,
+      rule: "The water is held up to the shorter wall, so move the shorter wall inward.",
+      traces: [
+        { example: 1, states: ["best = 0", "49"] },
+        { example: 2, states: ["best = 0", "1"] },
+      ],
     }),
   );
 const rules = (b: DraftBundle, sig = sig11) =>
@@ -164,6 +169,34 @@ describe("every rule fires on a draft that breaks it, and names where", () => {
     it(name, () => {
       expect(rules(edit(change))).toContain(expected);
     });
+});
+
+describe("the traces", () => {
+  const expected = ["49", "1"];
+
+  it("passes when every trace ends at the example's expected output", () => {
+    expect(checkStatic(base(), sig11, expected).issues).toEqual([]);
+  });
+
+  it("fails when a trace ends somewhere else, and names where", () => {
+    const b = edit((x) => {
+      x.traces[0]!.states[x.traces[0]!.states.length - 1] = "50";
+    });
+    const r = checkStatic(b, sig11, expected);
+    const line = digestOf(r.issues)[0] ?? "";
+    expect(line).toContain("A2/trace-last at traces[0].states (example 1)");
+    expect(line).toContain("found '50'.");
+    expect(line).toContain("the last state is 49");
+  });
+
+  it("fails when an example has no trace", () => {
+    const b = edit((x) => {
+      x.traces = x.traces.slice(0, 1);
+    });
+    const line = digestOf(checkStatic(b, sig11, expected).issues)[0] ?? "";
+    expect(line).toContain("A2/trace-missing");
+    expect(line).toContain("no trace for example 2");
+  });
 });
 
 describe("the allowed names travel with the message", () => {

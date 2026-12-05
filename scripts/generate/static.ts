@@ -62,11 +62,78 @@ function referenceIssues(lines: string[], entry: string): Issue[] {
   return analyzeWalk(pseudo, entry).issues.filter((i) => i.check === "A3");
 }
 
-export function checkStatic(bundle: DraftBundle, signature: Signature): StaticResult {
+export function checkStatic(
+  bundle: DraftBundle,
+  signature: Signature,
+  /** The expected result of each example, in order, as the page shows it. */
+  expected?: readonly string[],
+): StaticResult {
   const issues: StaticIssue[] = [];
   const warnings: string[] = [];
   const analyses: Record<string, Analysis> = {};
   const want = signature.params.length;
+
+  // A2: the traces. One per example, and the last state of each is the answer.
+  if (expected) {
+    const covered = new Set<number>();
+    bundle.traces.forEach((trace, at) => {
+      const answer = expected[trace.example - 1];
+      if (answer === undefined) {
+        issues.push({
+          where: "traces[" + String(at) + "]",
+          check: "A2",
+          rule: "trace-example",
+          message:
+            "traces[" +
+            String(at) +
+            "] is for example " +
+            String(trace.example) +
+            " but the facts hold " +
+            String(expected.length) +
+            " example(s)",
+          path: "traces[" + String(at) + "]",
+          found: String(trace.example),
+          allowed: "1 to " + String(expected.length),
+          fix: "Number the trace by the example it walks through.",
+        });
+        return;
+      }
+      covered.add(trace.example);
+      const last = (trace.states.at(-1) ?? "").trim();
+      if (last !== answer.trim())
+        issues.push({
+          where: "traces[" + String(at) + "]",
+          check: "A2",
+          rule: "trace-last",
+          message:
+            "traces[" +
+            String(at) +
+            "] ends at " +
+            last +
+            " but example " +
+            String(trace.example) +
+            " expects " +
+            answer,
+          path: "traces[" + String(at) + "].states",
+          subject: "example " + String(trace.example),
+          found: last,
+          allowed: "the last state is " + answer,
+          fix: "Walk the example again: the last state must be the answer LeetCode gives.",
+        });
+    });
+    expected.forEach((_value, index) => {
+      if (covered.has(index + 1)) return;
+      issues.push({
+        where: "traces",
+        check: "A2",
+        rule: "trace-missing",
+        message: "there is no trace for example " + String(index + 1),
+        path: "traces",
+        found: "no trace for example " + String(index + 1),
+        fix: "Add one trace per example, in example order.",
+      });
+    });
+  }
 
   const addArity = (where: string, lines: string[]): void => {
     const got = arityOf(lines.join("\n"), signature.name);

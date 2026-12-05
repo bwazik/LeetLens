@@ -137,24 +137,57 @@ export const ProblemSpecSchema = z.strictObject({
 export type ProblemSpec = z.infer<typeof ProblemSpecSchema>;
 
 /** The model's whole reply: one JSON document, one call. */
+/**
+ * One example's walk, in the model's own words: the intermediate states from the input
+ * to the answer. The last entry must equal the example's expected output, which code
+ * checks at no call cost (static.ts, A2 trace-last). It is the model's chance to catch
+ * a misreading before any code is written: #3561 answered a different problem, and a
+ * trace of its own examples would have shown it.
+ */
+export const TraceSchema = z.strictObject({
+  /** 1-based, the example's position in the facts. */
+  example: z.number().int().min(1).max(20),
+  states: z.array(z.string().min(1).max(200)).min(2).max(40),
+});
+export type Trace = z.infer<typeof TraceSchema>;
+
 export const DraftBundleSchema = ProblemSpecSchema.pick({
   pattern: true,
   compare: true,
   reference: true,
   approaches: true,
-}).superRefine((bundle, ctx) => {
-  const seen = new Set<string>();
-  bundle.approaches.forEach((a, i) => {
-    if (seen.has(a.id))
-      ctx.addIssue({
-        code: "custom",
-        path: ["approaches", i, "id"],
-        message: "approach ids must be unique inside the problem",
-      });
-    seen.add(a.id);
+})
+  .extend({
+    /** The problem's rule in one sentence, every special case included. */
+    rule: z.string().min(10).max(400),
+    /** One trace per example, in example order. */
+    traces: z.array(TraceSchema).min(1).max(5),
+  })
+  .superRefine((bundle, ctx) => {
+    const seen = new Set<string>();
+    bundle.approaches.forEach((a, i) => {
+      if (seen.has(a.id))
+        ctx.addIssue({
+          code: "custom",
+          path: ["approaches", i, "id"],
+          message: "approach ids must be unique inside the problem",
+        });
+      seen.add(a.id);
+    });
   });
-});
 export type DraftBundle = z.infer<typeof DraftBundleSchema>;
+
+/**
+ * A draft as the spec the repo holds. `rule` and `traces` are the model's reasoning
+ * about the problem, checked before any code runs; they are not page content, so they
+ * do not go into spec.json.
+ */
+export function specFromDraft(bundle: DraftBundle): Omit<DraftBundle, "rule" | "traces"> {
+  const spec: Partial<DraftBundle> = { ...bundle };
+  delete spec.rule;
+  delete spec.traces;
+  return spec as Omit<DraftBundle, "rule" | "traces">;
+}
 
 /** Facts as facts.json holds them (see scripts/leetcode/facts.ts). The statement stays a link. */
 export const FactsSchema = z.object({

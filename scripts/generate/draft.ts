@@ -112,6 +112,26 @@ export function exampleBundle(): DraftBundle {
         },
       },
     ],
+    rule: "Two walls hold water up to the shorter one, so move the shorter wall inward and keep the best area seen.",
+    traces: [
+      {
+        example: 1,
+        states: [
+          "height = [1,8,6,2,5,4,8,3,7], left = 0, right = 8, best = 0",
+          "area = min(1, 7) * 8 = 8, best = 8, left moves to 1",
+          "area = min(8, 7) * 7 = 49, best = 49, right moves to 7",
+          "49",
+        ],
+      },
+      {
+        example: 2,
+        states: [
+          "height = [1,1], left = 0, right = 1, best = 0",
+          "area = min(1, 1) * 1 = 1, best = 1, right moves to 0",
+          "1",
+        ],
+      },
+    ],
     reference: [
       "function maxArea(height) {",
       "  let best = 0;",
@@ -202,8 +222,12 @@ export function factsBlock(facts: Facts): string {
 
 export const RULES = [
   "THE REPLY",
-  "One JSON object with exactly these keys, in this order: pattern, compare, approaches, reference.",
+  "One JSON object with exactly these keys, in this order: rule, traces, pattern, compare, approaches, reference.",
   "Do not write number, schema at the top level, generated, layout, views, input or examples. Code derives them.",
+  "",
+  "rule: one sentence that says what the problem asks for, every special case included. No digits, no braces.",
+  "traces: one per example, in example order: { example: <1-based number>, states: [<the walk from the input to the answer>] }.",
+  "  The last state of every trace MUST be the example's expected output, exactly as LeetCode writes it. Code checks this before anything runs: a trace that ends somewhere else means you read the problem wrong, and the fix is to read it again, not to change the trace.",
   "",
   "CLOSED VOCABULARY (any other value is rejected)",
   "pattern: one of " + list(PATTERNS.map((p) => p.name)),

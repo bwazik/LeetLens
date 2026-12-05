@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   DraftBundleSchema,
+  type DraftBundle,
   FactsSchema,
   issuesOf,
   ProblemSpecSchema,
+  specFromDraft,
   WalkSpecSchema,
   type WalkSpec,
 } from "./schema";
@@ -93,11 +95,13 @@ describe("WalkSpec", () => {
 });
 
 describe("ProblemSpec and the draft reply", () => {
-  const draft = {
+  const draft: DraftBundle = {
     pattern: "Two Pointers",
     compare: "exact",
     reference: ["function reference(height) { return 0; }"],
     approaches: [problem11],
+    rule: "Move the shorter wall inward: the area is limited by the shorter side.",
+    traces: [{ example: 1, states: ["left = 0, right = 8", "49"] }],
   };
   it("accepts a draft and lists the patterns when one is wrong", () => {
     expect(DraftBundleSchema.safeParse(draft).success).toBe(true);
@@ -119,7 +123,10 @@ describe("ProblemSpec and the draft reply", () => {
     ).toBe(false);
   });
   it("is the same shape as a ProblemSpec without the numbers the code adds", () => {
-    expect(ProblemSpecSchema.safeParse({ ...draft, schema: 1, number: 11 }).success).toBe(true);
+    expect(specFromDraft(draft).reference).toEqual(draft.reference);
+    expect(
+      ProblemSpecSchema.safeParse({ ...specFromDraft(draft), schema: 1, number: 11 }).success,
+    ).toBe(true);
   });
 });
 

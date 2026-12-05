@@ -62,5 +62,24 @@
     }
    }
   }
+ ],
+ "rule": "Every number appears twice except one, so xor everything: the pairs cancel and the single number is left.",
+ "traces": [
+  {
+   "example": 1,
+   "states": [
+    "xor = 0, nums = [2, 2, 1]",
+    "xor = 2, xor = 0, xor = 1",
+    "1"
+   ]
+  },
+  {
+   "example": 2,
+   "states": [
+    "xor = 0, nums = [4, 1, 2, 1, 2]",
+    "xor = 4, xor = 5, xor = 7, xor = 6, xor = 4",
+    "4"
+   ]
+  }
  ]
 }

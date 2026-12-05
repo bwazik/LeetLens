@@ -50,7 +50,7 @@ import {
 import { parseRepair, repairPrompt, REPAIR_SYSTEM } from "./repair";
 import { checkStatic, digestOf, hashPairs } from "./static";
 import { draftReference } from "./reference";
-import type { DraftBundle } from "../../src/lib/spec/schema";
+import { specFromDraft, type DraftBundle } from "../../src/lib/spec/schema";
 
 export type Stage = "draft" | "repair" | "redraft";
 
@@ -249,7 +249,12 @@ export async function runLoop(deps: ControllerDeps): Promise<Outcome> {
   const runChecks =
     deps.runChecks ??
     ((b: DraftBundle): SpecReport => {
-      writeProblemDir(deps.root, dir, { schema: 1, number: facts.number, ...b }, facts);
+      writeProblemDir(
+        deps.root,
+        dir,
+        { schema: 1, number: facts.number, ...specFromDraft(b) },
+        facts,
+      );
       try {
         return executeSpec(deps.root, dir);
       } finally {
@@ -361,7 +366,13 @@ export async function runLoop(deps: ControllerDeps): Promise<Outcome> {
     await gate(n, "A1", true);
 
     // A2-A4
-    const stat = checkStatic(bundle, facts.signature);
+    const stat = checkStatic(
+      bundle,
+      facts.signature,
+      (facts as { examples?: { expected?: unknown }[] }).examples?.map((e) =>
+        typeof e.expected === "string" ? e.expected : JSON.stringify(e.expected),
+      ),
+    );
     if (!stat.ok) {
       await gate(n, "A2-A4", false, stat.signature, stat.issues[0]?.message);
       failed("A2-A4", stat.signature, digestOf(stat.issues), {

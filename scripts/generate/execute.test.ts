@@ -4,6 +4,7 @@ import facts11 from "../../src/problems/11-container-with-most-water/facts.json"
 import spec11 from "../../src/problems/11-container-with-most-water/spec.json";
 import reply136 from "./fixtures/draft-136.reply.json";
 import facts136 from "./fixtures/draft-136.facts.json";
+import { specFromDraft } from "../../src/lib/spec/schema";
 import {
   executeSpec,
   failuresOf,
@@ -110,7 +111,10 @@ describe("each B check fails on a draft that breaks it", () => {
     // approach that declares `beats: 3` is one over its own ceiling.
     const approaches = structuredClone(reply136.approaches) as { beats?: number }[];
     approaches[0]!.beats = 3;
-    const r = runWith({ schema: 1, number: 136, ...reply136, approaches }, facts136);
+    // The fixture is a draft reply now: rule and traces are checked before any code
+    // runs and never reach spec.json, so the spec under test is the draft minus them.
+    const spec = specFromDraft(reply136 as unknown as Parameters<typeof specFromDraft>[0]);
+    const r = runWith({ schema: 1, number: 136, ...spec, approaches }, facts136);
     expect(r.id).not.toBeNull();
     const b5 = gate(r, "B5");
     expect(b5?.ok).toBe(false);

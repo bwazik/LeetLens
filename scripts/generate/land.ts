@@ -15,7 +15,7 @@
  */
 import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import type { DraftBundle } from "../../src/lib/spec/schema";
+import { specFromDraft, type DraftBundle } from "../../src/lib/spec/schema";
 import type { ProblemFacts } from "../leetcode/facts";
 import { writeContentJson, type LeetCodeText } from "./leetcode";
 import {
@@ -168,7 +168,7 @@ export function landProblem(input: LandInput): LandResult {
   writeProblemDir(
     input.root,
     dir,
-    { schema: 1, number: input.number, ...input.bundle },
+    { schema: 1, number: input.number, ...specFromDraft(input.bundle) },
     input.facts,
   );
   if (input.text) writeContentJson(full, input.text);
