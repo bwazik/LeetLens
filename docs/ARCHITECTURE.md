@@ -5,7 +5,7 @@ The app is a Next.js App Router project on Vercel, with Supabase Postgres behind
 ## Layers
 
 ```
-src/app/          routes: pages, the admin, the revalidate route
+src/app/          routes: pages, the admin, the revalidate route, the AI panel's routes
 src/lib/problems/ the only reader of the problems table (cached, tagged)
 src/lib/supabase/ the service_role client (server-only)
 src/lib/trace/    runs a demo's source and records every beat

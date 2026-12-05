@@ -6,13 +6,13 @@ Next.js (App Router) on Vercel, Supabase Postgres for the content, TypeScript th
 
 ## What runs where
 
-- `src/app/` — the App Router. `/` is the landing page, `/problems/[slug]/` is a problem with four tabs (description, visualization, editorial, solutions), `/admin/` is the one-password admin, `/api/admin/revalidate/` drops the cached pages after a write.
+- `src/app/` — the App Router. `/` is the problemset, `/problems/[slug]/` is a problem with four tabs (description, visualization, editorial, solutions), `/admin/` is the one-password admin, `/api/admin/revalidate/` drops the cached pages after a write.
 - `src/lib/problems/` — the only place that reads problems. Two `"use cache"` functions, tagged `problems` and `problem:<slug>`, so a page is built once and a write can expire exactly what changed.
 - `src/lib/supabase/server.ts` — the service_role client. Server-only: importing it from a client component fails the build instead of shipping the key.
 - `src/player/` and `src/components/` — the player and the views. They draw whatever plan they are handed and never name a problem.
 - `src/demos/` — one folder per stored problem: its source, its trace, its views, its examples. The registry is `src/demos/index.ts`.
 - `src/lib/trace/` and `src/lib/plan.ts` — run a demo's source, record every beat, and turn the recording into the plan the player replays.
-- `scripts/` — the approach generator, its LLM chain, the gates, and the sandbox the model's code runs in. `scripts/gate-folder.mjs` is the isolated half: no keys, a time limit, a lint and a typecheck.
+- `scripts/` — the approach generator, its LLM chain, the gates, and the sandbox the model's code runs in. `scripts/gate-folder.ts` is the isolated half: no keys, a time limit, a lint and a typecheck.
 - `supabase/migrations/` — the schema and the seed, applied in order.
 
 ## Commands
@@ -21,6 +21,7 @@ Next.js (App Router) on Vercel, Supabase Postgres for the content, TypeScript th
 npm run dev          # the app on http://localhost:3000
 npm run build        # production build; the problem pages print as static
 npm test             # vitest: the app's tests and the scripts' tests
+npm run test:ci      # the subset CI runs (see docs/TESTING.md)
 npm run typecheck    # tsc --noEmit
 npm run lint         # eslint
 npm run gates -- 1   # every gate on one problem, by id, prefix or number
@@ -59,6 +60,6 @@ npm run llm:smoke    # one live call per configured provider tier
 
 ## Environment
 
-Copy `.env.example` to `.env.local` and fill it in. The Supabase URL and service_role key are required for any page that reads a problem; `AUTH_SECRET` signs the admin session; `ADMIN_PASSWORD_HASH` is the scrypt hash `scripts/hash-password.mjs` prints; the three provider keys feed the generator's chain.
+Copy `.env.example` to `.env.local` and fill it in. The Supabase URL and service_role key are required for any page that reads a problem; `AUTH_SECRET` signs the admin session; `ADMIN_PASSWORD_HASH` is the scrypt hash `scripts/hash-password.mjs` prints; the three provider keys feed the generator's chain; `GITHUB_TOKEN` lets the admin's AI panel dispatch the `ai-generate` workflow.
 
 Nothing secret is committed, and nothing secret reaches a browser: the anon key is only used if a page ever needs it, and every read here happens on the server.

@@ -13,7 +13,13 @@ npm run llm:smoke
 
 Provider credit is spent only with `--live-go-ahead`, which is for after the owner has said go. `--replay <file>` answers from a recording and spends nothing. With neither flag the command prints what it would do and exits 3.
 
-Keys come from `OPENCODE_API_KEY`, `GEMINI_API_KEY` and `GROQ_API_KEY`, read from the environment, never from a file the generator writes and never from a request body. `chainFromEnv` builds the tiers in order, so the cheapest capable model answers first.
+Keys come from `OPENCODE_API_KEY`, `GEMINI_API_KEY` and `GROQ_API_KEY`, read from the environment, never from a file the generator writes and never from a request body. `chainFromEnv` builds the tiers in order: Gemini, then Groq's two models, then OpenCode (Haiku). A tier without a key is left out.
+
+Each call has a token cap by mode (`scripts/llm/modes.ts`): propose 2000, draft 3000, repair 3000. A reply records the model the provider reports, not the configured name.
+
+## From the site
+
+The admin's AI panel calls `/api/ai` for a proposal and `/api/ai/apply` to save it. `apply` checks the number, title, approach ids and pattern, then dispatches `.github/workflows/ai-generate.yml`, which runs `npm run generate -- run`, the same tests CI runs, and pushes. The title, approaches and pattern reach the shell only as environment variables.
 
 ## The sandbox
 
