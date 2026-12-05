@@ -181,11 +181,7 @@ describe("landing a problem", () => {
       bundle,
       facts,
       today: "2026-12-06",
-      generated: {
-        runId: "",
-        calls: [{ provider: "p", model: "m", attempt: 1 }],
-        checks: { passed: 9, skipped: 0 },
-      },
+      generated: { runId: "", calls: [{ provider: "p", model: "m", attempt: 1 }] },
       check: () => passing,
     });
     const spec = JSON.parse(
@@ -195,7 +191,8 @@ describe("landing a problem", () => {
       ),
     );
     expect(spec.generated.calls).toEqual([{ provider: "p", model: "m", attempt: 1 }]);
-    expect(spec.generated.checks).toEqual({ passed: 9, skipped: 0 });
+    // The counts come from the pass that verified the problem, not from the caller.
+    expect(spec.generated.checks).toEqual({ passed: 1, skipped: 0 });
 
     const without = repo();
     landProblem({

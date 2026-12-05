@@ -53,9 +53,10 @@ export interface LandInput {
    */
   acceptSkips?: readonly string[];
   /**
-   * The plan's `generated` block (Q8): the run id, one record per model call, and how
-   * many checks passed and were skipped. Its presence is what makes the problem a
-   * generated folder, so the gates that only apply to those run on it.
+   * The plan's `generated` block (Q8): the run id and one record per model call. Its
+   * presence is what makes the problem a generated folder, so the gates that only apply
+   * to those run on it. The landing adds the check counts itself, from the pass that
+   * verified the problem.
    */
   generated?: Record<string, unknown>;
   /** Replaceable so a test need not start a child process. */
@@ -237,6 +238,29 @@ export function landProblem(input: LandInput): LandResult {
           " once the owner has said so.",
       );
     skipped = [...seen.keys()];
+    if (input.generated) {
+      // The counts come from the pass that verified the problem, not from the run
+      // before it: a draft-stage skip that the landing ran for real must not be
+      // recorded as a skip. The gates read the block's presence, never its counts,
+      // so rewriting it here cannot change what they found.
+      writeProblemDir(
+        input.root,
+        dir,
+        {
+          schema: 1,
+          number: input.number,
+          ...specFromDraft(input.bundle),
+          generated: {
+            ...input.generated,
+            checks: {
+              passed: verified.gates.filter((entry) => entry.ok && !entry.skipped).length,
+              skipped: verified.gates.filter((entry) => entry.skipped).length,
+            },
+          },
+        },
+        input.facts,
+      );
+    }
   } catch (error) {
     undo();
     throw error;

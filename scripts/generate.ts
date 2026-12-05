@@ -117,14 +117,7 @@ async function runSpec(input: {
   const checks = checkOutcomes(outcome.report);
   // The plan's `generated` block (Q8). No run id yet: the spec path writes no telemetry
   // row, so the field is empty rather than made up.
-  const generated = {
-    runId: "",
-    calls: outcome.records,
-    checks: {
-      passed: checks.filter((check) => check.outcome === "pass").length,
-      skipped: checks.filter((check) => check.outcome === "skipped").length,
-    },
-  };
+  const generated = { runId: "", calls: outcome.records };
   let landed: ReturnType<typeof landProblem>;
   try {
     landed = landProblem({
