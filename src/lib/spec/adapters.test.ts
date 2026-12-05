@@ -5,6 +5,7 @@ import type { ResolvedVar } from "./kinds";
 const rv = (
   p: Partial<ResolvedVar> & Pick<ResolvedVar, "name" | "kind" | "view">,
 ): ResolvedVar => ({
+  label: p.name,
   overlays: [],
   ...p,
 });

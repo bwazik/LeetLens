@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { TaggedValue } from "../trace/values";
-import { inferKind, KINDS, resolveWatch, type Observed } from "./kinds";
+import { humanize, inferKind, KINDS, resolveWatch, type Observed } from "./kinds";
 
 const num = (v: number): TaggedValue => ({ t: "num", v });
 const str = (v: string): TaggedValue => ({ t: "str", v });
@@ -150,5 +150,21 @@ describe("resolveWatch", () => {
       ok: true,
       value: { expr: "best * 2" },
     });
+  });
+});
+
+describe("view titles", () => {
+  it("splits a variable name into words when the spec gives no label", () => {
+    expect(humanize("maxArea")).toBe("Max area");
+    expect(humanize("indexStack")).toBe("Index stack");
+    expect(humanize("best")).toBe("Best");
+    expect(humanize("out_of_order")).toBe("Out of order");
+  });
+  it("uses the spec's label when there is one", () => {
+    const observed: Observed = { best: [num(1)] };
+    const plain = resolveWatch("best", observed);
+    const named = resolveWatch({ name: "best", label: "Best so far" }, observed);
+    expect(plain.ok && plain.value.label).toBe("Best");
+    expect(named.ok && named.value.label).toBe("Best so far");
   });
 });

@@ -33,6 +33,11 @@ for (const key of Object.keys(CONVERSIONS)) {
         const c = conform(legacy, result.plan, CONVERSIONS[key].ids);
         expect(c.failures).toEqual([]);
         expect(c.compared).toBeGreaterThan(0);
+        // Titles read as legacy titles do.
+        for (const [legacyId, derivedId] of Object.entries(CONVERSIONS[key].ids))
+          expect(result.plan.views.find((v) => v.id === derivedId)?.label).toBe(
+            legacy.views.find((v) => v.id === legacyId)?.label,
+          );
       });
     });
   });

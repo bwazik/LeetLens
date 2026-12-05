@@ -8,7 +8,7 @@
  * view id to the id the derived view gets (the variable name), so a legacy view
  * with no honest derived view shows up as a failure, not a rename.
  */
-import { type ApproachSpec, type DemoSpec } from "../../src/lib/demo";
+import { initialValues, type ApproachSpec, type DemoSpec } from "../../src/lib/demo";
 import { WalkSpecSchema, type Watch, type WalkSpec } from "../../src/lib/spec/schema";
 
 export interface Conversion {
@@ -94,6 +94,15 @@ export function convertApproach(demo: DemoSpec, approach: ApproachSpec): WalkSpe
   const key = demo.id + "/" + approach.id;
   const conversion = CONVERSIONS[key];
   if (!conversion) throw new Error("no conversion written for " + key);
+  // Titles come from what the legacy view said, so the converted picture reads the same.
+  const legacy = approach.build(initialValues(demo));
+  const titled = conversion.watch.map((w): Watch => {
+    const name = typeof w === "string" ? w : w.name;
+    const legacyId = Object.keys(conversion.ids).find((k) => conversion.ids[k] === name);
+    const label = legacy.views.find((v) => v.id === legacyId)?.label;
+    if (!label) return w;
+    return typeof w === "string" ? { name: w, label } : { ...w, label };
+  });
   return WalkSpecSchema.parse({
     schema: 1,
     id: approach.id,
@@ -102,6 +111,6 @@ export function convertApproach(demo: DemoSpec, approach: ApproachSpec): WalkSpe
     complexity: conversion.complexity,
     ...(approach.beats ? { beats: approach.beats } : {}),
     code: approach.run.source.split("\n"),
-    watch: conversion.watch,
+    watch: titled,
   });
 }

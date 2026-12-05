@@ -77,7 +77,7 @@ export function adaptOne(v: ResolvedVar): Adaptation {
   const watch: WatchEntry[] = [valueEntry(v)];
   const views: ViewSpec[] = [];
   const context = new Set<string>();
-  const base = { id: v.name, label: v.name, source: v.name };
+  const base = { id: v.name, label: v.label, source: v.name };
   switch (v.kind) {
     case "scalar":
       views.push({ kind: "scalar", ...base });

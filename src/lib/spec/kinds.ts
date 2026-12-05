@@ -73,6 +73,18 @@ export interface ResolvedVar {
   overlays: ResolvedOverlay[];
   expr?: string;
   tones?: (typeof TONE_RULES)[number];
+  /** The title over the view. */
+  label: string;
+}
+
+/** "maxArea" to "Max area", "index_stack" to "Index stack": the title a variable gets when the spec gives none. */
+export function humanize(name: string): string {
+  const words = name
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/[_$]+/g, " ")
+    .trim()
+    .toLowerCase();
+  return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
 export type Resolution = { ok: true; value: ResolvedVar } | { ok: false; errors: string[] };
@@ -236,6 +248,14 @@ export function resolveWatch(watch: Watch, observed: Observed): Resolution {
   if (errors.length > 0) return { ok: false, errors };
   return {
     ok: true,
-    value: { name, kind, view: KINDS[kind].view, overlays, expr: object.expr, tones: object.tones },
+    value: {
+      name,
+      kind,
+      view: KINDS[kind].view,
+      overlays,
+      expr: object.expr,
+      tones: object.tones,
+      label: object.label ?? humanize(name),
+    },
   };
 }

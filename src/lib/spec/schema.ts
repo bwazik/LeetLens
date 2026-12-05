@@ -49,6 +49,8 @@ export const WatchObjectSchema = z.strictObject({
   /** A computed value such as `stack.length`; `name` is then only a label. */
   expr: z.string().min(1).max(200).optional(),
   tones: z.enum(TONE_RULES).optional(),
+  /** The title over the view. Default: the name, split into words ("maxArea" is "Max area"). */
+  label: z.string().min(1).max(40).optional(),
 });
 export type WatchObject = z.infer<typeof WatchObjectSchema>;
 
