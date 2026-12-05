@@ -43,6 +43,26 @@ export const TONE_KEYS: Record<ToneRule, string> = {
   "char-class": "__toneCharClass",
   "zero-out": "__toneZeroOut",
 };
+/** The colour key a rule needs shown beside the drawing. A rule with no entry draws nothing that needs explaining. */
+export const LEGENDS: Partial<Record<ToneRule, Array<{ label: string; tone: string }>>> = {
+  "char-class": [
+    { label: "digit", tone: "digit" },
+    { label: "bracket", tone: "bracket" },
+    { label: "letter", tone: "letter" },
+  ],
+};
+
+/** The legend for a set of rules, each entry once, in rule order. */
+export function legendFor(
+  rules: Iterable<ToneRule | undefined>,
+): Array<{ label: string; tone: string }> {
+  const out: Array<{ label: string; tone: string }> = [];
+  for (const rule of new Set(rules))
+    for (const entry of (rule && LEGENDS[rule]) || [])
+      if (!out.some((e) => e.tone === entry.tone)) out.push(entry);
+  return out;
+}
+
 export const CLAMP_KEY = "__clamp";
 
 /** Every function the compiler may put in `context`. */

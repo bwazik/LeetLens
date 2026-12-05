@@ -33,6 +33,9 @@ for (const key of Object.keys(CONVERSIONS)) {
         const c = conform(legacy, result.plan, CONVERSIONS[key].ids);
         expect(c.failures).toEqual([]);
         expect(c.compared).toBeGreaterThan(0);
+        // The colour key is the legacy colour key.
+        expect(result.plan.legend).toEqual(legacy.legend);
+        expect(result.plan.legendLabel).toEqual(legacy.legendLabel);
         // Titles read as legacy titles do.
         for (const [legacyId, derivedId] of Object.entries(CONVERSIONS[key].ids))
           expect(result.plan.views.find((v) => v.id === derivedId)?.label).toBe(

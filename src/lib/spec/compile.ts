@@ -16,7 +16,7 @@ import { resolveWatch, type Observed, type ResolvedVar } from "./kinds";
 import { layout as layoutOf } from "./layout";
 import { derivedNotes } from "./notes";
 import type { WalkSpec } from "./schema";
-import { contextFor } from "./tones";
+import { contextFor, legendFor } from "./tones";
 
 export interface CompileInput {
   /** Function name in `code`. */
@@ -104,6 +104,7 @@ export function compileWalk(spec: WalkSpec, input: CompileInput): Compiled {
       watch: adapted.value.watch,
       context: contextFor(adapted.value.context),
     });
+    const legend = legendFor(resolved.map((r) => r.tones));
     const notes = derivedNotes(trace.steps, adapted.value.views, spec.notes);
     trace.steps.forEach((step, i) => {
       step.note = notes[i] ?? step.note;
@@ -113,6 +114,7 @@ export function compileWalk(spec: WalkSpec, input: CompileInput): Compiled {
       views: adapted.value.views,
       layout: placed.layout,
       quote: false,
+      ...(legend.length ? { legend } : {}),
     });
     return { ok: true, plan, resolved, analysis };
   } catch (error) {

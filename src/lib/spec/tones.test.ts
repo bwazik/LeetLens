@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { TONES } from "../plan";
-import { charClass, clampIndex, contextFor, CONTEXT_FUNCTIONS, TONE_KEYS, zeroOut } from "./tones";
+import {
+  charClass,
+  clampIndex,
+  contextFor,
+  CONTEXT_FUNCTIONS,
+  legendFor,
+  LEGENDS,
+  TONE_KEYS,
+  zeroOut,
+} from "./tones";
 import { TONE_RULES } from "./schema";
 
 describe("char-class", () => {
@@ -58,5 +67,18 @@ describe("compiler-owned context", () => {
   });
   it("uses `__` names the model cannot declare in a walk", () => {
     for (const key of Object.keys(CONTEXT_FUNCTIONS)) expect(key.startsWith("__")).toBe(true);
+  });
+});
+
+describe("legend", () => {
+  it("explains char-class and nothing else needs one", () => {
+    expect(legendFor(["char-class"]).map((e) => e.label)).toEqual(["digit", "bracket", "letter"]);
+    expect(legendFor(["zero-out"])).toEqual([]);
+    expect(legendFor([undefined])).toEqual([]);
+    expect(legendFor(["char-class", "char-class"])).toHaveLength(3);
+  });
+  it("only names tones the renderer has", () => {
+    for (const entries of Object.values(LEGENDS))
+      for (const e of entries ?? []) expect(TONES as readonly string[]).toContain(e.tone);
   });
 });
