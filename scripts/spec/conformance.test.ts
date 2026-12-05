@@ -173,3 +173,35 @@ describe("84 states its arithmetic as legacy does", () => {
     expect(checked).toBeGreaterThan(5);
   });
 });
+
+describe("11 says what the rejected area was, as legacy does", () => {
+  const demo = PROBLEMS.find((p) => p.id === "container-with-most-water-two-pointers-11")!;
+  const approach = demo.approaches.find((a) => a.id === "two-pointers")!;
+  it("every move beat ends its detail with the area legacy names, on every input", () => {
+    const spec = convertApproach(demo, approach);
+    const inputs = [initialValues(demo), ...demo.examples.map((e) => e.input)];
+    let checked = 0;
+    for (const values of inputs) {
+      const legacy = approach.build(values);
+      const setup = approach.setup(values);
+      const r = compileWalk(spec, {
+        entry: approach.run.entry,
+        args: setup.args,
+        title: legacy.title,
+        input: legacy.input,
+        format: setup.format,
+        maxSteps: 5000,
+      });
+      if (!r.ok) throw new Error(r.errors.join());
+      expect(r.plan.views.map((v) => v.id).sort()).toEqual(["height", "maxArea"]);
+      legacy.steps.forEach((s, i) => {
+        if (s.marker !== "move-left" && s.marker !== "move-right") return;
+        const a = /Area was (\d+)/.exec(s.note);
+        expect(a, s.note).toBeTruthy();
+        expect(r.plan.steps[i].note).toContain("area was " + a![1] + ".");
+        checked += 1;
+      });
+    }
+    expect(checked).toBeGreaterThan(3);
+  });
+});

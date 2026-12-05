@@ -31,7 +31,13 @@ const pointer = (v: string, label?: string, clamp?: boolean) => ({
 export const CONVERSIONS: Record<string, Conversion> = {
   "container-with-most-water-two-pointers-11/two-pointers": {
     complexity: { time: "O(n)", space: "O(1)" },
-    watch: [{ name: "height", overlays: [pointer("left"), pointer("right")] }, "maxArea"],
+    watch: [
+      { name: "height", overlays: [pointer("left"), pointer("right")] },
+      "maxArea",
+      // Tracked, not drawn: legacy draws no card for the area just measured either.
+      { name: "area", expr: "area", draw: false },
+    ],
+    details: { "move-left": "area was {area}", "move-right": "area was {area}" },
     whys: {
       init: "Start with the widest container, since the width can only shrink from here.",
       "move-left":
