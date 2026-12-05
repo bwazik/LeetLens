@@ -1,8 +1,8 @@
 /**
  * 102. Binary Tree Level Order Traversal - one approach, so no chip row.
  *
- * The third shape: a tree as the canvas and a queue in the rail. The panel shows
- * C#, and the measured run is the JavaScript in source.ts, mirrored line for line.
+ * The third shape: a tree as the canvas and a queue in the rail. The measured run is
+ * the JavaScript in source.ts.
  */
 import { runProgram } from "../../lib/trace";
 import { toPlan, type Plan } from "../../lib/plan";

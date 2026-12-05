@@ -141,8 +141,6 @@ export function writeRules(input: {
     "  Declare a value where it is computed, inside the loop body, and watch only a name that exists",
     "  at every beat the views or the notes read it.",
     "",
-    "C# listing",
-    "- Every beat's line (every line a `// @step` marker follows) must be mirrored by a C# line carrying `// @js:<that line>`, exactly one C# line per beat line.",
     "- A view object takes only the fields its kind lists in the view notes above, no other properties (TypeScript rejects extra ones, and `npm run typecheck` runs on your files).",
   ];
 }

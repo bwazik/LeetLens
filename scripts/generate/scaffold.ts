@@ -95,7 +95,6 @@ export function writeProvenance(
       "  approaches: [",
       approaches,
       "  ],",
-      '  csharp: "mirror of the executed source, checked by hand",',
       "  verified: " + JSON.stringify(input.verified) + ",",
       ...generatedLines(input.generated),
       "};",

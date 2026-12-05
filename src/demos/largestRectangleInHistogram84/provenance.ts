@@ -16,7 +16,6 @@ export const provenance: Provenance = {
     { id: "expand-around-each-bar", source: "drafted, reviewed by hand" },
     { id: "monotonic-stack", source: "drafted, reviewed by hand" },
   ],
-  csharp: "mirror of the executed source, checked by hand",
   verified: "2026-12-03",
   generated: {
     model: "claude-haiku-5-5",

@@ -12,16 +12,14 @@ export const provenance: Provenance = {
     fetched: false,
   },
   examples: "written here",
-  approaches: [
-    { id: "two-pointers", source: "drafted, reviewed by hand" },
-  ],
-  csharp: "mirror of the executed source, checked by hand",
+  approaches: [{ id: "two-pointers", source: "drafted, reviewed by hand" }],
   verified: "2026-12-04",
   generated: {
     model: "gemini-2.5-flash",
     provider: "gemini",
     promptHash: "d441f19a7b5129332a9dd3c9a2871edc082e58f603177284e5d5e6b76ee3687e",
     attempts: 2,
-    gates: "contract ok, state ok, pointers ok, beats ok, execute ok, differential ok, examples ok, markers ok, readable ok, visib",
+    gates:
+      "contract ok, state ok, pointers ok, beats ok, execute ok, differential ok, examples ok, markers ok, readable ok, visib",
   },
 };

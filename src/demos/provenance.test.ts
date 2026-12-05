@@ -60,8 +60,7 @@ describe.each(PROBLEMS.map((problem) => [problem.id, problem] as const))(
       expect(generated.gates.length).toBeGreaterThan(5);
     });
 
-    it("says the C# panel is a mirror, and when the gates last passed", () => {
-      expect(record.csharp).toBe("mirror of the executed source, checked by hand");
+    it("says when the gates last passed", () => {
       expect(record.verified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     });
   },

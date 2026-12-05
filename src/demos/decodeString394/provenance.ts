@@ -13,6 +13,5 @@ export const provenance: Provenance = {
     { id: "stack", source: "written here" },
     { id: "count-build", source: "written here" },
   ],
-  csharp: "mirror of the executed source, checked by hand",
   verified: "2026-12-02",
 };

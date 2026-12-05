@@ -16,6 +16,5 @@ export const provenance: Provenance = {
     { id: "clear-lowest", source: "written here" },
     { id: "shift", source: "written here" },
   ],
-  csharp: "mirror of the executed source, checked by hand",
   verified: "2026-12-02",
 };

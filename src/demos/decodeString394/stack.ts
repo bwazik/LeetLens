@@ -5,8 +5,7 @@
  * The `// @step <name>` lines are the beats - they are compiled into capture
  * calls at the same spot and removed from the displayed text, so a beat's line
  * number comes from the text itself. `WATCH` says which variables each beat
- * captures. Every C# line carries `// @js:<n>` pointing at the line of `SOURCE`
- * it mirrors.
+ * captures.
  */
 import { runProgram } from "../../lib/trace";
 import { toPlan, type Plan, type ViewSpec } from "../../lib/plan";

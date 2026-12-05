@@ -73,7 +73,7 @@ export function isolatedGates(root: string, options: { timeoutMs?: number } = {}
   };
 }
 
-/** One short line for the provenance record: `contract ok, csharp skip, ...`. */
+/** One short line for the provenance record: `contract ok, state skip, ...`. */
 export function gateLine(gates: GateResult[]): string {
   return gates
     .map((gate) => gate.gate + " " + (gate.skipped ? "skip" : gate.ok ? "ok" : "FAIL"))

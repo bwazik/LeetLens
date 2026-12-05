@@ -10,6 +10,5 @@ export const provenance: Provenance = {
   statement: { url: "https://leetcode.com/problems/contains-duplicate/", fetched: false },
   examples: "written here",
   approaches: [{ id: "set", source: "written here" }],
-  csharp: "mirror of the executed source, checked by hand",
   verified: "2026-12-02",
 };

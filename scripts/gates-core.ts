@@ -7,9 +7,7 @@
  * problem's own spec, run its SOURCE in a sandbox, and compare the result
  * against an independent answer.
  */
-import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import ts from "typescript";
 import type { ApproachSpec, DemoSpec, StateEntry } from "../src/lib/demo";
@@ -198,7 +196,7 @@ function contractGate(spec: DemoSpec): GateResult {
             " lines; its `// @step` marker is probably above the first statement or after the last",
         );
       }
-      // The listing is the code that ran: the C# panel is gone.
+      // The listing is the code that ran.
       const shown = plan.code;
       const active = shown.filter(
         (line, index) => (stripMarker(line).jsLine ?? index + 1) === step.line,
@@ -212,9 +210,7 @@ function contractGate(spec: DemoSpec): GateResult {
             String(active.length) +
             " lines of the shown listing for its line " +
             String(step.line) +
-            ", it needs exactly one; give exactly one C# line the marker `// @js:" +
-            String(step.line) +
-            "`",
+            ", it needs exactly one",
         );
       }
     }
@@ -613,289 +609,6 @@ function goldenGate(spec: DemoSpec, options: GateOptions): GateResult {
       problems.length === 0
         ? String(checked) + " approaches match their stored trace"
         : problems.join("; "),
-  };
-}
-
-/* -------------------------------------------------------------------------
-   Gate: csharp - the panel's C# compiles, and answers what the JavaScript does
-   ---------------------------------------------------------------------- */
-
-/**
- * The C# in the panel is a mirror of the executed source. This gate builds it for
- * real: one console project per approach, one call per worked example, and the
- * answers compared to the JavaScript's.
- *
- * The comparison is by value, not by text: the example's stored result is written
- * the way the problem writes it (`1,2 3,4` for a matrix), while the C# side prints
- * a plain list, so both sides are reduced to the numbers and words they contain, in
- * order. Shape is not compared here - `display.test.ts` already pins the listing
- * line for line against the source it mirrors.
- *
- * No .NET on the machine means the gate skips with the command it tried, rather
- * than passing as if it had checked something.
- */
-
-export interface CsharpRun {
-  /** The method the listing declares, or null when it is not one static method. */
-  entry: string | null;
-  /** One call per example, as `Fn(literal, ...)`; empty when a value had no C# form. */
-  calls: string[];
-  /** Why the calls could not be built, when they could not. */
-  complaint: string | null;
-}
-
-/** A JavaScript value as a C# expression, for the types these problems take. */
-export function csharpLiteral(value: unknown): string {
-  if (typeof value === "number") return String(value);
-  if (typeof value === "boolean") return value ? "true" : "false";
-  if (typeof value === "string")
-    return '"' + value.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
-  if (Array.isArray(value)) {
-    const items = value.map(csharpLiteral);
-    const element = value.every((item) => typeof item === "number") ? "int" : "";
-    return element === "int"
-      ? "new int[] { " + items.join(", ") + " }"
-      : "new object[] { " + items.join(", ") + " }";
-  }
-  throw new Error("no C# form for " + typeof value);
-}
-
-/** The method a listing declares, if it declares exactly one static method. */
-export function csharpEntry(display: string[]): string | null {
-  const names = display
-    .map((line) => line.match(/^\s*(?:public |private |internal )?static [\w<>[\], ]+? (\w+)\(/))
-    .filter((match): match is RegExpMatchArray => match !== null)
-    .map((match) => match[1])
-    .filter((name) => name !== "Main" && name !== "Show");
-  return names.length === 1 ? names[0] : null;
-}
-
-/** The whole console program: the listing, one call per example, and a printer. */
-export function csharpProgram(display: string[], _entry: string, calls: string[]): string {
-  return [
-    "using System;",
-    "using System.Collections;",
-    "using System.Collections.Generic;",
-    "using System.Linq;",
-    "",
-    "static class Program {",
-    ...display.map((line) => "    " + line),
-    "",
-    "    static void Main() {",
-    ...calls.map((call) => "        Console.WriteLine(Show(" + call + "));"),
-    "    }",
-    "",
-    "    static string Show(object value) {",
-    "        if (value is string text) return text;",
-    '        if (value is bool flag) return flag ? "true" : "false";',
-    "        if (value is IEnumerable items) {",
-    "            var parts = new List<string>();",
-    "            foreach (var item in items) parts.Add(Show(item));",
-    '            return "[" + string.Join(",", parts) + "]";',
-    "        }",
-    "        return value.ToString();",
-    "    }",
-    "}",
-    "",
-  ].join("\n");
-}
-
-/** The numbers and words in an answer, in order, so two spellings can be compared. */
-export function answerWords(text: string): string[] {
-  const words = text.match(/-?\d+|[A-Za-z]+/g);
-  return (words ?? []).map((word) => word.toLowerCase());
-}
-
-/** Everything the gate needs to build and call one approach, without a compiler. */
-export function csharpCalls(
-  display: string[],
-  examples: Array<{ input: Record<string, string>; result: string }>,
-  setup: (values: Record<string, string>) => { args: unknown[] },
-): CsharpRun {
-  const entry = csharpEntry(display);
-  if (entry === null) {
-    return { entry: null, calls: [], complaint: "the listing is not one static method" };
-  }
-  const calls: string[] = [];
-  for (const example of examples) {
-    let args: unknown[];
-    try {
-      args = setup(example.input).args;
-    } catch {
-      continue;
-    }
-    try {
-      calls.push(entry + "(" + args.map(csharpLiteral).join(", ") + ")");
-    } catch (error) {
-      return { entry, calls: [], complaint: String((error as Error).message) };
-    }
-  }
-  if (calls.length === 0) {
-    return { entry, calls: [], complaint: "no worked example could be turned into a call" };
-  }
-  return { entry, calls, complaint: null };
-}
-
-const DOTNET: { available: boolean | null; version: string | null } = {
-  available: null,
-  version: null,
-};
-
-function dotnetVersion(): string | null {
-  if (DOTNET.available !== null) return DOTNET.version;
-  try {
-    const version = execFileSync("dotnet", ["--version"], {
-      encoding: "utf8",
-      timeout: 60000,
-      stdio: ["ignore", "pipe", "pipe"],
-    }).trim();
-    DOTNET.available = true;
-    DOTNET.version = version;
-  } catch {
-    DOTNET.available = false;
-    DOTNET.version = null;
-  }
-  return DOTNET.version;
-}
-
-function csharpGate(spec: DemoSpec, options: GateOptions): GateResult {
-  const version = dotnetVersion();
-  if (version === null) {
-    return {
-      gate: "csharp",
-      ok: true,
-      skipped: true,
-      message: "skipped: no dotnet on this machine (dotnet --version found nothing)",
-    };
-  }
-  const framework = "net" + version.split(".")[0] + ".0";
-  const values = initialValues(spec);
-  const problems: string[] = [];
-  const skipped: string[] = [];
-  let checked = 0;
-
-  for (const approach of spec.approaches) {
-    try {
-      approach.build(values);
-    } catch (error) {
-      problems.push(
-        approach.id + ": building the plan failed: " + String((error as Error).message),
-      );
-      continue;
-    }
-    // The C# listing panel was removed from the player, so there is no listing to
-    // compile: an empty one makes the gate report the skip instead of passing as
-    // if it had checked something.
-    const display: string[] = [];
-    const run = csharpCalls(display, spec.examples, approach.setup);
-    if (run.complaint !== null) {
-      skipped.push(approach.id + ": " + run.complaint);
-      continue;
-    }
-    const program = csharpProgram(display, run.entry as string, run.calls);
-
-    // The JavaScript answer to the same examples, measured the same way the other
-    // gates measure it, so the two sides are compared on equal terms.
-    const jsResults: string[] = [];
-    const usedExamples = spec.examples.slice(0, run.calls.length);
-    for (const example of usedExamples) {
-      try {
-        jsResults.push(
-          runInSandbox(
-            {
-              title: spec.label,
-              input: JSON.stringify(example.input),
-              source: sourceOf(approach, options),
-              entry: approach.run.entry,
-              watch: approach.run.watch,
-              notes: approach.run.notes,
-              ...approach.setup(example.input),
-            },
-            { timeoutMs: options.timeoutMs, maxSteps: options.maxSteps },
-          ).result,
-        );
-      } catch (error) {
-        jsResults.push("<" + String((error as Error).message) + ">");
-      }
-    }
-
-    const dir = mkdtempSync(join(tmpdir(), "leetlens-csharp-"));
-    try {
-      writeFileSync(join(dir, "Program.cs"), program);
-      writeFileSync(
-        join(dir, "LeetLens.csproj"),
-        [
-          '<Project Sdk="Microsoft.NET.Sdk">',
-          "  <PropertyGroup>",
-          "    <OutputType>Exe</OutputType>",
-          "    <TargetFramework>" + framework + "</TargetFramework>",
-          "    <Nullable>disable</Nullable>",
-          "    <ImplicitUsings>disable</ImplicitUsings>",
-          "    <AssemblyName>LeetLens</AssemblyName>",
-          "  </PropertyGroup>",
-          "</Project>",
-          "",
-        ].join("\n"),
-      );
-      const output = execFileSync("dotnet", ["run", "--project", dir, "-v", "q"], {
-        encoding: "utf8",
-        timeout: options.timeoutMs ?? 120000,
-        stdio: ["ignore", "pipe", "pipe"],
-        env: { ...process.env, DOTNET_CLI_TELEMETRY_OPTOUT: "1", DOTNET_NOLOGO: "1" },
-      });
-      const lines = output.split("\n").filter((line) => line.trim().length > 0);
-      usedExamples.forEach((example, index) => {
-        const said = lines[index];
-        if (said === undefined) {
-          problems.push(approach.id + ": the C# printed nothing for example " + String(index + 1));
-          return;
-        }
-        const mine = answerWords(said);
-        const theirs = answerWords(jsResults[index]);
-        if (!sameAnswer(said, jsResults[index] ?? "") && mine.join(" ") !== theirs.join(" ")) {
-          problems.push(
-            approach.id +
-              " on " +
-              JSON.stringify(example.input) +
-              ": the C# answered " +
-              said.trim() +
-              ", the JavaScript " +
-              jsResults[index],
-          );
-        } else {
-          checked += 1;
-        }
-      });
-    } catch (error) {
-      const said =
-        String((error as { stderr?: string; message: string }).stderr ?? "") ||
-        String((error as Error).message);
-      problems.push(
-        approach.id +
-          ": the C# did not build or run: " +
-          said.trim().split("\n").slice(0, 3).join(" "),
-      );
-    } finally {
-      rmSync(dir, { recursive: true, force: true });
-    }
-  }
-
-  if (problems.length === 0 && checked === 0) {
-    return {
-      gate: "csharp",
-      ok: true,
-      skipped: true,
-      message: "skipped: " + skipped.join("; "),
-    };
-  }
-  return {
-    gate: "csharp",
-    ok: problems.length === 0,
-    message:
-      problems.length === 0
-        ? String(checked) + " examples answered the same in C# on " + framework
-        : problems.slice(0, 3).join("; ") +
-          (problems.length > 3 ? " (+" + String(problems.length - 3) + " more)" : ""),
   };
 }
 
@@ -1817,6 +1530,5 @@ export function runGates(spec: DemoSpec, options: GateOptions = {}): GateResult[
     visibleGate(spec),
     reachGate(spec, options),
     goldenGate(spec, options),
-    csharpGate(spec, options),
   ];
 }

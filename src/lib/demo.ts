@@ -3,7 +3,7 @@
  *
  * A demo is one problem: its label, the fields a viewer can edit, and one or more
  * approaches. An approach is a whole way of solving that problem - its own
- * measured source, its own notes, its own C# listing - so switching approach
+ * measured source, its own notes - so switching approach
  * switches the run, not just a label. The renderer never sees any of this; it
  * gets one finished plan.
  */

@@ -16,7 +16,6 @@ export const provenance: Provenance = {
     { id: "stack-scan", source: "drafted, reviewed by hand" },
     { id: "in-place-cells", source: "drafted, reviewed by hand" },
   ],
-  csharp: "mirror of the executed source, checked by hand",
   verified: "2026-12-02",
   generated: {
     model: "claude-haiku-5-5",
@@ -24,6 +23,6 @@ export const provenance: Provenance = {
     promptHash: "d695db60ba49958f553ff81989018d469ce3ba5e5e487f15a8f0bfd5c97dde57",
     attempts: 2,
     gates:
-      "contract ok, execute ok, differential ok, examples ok, markers ok, goldens ok, csharp skip, mutation ok, lint ok, type",
+      "contract ok, execute ok, differential ok, examples ok, markers ok, goldens ok, mutation ok, lint ok, type",
   },
 };

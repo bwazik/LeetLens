@@ -13,11 +13,6 @@ import type { DemoSpec } from "../src/lib/demo";
 import type { Plan } from "../src/lib/plan";
 import { PROBLEMS } from "../src/demos";
 import {
-  answerWords,
-  csharpCalls,
-  csharpEntry,
-  csharpLiteral,
-  csharpProgram,
   expectedMarkerLine,
   runGates,
   examplesGate,
@@ -116,7 +111,7 @@ describe("the gates pass on the real problems", () => {
       const gates = runGates(spec, { samples: 6 });
       const failed = gates.filter((gate) => !gate.ok);
       expect(failed.map((gate) => gate.gate + ": " + gate.message)).toEqual([]);
-      expect(gates).toHaveLength(13);
+      expect(gates).toHaveLength(12);
     });
   }
 });
@@ -234,67 +229,6 @@ describe("a beat's line, per the parser", () => {
     ].join("\n");
     expect(derived(source, 3)).toBe(2);
     expect(expectedMarkerLine(source, 3)).toBe(2);
-  });
-});
-
-describe("the C# gate builds a program it can trust", () => {
-  it("turns the argument types these problems take into C# literals", () => {
-    expect(csharpLiteral(7)).toBe("7");
-    expect(csharpLiteral(-3)).toBe("-3");
-    expect(csharpLiteral(true)).toBe("true");
-    expect(csharpLiteral("push 5")).toBe('"push 5"');
-    expect(csharpLiteral([1, 2, 3])).toBe("new int[] { 1, 2, 3 }");
-    expect(
-      csharpLiteral([
-        [1, 2],
-        [3, 4],
-      ]),
-    ).toBe("new object[] { new int[] { 1, 2 }, new int[] { 3, 4 } }");
-    expect(() => csharpLiteral({ a: 1 })).toThrow(/no C# form/);
-  });
-
-  it("reads the one static method out of a listing", () => {
-    expect(csharpEntry(["static int HammingWeight(int n) {", "    return n;", "}"])).toBe(
-      "HammingWeight",
-    );
-    expect(csharpEntry(["static bool A(int x) {", "}", "static bool B(int x) {", "}"])).toBe(null);
-    expect(csharpEntry(["// nothing to run"])).toBe(null);
-  });
-
-  it("wraps the listing in a program that calls it once per example", () => {
-    const program = csharpProgram(
-      ["static int Twice(int n) {", "    return n * 2;", "}"],
-      "Twice",
-      ["Twice(1)", "Twice(2)"],
-    );
-    expect(program).toContain("static class Program {");
-    expect(program).toContain("return n * 2;");
-    expect(program).toContain("Console.WriteLine(Show(Twice(1)));");
-    expect(program).toContain("Console.WriteLine(Show(Twice(2)));");
-    expect(program).toContain("static string Show(object value)");
-  });
-
-  it("compares answers by the words in them, so two spellings of one list agree", () => {
-    expect(answerWords("[1, 2, 3]")).toEqual(["1", "2", "3"]);
-    expect(answerWords("1,2 3,4")).toEqual(["1", "2", "3", "4"]);
-    expect(answerWords("true")).toEqual(["true"]);
-    expect(answerWords("[]")).toEqual([]);
-  });
-
-  it("builds one call per example, and says why when it cannot", () => {
-    const run = csharpCalls(
-      ["static int Twice(int n) {", "    return n * 2;", "}"],
-      [
-        { input: { n: "2" }, result: "4" },
-        { input: { n: "5" }, result: "10" },
-      ],
-      (values) => ({ args: [Number(values.n)] }),
-    );
-    expect(run.calls).toEqual(["Twice(2)", "Twice(5)"]);
-    expect(run.complaint).toBe(null);
-
-    const notRunnable = csharpCalls(["// no method here"], [], () => ({ args: [] }));
-    expect(notRunnable.complaint).toMatch(/not one static method/);
   });
 });
 

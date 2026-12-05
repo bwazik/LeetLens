@@ -2,7 +2,7 @@
  * 394. Decode String. Two approaches, so the chip row shows.
  *
  * The problem file owns the field and the two ways of solving it; each approach
- * owns its own source, notes, C# listing and views.
+ * owns its own source, notes and views.
  */
 import type { DemoSpec } from "../../lib/demo";
 import { provenance } from "./provenance";

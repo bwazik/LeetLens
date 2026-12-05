@@ -32,6 +32,4 @@ UPDATE_README=1 npx vitest run src/demos/readme.test.ts
 
 ## The gates
 
-Twelve checks run against one problem: contract, state, pointers, beats, execute, differential, examples, markers, readable, reach, goldens, csharp. They are the same gates the generator runs before it is allowed to register a problem, so a generated problem and a hand-written one are held to one standard.
-
-The csharp gate currently reports a skip: the C# listing panel was removed from the player, so there is no listing to compile.
+The checks run against one problem: contract, state, pointers, beats, execute, differential, examples, markers, readable, visible, reach, goldens. They are the same gates the generator runs before it is allowed to register a problem, so a generated problem and a hand-written one are held to one standard.

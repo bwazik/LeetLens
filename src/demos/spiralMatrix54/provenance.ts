@@ -13,6 +13,5 @@ export const provenance: Provenance = {
   },
   examples: "written here",
   approaches: [{ id: "turn-right", source: "written here" }],
-  csharp: "mirror of the executed source, checked by hand",
   verified: "2026-12-02",
 };

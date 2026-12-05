@@ -24,8 +24,6 @@ export interface Provenance {
   examples: "written here";
   /** One entry per approach in the spec, in the same order. */
   approaches: Array<{ id: string; source: "written here" | "drafted, reviewed by hand" }>;
-  /** The C# panel is a mirror of the executed source, checked by hand. */
-  csharp: "mirror of the executed source, checked by hand";
   /** The date the gates last passed on this problem. */
   verified: string;
   /**

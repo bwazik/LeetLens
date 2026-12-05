@@ -16,7 +16,6 @@ const spec: DemoSpec = {
     statement: { url: "https://leetcode.com/problems/demo/", fetched: false },
     examples: "written here",
     approaches: [{ id: "first", source: "written here" }],
-    csharp: "mirror of the executed source, checked by hand",
     verified: "2026-12-02",
   },
   examples: [{ input: { a: "1", b: "2" }, result: "3" }],
