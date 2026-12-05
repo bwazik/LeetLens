@@ -59,18 +59,25 @@ jobs:
           printf '%s' "$EXAMPLES" > /tmp/examples.json
       - name: Run the generator and its gates
         env:
+          NUMBER: ${{ inputs.number }}
+          TITLE: ${{ inputs.title }}
+          PICK: ${{ inputs.pick }}
+          PATTERN: ${{ inputs.pattern }}
+          MODE: ${{ inputs.mode }}
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
+          merge=""
+          if [ "$MODE" = "merge" ]; then merge="--merge"; fi
           npm run generate -- run \
-            --number "${{ inputs.number }}" \
-            --title "${{ inputs.title }}" \
+            --number "$NUMBER" \
+            --title "$TITLE" \
             --proposal /tmp/proposal.json \
-            --pick "${{ inputs.pick }}" \
+            --pick "$PICK" \
             --examples /tmp/examples.json \
-            --pattern "${{ inputs.pattern }}" \
-            ${{ inputs.mode == 'merge' && '--merge' || '' }} \
+            --pattern "$PATTERN" \
+            $merge \
             --live-go-ahead
       # The pages read Supabase, not the repo, so a problem the gates accepted is
       # invisible until its row exists. Write it here, after the gates and before
@@ -81,7 +88,8 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: npm run seed:remote -- --number "${{ inputs.number }}"
+          NUMBER: ${{ inputs.number }}
+        run: npm run seed:remote -- --number "$NUMBER"
 
       - name: Show the model replies
         if: always()
@@ -105,9 +113,12 @@ jobs:
       # The same tests CI runs (goldens, structure, registry, provenance), so a generated problem cannot land on main with a
       # red golden, structure, registry or provenance test.
       - name: Run the test suite
-        run: npx vitest run src/demos/golden.test.ts src/demos/structure.test.ts src/demos/registry.test.ts src/demos/provenance.test.ts
+        run: npm run test:ci
 
       - name: Commit what passed
+        env:
+          TITLE: ${{ inputs.title }}
+          PICK: ${{ inputs.pick }}
         run: |
           git config user.name "leetlens-ai"
           git config user.email "ai@leetlens.local"
@@ -116,7 +127,7 @@ jobs:
             echo "nothing to commit: the gates did not produce a folder"
             exit 0
           fi
-          git commit -m "LeetLens AI: ${{ inputs.title }} (${{ inputs.pick }})"
+          git commit -m "LeetLens AI: $TITLE ($PICK)"
           # Main can move while a run is in flight, and a run whose gates passed
           # must not die because someone else pushed. Land on the newest main and
           # try the push again once before giving up.

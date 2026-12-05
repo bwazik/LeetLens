@@ -28,4 +28,4 @@ jobs:
       - name: Lint
         run: npm run lint
       - name: Tests
-        run: npx vitest run src/demos/golden.test.ts src/demos/structure.test.ts src/demos/registry.test.ts src/demos/provenance.test.ts
+        run: npm run test:ci

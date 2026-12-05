@@ -23,4 +23,5 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: npm run seed:remote -- --backfill --only "${{ inputs.number }}"
+          NUMBER: ${{ inputs.number }}
+        run: npm run seed:remote -- --backfill --only "$NUMBER"

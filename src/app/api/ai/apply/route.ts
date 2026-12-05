@@ -11,6 +11,7 @@ import { cookies } from "next/headers";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/admin/session";
 import { getProblem } from "@/lib/problems/queries";
 import { PATTERNS } from "@/demos/patterns";
+import { inputProblem } from "@/lib/ai-input";
 
 const REPO = "bwazik/LeetLens";
 const WORKFLOW = "ai-generate.yml";
@@ -133,6 +134,16 @@ export async function POST(request: Request) {
     ? body.pick
     : (proposal.approaches as { id: string }[]).map((a) => a.id);
   const examples = body.examples ?? proposal.examples ?? [];
+
+  // These go to the job as workflow inputs. Check them before they leave the site.
+  const bad = inputProblem({
+    number,
+    title,
+    pick,
+    pattern,
+    patterns: PATTERNS.map((entry) => entry.name),
+  });
+  if (bad) return Response.json({ ok: false, error: bad }, { status: 400 });
 
   const dispatched = await fetch(
     `https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`,
