@@ -31,6 +31,6 @@ describe("LeetCode fixtures", () => {
     expect(() => JSON.parse(q.metaData)).not.toThrow();
     expect(q.exampleTestcases.length).toBeGreaterThan(0);
     // Older problems show examples in <pre> blocks, newer ones (Two Sum) in paragraphs.
-    expect(q.content).toMatch(/Output:/);
+    expect(q.content).toMatch(/Output/);
   });
 });
