@@ -90,9 +90,31 @@ describe("derived notes", () => {
     );
     expect(noteFor(p, c, v)).toBe("day moves 0 → 1.");
   });
+  it("leaves out a pointer move, which the drawing shows, when something else changed", () => {
+    expect(note({ height: [1, 8], l: 0, best: 3 }, { height: [1, 8], l: 1, best: 8 })).toBe(
+      "best 3 → 8.",
+    );
+  });
+  it("never repeats a structure's contents right after the push that produced them", () => {
+    const st = steps({ s: [] }, { s: [2] });
+    const sv: ViewSpec[] = [{ kind: "stack", id: "s", label: "s", source: "s" }];
+    const text = noteFor(st[0], st[1], sv);
+    expect(text).toBe("push 2 onto s.");
+    expect(text).not.toContain("[");
+  });
+  it("falls back, in order, to the reason alone, then the moves, then a plain line", () => {
+    const a = { height: [1, 8], l: 0, best: 3 };
+    const b = { height: [1, 8], l: 1, best: 3 };
+    expect(note(a, b, views, "The shorter wall limits the water.")).toBe(
+      "The shorter wall limits the water.",
+    );
+    expect(note(a, b)).toBe("l moves 0 → 1.");
+    expect(note(a, a)).toBe("Nothing drawn changes here.");
+    expect(note(a, a, views, "Same.")).toBe("Same.");
+  });
   it("describes the first beat as the start", () => {
     const [first] = steps({ height: [1, 8], l: 0, best: 0 });
-    expect(noteFor(undefined, first, views)).toBe("Start: l at 0, best = 0.");
+    expect(noteFor(undefined, first, views)).toBe("Start: best = 0.");
   });
   it("says so when nothing drawn changes", () => {
     expect(note({ height: [1], l: 0, best: 1 }, { height: [1], l: 0, best: 1 })).toBe(
@@ -111,12 +133,12 @@ describe("derived notes", () => {
   it("covers push and pop on a stack, enqueue and dequeue on a queue", () => {
     const st = steps({ s: [] }, { s: [2] }, { s: [2, 4] }, { s: [2] });
     const sv: ViewSpec[] = [{ kind: "stack", id: "s", label: "stack", source: "s" }];
-    expect(noteFor(st[1], st[2], sv)).toBe("push 4 · s is [2, 4].");
-    expect(noteFor(st[2], st[3], sv)).toBe("pop 4 · s is [2].");
+    expect(noteFor(st[1], st[2], sv)).toBe("push 4 onto s.");
+    expect(noteFor(st[2], st[3], sv)).toBe("pop 4 off s.");
     const q = steps({ q: [1, 2] }, { q: [1, 2, 3] }, { q: [2, 3] });
     const qv: ViewSpec[] = [{ kind: "queue", id: "q", label: "window", source: "q" }];
-    expect(noteFor(q[0], q[1], qv)).toBe("enqueue 3 · q is [1, 2, 3].");
-    expect(noteFor(q[1], q[2], qv)).toBe("dequeue 1 · q is [2, 3].");
+    expect(noteFor(q[0], q[1], qv)).toBe("enqueue 3 onto q.");
+    expect(noteFor(q[1], q[2], qv)).toBe("dequeue 1 off q.");
   });
   it("covers put and remove on a map and a set", () => {
     const m = steps({ m: new Map<string, number>() }, { m: new Map([["a", 1]]) }, { m: new Map() });

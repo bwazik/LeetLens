@@ -31,7 +31,7 @@ for (const key of Object.keys(CONVERSIONS)) {
       for (const st of result.plan.steps) {
         const why = spec.notes?.[st.marker]?.why;
         expect(why, st.marker).toBeTruthy();
-        expect(st.note.endsWith(". " + why), st.marker).toBe(true);
+        expect(st.note.endsWith(why ?? ""), st.marker).toBe(true);
       }
     });
     it("is a valid spec with no analysis errors", () => {

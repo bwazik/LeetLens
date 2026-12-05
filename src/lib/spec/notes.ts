@@ -29,14 +29,16 @@ export function sentence(event: Event, label: (view: string) => string): string 
       return event.from === undefined
         ? name + " = " + show(event.to)
         : name + " " + show(event.from) + " → " + show(event.to);
+    // The structure's new contents are drawn, so they are not repeated: the
+    // sentence says what went in or out, and of which structure.
     case "push":
-      return "push " + show(event.item) + " · " + name + " is " + show(event.after);
+      return "push " + show(event.item) + " onto " + name;
     case "pop":
-      return "pop " + show(event.item) + " · " + name + " is " + show(event.after);
+      return "pop " + show(event.item) + " off " + name;
     case "enqueue":
-      return "enqueue " + show(event.item) + " · " + name + " is " + show(event.after);
+      return "enqueue " + show(event.item) + " onto " + name;
     case "dequeue":
-      return "dequeue " + show(event.item) + " · " + name + " is " + show(event.after);
+      return "dequeue " + show(event.item) + " off " + name;
     case "cell":
       return name + "[" + String(event.index) + "] = " + show(event.to);
     case "swap":
@@ -54,24 +56,41 @@ export function sentence(event: Event, label: (view: string) => string): string 
   }
 }
 
-/** What changed at this beat, as one line of text. */
-export function whatChanged(prev: Step | undefined, cur: Step, views: ViewSpec[]): string {
-  const events = eventsFor(prev, cur, views);
-  if (events.length === 0) return prev ? "Nothing drawn changes here" : "Start";
+/**
+ * What changed at this beat, as one line of text. A pointer move is left out
+ * because the pointer is drawn on its cell; `withMoves` puts them back, for a
+ * beat that would otherwise say nothing.
+ */
+export function whatChanged(
+  prev: Step | undefined,
+  cur: Step,
+  views: ViewSpec[],
+  withMoves = true,
+): string {
+  const events = eventsFor(prev, cur, views).filter((e) => withMoves || e.type !== "move");
   // Every change is named. A count of the ones left out would be a shrug.
   const text = events.map((e) => sentence(e, (id) => id)).join(", ");
-  return prev ? text : "Start: " + text;
+  return text === "" ? "" : prev ? text : "Start: " + text;
 }
 
-/** what + why, sentence-cased and ended with a period. */
+/**
+ * What changed, then the model's reason. Each clause adds something the picture
+ * does not show: pointer moves and the contents of a structure that was just
+ * pushed to are drawn, so they are left out. A beat with nothing else to say
+ * falls back to the reason alone, then to the moves, then to a plain line.
+ */
 export function noteFor(
   prev: Step | undefined,
   cur: Step,
   views: ViewSpec[],
   why?: string,
 ): string {
-  const what = whatChanged(prev, cur, views);
-  return what + "." + (why ? " " + why : "");
+  const what = whatChanged(prev, cur, views, false);
+  if (what) return what + "." + (why ? " " + why : "");
+  if (why) return why;
+  const moves = whatChanged(prev, cur, views, true);
+  if (moves) return moves + ".";
+  return prev ? "Nothing drawn changes here." : "Start.";
 }
 
 /** The derived note for every step, using each marker's `why`. */
