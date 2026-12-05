@@ -70,7 +70,7 @@ function probeEntries(spec: WalkSpec): WatchEntry[] {
 export function buildWalk(
   spec: WalkSpec,
   input: CompileInput,
-  analysis: Analysis = { markers: [], keys: [], declared: [], unwatched: [], errors: [] },
+  analysis: Analysis = { markers: [], keys: [], declared: [], unwatched: [], errors: [], issues: [] },
 ): Compiled {
   const source = spec.code.join("\n");
   const base = {

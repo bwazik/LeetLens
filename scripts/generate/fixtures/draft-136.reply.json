@@ -1,0 +1,66 @@
+{
+ "pattern": "Bit Manipulation",
+ "compare": "exact",
+ "reference": [
+  "function singleNumber(nums) {",
+  "  let counts = {};",
+  "  for (let num of nums) {",
+  "    counts[num] = (counts[num] || 0) + 1;",
+  "  }",
+  "  for (let num in counts) {",
+  "    if (counts[num] === 1) {",
+  "      return Number(num);",
+  "    }",
+  "  }",
+  "  return 0;",
+  "}"
+ ],
+ "approaches": [
+  {
+   "schema": 1,
+   "id": "bitwise-xor",
+   "label": "Bitwise XOR",
+   "summary": "Use the XOR operator to cancel out numbers that appear twice, leaving only the single number.",
+   "complexity": {
+    "time": "O(n)",
+    "space": "O(1)"
+   },
+   "code": [
+    "function singleNumber(nums) {",
+    "  let result = 0;",
+    "  // @step init",
+    "  for (let i = 0; i < nums.length; i += 1) {",
+    "    result = result ^ nums[i];",
+    "    // @step xor",
+    "  }",
+    "  return result;",
+    "}"
+   ],
+   "watch": [
+    {
+     "name": "nums",
+     "overlays": [
+      {
+       "role": "pointer",
+       "var": "i"
+      }
+     ],
+     "label": "Numbers"
+    },
+    {
+     "name": "result",
+     "label": "Result"
+    }
+   ],
+   "notes": {
+    "init": {
+     "why": "Initialize the result to zero, as XORing any number with zero leaves the number unchanged."
+    },
+    "xor": {
+     "why": "XOR the current number with the accumulated result. Pairs will cancel out to zero.",
+     "detail": "current result is {result}"
+    }
+   }
+  }
+ ]
+}

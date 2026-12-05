@@ -1,0 +1,56 @@
+{
+ "number": 136,
+ "slug": "single-number",
+ "title": "Single Number",
+ "difficulty": "Easy",
+ "url": "https://leetcode.com/problems/single-number/",
+ "signature": {
+  "name": "singleNumber",
+  "params": [
+   {
+    "name": "nums",
+    "type": "integer[]"
+   }
+  ],
+  "returns": "integer"
+ },
+ "constraints": [
+  "1 <= nums.length <= 3 * 10^4",
+  "-3 * 10^4 <= nums[i] <= 3 * 10^4",
+  "Each element in the array appears twice except for one element which appears only once."
+ ],
+ "examples": [
+  {
+   "args": {
+    "nums": [
+     2,
+     2,
+     1
+    ]
+   },
+   "expected": 1
+  },
+  {
+   "args": {
+    "nums": [
+     4,
+     1,
+     2,
+     1,
+     2
+    ]
+   },
+   "expected": 4
+  },
+  {
+   "args": {
+    "nums": [
+     1
+    ]
+   },
+   "expected": 1
+  }
+ ],
+ "source": "leetcode-graphql",
+ "fetchedAt": "2026-12-05T19:18:55.447Z"
+}
