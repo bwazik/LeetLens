@@ -6,14 +6,8 @@
 name: M6 pilot
 
 on:
-  workflow_dispatch:
-    inputs:
-      number:
-        description: LeetCode number
-        required: true
-      pattern:
-        description: Pattern to land the problem under
-        required: true
+  push:
+    branches: [m6-pilot]
 
 permissions:
   contents: read
@@ -30,8 +24,8 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Draft, check and land
         env:
-          NUMBER: ${{ inputs.number }}
-          PATTERN: ${{ inputs.pattern }}
+          NUMBER: "3561"
+          PATTERN: Simulation
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
