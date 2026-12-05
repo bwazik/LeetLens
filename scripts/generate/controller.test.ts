@@ -4,7 +4,7 @@ import { memoryTelemetry } from "../llm/telemetry";
 import { RouterStopped } from "../llm/router";
 import { LlmExhaustedError, type LlmClient, type LlmRequest, type LlmResult } from "../llm/types";
 import { exampleBundle } from "./draft";
-import { ladder, runLoop, type Attempt } from "./controller";
+import { classOf, ladder, runLoop, type Attempt } from "./controller";
 import type { SpecReport } from "./execute";
 
 const facts = facts11 as Parameters<typeof runLoop>[0]["facts"];
@@ -66,13 +66,17 @@ function scripted(replies: Reply[]): LlmClient & { calls: LlmRequest[] } {
     },
   };
 }
-const attempt = (n: number, tier: string, sig: string): Attempt => ({
+const attempt = (n: number, tier: string, sig: string, extra: Partial<Attempt> = {}): Attempt => ({
   n,
   stage: "draft",
   tier,
   check: "B",
+  cls: "shape",
+  violations: 3,
+  rules: ["B5"],
   sig,
-  digest: ["B1 execute: x"],
+  digest: ["B5 band: x"],
+  ...extra,
 });
 const deps = (client: LlmClient, extra: Partial<Parameters<typeof runLoop>[0]> = {}) => ({
   client,
@@ -93,32 +97,60 @@ describe("the ladder", () => {
   it("starts with a draft", () => expect(ladder([])).toEqual({ stop: false, stage: "draft" }));
   it("repairs after the first failure", () =>
     expect(ladder([attempt(1, "t1", "a")])).toMatchObject({ stage: "repair" }));
-  it("repairs again while the failure keeps changing: that is progress", () =>
-    expect(ladder([attempt(1, "t1", "a"), attempt(2, "t1", "b")])).toMatchObject({
-      stage: "repair",
-    }));
+  it("repairs while the violations fall: fewer is progress", () =>
+    expect(
+      ladder([attempt(1, "t1", "a", { violations: 5 }), attempt(2, "t1", "b", { violations: 3 })]),
+    ).toMatchObject({ stage: "repair" }));
+  it("stops when the violation count does not fall, even with a new signature", () =>
+    expect(
+      ladder([attempt(1, "t1", "a", { violations: 3 }), attempt(2, "t1", "b", { violations: 3 })]),
+    ).toEqual({ stop: true, reason: "shape-ceiling" }));
   it("re-drafts instead of repairing while no reply has parsed", () =>
-    expect(ladder([attempt(1, "t1", "a")], false)).toEqual({
-      stop: false,
-      stage: "redraft",
-      avoid: [],
-    }));
-  it("re-drafts on another tier when the same failure comes back on the same tier", () =>
-    expect(ladder([attempt(1, "t1", "a"), attempt(2, "t1", "a")])).toEqual({
-      stop: false,
-      stage: "redraft",
-      avoid: ["t1"],
-    }));
-  it("stops when the same failure shows on two tiers", () =>
-    expect(ladder([attempt(1, "t1", "a"), attempt(2, "t1", "a"), attempt(3, "t2", "a")])).toEqual({
-      stop: true,
-      reason: "same-signature-on-two-tiers",
-    }));
-  it("stops at the degraded draft, which is not built", () =>
-    expect(ladder([attempt(1, "t1", "b"), attempt(2, "t1", "a"), attempt(3, "t1", "a")])).toEqual({
-      stop: true,
-      reason: "degrade-not-built",
-    }));
+    expect(ladder([attempt(1, "t1", "a")], false)).toEqual({ stop: false, stage: "redraft" }));
+  it("stops at three attempts in a class, which is the shape ceiling", () =>
+    expect(
+      ladder([
+        attempt(1, "t1", "a", { violations: 9 }),
+        attempt(2, "t1", "b", { violations: 6 }),
+        attempt(3, "t1", "c", { violations: 4 }),
+      ]),
+    ).toEqual({ stop: true, reason: "shape-ceiling" }));
+  it("stops at six attempts in all, with the ceiling of the class it is in", () =>
+    expect(
+      ladder([
+        attempt(1, "t1", "a", { violations: 9 }),
+        attempt(2, "t1", "b", { violations: 8 }),
+        attempt(3, "t1", "c", { violations: 7 }),
+        attempt(4, "t1", "d", { cls: "answer", rules: ["B3"], violations: 4 }),
+        attempt(5, "t1", "e", { cls: "answer", rules: ["B3"], violations: 3 }),
+        attempt(6, "t1", "f", { cls: "answer", rules: ["B3"], violations: 2 }),
+      ]),
+    ).toEqual({ stop: true, reason: "answer-ceiling" }));
+  it("stops on the 4 to 5 loop: too few beats, then a beat that shows nothing new", () =>
+    expect(
+      ladder([
+        attempt(1, "t1", "a", { rules: ["B5"], violations: 1 }),
+        attempt(2, "t1", "b", { rules: ["B6"], violations: 1 }),
+        attempt(3, "t1", "c", { rules: ["B5"], violations: 1 }),
+      ]),
+    ).toEqual({ stop: true, reason: "constraint-conflict" }));
+  it("has no degraded draft and no tier ladder left to reach", () => {
+    // The old reasons are gone: a run ends on a class ceiling or on the conflict.
+    expect(ladder([attempt(1, "t1", "a")]).stop).toBe(false);
+    expect(JSON.stringify(ladder([attempt(1, "t1", "a")]))).not.toContain("degrade");
+  });
+});
+
+describe("the classes", () => {
+  it("counts the picture checks as shape and the answer checks as answer", () => {
+    expect(classOf([{ id: "B5" }, { id: "B6" }])).toBe("shape");
+    expect(classOf([{ id: "B8" }])).toBe("shape");
+    expect(classOf([{ id: "B1", rule: "layout" }])).toBe("shape");
+    expect(classOf([{ id: "B2" }])).toBe("answer");
+    expect(classOf([{ id: "B3" }])).toBe("answer");
+    // One answer failure decides it, even beside shape failures.
+    expect(classOf([{ id: "B5" }, { id: "B3" }])).toBe("answer");
+  });
 });
 
 describe("the loop", () => {
@@ -177,42 +209,42 @@ describe("the loop", () => {
     const client = scripted([
       { text: good(), tier: "t1" },
       { text: good(), tier: "t1" },
-      { text: good(), tier: "t2" },
+      { text: good(), tier: "t1" },
     ]);
     const out = await runLoop({ ...deps(client), runChecks: () => suspectReport() });
     expect(out.status).toBe("failed");
     if (out.status === "failed") {
-      expect(out.reason).toBe("same-signature-on-two-tiers");
+      expect(out.reason).toBe("answer-ceiling");
       expect(out.detail).toMatch(/[0-9a-f]{12}/);
       expect(out.detail).toContain("the solution and the reference agree against LeetCode");
       expect(out.detail).toContain("LeetCode's expected result is c");
     }
   });
 
-  it("the same A2 failure twice goes to another tier with a digest", async () => {
+  it("a repair that fixes nothing stops at the shape ceiling", async () => {
     const client = scripted([
       { text: brokenA2(), tier: "t1" },
       { text: JSON.stringify({}), tier: "t1" },
-      { text: good(), tier: "t2" },
+      { text: good(), tier: "t1" },
     ]);
     const out = await runLoop(deps(client));
-    expect(out.status).toBe("verified");
-    expect(client.calls[2].meta?.stage).toBe("redraft");
-    expect(client.calls[2].avoidTiers).toEqual(["t1"]);
-    expect(client.calls[2].prompt).toContain("AN EARLIER ATTEMPT FAILED");
+    expect(out.status).toBe("failed");
+    if (out.status === "failed") expect(out.reason).toBe("shape-ceiling");
+    expect(client.calls[1].meta?.stage).toBe("repair");
+    expect(client.calls).toHaveLength(2);
   });
 
-  it("the same failure on two tiers stops the run and names the signature", async () => {
+  it("a run that keeps failing the same way names the class, the count and the failures", async () => {
     const client = scripted([
       { text: brokenA2(), tier: "t1" },
       { text: JSON.stringify({}), tier: "t1" },
-      { text: brokenA2(), tier: "t2" },
     ]);
     const out = await runLoop(deps(client));
     expect(out.status).toBe("failed");
     if (out.status === "failed") {
-      expect(out.reason).toBe("same-signature-on-two-tiers");
-      expect(out.detail).toMatch(/[0-9a-f]{12}/);
+      expect(out.detail).toContain("shape ceiling");
+      expect(out.detail).toContain("1 violation(s) left");
+      expect(out.detail).toContain("A2/watch-undeclared at watch[");
     }
   });
 
@@ -254,10 +286,10 @@ describe("the loop", () => {
       { text: brokenA2() },
       { text: JSON.stringify({ pattern: "Two Pointers" }) },
     ]);
-    const out = await runLoop(deps(client, { callBudget: 2 }));
+    const out = await runLoop(deps(client, { callBudget: 1 }));
     expect(out.status).toBe("failed");
     if (out.status === "failed") expect(out.reason).toBe("budget");
-    expect(client.calls).toHaveLength(2);
+    expect(client.calls).toHaveLength(1);
   });
 
   it("a provider that has nothing left ends the run as a provider failure, not a check failure", async () => {

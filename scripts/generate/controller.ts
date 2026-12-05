@@ -10,14 +10,24 @@
  *   A2-A4  names, scope, markers; no model code runs        (static.ts)
  *   B   the run checks, in a child process                  (execute.ts)
  *
- * The attempt ladder (plan section 8.2):
- *   first attempt            draft
- *   a new or changed failure repair: the model sends only the fields that failed
- *   the reply never parsed   re-draft: there is no draft to repair
- *   the same failure again   re-draft on another tier, with a digest of what failed
- *   the same failure on two tiers   stop and show the owner the signature
- *   a third check failure    degrade (markers placed by code): NOT BUILT, so it stops
- * A signature is a hash of the failed (check, rule) pairs, never of message text.
+ * The attempt ladder (plan section 8.2, as revised): two classes, one cap each.
+ *
+ *   shape   A1, A2 to A4, the layout and adapt dry run, B8, and the picture checks B5
+ *           and B6: what the draft is made of.
+ *   answer  B1 to B4: whether the walk-through answers the problem.
+ *
+ *   first attempt                 draft
+ *   the reply never parsed        re-draft: there is no draft to repair
+ *   a failure that got smaller    repair: fewer violations than the last attempt in
+ *                                 this class is progress, a different signature is not
+ *   three attempts in a class     stop with that class's ceiling
+ *   six attempts in all           stop with the ceiling of the class it is in
+ *   B5 low, then B6 on the beat it added   stop with constraint-conflict: the band and
+ *                                 the visible check are pulling opposite ways
+ *   the same failure twice in a class      stop: no progress is not a reason to spend
+ *
+ * There is no degraded draft and no tier ladder: with one tier, a different attempt
+ * means a different prompt, not a different provider.
  *
  * A diagnosis of "facts-suspect" ends the run with no more spend: the solution and
  * the reference agree and LeetCode's expected result is what differs.
@@ -43,6 +53,9 @@ import type { DraftBundle } from "../../src/lib/spec/schema";
 
 export type Stage = "draft" | "repair" | "redraft";
 
+/** The two classes a check belongs to. The caps count them apart. */
+export type Cls = "shape" | "answer";
+
 /** One check failure in the history. Provider failures are not here: they do not move the ladder. */
 export interface Attempt {
   n: number;
@@ -51,6 +64,12 @@ export interface Attempt {
   tier: string;
   /** Which check stopped it: A1, A2-A4 or B. */
   check: "A1" | "A2-A4" | "B";
+  /** The class the failure is counted in. */
+  cls: Cls;
+  /** How many violations the check named. Fewer than last time in this class is progress. */
+  violations: number;
+  /** The ids of what failed (A1, A2-A4, B5, B6, ...), for the oscillation between two of them. */
+  rules: string[];
   sig: string;
   digest: string[];
   /**
@@ -61,11 +80,17 @@ export interface Attempt {
   disagreement?: string[];
 }
 
+export type StopReason = "shape-ceiling" | "answer-ceiling" | "constraint-conflict";
+
 export type Step =
   | { stop: false; stage: "draft" }
-  | { stop: false; stage: "repair"; fromTier: string }
-  | { stop: false; stage: "redraft"; avoid: string[] }
-  | { stop: true; reason: "same-signature-on-two-tiers" | "degrade-not-built" };
+  | { stop: false; stage: "repair" }
+  | { stop: false; stage: "redraft" }
+  | { stop: true; reason: StopReason };
+
+/** The most attempts a class may spend, and the most a run may spend in all. */
+export const CLASS_CAP = 3;
+export const TOTAL_CAP = 6;
 
 /**
  * The next step given the check failures so far. Pure.
@@ -73,18 +98,39 @@ export type Step =
  * `hasDraft` is false while no reply has parsed yet. A repair patches the fields of an
  * earlier draft, so with no draft to patch the step is a re-draft instead.
  */
+/** The gates that say what the draft is made of. Everything else says whether it answers. */
+const SHAPE_GATES = new Set(["B5", "B6", "B8"]);
+
+/**
+ * Which class a failed report belongs to. A report is shape when every gate that
+ * failed is one of the picture checks, or a layout or adapt rule of B1; it is answer
+ * as soon as one answer check (B1 run, B2 examples, B3 differential, B4 mutation)
+ * failed, because that is the one to work on.
+ */
+export function classOf(broken: { id: string; rule?: string }[]): Cls {
+  const shape = broken.every(
+    (g) => SHAPE_GATES.has(g.id) || (g.id === "B1" && /layout|adapt/.test(g.rule ?? "")),
+  );
+  return shape ? "shape" : "answer";
+}
+
 export function ladder(history: Attempt[], hasDraft = true): Step {
   const n = history.length;
   if (n === 0) return { stop: false, stage: "draft" };
-  const last = history[n - 1];
-  const prev = history[n - 2];
-  if (n === 1 || prev.sig !== last.sig) {
-    if (!hasDraft) return { stop: false, stage: "redraft", avoid: [] };
-    return { stop: false, stage: "repair", fromTier: last.tier };
-  }
-  if (prev.tier !== last.tier) return { stop: true, reason: "same-signature-on-two-tiers" };
-  if (n >= 3) return { stop: true, reason: "degrade-not-built" };
-  return { stop: false, stage: "redraft", avoid: [last.tier] };
+  const last = history[n - 1]!;
+  const inClass = history.filter((a) => a.cls === last.cls);
+  const prev = inClass[inClass.length - 2];
+  const ceiling: StopReason = last.cls === "shape" ? "shape-ceiling" : "answer-ceiling";
+
+  // The 4 to 5 loop: the band says too few, and the beat added to satisfy it shows
+  // nothing new, so the visible check rejects it and the draft goes back to too few.
+  if (last.rules.includes("B5") && (prev?.rules.includes("B6") ?? false))
+    return { stop: true, reason: "constraint-conflict" };
+  if (n >= TOTAL_CAP || inClass.length >= CLASS_CAP) return { stop: true, reason: ceiling };
+  // A changed signature is not progress; fewer violations is.
+  if (prev && last.violations >= prev.violations) return { stop: true, reason: ceiling };
+  if (!hasDraft) return { stop: false, stage: "redraft" };
+  return { stop: false, stage: "repair" };
 }
 
 /**
@@ -92,15 +138,18 @@ export function ladder(history: Attempt[], hasDraft = true): Step {
  * solution and the reference agree against LeetCode, the places they disagree with it,
  * so a person can look at the facts rather than only at the hash.
  */
-export function stopDetail(
-  reason: "same-signature-on-two-tiers" | "degrade-not-built",
-  history: Attempt[],
-): string {
+export function stopDetail(reason: StopReason, history: Attempt[]): string {
   const last = history.at(-1);
+  const cls = last?.cls ?? "shape";
   const lines = [
-    reason === "same-signature-on-two-tiers"
-      ? "the same failure (" + (last?.sig ?? "") + ") on two tiers"
-      : "three check failures; the degraded draft (markers placed by code) is not built",
+    reason === "constraint-conflict"
+      ? "the beat band and the visible check are pulling opposite ways: too few beats, then a beat that shows nothing new"
+      : cls +
+        " ceiling: " +
+        String(last?.violations ?? 0) +
+        " violation(s) left after " +
+        String(history.filter((a) => a.cls === cls).length) +
+        " attempt(s) in this class",
   ];
   if (last?.disagreement?.length)
     lines.push(
@@ -125,8 +174,7 @@ export type Outcome =
     }
   | {
       status: "failed";
-      reason:
-        "same-signature-on-two-tiers" | "degrade-not-built" | "budget" | "deadline" | "provider";
+      reason: StopReason | "budget" | "deadline" | "provider";
       detail: string;
       history: Attempt[];
       calls: number;
@@ -226,7 +274,7 @@ export async function runLoop(deps: ControllerDeps): Promise<Outcome> {
     try {
       if (step.stage === "draft") result = await draft(client, facts, { attempt: n });
       else if (step.stage === "redraft")
-        result = await draft(client, facts, { attempt: n, digest, avoidTiers: step.avoid });
+        result = await draft(client, facts, { attempt: n, digest });
       else {
         if (!bundle) throw new Error("a repair needs an earlier draft");
         const prompt = repairPrompt(facts, bundle, history.at(-1)?.digest ?? []);
@@ -265,7 +313,7 @@ export async function runLoop(deps: ControllerDeps): Promise<Outcome> {
       check: Attempt["check"],
       sig: string,
       lines: string[],
-      disagreement?: string[],
+      extra: { cls: Cls; violations: number; rules: string[]; disagreement?: string[] },
     ) =>
       history.push({
         n,
@@ -274,7 +322,12 @@ export async function runLoop(deps: ControllerDeps): Promise<Outcome> {
         check,
         sig,
         digest: lines,
-        ...(disagreement && disagreement.length > 0 ? { disagreement } : {}),
+        cls: extra.cls,
+        violations: extra.violations,
+        rules: extra.rules,
+        ...(extra.disagreement && extra.disagreement.length > 0
+          ? { disagreement: extra.disagreement }
+          : {}),
       });
 
     // A1
@@ -288,6 +341,11 @@ export async function runLoop(deps: ControllerDeps): Promise<Outcome> {
         "A1",
         sig,
         result.parse.issues.slice(0, 8).map((i) => "A1 " + i),
+        {
+          cls: "shape",
+          violations: result.parse.issues.length,
+          rules: ["A1"],
+        },
       );
       continue;
     }
@@ -298,7 +356,11 @@ export async function runLoop(deps: ControllerDeps): Promise<Outcome> {
     const stat = checkStatic(bundle, facts.signature);
     if (!stat.ok) {
       await gate(n, "A2-A4", false, stat.signature, stat.issues[0]?.message);
-      failed("A2-A4", stat.signature, digestOf(stat.issues));
+      failed("A2-A4", stat.signature, digestOf(stat.issues), {
+        cls: "shape",
+        violations: stat.issues.length,
+        rules: ["A2-A4"],
+      });
       continue;
     }
     await gate(n, "A2-A4", true);
@@ -318,13 +380,18 @@ export async function runLoop(deps: ControllerDeps): Promise<Outcome> {
         attempts: n,
         calls,
       });
-    failed(
-      "B",
-      reportSignature(report),
-      reportDigest(report),
-      suspect
-        ? (report.diagnosis?.findings ?? []).map((finding) => finding.detail).filter(Boolean)
-        : undefined,
-    );
+    const broken = report.gates.filter((g) => !g.ok && !g.skipped);
+    failed("B", reportSignature(report), reportDigest(report), {
+      cls: classOf(broken),
+      violations: broken.length,
+      rules: broken.map((g) => g.id),
+      ...(suspect
+        ? {
+            disagreement: (report.diagnosis?.findings ?? [])
+              .map((finding) => finding.detail)
+              .filter(Boolean),
+          }
+        : {}),
+    });
   }
 }
