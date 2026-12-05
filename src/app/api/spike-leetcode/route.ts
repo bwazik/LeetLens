@@ -1,6 +1,5 @@
 // M3 spike, temporary: does LeetCode's GraphQL answer from Vercel?
 // Read-only, fixed slugs, no input; removed once the spike is done.
-export const runtime = "nodejs";
 export const maxDuration = 60;
 
 const SLUGS = [
