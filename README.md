@@ -35,7 +35,7 @@ npm run llm:smoke    # one live call per configured provider tier
 
 <!-- problems:start -->
 
-**42 problems, 50 approaches, 17 patterns.** Built from the registry by `src/demos/readme-block.ts`; rewrite it with `UPDATE_README=1 npx vitest run src/demos/readme.test.ts`.
+**42 problems, 50 approaches, 18 patterns.** Built from the registry by `src/demos/readme-block.ts`; rewrite it with `UPDATE_README=1 npx vitest run src/demos/readme.test.ts`.
 
 - **1. Two Pointers** - 125 Valid Palindrome, 167 Two Sum II, 11 Container With Most Water
 - **2. Sliding Window** - 3 Longest Substring Without Repeating, 76 Minimum Window Substring, 239 Sliding Window Maximum
@@ -51,9 +51,10 @@ npm run llm:smoke    # one live call per configured provider tier
 - **12. Topological Sort** - 851 Loud and Rich, 207 Course Schedule
 - **13. Bit Manipulation** - 191 Number of 1 Bits, 136 Single Number
 - **14. Math** - 9 Palindrome Number
-- **15. Monotonic Stack** - 739 Daily Temperatures, 84 Largest Rectangle in Histogram
-- **16. Design** - 155 Min Stack, 933 Number of Recent Calls, 150 Evaluate Reverse Polish Notation
-- **17. Simulation** - 54 Spiral Matrix, 48 Rotate Image
+- **15. Stack** - nothing yet
+- **16. Monotonic Stack** - 739 Daily Temperatures, 84 Largest Rectangle in Histogram
+- **17. Design** - 155 Min Stack, 933 Number of Recent Calls, 150 Evaluate Reverse Polish Notation
+- **18. Simulation** - 54 Spiral Matrix, 48 Rotate Image
 - **Before the patterns** - 1 Two Sum, 217 Contains Duplicate, 206 Reverse Linked List, 394 Decode String, 215 Kth Largest Element, 208 Implement Trie, 684 Redundant Connection
 
 <!-- problems:end -->

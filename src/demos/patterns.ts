@@ -1,5 +1,5 @@
 /**
- * The sixteen patterns, and the problems that teach them.
+ * The seventeen patterns, and the problems that teach them.
  *
  * This is the one place the teaching order lives. The README's problem list is
  * generated from it together with the registry, so a problem added to one and not
@@ -43,6 +43,7 @@ export const PATTERNS: Pattern[] = [
   { name: "Math", problems: ["palindrome-number-9"] },
   // A pattern may stand here before its first problem does: the generate screen
   // registers into a pattern that is already named, so the name comes first.
+  { name: "Stack", problems: [] },
   {
     name: "Monotonic Stack",
     problems: ["daily-temperatures-739", "largest-rectangle-in-histogram-84"],
