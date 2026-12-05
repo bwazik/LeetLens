@@ -272,6 +272,7 @@ export const RULES = [
   "watch (1 to 12 entries, the variables worth drawing)",
   "A string is a variable name; its kind is inferred from the value. An object adds: as, overlays [{ role, var, label?, clamp? }], tones, label, emphasis, hint.",
   "overlays attach to the array they index: a pointer's var is the index variable. clamp draws an out-of-range index on the nearest cell.",
+  "Only an array takes an overlay. A string is one value, so a pointer into it needs `s.split('')` watched as an array, with the index variable as that array's overlay.",
   "",
   "notes (optional, keyed by marker key; every key must be a marker in code)",
   "why: at most 140 characters. It must contain NO digits and NO braces. Say why the step is taken, never a number.",
