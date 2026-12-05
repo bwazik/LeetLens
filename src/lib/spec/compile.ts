@@ -26,6 +26,8 @@ export interface CompileInput {
   /** The input as the header shows it. */
   input: string;
   format?: (value: unknown) => string;
+  /** Whether the header wraps input and result in quotes. Default: when the first argument and the result are both strings. */
+  quote?: boolean;
   maxSteps?: number;
 }
 
@@ -97,12 +99,17 @@ export function compileWalk(spec: WalkSpec, input: CompileInput): Compiled {
   const placed = layoutOf(adapted.value.views);
   if (!placed.ok) return { ok: false, stage: "layout", errors: placed.errors, analysis };
 
+  let returned: unknown;
   try {
     const { trace } = runProgram({
       ...base,
       args: structuredClone(input.args),
       watch: adapted.value.watch,
       context: contextFor(adapted.value.context),
+      format: (value) => {
+        returned = value;
+        return input.format ? input.format(value) : String(value);
+      },
     });
     const legend = legendFor(resolved.map((r) => r.tones));
     const notes = derivedNotes(trace.steps, adapted.value.views, spec.notes);
@@ -113,7 +120,7 @@ export function compileWalk(spec: WalkSpec, input: CompileInput): Compiled {
       id: spec.id,
       views: adapted.value.views,
       layout: placed.layout,
-      quote: false,
+      quote: input.quote ?? (typeof input.args[0] === "string" && typeof returned === "string"),
       ...(legend.length ? { legend } : {}),
     });
     return { ok: true, plan, resolved, analysis };

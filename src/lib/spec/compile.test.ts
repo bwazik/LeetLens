@@ -1,0 +1,80 @@
+import { describe, expect, it } from "vitest";
+import { compileWalk } from "./compile";
+import type { WalkSpec } from "./schema";
+
+const water: WalkSpec = {
+  schema: 1,
+  id: "two-pointers",
+  label: "Two pointers",
+  summary: "Start with the widest container and always move the shorter wall inward.",
+  complexity: { time: "O(n)", space: "O(1)" },
+  code: [
+    "function maxArea(height) {",
+    "  let left = 0;",
+    "  let right = height.length - 1;",
+    "  let best = 0;",
+    "  // @step init",
+    "  while (left < right) {",
+    "    const area = Math.min(height[left], height[right]) * (right - left);",
+    "    best = Math.max(best, area);",
+    "    if (height[left] < height[right]) {",
+    "      left = left + 1;",
+    "    } else {",
+    "      right = right - 1;",
+    "    }",
+    "    // @step move if left < right",
+    "  }",
+    "  return best;",
+    "}",
+  ],
+  watch: [
+    {
+      name: "height",
+      overlays: [
+        { role: "pointer", var: "left" },
+        { role: "pointer", var: "right" },
+      ],
+    },
+    "best",
+  ],
+};
+const heights = [1, 8, 6, 2, 5, 4, 8, 3, 7];
+const run = (spec: WalkSpec, args: unknown[], extra: { quote?: boolean } = {}) => {
+  const r = compileWalk(spec, {
+    entry: spec.code[0].replace(/^function (\w+).*/, "$1"),
+    args,
+    title: "t",
+    input: "in",
+    ...extra,
+  });
+  if (!r.ok) throw new Error(r.stage + ": " + r.errors.join(" | "));
+  return r.plan;
+};
+
+const echo: WalkSpec = {
+  ...water,
+  id: "echo",
+  code: [
+    "function echo(s) {",
+    '  let out = "";',
+    "  for (let i = 0; i < s.length; i++) {",
+    "    out = out + s[i];",
+    "    // @step add",
+    "  }",
+    "  return out;",
+    "}",
+  ],
+  watch: ["out"],
+};
+
+describe("the header quote flag", () => {
+  it("quotes a string input and a string result", () => {
+    expect(run(echo, ["abc"]).quote).toBe(true);
+  });
+  it("does not quote an array input with a number result", () => {
+    expect(run(water, [heights]).quote).toBe(false);
+  });
+  it("lets the caller say", () => {
+    expect(run(echo, ["abc"], { quote: false }).quote).toBe(false);
+  });
+});
