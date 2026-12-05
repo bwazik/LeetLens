@@ -11,6 +11,8 @@ export interface LlmRequest {
   json?: boolean;
   /** How long this one call may run before it is cut off. The router sets it from the run's deadline. */
   timeoutMs?: number;
+  /** Tier names to try last: a re-draft after a failure asks for another tier than the one that just failed. The router honours it; the adapters ignore it. */
+  avoidTiers?: string[];
   /** What the call is for, so telemetry rows can say. The adapters ignore it. */
   meta?: { stage?: string; attempt?: number; promptHash?: string };
 }
@@ -24,6 +26,8 @@ export interface LlmResult {
   usage?: { input: number; output: number };
   /** Why the provider stopped: "length" means the reply was cut off at the token cap. */
   finishReason?: "stop" | "length" | "other";
+  /** The router tier that answered ("provider/model" as configured). Set by the router only. */
+  tier?: string;
 }
 
 export interface LlmClient {

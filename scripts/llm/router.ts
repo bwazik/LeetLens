@@ -156,7 +156,13 @@ export function router(tiers: RouterTier[], options: RouterOptions = {}): LlmCli
           return false;
         });
 
-        for (const tier of usable) {
+        // A tier the caller asked to avoid is tried last, not never: better it than no answer.
+        const avoid = new Set(request.avoidTiers ?? []);
+        const ordered = [
+          ...usable.filter((tier) => !avoid.has(tier.name)),
+          ...usable.filter((tier) => avoid.has(tier.name)),
+        ];
+        for (const tier of ordered) {
           const result = await tryTier(tier, usable.length > 1);
           if (result) return result;
         }
@@ -226,7 +232,7 @@ export function router(tiers: RouterTier[], options: RouterOptions = {}): LlmCli
               raw: result.text,
             });
             setState(tier, { state: "ok" });
-            return result;
+            return { ...result, tier: tier.name };
           } catch (error) {
             const cls = errorClass(error);
             const text = String((error as Error).message);
