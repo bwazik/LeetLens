@@ -63,7 +63,9 @@ const BY_NAME: Record<string, string> = {
   mutation: "B4",
   visible: "B6",
   reach: "B7",
-  beats: "B5",
+  // The legacy beats gate is not the plan's B5: it asks for a marker inside every loop
+  // body, which is another rule. Two gates sharing one id made a skip name both at once.
+  beats: "L-beats",
   goldens: "B11",
 };
 /** The repo's execute and examples gates are replaced by B1 and B2, which carry structure the gates' text does not. */
@@ -275,15 +277,20 @@ function main(): void {
   );
   const noGolden = !record && onDisk.length === 0;
 
+  // A folder that carries `generated` was written by the spec path, so the gates that
+  // only apply to generated folders are held to it. Without the block it is a legacy
+  // folder, and those checks skip.
+  const generated = Boolean(problem.generated);
   const legacy: GateResult[] = [
-    ...runGates(demo, {}).filter(
+    ...runGates(demo, { requireState: generated }).filter(
       (g) => !REPLACED.has(g.gate) && !(noGolden && g.gate === "goldens"),
     ),
     mutationGate(demo),
   ];
   for (const g of legacy)
     gates.push({
-      id: BY_NAME[g.gate] ?? "legacy",
+      // Each legacy gate keeps its own id, so a skip names exactly one check.
+      id: BY_NAME[g.gate] ?? "L-" + g.gate,
       gate: g.gate,
       ok: g.ok,
       message: g.message,

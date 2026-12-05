@@ -124,6 +124,27 @@ describe("each B check fails on a draft that breaks it", () => {
     expect(r.diagnosis?.kind).toBe("good");
   }, 120_000);
 
+  it("holds a generated folder to the loop-body and named-cell checks, and skips them otherwise", () => {
+    const { spec, facts } = eleven();
+    const plain = runWith(spec, facts);
+    expect(gate(plain, "L-beats")?.skipped).toBe(true);
+    expect(gate(plain, "L-readable")?.skipped).toBe(true);
+    const marked = {
+      ...spec,
+      generated: { runId: "", calls: [], checks: { passed: 0, skipped: 0 } },
+    };
+    const held = runWith(marked, facts);
+    expect(gate(held, "L-beats")?.skipped).toBeUndefined();
+    expect(gate(held, "L-readable")?.skipped).toBeUndefined();
+  }, 120_000);
+
+  it("gives every gate its own id, so a skip names exactly one check", () => {
+    const { spec, facts } = eleven();
+    const r = runWith(spec, facts);
+    const ids = r.gates.map((entry) => entry.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  }, 120_000);
+
   it("a plan that changes between builds: B10", () => {
     const { spec, facts } = eleven((s) => {
       s.approaches[0].code = s.approaches[0].code.map((l) =>
