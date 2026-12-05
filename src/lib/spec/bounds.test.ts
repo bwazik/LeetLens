@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { narrowByExamples, numberIn, parseBounds, sampleText, sampleValues } from "./bounds";
+import {
+  narrowByExamples,
+  numberIn,
+  parseBounds,
+  PICK_SIZES,
+  pickInput,
+  PREFERRED_BEATS,
+  sampleText,
+  sampleValues,
+} from "./bounds";
 
 const search = [
   "1 <= nums.length <= 10^4",
@@ -99,5 +108,42 @@ describe("the generator", () => {
     const text = JSON.parse(sampleText("string", "s", d, () => 0.5)) as string;
     expect(text.length).toBeGreaterThan(0);
     for (const ch of text) expect("()[]{}").toContain(ch);
+  });
+});
+
+describe("the input picker", () => {
+  const params = [{ name: "nums", type: "integer[]" }];
+  const domain = parseBounds(["1 <= nums.length <= 10^5"]);
+  const lengthOf = (values: Record<string, string>) =>
+    (JSON.parse(values.nums ?? "[]") as number[]).length;
+
+  it("takes the first candidate size that reaches the preferred beat count", () => {
+    const pick = pickInput(params, domain, (v) => lengthOf(v), rng(3));
+    expect(pick.short).toBe(false);
+    expect(pick.steps).toBeGreaterThanOrEqual(PREFERRED_BEATS);
+    expect(PICK_SIZES).toContain(pick.size);
+  });
+
+  it("returns the best it found, flagged short, when no size reaches it", () => {
+    const pick = pickInput(params, domain, (v) => Math.min(4, lengthOf(v)), rng(5));
+    expect(pick.short).toBe(true);
+    expect(pick.steps).toBe(4);
+    // Every size ties on beats, so the tie goes to the size nearest the example's own
+    // input: the default input stays close to what the problem shows.
+    expect(pick.size).toBe(PICK_SIZES[0]);
+  });
+
+  it("skips a candidate that throws instead of failing the run", () => {
+    const pick = pickInput(
+      params,
+      domain,
+      (v) => {
+        if (lengthOf(v) === 8) throw new Error("no");
+        return lengthOf(v);
+      },
+      rng(9),
+    );
+    expect(pick.size).not.toBe(8);
+    expect(pick.short).toBe(false);
   });
 });

@@ -167,6 +167,7 @@ export function sampleText(
   name: string,
   domain: Domain,
   random: () => number,
+  size?: number,
 ): string {
   const bound = (b: Bound | undefined, fallback: Bound): Bound => b ?? fallback;
   const chars = domain.charset ?? "abcdefghijklmnopqrstuvwxyz".split("");
@@ -179,7 +180,8 @@ export function sampleText(
     if (t === "boolean") return random() < 0.5;
     if (t === "string" || t === "character") {
       const b = bound(domain.lengths[at] ?? domain.bare[at], { min: 1, max: SAMPLE_MAX });
-      const length = Math.max(b.min, Math.min(SAMPLE_MAX, b.min + pick(b.max - b.min + 1, random)));
+      const length =
+        size ?? Math.max(b.min, Math.min(SAMPLE_MAX, b.min + pick(b.max - b.min + 1, random)));
       const out = Array.from({ length }, () => chars[pick(chars.length, random)] ?? "a").join("");
       return t === "character" ? (out[0] ?? "a") : out;
     }
@@ -188,9 +190,10 @@ export function sampleText(
   if (!type.endsWith("[]")) return JSON.stringify(scalar(type, name));
   const inner = type.slice(0, -2);
   const b = bound(domain.lengths[name] ?? domain.bare[name], { min: 2, max: SAMPLE_MAX });
-  const size = Math.max(b.min, Math.min(SAMPLE_MAX, b.min + pick(b.max - b.min + 1, random)));
+  const length =
+    size ?? Math.max(b.min, Math.min(SAMPLE_MAX, b.min + pick(b.max - b.min + 1, random)));
   const items: unknown[] = [];
-  for (let i = 0; i < size; i += 1) {
+  for (let i = 0; i < length; i += 1) {
     if (domain.unique) {
       let candidate = scalar(inner, name);
       for (let tries = 0; tries < 8 && items.includes(candidate); tries += 1)
@@ -218,9 +221,11 @@ export function sampleValues(
   params: readonly Param[],
   domain: Domain,
   random: () => number,
+  size?: number,
 ): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const param of params) out[param.name] = sampleText(param.type, param.name, domain, random);
+  for (const param of params)
+    out[param.name] = sampleText(param.type, param.name, domain, random, size);
   const first = params[0];
   if (!first || !first.type.endsWith("[]")) return out;
   const host = out[first.name];
@@ -237,4 +242,55 @@ export function sampleValues(
     if (random() < 0.5) out[param.name] = JSON.stringify(items[pick(items.length, random)]);
   }
   return out;
+}
+
+export interface PickedInput {
+  values: Record<string, string>;
+  /** The candidate size that was chosen. */
+  size: number;
+  /** The beats that size produced. */
+  steps: number;
+  /** True when no candidate reached the target: the walk-through is short, not padded. */
+  short: boolean;
+}
+
+/** The preferred number of beats. The floor is 3; 5 is what a viewer can follow. */
+export const PREFERRED_BEATS = 5;
+/** The candidate input sizes, tried in this order. */
+export const PICK_SIZES = [8, 16, 32] as const;
+
+/**
+ * Choose the default input: the first candidate size whose walk reaches the preferred
+ * beat count, and when none does, the best one, flagged `short` rather than padded with
+ * a beat that shows nothing new (B6 rejects those, and padding to reach a number is
+ * what the 4 to 5 loop was).
+ *
+ * `steps` runs the walk for a set of values and returns its beat count; a candidate
+ * that throws is skipped. A tie on beats goes to the size nearest the example's own
+ * input, so the default input stays close to what the problem shows.
+ */
+export function pickInput(
+  params: readonly Param[],
+  domain: Domain,
+  steps: (values: Record<string, string>) => number,
+  random: () => number,
+  exampleSize = PICK_SIZES[0],
+): PickedInput {
+  let best: PickedInput | null = null;
+  for (const size of PICK_SIZES) {
+    const values = sampleValues(params, domain, random, size);
+    let count: number;
+    try {
+      count = steps(values);
+    } catch {
+      continue;
+    }
+    if (count >= PREFERRED_BEATS) return { values, size, steps: count, short: false };
+    const better =
+      best === null ||
+      count > best.steps ||
+      (count === best.steps && Math.abs(size - exampleSize) < Math.abs(best.size - exampleSize));
+    if (better) best = { values, size, steps: count, short: true };
+  }
+  return best ?? { values: {}, size: 0, steps: 0, short: true };
 }
