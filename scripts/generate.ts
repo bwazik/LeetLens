@@ -24,8 +24,10 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { chainFromEnv } from "./llm/chain";
 import { replayClient } from "./llm/replay";
-import { selectClient } from "./llm/select";
-import { runPipeline } from "./generate/pipeline";
+import { RUN_CALL_BUDGET, selectClient } from "./llm/select";
+import { supabaseRest, supabaseTelemetry } from "./llm/telemetry";
+import type { CallRecord } from "./llm/router";
+import { runPipeline, type GatesEvent } from "./generate/pipeline";
 import { isolatedGates } from "./generate/isolated";
 import { exampleFolder, MODEL_FOLDER } from "./generate/write";
 import { changedPaths, checkScope } from "./generate/scope";
@@ -105,9 +107,38 @@ async function main() {
         process.exit(3);
       }
       const merge = rest.includes("--merge");
+
+      // Telemetry (plan section 9) only for a live v2 run with a database
+      // configured. A v1 run and a replay leave every table alone.
+      const supabaseUrl = process.env.SUPABASE_URL ?? "";
+      const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
+      const telemetry =
+        !replay && process.env.ROUTER === "v2" && supabaseUrl !== "" && supabaseKey !== ""
+          ? supabaseTelemetry(supabaseRest(supabaseUrl, supabaseKey))
+          : undefined;
+      let runId = "";
+      let callsUsed = 0;
+      if (telemetry) {
+        runId = await telemetry.startRun({
+          number,
+          mode: merge ? "add-approach" : "new",
+          callBudget: RUN_CALL_BUDGET,
+        });
+      }
+      const recording = telemetry
+        ? {
+            onCall: (record: CallRecord) => {
+              callsUsed += 1;
+              if (runId !== "") void telemetry.recordCall(runId, record);
+            },
+          }
+        : undefined;
+
       const client = replay
         ? replayClient(JSON.parse(readFileSync(replay, "utf8")))
-        : selectClient(process.env as unknown as Parameters<typeof selectClient>[0]);
+        : selectClient(process.env as unknown as Parameters<typeof selectClient>[0], {
+            ...(recording ? { routerOptions: recording } : {}),
+          });
       const result = await runPipeline({
         root,
         client,
@@ -122,7 +153,28 @@ async function main() {
         captureDir: path.join(root, ".generate-debug"),
         today: new Date().toISOString().slice(0, 10),
         changed: () => changedPaths(root),
+        ...(telemetry && runId !== ""
+          ? {
+              onGates: (event: GatesEvent) => {
+                for (const gate of event.gates)
+                  void telemetry.recordGate(runId, {
+                    attempt: event.attempt,
+                    checkId: gate.gate,
+                    ok: gate.ok,
+                    skipped: gate.skipped ?? false,
+                    signature: event.signature,
+                    message: gate.message,
+                  });
+              },
+            }
+          : {}),
       });
+      if (telemetry && runId !== "")
+        await telemetry.finishRun(
+          runId,
+          result.status === "passed" ? "verified" : "failed",
+          callsUsed,
+        );
       void MODEL_FOLDER;
       console.log(JSON.stringify(result, null, 2));
       process.exit(result.status === "passed" ? 0 : 1);

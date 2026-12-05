@@ -20,6 +20,7 @@ import {
   writeFiles,
 } from "./files";
 import { gateLine, type GateRunner } from "./isolated";
+import type { GateResult } from "../gates-core";
 import { formatFiles } from "./housekeeping";
 import type { ApproachProposal } from "./proposal";
 import type { ProblemRef } from "./propose";
@@ -68,6 +69,34 @@ export interface PipelineInput {
   captureDir?: string;
   /** Paths git sees as changed; a test can stand in for it. */
   changed: () => string[];
+  /**
+   * One call after every gates run, for telemetry. Undefined means no telemetry:
+   * a v1 run is exactly as before.
+   */
+  onGates?: (event: GatesEvent) => void;
+}
+
+/** One gates run as telemetry wants it: one gate_runs row per gate under the run's id. */
+export interface GatesEvent {
+  attempt: number;
+  /** A hash of the sorted check ids, so one try's row set can be matched across runs. */
+  signature: string;
+  gates: GateResult[];
+  /** Wall time of the whole gates run. Per-gate timing is not measured, so rows leave ms empty. */
+  ms: number;
+}
+
+/** The gate_runs signature: sha256 of the sorted check ids, shortened. */
+export function gateSignature(gates: GateResult[]): string {
+  return createHash("sha256")
+    .update(
+      gates
+        .map((gate) => gate.gate)
+        .sort()
+        .join("\n"),
+    )
+    .digest("hex")
+    .slice(0, 16);
 }
 
 export type PipelineResult =
@@ -340,6 +369,8 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
           system: WRITE_SYSTEM,
           prompt,
           maxTokens,
+          // What the call is for, so a v2 run's gen_calls row can say. The v1 chain ignores it.
+          meta: { stage: writeMode(current[target] !== undefined), attempt, promptHash },
         });
       } catch (error) {
         // No model answered: leave nothing behind, then let the caller see why.
@@ -428,12 +459,19 @@ export async function runPipeline(input: PipelineInput): Promise<PipelineResult>
     }
 
     input.onProgress?.({ stage: "gates", attempt, of: tries });
+    const gatesStarted = Date.now();
     const report = input.runGates(names.folder, {
       id: names.id,
       approaches: allApproachIds,
       fields: fieldNames,
       state: Object.fromEntries(input.approaches.map((approach) => [approach.id, approach.state])),
       ...(merge && already.length > 0 ? { exempt: already } : {}),
+    });
+    input.onGates?.({
+      attempt,
+      signature: gateSignature(report.gates),
+      gates: report.gates,
+      ms: Date.now() - gatesStarted,
     });
     lastGates = gateLine(report.gates);
     if (report.ok) {

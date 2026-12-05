@@ -24,9 +24,9 @@ import { replayClient } from "../llm/replay";
 import { allMutants, mutants, mutationGate } from "./mutate";
 import { checkFiles, formatFileBlocks, writeFiles } from "./files";
 import { isolatedGates, type GateReport, type GateRunner } from "./isolated";
-import { runPipeline, type PipelineInput } from "./pipeline";
+import { runPipeline, gateSignature, type GatesEvent, type PipelineInput } from "./pipeline";
 import type { ApproachProposal } from "./proposal";
-import type { LlmClient } from "../llm/types";
+import type { LlmClient, LlmRequest } from "../llm/types";
 import { registerProblem } from "./register";
 import { changedPaths } from "./scope";
 import { createGenerateServer } from "./server";
@@ -261,6 +261,40 @@ describe("the pipeline, on recorded replies and stub gates", () => {
       '"128"',
     );
     expect(readFileSync(path.join(root, "src/demos/index.ts"), "utf8")).toBe(before);
+  });
+  it("passes meta to the model and reports one gates event per try", async () => {
+    const root = tempRoot();
+    cleanups.push(root);
+    const requests: LlmRequest[] = [];
+    const client: LlmClient = {
+      generate: (request) => {
+        requests.push(request);
+        return Promise.resolve({
+          text: reply(fixtureFiles()),
+          provider: "stub",
+          model: "stub-1",
+        });
+      },
+    };
+    const events: GatesEvent[] = [];
+    const result = await runPipeline({
+      ...base(root, client, passing()),
+      onGates: (event) => events.push(event),
+    });
+    expect(result).toMatchObject({ status: "passed", attempts: 1 });
+    expect(requests.length).toBeGreaterThan(0);
+    for (const request of requests) {
+      expect(request.meta?.stage).toBe("draft");
+      expect(request.meta?.attempt).toBe(1);
+      expect(request.meta?.promptHash).toMatch(/^[0-9a-f]{64}$/);
+    }
+    expect(events).toHaveLength(1);
+    expect(events[0].attempt).toBe(1);
+    expect(events[0].signature).toBe(
+      gateSignature([{ gate: "contract", ok: true, message: "fine" }]),
+    );
+    expect(events[0].gates).toHaveLength(1);
+    expect(events[0].ms).toBeGreaterThanOrEqual(0);
   });
   it("registers on a pass when a person has named the pattern", async () => {
     const root = tempRoot();
