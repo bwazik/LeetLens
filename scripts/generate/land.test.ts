@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import facts11 from "../../src/problems/11-container-with-most-water/facts.json";
 import { exampleBundle } from "./draft";
-import { INDEX_FILE, goldenNames, landProblem, renderIndex } from "./land";
+import { checkOutcomes, INDEX_FILE, goldenNames, landProblem, renderIndex } from "./land";
 import { withIdInPattern } from "./register";
 import type { SpecReport } from "./execute";
 
@@ -21,6 +21,22 @@ const passing: SpecReport = {
   gates: [{ id: "B11", gate: "goldens", ok: true, message: "match" }],
   diagnosis: { kind: "good", findings: [] },
 };
+/** A report that passed, with one check skipped for a reason of its own. */
+const withSkip = (id: string): SpecReport => ({
+  id: "container-with-most-water-11",
+  ok: true,
+  gates: [
+    { id: "B11", gate: "goldens", ok: true, message: "match" },
+    {
+      id,
+      gate: "differential",
+      ok: true,
+      skipped: true,
+      message: "skipped (unaccounted-constraints): 1 constraint line could not be parsed",
+    },
+  ],
+  diagnosis: { kind: "good", findings: [] },
+});
 const failing = (message: string): SpecReport => ({
   id: "container-with-most-water-11",
   ok: false,
@@ -107,6 +123,53 @@ describe("landing a problem", () => {
     );
     expect(landed.goldens).toEqual(goldenNames("container-with-most-water-11", bundle));
     expect(landed.registered).toBe(false);
+    expect(landed.skipped).toEqual([]);
+  });
+
+  it("refuses a skipped check unless the owner accepts that check by name", () => {
+    const root = repo();
+    const land = () =>
+      landProblem({
+        root,
+        number: 11,
+        slug: "container-with-most-water",
+        bundle,
+        facts,
+        today: "2026-12-06",
+        check: () => withSkip("B3"),
+      });
+    expect(land).toThrow(/B3 \(skipped \(unaccounted-constraints\)/);
+    expect(land).toThrow(/--accept-skips B3/);
+    expect(existsSync(path.join(root, "src", "problems", "11-container-with-most-water"))).toBe(
+      false,
+    );
+    expect(existsSync(path.join(root, INDEX_FILE))).toBe(false);
+  });
+
+  it("lands it when the skip is accepted, and records what was skipped", () => {
+    const root = repo();
+    const landed = landProblem({
+      root,
+      number: 11,
+      slug: "container-with-most-water",
+      bundle,
+      facts,
+      today: "2026-12-06",
+      acceptSkips: ["B3"],
+      check: () => withSkip("B3"),
+    });
+    expect(landed.skipped).toEqual(["B3"]);
+    expect(existsSync(path.join(root, INDEX_FILE))).toBe(true);
+  });
+
+  it("names every check by outcome, so a skip is never read as a pass", () => {
+    expect(checkOutcomes(withSkip("B3")).map((check) => check.id + ":" + check.outcome)).toEqual([
+      "B11:pass",
+      "B3:skipped",
+    ]);
+    expect(checkOutcomes(failing("no golden files")).map((c) => c.id + ":" + c.outcome)).toEqual([
+      "B11:fail",
+    ]);
   });
 
   it("keeps LeetCode's words beside the problem, so the seed step can fill the row", () => {

@@ -35,7 +35,7 @@ import { RUN_CALL_BUDGET, selectClient } from "./llm/select";
 import { supabaseRest, supabaseTelemetry } from "./llm/telemetry";
 import type { CallRecord } from "./llm/router";
 import { runLoop } from "./generate/controller";
-import { landProblem } from "./generate/land";
+import { checkOutcomes, landProblem } from "./generate/land";
 import { runPipeline, type GatesEvent } from "./generate/pipeline";
 import { isolatedGates } from "./generate/isolated";
 import { exampleFolder, MODEL_FOLDER } from "./generate/write";
@@ -60,6 +60,8 @@ async function runSpec(input: {
   pattern?: string;
   replay?: string;
   live: boolean;
+  /** The checks the owner has accepted as skipped, by id. */
+  acceptSkips?: string[];
 }): Promise<void> {
   const row = slugFor(input.number);
   const facts = factsFromQuestion(await fetchQuestion(row.slug), new Date().toISOString());
@@ -112,16 +114,43 @@ async function runSpec(input: {
     console.log(JSON.stringify(outcome, null, 2));
     process.exit(1);
   }
-  const landed = landProblem({
-    root: input.root,
-    number: input.number,
-    slug: row.slug,
-    bundle: outcome.bundle,
-    facts,
-    text,
-    ...(input.pattern ? { pattern: input.pattern } : {}),
-    today: new Date().toISOString().slice(0, 10),
-  });
+  let landed: ReturnType<typeof landProblem>;
+  try {
+    landed = landProblem({
+      root: input.root,
+      number: input.number,
+      slug: row.slug,
+      bundle: outcome.bundle,
+      facts,
+      text,
+      ...(input.pattern ? { pattern: input.pattern } : {}),
+      ...(input.acceptSkips && input.acceptSkips.length > 0
+        ? { acceptSkips: input.acceptSkips }
+        : {}),
+      today: new Date().toISOString().slice(0, 10),
+    });
+  } catch (error) {
+    // A refused landing is a result, not a crash: the run's JSON says what was
+    // skipped and why nothing landed, so the owner can accept the skip by name.
+    console.log(
+      JSON.stringify(
+        {
+          status: "refused",
+          reason: String((error as Error).message ?? error),
+          attempts: outcome.attempts,
+          calls: outcome.calls,
+          checks: checkOutcomes(outcome.report),
+          skipped: checkOutcomes(outcome.report)
+            .filter((check) => check.outcome === "skipped")
+            .map((check) => check.id),
+          report: outcome.report,
+        },
+        null,
+        2,
+      ),
+    );
+    process.exit(1);
+  }
   console.log(
     JSON.stringify(
       {
@@ -129,6 +158,7 @@ async function runSpec(input: {
         attempts: outcome.attempts,
         calls: outcome.calls,
         ...landed,
+        checks: checkOutcomes(outcome.report),
         report: outcome.report,
       },
       null,
@@ -195,6 +225,14 @@ async function main() {
         live: rest.includes("--live-go-ahead"),
         ...(flag("pattern") ? { pattern: flag("pattern") as string } : {}),
         ...(flag("replay") ? { replay: flag("replay") as string } : {}),
+        ...(flag("accept-skips")
+          ? {
+              acceptSkips: (flag("accept-skips") as string)
+                .split(",")
+                .map((id) => id.trim())
+                .filter(Boolean),
+            }
+          : {}),
       });
     } else if (command === "run") {
       const proposal = Proposal.parse(JSON.parse(readFileSync(flag("proposal") ?? "", "utf8")));

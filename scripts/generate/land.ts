@@ -46,6 +46,12 @@ export interface LandInput {
    * fill the row the pages load, so a landed problem needs no legacy folder.
    */
   text?: LeetCodeText | null;
+  /**
+   * The checks the owner has accepted as skipped, by id. A skipped check is not a pass:
+   * it refuses the landing unless it is named here, and the landing records what was
+   * skipped either way.
+   */
+  acceptSkips?: readonly string[];
   /** Replaceable so a test need not start a child process. */
   check?: (dir: string, options: { record: boolean }) => SpecReport;
 }
@@ -55,6 +61,30 @@ export interface LandResult {
   indexPath: string;
   goldens: string[];
   registered: boolean;
+  /** The checks the owner accepted as skipped, by id. Empty when nothing was skipped. */
+  skipped: string[];
+}
+
+/** Every check by outcome. A skipped check is neither a pass nor a failure. */
+export interface CheckOutcome {
+  id: string;
+  outcome: "pass" | "fail" | "skipped";
+  message: string;
+}
+
+export function checkOutcomes(report: SpecReport): CheckOutcome[] {
+  return report.gates.map((gate) => ({
+    id: gate.id,
+    outcome: gate.skipped ? "skipped" : gate.ok ? "pass" : "fail",
+    message: gate.message,
+  }));
+}
+
+/** The skipped checks in report order, each with the reason it gave. */
+export function skippedIn(report: SpecReport): { id: string; message: string }[] {
+  return report.gates
+    .filter((gate) => gate.skipped)
+    .map((gate) => ({ id: gate.id, message: gate.message }));
 }
 
 /** The golden files this problem owns, named the way `golden.test.ts` reads them. */
@@ -151,6 +181,7 @@ export function landProblem(input: LandInput): LandResult {
   const id = input.slug + "-" + String(input.number);
   const goldens = goldenNames(id, input.bundle);
   const goldenDir = path.join(input.root, "src", "demos", "__golden__");
+  let skipped: string[] = [];
 
   // Everything that can refuse the landing is refused before the first write.
   if (existsSync(full)) throw new Error(dir + " is already there: landing writes a new problem");
@@ -181,6 +212,20 @@ export function landProblem(input: LandInput): LandResult {
       throw new Error(
         "the problem failed its checks with the goldens in place: " + firstFailure(verified),
       );
+    const seen = new Map<string, string>();
+    for (const skip of [...skippedIn(recorded), ...skippedIn(verified)])
+      if (!seen.has(skip.id)) seen.set(skip.id, skip.message);
+    const accepted = input.acceptSkips ?? [];
+    const unaccepted = [...seen.keys()].filter((id) => !accepted.includes(id));
+    if (unaccepted.length > 0)
+      throw new Error(
+        "a skipped check does not land unless the owner accepts it by name: " +
+          unaccepted.map((id) => id + " (" + (seen.get(id) ?? "") + ")").join("; ") +
+          ". Run again with --accept-skips " +
+          unaccepted.join(",") +
+          " once the owner has said so.",
+      );
+    skipped = [...seen.keys()];
   } catch (error) {
     undo();
     throw error;
@@ -192,5 +237,5 @@ export function landProblem(input: LandInput): LandResult {
     addToPattern(input.root, { id, pattern: input.pattern });
     refreshReadme(input.root);
   }
-  return { dir, indexPath, goldens, registered };
+  return { dir, indexPath, goldens, registered, skipped };
 }

@@ -97,8 +97,8 @@ describe("the proposal schema", () => {
     (bad.approaches[0] as { canvas: string }).canvas = "hologram";
     expect(Proposal.safeParse(bad).success).toBe(false);
   });
-  it("holds beats to 5..16 and approaches to 1..3", () => {
-    for (const beats of [4, 17]) {
+  it("holds beats to 3..16 and approaches to 1..3", () => {
+    for (const beats of [2, 17]) {
       const bad = structuredClone(good);
       (bad.approaches[0] as { beats: number }).beats = beats;
       expect(Proposal.safeParse(bad).success).toBe(false);
