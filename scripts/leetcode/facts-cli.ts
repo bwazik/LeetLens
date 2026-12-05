@@ -9,11 +9,12 @@
  * folder: a folder that already holds a built demo is refused, and the legacy
  * folders are never touched.
  */
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fetchLeetCodeText, writeContentJson } from "../generate/leetcode";
 import { NeedsFacts } from "./codec";
 import { factsFromQuestion, type ProblemFacts, type Question } from "./facts";
+import { factsFromPaste, type Paste } from "./manual";
 import { loadIndex, slugFor, type SlugIndex } from "./slugs";
 
 const ENDPOINT = "https://leetcode.com/graphql";
@@ -57,6 +58,8 @@ export interface FactsRun {
   index?: SlugIndex;
   fetchImpl?: typeof fetch;
   now?: () => Date;
+  /** A pasted question (see manual.ts); skips the network and writes facts.json only. */
+  paste?: Paste;
 }
 
 export interface FactsResult {
@@ -72,13 +75,15 @@ export async function runFacts(run: FactsRun): Promise<FactsResult> {
   if (existsSync(dir) && readdirSync(dir).some((f) => f !== "facts.json" && f !== "content.json"))
     throw new Error(dir + " already holds a built problem; facts are for new problems only");
 
-  const question = await fetchQuestion(row.slug, run.fetchImpl);
-  const facts = factsFromQuestion(question, (run.now ?? (() => new Date()))().toISOString());
+  const fetchedAt = (run.now ?? (() => new Date()))().toISOString();
+  const facts = run.paste
+    ? factsFromPaste({ ...run.paste, number: run.number }, run.index ?? loadIndex(), fetchedAt)
+    : factsFromQuestion(await fetchQuestion(row.slug, run.fetchImpl), fetchedAt);
 
   mkdirSync(dir, { recursive: true });
   const factsFile = path.join(dir, "facts.json");
   writeFileSync(factsFile, JSON.stringify(facts, null, 2) + "\n");
-  const text = await fetchLeetCodeText(row.slug, { fetchImpl: run.fetchImpl });
+  const text = run.paste ? null : await fetchLeetCodeText(row.slug, { fetchImpl: run.fetchImpl });
   const contentFile = text ? writeContentJson(dir, text) : null;
   return { dir, factsFile, contentFile, facts };
 }
@@ -86,10 +91,13 @@ export async function runFacts(run: FactsRun): Promise<FactsResult> {
 if (process.argv[1]?.endsWith("facts-cli.ts")) {
   const number = Number(process.argv[2]);
   if (!Number.isInteger(number) || number < 1) {
-    console.error("usage: npm run facts -- <problem number>");
+    console.error("usage: npm run facts -- <problem number> [--paste file.json]");
     process.exit(2);
   }
-  runFacts({ number, root: process.cwd() }).then(
+  const at = process.argv.indexOf("--paste");
+  const paste: Paste | undefined =
+    at > 0 ? (JSON.parse(readFileSync(process.argv[at + 1] ?? "", "utf8")) as Paste) : undefined;
+  runFacts({ number, root: process.cwd(), paste }).then(
     (r) => {
       console.log("wrote " + r.factsFile);
       console.log(r.contentFile ? "wrote " + r.contentFile : "content.json: LeetCode gave no text");
