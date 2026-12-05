@@ -173,9 +173,42 @@ export const DraftBundleSchema = ProblemSpecSchema.pick({
           message: "approach ids must be unique inside the problem",
         });
       seen.add(a.id);
+      a.watch.forEach((entry, j) => {
+        if (typeof entry === "string") return;
+        if (entry.expr !== undefined)
+          ctx.addIssue({
+            code: "custom",
+            path: ["approaches", i, "watch", j, "expr"],
+            message:
+              "expr is not written in a new draft: the run supplies the value, so watch the variable the code computes",
+          });
+        if (entry.draw !== undefined)
+          ctx.addIssue({
+            code: "custom",
+            path: ["approaches", i, "watch", j, "draw"],
+            message:
+              "draw is not written in a new draft: code decides what is drawn, so watch the value as a plain name",
+          });
+      });
+      Object.entries(a.notes ?? {}).forEach(([key, note]) => {
+        if (note.detail !== undefined)
+          ctx.addIssue({
+            code: "custom",
+            path: ["approaches", i, "notes", key, "detail"],
+            message:
+              "detail is not written in a new draft: code fills the numbers from the run, so a note carries only why",
+          });
+      });
     });
   });
 export type DraftBundle = z.infer<typeof DraftBundleSchema>;
+
+/**
+ * `detail`, `draw` and `expr` are still in the shapes above, because a legacy spec keeps
+ * them (see WalkSpecSchema): converting an existing problem must read what it wrote. A new
+ * draft may not write them - the run supplies the numbers, and code decides what is drawn -
+ * so DraftBundleSchema rejects them as an A1 failure, naming the path.
+ */
 
 /**
  * A draft as the spec the repo holds. `rule` and `traces` are the model's reasoning

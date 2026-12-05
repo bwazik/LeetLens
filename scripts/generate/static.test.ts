@@ -11,20 +11,21 @@ const sig11 = facts11.signature;
 // The real #11 spec, not the teaching example: the rules below are checked against a draft
 // that uses every shape a spec can (a hidden expr value, two branches of guarded markers, a
 // note detail), so the cases stay as rich as the checks themselves.
+// Not parsed through DraftBundleSchema: a new draft may not write `detail`, `draw` or
+// `expr` (A1 rejects them), but these checks still run over a legacy spec that does, so
+// the base is the rich shape built here and the cases below stay reachable.
 const base = (): DraftBundle =>
-  structuredClone(
-    DraftBundleSchema.parse({
-      pattern: spec11.pattern,
-      compare: spec11.compare,
-      approaches: spec11.approaches,
-      reference: spec11.reference,
-      rule: "The water is held up to the shorter wall, so move the shorter wall inward.",
-      traces: [
-        { example: 1, states: ["best = 0", "49"] },
-        { example: 2, states: ["best = 0", "1"] },
-      ],
-    }),
-  );
+  structuredClone({
+    pattern: spec11.pattern,
+    compare: spec11.compare,
+    approaches: spec11.approaches,
+    reference: spec11.reference,
+    rule: "The water is held up to the shorter wall, so move the shorter wall inward.",
+    traces: [
+      { example: 1, states: ["best = 0", "49"] },
+      { example: 2, states: ["best = 0", "1"] },
+    ],
+  } as unknown as DraftBundle);
 const rules = (b: DraftBundle, sig = sig11) =>
   checkStatic(b, sig).issues.map((i) => i.check + ":" + i.rule + "@" + i.where);
 

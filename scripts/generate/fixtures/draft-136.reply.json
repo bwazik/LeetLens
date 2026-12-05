@@ -57,8 +57,7 @@
      "why": "Initialize the result to zero, as XORing any number with zero leaves the number unchanged."
     },
     "xor": {
-     "why": "XOR the current number with the accumulated result. Pairs will cancel out to zero.",
-     "detail": "current result is {result}"
+     "why": "XOR the current number with the accumulated result. Pairs will cancel out to zero."
     }
    }
   }

@@ -122,6 +122,46 @@ describe("ProblemSpec and the draft reply", () => {
       DraftBundleSchema.safeParse({ ...draft, approaches: [problem11, problem11] }).success,
     ).toBe(false);
   });
+  it("rejects detail, draw and expr in a new draft, naming the path", () => {
+    const withDetail = structuredClone(draft);
+    withDetail.approaches[0]!.notes = { init: { why: "Start wide.", detail: "see {ghost}" } };
+    const detail = DraftBundleSchema.safeParse(withDetail);
+    expect(detail.success ? [] : issuesOf(detail.error)).toContain(
+      "approaches.0.notes.init.detail: detail is not written in a new draft: code fills the numbers from the run, so a note carries only why",
+    );
+    const withExpr = structuredClone(draft);
+    withExpr.approaches[0]!.watch = [{ name: "area", expr: "area" }];
+    const expr = DraftBundleSchema.safeParse(withExpr);
+    expect(expr.success ? [] : issuesOf(expr.error).join(" ")).toContain(
+      "watch.0.expr: expr is not written in a new draft",
+    );
+    const withDraw = structuredClone(draft);
+    withDraw.approaches[0]!.watch = [{ name: "area", draw: false }];
+    const draw = DraftBundleSchema.safeParse(withDraw);
+    expect(draw.success ? [] : issuesOf(draw.error).join(" ")).toContain(
+      "watch.0.draw: draw is not written in a new draft",
+    );
+  });
+
+  it("keeps accepting them in a legacy spec, which still has to be read", () => {
+    const legacy = {
+      ...specFromDraft(draft),
+      schema: 1,
+      number: 11,
+      approaches: [
+        {
+          ...problem11,
+          watch: [
+            { name: "area", expr: "area" },
+            { name: "hidden", draw: false },
+          ],
+          notes: { init: { why: "Start wide.", detail: "see {area}" } },
+        },
+      ],
+    };
+    expect(ProblemSpecSchema.safeParse(legacy).success).toBe(true);
+  });
+
   it("is the same shape as a ProblemSpec without the numbers the code adds", () => {
     expect(specFromDraft(draft).reference).toEqual(draft.reference);
     expect(
