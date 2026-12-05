@@ -36,13 +36,6 @@ export interface Analysis {
   /** Collections the code keeps that no watch entry draws. A warning, not a failure. */
   unwatched: string[];
   errors: string[];
-  /** Problems the options let through: loops that change watched state between beats. */
-  warnings: string[];
-}
-
-export interface AnalyzeOptions {
-  /** What a loop that changes watched state without a marker is: an error (default) or a warning. */
-  loops?: "error" | "warn";
 }
 
 /** Names an expression may read without declaring them. */
@@ -253,13 +246,8 @@ function lintUndefined(source: string): string[] {
 }
 
 /** Checks A2 (names), A3 (scope) and A4 (markers). Collects every problem instead of stopping at the first. */
-export function analyzeWalk(
-  spec: WalkSpec,
-  entry?: string,
-  options: AnalyzeOptions = {},
-): Analysis {
+export function analyzeWalk(spec: WalkSpec, entry?: string): Analysis {
   const errors: string[] = [];
-  const warnings: string[] = [];
   const source = spec.code.join("\n");
   const lines = spec.code;
 
@@ -280,7 +268,7 @@ export function analyzeWalk(
           ts.flattenDiagnosticMessageText(d.messageText, " "),
       );
     }
-    return { markers: [], keys: [], declared: [], unwatched: [], errors, warnings };
+    return { markers: [], keys: [], declared: [], unwatched: [], errors };
   }
   errors.push(...lintUndefined(source).map((m) => "undefined name, " + m));
 
@@ -290,7 +278,7 @@ export function analyzeWalk(
   );
   if (!fn) {
     errors.push(entry ? "code has no function named " + entry : "code has no function declaration");
-    return { markers: [], keys: [], declared: [], unwatched: [], errors, warnings };
+    return { markers: [], keys: [], declared: [], unwatched: [], errors };
   }
   const declared = declaredIn(fn);
   declared.add(fn.name?.text ?? "");
@@ -404,7 +392,7 @@ export function analyzeWalk(
       const holds = markerLines.some((l) => l > first && l < last);
       const touched = [...mutatedNames(node.statement)].filter((n) => watchedSet.has(n));
       if (touched.length > 0 && !holds && !covered)
-        (options.loops === "warn" ? warnings : errors).push(
+        errors.push(
           "the loop on line " +
             String(first) +
             " changes " +
@@ -421,5 +409,5 @@ export function analyzeWalk(
   const unwatched = [...keptStructures(source).keys()].filter(
     (n) => !watchedSet.has(n) && !watched.some((w) => w.name === n),
   );
-  return { markers, keys, declared: [...declared].filter(Boolean), unwatched, errors, warnings };
+  return { markers, keys, declared: [...declared].filter(Boolean), unwatched, errors };
 }

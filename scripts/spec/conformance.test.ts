@@ -28,7 +28,6 @@ for (const key of Object.keys(CONVERSIONS)) {
           input: legacy.input,
           format: setup.format,
           maxSteps: 5000,
-          loops: CONVERSIONS[key].loops,
         });
         if (!result.ok) throw new Error(result.stage + ": " + result.errors.join(" | "));
         const c = conform(legacy, result.plan, CONVERSIONS[key].ids);
@@ -84,7 +83,7 @@ describe("the five problems", () => {
         expect(key in CONVERSIONS !== key in NOT_CONVERTED, key).toBe(true);
       }
     }
-    expect(Object.keys(CONVERSIONS)).toHaveLength(6);
-    expect(Object.keys(NOT_CONVERTED)).toHaveLength(2);
+    expect(Object.keys(CONVERSIONS)).toHaveLength(5);
+    expect(Object.keys(NOT_CONVERTED)).toHaveLength(3);
   });
 });

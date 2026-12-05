@@ -15,8 +15,6 @@ export interface Conversion {
   complexity: { time: string; space: string };
   watch: Watch[];
   ids: Record<string, string>;
-  /** "warn" lets a loop that changes watched state without a marker through as a warning. Reported wherever used. */
-  loops?: "error" | "warn";
 }
 
 const pointer = (v: string, label?: string, clamp?: boolean) => ({
@@ -79,24 +77,13 @@ CONVERSIONS["decode-string-394/stack"] = {
   ids: { input: "chars", number: "number", text: "text", counts: "counts", pieces: "pieces" },
 };
 
-CONVERSIONS["decode-string-394/count-build"] = {
-  complexity: { time: "O(n)", space: "O(n)" },
-  watch: [
-    { name: "chars", expr: "s.split('')", tones: "char-class", overlays: [pointer("i")] },
-    { name: "buffer", overlays: [pointer("write")] },
-    "total",
-    "write",
-    "depth",
-  ],
-  ids: { input: "chars", buffer: "buffer", total: "total", write: "write", depth: "depth" },
-  loops: "warn",
-};
-
 /**
  * Approaches that do not convert, and why. Each reason is a view the spec
  * vocabulary cannot say honestly, so it is reported, not worked around.
  */
 export const NOT_CONVERTED: Record<string, string> = {
+  "decode-string-394/count-build":
+    "its copy loop changes `buffer` between beats with no `// @step` marker; the strict check that catches a state change with no beat is kept, so the approach does not convert",
   "daily-temperatures-739/brute-force-scan":
     "its `look` and `no warmer` pointers are the expressions i + d and `beat === 'none' ? i : -1`, not variables; an overlay names a variable, and a marker name is not visible to a spec",
   "largest-rectangle-in-histogram-84/expand-around-each-bar":

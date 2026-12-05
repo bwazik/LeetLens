@@ -27,8 +27,6 @@ export interface CompileInput {
   input: string;
   format?: (value: unknown) => string;
   maxSteps?: number;
-  /** Passed to the analysis: how to treat a loop that changes watched state without a marker. */
-  loops?: "error" | "warn";
 }
 
 export type Compiled =
@@ -59,7 +57,7 @@ function probeEntries(spec: WalkSpec): WatchEntry[] {
 }
 
 export function compileWalk(spec: WalkSpec, input: CompileInput): Compiled {
-  const analysis = analyzeWalk(spec, input.entry, { loops: input.loops });
+  const analysis = analyzeWalk(spec, input.entry);
   if (analysis.errors.length > 0)
     return { ok: false, stage: "analyze", errors: analysis.errors, analysis };
   const source = spec.code.join("\n");
