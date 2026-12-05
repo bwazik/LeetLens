@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PROBLEMS } from ".";
+import { specProblems } from "../problems/index.generated";
 import { demo as demo102 } from "./tree102";
 import { demo as demo167 } from "./twoSum167";
 import { demo as demo394 } from "./decodeString394";
@@ -133,7 +134,8 @@ describe("problem folders", () => {
     .filter((entry) => entry !== "__golden__");
 
   it("finds the problem folders", () => {
-    expect(folders.length).toBe(PROBLEMS.length);
+    // Folders are the legacy problems; the rest are written as data under src/problems.
+    expect(folders.length + specProblems.length).toBe(PROBLEMS.length);
   });
 
   for (const folder of folders) {

@@ -1,0 +1,51 @@
+{
+  "number": 11,
+  "slug": "container-with-most-water",
+  "title": "Container With Most Water",
+  "difficulty": "Medium",
+  "url": "https://leetcode.com/problems/container-with-most-water/",
+  "signature": {
+    "name": "maxArea",
+    "params": [
+      {
+        "name": "height",
+        "type": "integer[]"
+      }
+    ],
+    "returns": "integer"
+  },
+  "constraints": [
+    "n == height.length",
+    "2 <= n <= 10^5",
+    "0 <= height[i] <= 10^4"
+  ],
+  "examples": [
+    {
+      "args": {
+        "height": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ]
+      },
+      "expected": 49
+    },
+    {
+      "args": {
+        "height": [
+          1,
+          1
+        ]
+      },
+      "expected": 1
+    }
+  ],
+  "source": "leetcode-graphql",
+  "fetchedAt": "2026-12-05T00:00:00.000Z"
+}

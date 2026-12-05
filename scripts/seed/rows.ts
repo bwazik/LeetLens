@@ -104,6 +104,7 @@ export function problemRows(): SeedRows {
 
   const rows: SeedRow[] = [];
   const skipped: string[] = [];
+  const taken = new Set<number>();
   for (const demo of PROBLEMS) {
     const label = demo.label;
     const [rawNumber, rawTitle] = label.split("·").map((part) => part.trim());
@@ -115,6 +116,13 @@ export function problemRows(): SeedRows {
       skipped.push(demo.id + " (no number or no LeetCode link in its provenance)");
       continue;
     }
+    // One row per LeetCode number: a second demo for a number already seeded (a
+    // problem written as data beside its legacy folder) is not a second row.
+    if (taken.has(number)) {
+      skipped.push(demo.id + " (problem " + String(number) + " already has a row)");
+      continue;
+    }
+    taken.add(number);
     const fetched = content.get(number) ?? null;
     rows.push({
       number,

@@ -46,11 +46,47 @@ describe("the registry and the folders on disk", () => {
       const text = readFileSync(join(DEMOS, folder, "index.ts"), "utf8");
       return /\bid:\s*"([^"]+)"/.exec(text)?.[1] ?? folder;
     });
+    // Problems written as data: the id is the slug and the number, as specToDemo makes it.
+    const data = join(process.cwd(), "src", "problems");
+    for (const entry of readdirSync(data).filter((e) => statSync(join(data, e)).isDirectory())) {
+      const facts = JSON.parse(readFileSync(join(data, entry, "facts.json"), "utf8")) as {
+        slug: string;
+        number: number;
+      };
+      ids.push(facts.slug + "-" + String(facts.number));
+    }
     for (const id of patternIds) {
       expect(
         ids,
         `src/demos/patterns.ts lists ${id}, but no folder in the registry holds it`,
       ).toContain(id);
     }
+  });
+});
+
+/**
+ * Problems written as data live in src/problems/<number>-<slug>/ (facts.json and
+ * spec.json) and are listed in src/problems/index.generated.ts. Read as text, like
+ * the legacy registry: a folder with no entry, or an entry with no folder, is named.
+ */
+describe("the problems written as data and their index", () => {
+  const ROOT = join(process.cwd(), "src", "problems");
+  const generated = readFileSync(join(ROOT, "index.generated.ts"), "utf8");
+  const listed = [...generated.matchAll(/from "\.\/([^"/]+)\/(?:facts|spec)\.json"/g)].map(
+    (match) => match[1] ?? "",
+  );
+  const onDisk = readdirSync(ROOT).filter((entry) => statSync(join(ROOT, entry)).isDirectory());
+
+  it("holds facts.json and spec.json in every folder", () => {
+    for (const folder of onDisk) {
+      for (const file of ["facts.json", "spec.json"])
+        expect(readdirSync(join(ROOT, folder)), `src/problems/${folder} has no ${file}`).toContain(
+          file,
+        );
+    }
+  });
+
+  it("lists every folder that is there, and only those", () => {
+    expect([...new Set(listed)].sort()).toEqual([...onDisk].sort());
   });
 });

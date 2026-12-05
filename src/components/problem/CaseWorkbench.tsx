@@ -15,8 +15,24 @@ export interface CasePlan {
   output: string;
   approaches: ApproachOption[];
   initialId: string | null;
+  /** Approaches whose run threw on this case, with the reason: shown, never skipped silently. */
+  failures?: { label: string; message: string }[];
   /** The demo's field values for this case, when its input parsed. */
   values: Record<string, string> | null;
+}
+
+/** One line per approach that failed on this case: its name and why, so a failure is seen. */
+function FailureRows({ failures }: { failures?: { label: string; message: string }[] }) {
+  if (!failures || failures.length === 0) return null;
+  return (
+    <>
+      {failures.map((failure) => (
+        <p className="work__note" role="alert" key={failure.label}>
+          {failure.label}: approach failed on this input. {failure.message}
+        </p>
+      ))}
+    </>
+  );
 }
 
 interface CustomRun {
@@ -170,11 +186,16 @@ export function CaseWorkbench({
             </p>
           )
         ) : active && active.approaches.length > 0 && active.initialId ? (
-          <ApproachViewer
-            runKey={index}
-            approaches={active.approaches}
-            initialId={active.initialId}
-          />
+          <>
+            <ApproachViewer
+              runKey={index}
+              approaches={active.approaches}
+              initialId={active.initialId}
+            />
+            <FailureRows failures={active.failures} />
+          </>
+        ) : active?.failures && active.failures.length > 0 ? (
+          <FailureRows failures={active.failures} />
         ) : (
           <p className="work__note">
             This case has no trace yet. The demo for this problem cannot run the input written in

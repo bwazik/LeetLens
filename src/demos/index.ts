@@ -6,6 +6,7 @@
  */
 import { demo as containsDuplicate217 } from "./containsDuplicate217";
 import { demo as courseSchedule207 } from "./courseSchedule207";
+import { specProblems } from "../problems/index.generated";
 import { demo as decodeString394 } from "./decodeString394";
 import { demo as kthLargest215 } from "./kthLargest215";
 import { demo as numIslands200 } from "./numIslands200";
@@ -48,6 +49,10 @@ import { demo as mergeIntervals56 } from "./mergeIntervals56";
 import { demo as containerWithMostWaterTwoPointers11 } from "./containerWithMostWaterTwoPointers11";
 import type { DemoSpec } from "../lib/demo";
 
+/**
+ * Every problem the site can show: the legacy folders, then (last) the problems
+ * written as data. The generator edits this literal as text, so it stays one array.
+ */
 export const PROBLEMS: DemoSpec[] = [
   decodeString394,
   twoSum167,
@@ -91,4 +96,5 @@ export const PROBLEMS: DemoSpec[] = [
   slidingWindowMaximum239,
   mergeIntervals56,
   containerWithMostWaterTwoPointers11,
+  ...specProblems,
 ];

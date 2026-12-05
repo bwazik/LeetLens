@@ -3,7 +3,7 @@
  *
  * The statement on LeetCode is not ours to publish, so a problem keeps a link to
  * it and, once somebody has actually fetched and read it, a hash of what they
- * read. The examples in the fields are our own inputs. This record is what makes
+ * read. The examples in the fields are our own inputs, or parsed from the statement (see `examples`). This record is what makes
  * those claims checkable rather than promised: it is data in the repo, and a
  * test holds every problem to having one and keeps a statement from being pasted
  * into it.
@@ -20,8 +20,11 @@ export interface Provenance {
   statement:
     | { url: string; fetched: false }
     | { url: string; fetched: true; hash: string; reviewedBy: string; reviewedAt: string };
-  /** Always our own inputs, never the page's examples. */
-  examples: "written here";
+  /**
+   * Where the worked examples came from: written here by hand, or parsed from the
+   * statement's own examples by the facts step (a spec problem).
+   */
+  examples: "written here" | "parsed from LeetCode";
   /** One entry per approach in the spec, in the same order. */
   approaches: Array<{ id: string; source: "written here" | "drafted, reviewed by hand" }>;
   /** The date the gates last passed on this problem. */
