@@ -27,6 +27,11 @@ on:
         description: "Pattern from the closed list in patterns.ts (leave empty to land unregistered)"
         required: false
         default: "Hashing"
+      gemini:
+        description: "Offer the Gemini tier. Off sends the run to Groq, so two runs compare two models."
+        type: boolean
+        required: false
+        default: true
 
 permissions:
   contents: read
@@ -45,7 +50,7 @@ jobs:
         env:
           NUMBER: ${{ inputs.number }}
           PATTERN: ${{ inputs.pattern }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ inputs.gemini && secrets.GEMINI_API_KEY || '' }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
         run: |
