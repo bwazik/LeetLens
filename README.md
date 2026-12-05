@@ -35,9 +35,9 @@ npm run llm:smoke    # one live call per configured provider tier
 
 <!-- problems:start -->
 
-**43 problems, 51 approaches, 17 patterns.** Built from the registry by `src/demos/readme-block.ts`; rewrite it with `UPDATE_README=1 npx vitest run src/demos/readme.test.ts`.
+**42 problems, 50 approaches, 17 patterns.** Built from the registry by `src/demos/readme-block.ts`; rewrite it with `UPDATE_README=1 npx vitest run src/demos/readme.test.ts`.
 
-- **1. Two Pointers** - 125 Valid Palindrome, 167 Two Sum II, 11 Container With Most Water, 11 Container With Most Water
+- **1. Two Pointers** - 125 Valid Palindrome, 167 Two Sum II, 11 Container With Most Water
 - **2. Sliding Window** - 3 Longest Substring Without Repeating, 76 Minimum Window Substring, 239 Sliding Window Maximum
 - **3. Binary Search** - 33 Search in Rotated Sorted Array, 700 Search in a BST
 - **4. Sorting** - 912 Sort an Array, 56 Merge Intervals

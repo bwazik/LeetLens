@@ -16,10 +16,28 @@ function plainLabel(label: string): string {
   return label.replace("·", "").replace(/\s+/g, " ").trim();
 }
 
-function names(ids: string[], byId: Map<string, DemoSpec>): string {
+/**
+ * The problems a visitor can reach: one per LeetCode number, the first in registry
+ * order. A problem written as data beside a legacy folder for the same number is
+ * dark (it has no row of its own, see scripts/seed/rows.ts), so the README does not
+ * count it or list it until it takes the legacy one's place.
+ */
+export function reachable(problems: DemoSpec[]): DemoSpec[] {
+  const taken = new Set<number>();
+  return problems.filter((problem) => {
+    const number = Number(problem.label.split("·")[0]?.trim());
+    if (!Number.isFinite(number)) return true;
+    if (taken.has(number)) return false;
+    taken.add(number);
+    return true;
+  });
+}
+
+function names(ids: string[], byId: Map<string, DemoSpec>, dark: Set<string>): string {
   // A pattern can be named before its first problem is registered.
   if (ids.length === 0) return "nothing yet";
   return ids
+    .filter((id) => !dark.has(id))
     .map((id) => {
       const spec = byId.get(id);
       return spec ? plainLabel(spec.label) : id + " (missing)";
@@ -28,14 +46,17 @@ function names(ids: string[], byId: Map<string, DemoSpec>): string {
 }
 
 /** The whole block, markers included. */
-export function readmeBlock(problems: DemoSpec[]): string {
+export function readmeBlock(all: DemoSpec[]): string {
+  const problems = reachable(all);
+  const shown = new Set(problems.map((problem) => problem.id));
+  const dark = new Set(all.filter((problem) => !shown.has(problem.id)).map((p) => p.id));
   const byId = new Map(problems.map((problem) => [problem.id, problem]));
   const approaches = problems.reduce((total, problem) => total + problem.approaches.length, 0);
   const rows = PATTERNS.map(
     (pattern, index) =>
-      "- **" + String(index + 1) + ". " + pattern.name + "** - " + names(pattern.problems, byId),
+      "- **" + String(index + 1) + ". " + pattern.name + "** - " + names(pattern.problems, byId, dark),
   );
-  rows.push("- **Before the patterns** - " + names(BEFORE_THE_PATTERNS, byId));
+  rows.push("- **Before the patterns** - " + names(BEFORE_THE_PATTERNS, byId, dark));
 
   return [
     README_START,

@@ -44,19 +44,26 @@ export default async function ProblemLayout({
   const demo = getDemo(problem.slug);
   const defaults = demo ? initialValues(demo) : null;
 
-  function plansFor(values: Record<string, string>): ApproachOption[] {
-    if (!demo) return [];
+  function plansFor(values: Record<string, string>): {
+    options: ApproachOption[];
+    failures: { label: string; message: string }[];
+  } {
     const options: ApproachOption[] = [];
+    const failures: { label: string; message: string }[] = [];
+    if (!demo) return { options, failures };
     for (const approach of demo.approaches) {
-      let plan: Plan;
       try {
-        plan = approach.build(values);
-      } catch {
-        continue;
+        const plan: Plan = approach.build(values);
+        options.push({ id: approach.id, label: approach.label, summary: approach.summary, plan });
+      } catch (error) {
+        // Said on the page, not skipped: an approach that cannot draw this input is a fact the visitor sees.
+        failures.push({
+          label: approach.label,
+          message: error instanceof Error ? error.message : "It could not be drawn.",
+        });
       }
-      options.push({ id: approach.id, label: approach.label, summary: approach.summary, plan });
     }
-    return options;
+    return { options, failures };
   }
 
   // Cases are the demo's own examples, already in the field format and checked
@@ -71,7 +78,7 @@ export default async function ProblemLayout({
   const cases: CasePlan[] = demo
     ? demo.examples.map((example, position) => {
         const values = { ...initialValues(demo), ...example.input };
-        const approaches = plansFor(values);
+        const { options: approaches, failures } = plansFor(values);
         const text = sameCount ? written[position] : undefined;
         const parsed = text ? caseValues(text.input, demo) : null;
         const useText = text !== undefined && (parsed === null || sameCase(parsed, values));
@@ -81,6 +88,7 @@ export default async function ProblemLayout({
             : demo.fields.map((field) => field.name + " = " + values[field.name]).join(", "),
           output: useText ? text.output : example.result,
           approaches,
+          failures,
           initialId: approaches.length > 0 ? approachOf(demo, demo.defaultApproach).id : null,
           values,
         };
@@ -94,7 +102,8 @@ export default async function ProblemLayout({
       }));
 
   // The page still needs one run even when no case parses: the demo's own default.
-  const fallback = defaults ? plansFor(defaults) : [];
+  const fallbackRun = defaults ? plansFor(defaults) : { options: [], failures: [] };
+  const fallback = fallbackRun.options;
   const shown: CasePlan[] = cases.length > 0 ? cases : [];
   const fallbackId = demo && fallback.length > 0 ? approachOf(demo, demo.defaultApproach).id : null;
 
@@ -116,7 +125,7 @@ export default async function ProblemLayout({
             cases={
               shown.length > 0
                 ? shown
-                : [{ input: "", output: "", approaches: fallback, initialId: fallbackId, values: defaults }]
+                : [{ input: "", output: "", approaches: fallback, failures: fallbackRun.failures, initialId: fallbackId, values: defaults }]
             }
           />
         ) : (

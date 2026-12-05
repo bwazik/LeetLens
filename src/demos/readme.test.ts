@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { PROBLEMS } from ".";
 import { PATTERNS, BEFORE_THE_PATTERNS } from "./patterns";
-import { README_START, README_END, readmeBlock, listedIds } from "./readme-block";
+import { README_START, README_END, readmeBlock, listedIds, reachable } from "./readme-block";
 
 /**
  * The README's problem list is generated, and this is the guard that keeps it
@@ -57,7 +57,18 @@ describe("the README problem list", () => {
 
   it("counts what the registry counts", () => {
     if (process.env.UPDATE_README === "1") return;
-    expect(block).toContain(String(PROBLEMS.length) + " problems");
+    expect(block).toContain(String(reachable(PROBLEMS).length) + " problems");
     expect(block).toContain(String(PATTERNS.length) + " patterns");
+  });
+
+  it("does not count or list a problem that has no row of its own yet", () => {
+    const dark = PROBLEMS.filter((p) => !reachable(PROBLEMS).includes(p));
+    expect(dark.length).toBeGreaterThan(0);
+    for (const problem of dark) {
+      const line = problem.label.replace("·", "").replace(/\s+/g, " ").trim();
+      const hits = block.split(line).length - 1;
+      // Its legacy twin carries the same label once; the dark one adds none.
+      expect(hits, problem.id).toBeLessThanOrEqual(1);
+    }
   });
 });
