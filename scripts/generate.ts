@@ -132,6 +132,7 @@ async function runSpec(input: {
         ? { acceptSkips: input.acceptSkips }
         : {}),
       generated,
+      covered: outcome.report,
       today: new Date().toISOString().slice(0, 10),
     });
   } catch (error) {

@@ -11,7 +11,14 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import facts11 from "../../src/problems/11-container-with-most-water/facts.json";
 import { exampleBundle } from "./draft";
-import { checkOutcomes, INDEX_FILE, goldenNames, landProblem, renderIndex } from "./land";
+import {
+  checkOutcomes,
+  INDEX_FILE,
+  assertLoopCovered,
+  goldenNames,
+  landProblem,
+  renderIndex,
+} from "./land";
 import { withIdInPattern } from "./register";
 import type { SpecReport } from "./execute";
 
@@ -37,6 +44,16 @@ const withSkip = (id: string): SpecReport => ({
   ],
   diagnosis: { kind: "good", findings: [] },
 });
+/** A report that passed every check the landing runs, so a landing's own skip stands out. */
+const coveredAll: SpecReport = {
+  id: "container-with-most-water-11",
+  ok: true,
+  gates: [
+    { id: "B11", gate: "goldens", ok: true, message: "match" },
+    { id: "B3", gate: "differential", ok: true, message: "12 runs agree" },
+  ],
+  diagnosis: { kind: "good", findings: [] },
+};
 const failing = (message: string): SpecReport => ({
   id: "container-with-most-water-11",
   ok: false,
@@ -67,6 +84,32 @@ const entry = (n: number, date: string) =>
   '), {\n    verified: "' +
   date +
   '",\n  }),\n';
+
+describe("the landing's coverage invariant", () => {
+  it("throws, naming the gate, when the loop skipped a check the landing runs", () => {
+    // A check that only runs at landing is a check nobody repaired against. That is
+    // a wiring fault, not a draft the model got wrong, so it must not read as a refusal.
+    const landing: SpecReport = {
+      id: "container-with-most-water-11",
+      ok: true,
+      gates: [
+        { id: "B11", gate: "goldens", ok: true, message: "match" },
+        { id: "B3", gate: "differential", ok: true, message: "12 runs agree" },
+      ],
+      diagnosis: { kind: "good", findings: [] },
+    };
+    const loop: SpecReport = {
+      ...landing,
+      gates: [
+        { id: "B11", gate: "goldens", ok: true, message: "match" },
+        { id: "B3", gate: "differential", ok: true, skipped: true, message: "skipped" },
+      ],
+    };
+    expect(() => assertLoopCovered(loop, landing)).toThrow(/the draft loop skipped B3/);
+    // B11 is the one a landing adds: the golden it reads is recorded here.
+    expect(() => assertLoopCovered(loop, landing)).not.toThrow(/B11/);
+  });
+});
 
 describe("the index", () => {
   it("is the committed file, entry for entry", () => {
@@ -108,6 +151,7 @@ describe("landing a problem", () => {
       slug: "container-with-most-water",
       bundle,
       facts,
+      covered: passing,
       today: "2026-12-06",
       check: (_dir, options) => {
         calls.push(options.record);
@@ -135,6 +179,7 @@ describe("landing a problem", () => {
         slug: "container-with-most-water",
         bundle,
         facts,
+        covered: coveredAll,
         today: "2026-12-06",
         check: () => withSkip("B3"),
       });
@@ -154,6 +199,7 @@ describe("landing a problem", () => {
       slug: "container-with-most-water",
       bundle,
       facts,
+      covered: coveredAll,
       today: "2026-12-06",
       acceptSkips: ["B3"],
       check: () => withSkip("B3"),
@@ -180,6 +226,7 @@ describe("landing a problem", () => {
       slug: "container-with-most-water",
       bundle,
       facts,
+      covered: passing,
       today: "2026-12-06",
       generated: { runId: "", calls: [{ provider: "p", model: "m", attempt: 1 }] },
       check: () => passing,
@@ -201,6 +248,7 @@ describe("landing a problem", () => {
       slug: "container-with-most-water",
       bundle,
       facts,
+      covered: passing,
       today: "2026-12-06",
       check: () => passing,
     });
@@ -222,6 +270,7 @@ describe("landing a problem", () => {
       slug: "container-with-most-water",
       bundle,
       facts,
+      covered: passing,
       today: "2026-12-06",
       text: {
         number: 11,
@@ -253,6 +302,7 @@ describe("landing a problem", () => {
       slug: "container-with-most-water",
       bundle,
       facts,
+      covered: passing,
       today: "2026-12-06",
       check: () => passing,
     });
@@ -270,6 +320,7 @@ describe("landing a problem", () => {
         slug: "container-with-most-water",
         bundle,
         facts,
+        covered: passing,
         today: "2026-12-06",
         check: () => failing("no golden files"),
       }),
@@ -290,6 +341,7 @@ describe("landing a problem", () => {
         bundle,
         facts,
         pattern: "Astrology",
+        covered: passing,
         today: "2026-12-06",
         check: () => passing,
       }),
@@ -308,6 +360,7 @@ describe("landing a problem", () => {
         slug: "container-with-most-water",
         bundle,
         facts,
+        covered: passing,
         today: "2026-12-06",
         check: () => passing,
       }),

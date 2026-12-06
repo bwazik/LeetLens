@@ -3,7 +3,7 @@
  * The B-tier for a spec problem, run in a child process with an empty environment
  * (the spec's code is a model's, and it runs here).
  *
- *   tsx scripts/gate-spec.ts <src/problems or .scratch>/<number>-<slug> [--record] [--readable]
+ *   tsx scripts/gate-spec.ts <src/problems or .scratch>/<number>-<slug> [--record]
  *   (a draft is checked in .scratch, which git ignores, and moves to src/problems only after it passes)
  *
  * It reads `spec.json` and `facts.json` from that folder, builds the same DemoSpec
@@ -36,10 +36,9 @@ import type { ProblemFacts } from "./leetcode/facts";
 
 const dir = process.argv[2] ?? "";
 const record = process.argv.includes("--record");
-const readable = process.argv.includes("--readable");
 if (!/^(src\/problems|\.scratch)\/[0-9]+-[a-z0-9-]+$/.test(dir)) {
   console.error(
-    "usage: tsx scripts/gate-spec.ts <src/problems|.scratch>/<number>-<slug> [--record] [--readable]",
+    "usage: tsx scripts/gate-spec.ts <src/problems|.scratch>/<number>-<slug> [--record]",
   );
   process.exit(2);
 }
@@ -280,12 +279,13 @@ function main(): void {
   );
   const noGolden = !record && onDisk.length === 0;
 
-  // A folder that carries `generated` was written by the spec path, so the gates that
-  // only apply to generated folders are held to it. Without the block it is a legacy
-  // folder, and those checks skip.
-  const generated = Boolean(problem.generated);
+  // Every folder on this path was written by the spec path, so the gates that only
+  // apply to generated folders run here always. The `generated` block is recorded
+  // metadata, never a switch: keying these checks off it is how the draft loop came
+  // to skip a check the landing runs.
+  void problem.generated;
   const legacy: GateResult[] = [
-    ...runGates(demo, { requireState: generated, requireReadable: generated || readable }).filter(
+    ...runGates(demo, { requireState: true }).filter(
       (g) => !REPLACED.has(g.gate) && !(noGolden && g.gate === "goldens"),
     ),
     mutationGate(demo),

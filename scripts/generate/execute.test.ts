@@ -21,9 +21,9 @@ afterEach(() => removeProblemDir(root, DIR));
 
 type Spec = typeof spec11;
 const clone = <T>(v: T): T => structuredClone(v);
-function runWith(spec: unknown, facts: unknown, options: { readable?: boolean } = {}): SpecReport {
+function runWith(spec: unknown, facts: unknown): SpecReport {
   writeProblemDir(root, DIR, spec, facts);
-  return executeSpec(root, DIR, options);
+  return executeSpec(root, DIR);
 }
 const gate = (r: SpecReport, id: string) => r.gates.find((g) => g.id === id);
 /** The #11 spec, relabelled so its facts and spec agree on number. */
@@ -124,11 +124,13 @@ describe("each B check fails on a draft that breaks it", () => {
     expect(r.diagnosis?.kind).toBe("good");
   }, 120_000);
 
-  it("holds a generated folder to the loop-body and named-cell checks, and skips them otherwise", () => {
+  it("holds every spec folder to the loop-body and named-cell checks, block or no block", () => {
+    // The `generated` block is recorded metadata now. Every folder on this path was
+    // written by the spec path, so the generated-folder checks always run.
     const { spec, facts } = eleven();
     const plain = runWith(spec, facts);
-    expect(gate(plain, "L-beats")?.skipped).toBe(true);
-    expect(gate(plain, "L-readable")?.skipped).toBe(true);
+    expect(gate(plain, "L-beats")?.skipped).toBeUndefined();
+    expect(gate(plain, "L-readable")?.skipped).toBeUndefined();
     const marked = {
       ...spec,
       generated: { runId: "", calls: [], checks: { passed: 0, skipped: 0 } },
@@ -138,23 +140,34 @@ describe("each B check fails on a draft that breaks it", () => {
     expect(gate(held, "L-readable")?.skipped).toBeUndefined();
   }, 120_000);
 
-  it("holds the draft loop to the readable check alone, and leaves the loop-body check skipped", () => {
-    // The draft loop asks for `readable` so a repeated note is repaired while the
-    // model is still there. The loop-body check stays where it is: turning it on in
-    // the loop would change what the loop refuses for a different reason.
+  it("runs the gate list the landing runs, so the loop skips nothing it will be held to", () => {
+    // One gate list: the loop and the landing call the same function with the same
+    // options. A check that can refuse the landing therefore runs while the model can
+    // still repair it. B11 is the one a landing adds, because the golden it reads is
+    // recorded there, and the landing's own assertion allows for that one.
     const { spec, facts } = eleven();
-    const strict = runWith(spec, facts, { readable: true });
-    expect(gate(strict, "L-readable")?.skipped).toBeUndefined();
-    expect(gate(strict, "L-beats")?.skipped).toBe(true);
-    // The check has to look at the approaches it was asked to hold. Reading the hold
-    // off the generated-folder switch held none of them and passed on "0 approaches",
-    // which is the same as not running.
-    expect(gate(strict, "L-readable")?.message).not.toContain("0 approaches");
-    expect(gate(strict, "L-readable")?.message).toContain("1 approaches");
-    // The note carries the line the code derived, so the reasons repeating is a warning and
-    // the check passes: before the split it refused this draft over four note pairs the
-    // model could not repair, because the words it was blamed for were the trace's.
-    expect(gate(strict, "L-readable")?.ok).toBe(true);
+    const loop = runWith(spec, facts);
+    expect(loop.gates.filter((entry) => entry.skipped).map((entry) => entry.id)).toEqual([]);
+    expect(loop.gates.map((entry) => entry.id)).toEqual([
+      "B1",
+      "B2",
+      "B5",
+      "B10",
+      "B8",
+      "L-state",
+      "L-pointers",
+      "L-beats",
+      "B3",
+      "L-markers",
+      "L-readable",
+      "B6",
+      "B7",
+      "B11",
+      "B4",
+    ]);
+    // #11 passes the readable check once the note is split: the reasons repeating is a
+    // warning, and the words the check blames are the ones the model wrote.
+    expect(gate(loop, "L-readable")?.ok).toBe(true);
   }, 120_000);
 
   it("gives every gate its own id, so a skip names exactly one check", () => {

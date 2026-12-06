@@ -51,10 +51,6 @@ export interface GateOptions {
   /** Refuse an approach that declares no state. On for generated folders only, so
    *  the problems written before the rule keep passing. */
   requireState?: boolean;
-  /** Hold the readable check alone, without the other generated-folder rules. The
-   *  draft loop turns this on so a note that repeats is repaired while the model is
-   *  still in the loop, not refused after it has finished. */
-  requireReadable?: boolean;
   /** The state the proposal promised, by approach id. The demo must declare the same. */
   expectState?: Record<string, StateEntry[]>;
   /**
@@ -78,18 +74,6 @@ function generator(seed: number): () => number {
 }
 
 /** Whether the state rules hold for this approach: a merge's own approaches predate them. */
-/**
- * The approaches the readable check is held to. It answers to either switch: a
- * generated folder at landing, or the draft loop asking for this rule alone. Reading
- * it off `requireState` meant the loop held no approach at all and passed on zero.
- */
-function holdsReadable(options: GateOptions, id: string): boolean {
-  return (
-    (Boolean(options.requireState) || Boolean(options.requireReadable)) &&
-    !(options.exempt ?? []).includes(id)
-  );
-}
-
 function holds(options: GateOptions, id: string): boolean {
   return Boolean(options.requireState) && !(options.exempt ?? []).includes(id);
 }
@@ -1577,7 +1561,7 @@ function readableGate(spec: DemoSpec, options: GateOptions): GateResult {
   const late: string[] = []; // the newer checks, listed after the older ones
   // Only generated folders are held to this: the problems written before the rule
   // draw a few values the note does not name, and rewriting them is its own work.
-  if (!options.requireState && !options.requireReadable) {
+  if (!options.requireState) {
     return {
       gate: "readable",
       ok: true,
@@ -1588,7 +1572,7 @@ function readableGate(spec: DemoSpec, options: GateOptions): GateResult {
   const values = initialValues(spec);
   let checked = 0;
   for (const approach of spec.approaches) {
-    if (!holdsReadable(options, approach.id)) continue;
+    if (!holds(options, approach.id)) continue;
     let plan;
     try {
       plan = approach.build(values);

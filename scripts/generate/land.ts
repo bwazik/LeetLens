@@ -61,6 +61,33 @@ export interface LandInput {
   generated?: Record<string, unknown>;
   /** Replaceable so a test need not start a child process. */
   check?: (dir: string, options: { record: boolean }) => SpecReport;
+  /**
+   * The report the draft loop finished on. The landing runs the same gate list and
+   * will not rely on a check the loop skipped: that check would be the only thing
+   * between a draft and the repo, and nobody would have repaired against it.
+   */
+  covered: SpecReport;
+}
+
+/** The checks a landing runs that the loop cannot: a golden exists only after this step. */
+const LANDING_ONLY = new Set(["B11"]);
+
+/**
+ * The landing's invariant: the loop ran every check the landing ran. A gate the loop
+ * skipped is a check nobody repaired against, so this throws and names the gate
+ * instead of refusing the draft as if the model had failed it.
+ */
+export function assertLoopCovered(loop: SpecReport, landing: SpecReport): void {
+  const ran = new Set(loop.gates.filter((gate) => !gate.skipped).map((gate) => gate.id));
+  const missed = landing.gates
+    .filter((gate) => !LANDING_ONLY.has(gate.id) && !ran.has(gate.id))
+    .map((gate) => gate.id);
+  if (missed.length > 0)
+    throw new Error(
+      "the draft loop skipped " +
+        missed.join(", ") +
+        ", which the landing runs: a check the loop did not run is one the draft was never repaired against",
+    );
 }
 
 export interface LandResult {
@@ -224,6 +251,9 @@ export function landProblem(input: LandInput): LandResult {
       throw new Error(
         "the problem failed its checks with the goldens in place: " + firstFailure(verified),
       );
+    // The loop must have run everything the landing just ran. A gate it skipped is a
+    // check nobody repaired against, so this throws rather than refusing the draft.
+    assertLoopCovered(input.covered, verified);
     const seen = new Map<string, string>();
     for (const skip of [...skippedIn(recorded), ...skippedIn(verified)])
       if (!seen.has(skip.id)) seen.set(skip.id, skip.message);

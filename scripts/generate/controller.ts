@@ -272,10 +272,10 @@ export async function runLoop(deps: ControllerDeps): Promise<Outcome> {
         facts,
       );
       try {
-        // The readable check runs here too: a note that repeats or a beat that draws
-        // a hole is repaired while the model is in the loop, instead of refusing the
-        // landing after the loop has already finished and no one can act on it.
-        return executeSpec(deps.root, dir, { readable: true });
+        // The same call the landing makes, minus the goldens: one gate list, so a check
+        // that will refuse the landing also runs here, while the model can still repair
+        // it. The landing asserts the two lists agree.
+        return executeSpec(deps.root, dir);
       } finally {
         removeProblemDir(deps.root, dir);
       }
