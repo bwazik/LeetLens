@@ -228,6 +228,7 @@ export const RULES = [
   "rule: one sentence that says what the problem asks for, every special case included. No digits, no braces.",
   "traces: one per example, in example order: { example: <1-based number>, states: [<the walk from the input to the answer>] }.",
   "  The last state of every trace MUST be the example's expected output, exactly as LeetCode writes it. Code checks this before anything runs: a trace that ends somewhere else means you read the problem wrong, and the fix is to read it again, not to change the trace.",
+  "  A decision problem ends on the bare answer: states: [..., \"false\"]. A state that ends on a sentence carrying the answer, such as \"stack pops '(', mismatch with ']', false\", is rejected: the walk has to say what it concluded, in the answer's own words.",
   "",
   "CLOSED VOCABULARY (any other value is rejected)",
   "pattern: one of " + list(PATTERNS.map((p) => p.name)),

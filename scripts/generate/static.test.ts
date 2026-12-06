@@ -190,17 +190,25 @@ describe("the traces", () => {
     expect(line).toContain("the last state is 49");
   });
 
-  it("accepts a trace that closes on the answer instead of ending with it", () => {
-    // #20 on Gemini ended on "stack pops '(', mismatch with ']', false" and the check
-    // compared that whole sentence with "false". A boolean compares by value.
-    const b = edit((x) => {
+  it("refuses a last state that ends on a sentence carrying the answer", () => {
+    // #20 on Gemini ended on "stack pops '(', mismatch with ']', false". A tail match read
+    // that as the answer, which hid a walk that never stated its conclusion. The last state
+    // is the answer itself, trimmed and compared as JSON.
+    const prose = edit((x) => {
       x.traces = [x.traces[0]!];
       x.traces[0]!.states = ["push (", "stack pops '(', mismatch with ']', false"];
     });
-    const right = checkStatic(b, sig11, ["false"]).issues.filter((i) => i.rule === "trace-last");
-    expect(right).toEqual([]);
-    const wrong = checkStatic(b, sig11, ["true"]).issues.filter((i) => i.rule === "trace-last");
-    expect(wrong.length).toBe(1);
+    const refused = checkStatic(prose, sig11, ["false"]).issues.filter(
+      (i) => i.rule === "trace-last",
+    );
+    expect(refused.length).toBe(1);
+    const bare = edit((x) => {
+      x.traces = [x.traces[0]!];
+      x.traces[0]!.states = ["push (", "false"];
+    });
+    expect(
+      checkStatic(bare, sig11, ["false"]).issues.filter((i) => i.rule === "trace-last"),
+    ).toEqual([]);
   });
 
   it("fails when an example has no trace", () => {

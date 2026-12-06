@@ -67,14 +67,23 @@ function referenceIssues(lines: string[], entry: string): Issue[] {
  * compared by value, so "stack pops '(', mismatch with ']', false" answers false; a
  * word the check cannot read that way is compared as the page shows it.
  */
+/**
+ * The last state must be the answer itself. It is trimmed and compared as JSON, so
+ * "[1, 2]" and "[1,2]" agree, and nothing else does: a sentence that ends with the
+ * answer ("stack pops '(', mismatch with ']', false") is a state, not an answer, and
+ * reading its tail as the answer hid a walk that never said what it concluded.
+ */
 function lastStateAnswers(last: string, answer: string): boolean {
-  const wanted = answer
-    .trim()
-    .replace(/^["'`]|["'`]$/g, "")
-    .toLowerCase();
-  if (wanted !== "true" && wanted !== "false") return last === answer.trim();
-  const tail = last.toLowerCase().replace(/[\s.;,"'`)]+$/g, "");
-  return new RegExp("(^|[\\s,:(])" + wanted + "$").test(tail);
+  return canonical(last) === canonical(answer);
+}
+
+function canonical(text: string): string {
+  const trimmed = text.trim();
+  try {
+    return JSON.stringify(JSON.parse(trimmed));
+  } catch {
+    return trimmed;
+  }
 }
 
 export function checkStatic(
