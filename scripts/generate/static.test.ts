@@ -190,6 +190,19 @@ describe("the traces", () => {
     expect(line).toContain("the last state is 49");
   });
 
+  it("accepts a trace that closes on the answer instead of ending with it", () => {
+    // #20 on Gemini ended on "stack pops '(', mismatch with ']', false" and the check
+    // compared that whole sentence with "false". A boolean compares by value.
+    const b = edit((x) => {
+      x.traces = [x.traces[0]!];
+      x.traces[0]!.states = ["push (", "stack pops '(', mismatch with ']', false"];
+    });
+    const right = checkStatic(b, sig11, ["false"]).issues.filter((i) => i.rule === "trace-last");
+    expect(right).toEqual([]);
+    const wrong = checkStatic(b, sig11, ["true"]).issues.filter((i) => i.rule === "trace-last");
+    expect(wrong.length).toBe(1);
+  });
+
   it("fails when an example has no trace", () => {
     const b = edit((x) => {
       x.traces = x.traces.slice(0, 1);

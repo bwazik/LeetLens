@@ -62,6 +62,21 @@ function referenceIssues(lines: string[], entry: string): Issue[] {
   return analyzeWalk(pseudo, entry).issues.filter((i) => i.check === "A3");
 }
 
+/**
+ * A trace may end on a sentence that closes with the answer. A boolean or a number is
+ * compared by value, so "stack pops '(', mismatch with ']', false" answers false; a
+ * word the check cannot read that way is compared as the page shows it.
+ */
+function lastStateAnswers(last: string, answer: string): boolean {
+  const wanted = answer
+    .trim()
+    .replace(/^["'`]|["'`]$/g, "")
+    .toLowerCase();
+  if (wanted !== "true" && wanted !== "false") return last === answer.trim();
+  const tail = last.toLowerCase().replace(/[\s.;,"'`)]+$/g, "");
+  return new RegExp("(^|[\\s,:(])" + wanted + "$").test(tail);
+}
+
 export function checkStatic(
   bundle: DraftBundle,
   signature: Signature,
@@ -100,7 +115,7 @@ export function checkStatic(
       }
       covered.add(trace.example);
       const last = (trace.states.at(-1) ?? "").trim();
-      if (last !== answer.trim())
+      if (!lastStateAnswers(last, answer))
         issues.push({
           where: "traces[" + String(at) + "]",
           check: "A2",
