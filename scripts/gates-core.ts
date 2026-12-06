@@ -1193,6 +1193,115 @@ export function visibleGate(spec: DemoSpec): GateResult {
    Gate: readable - what is drawn is a real value, and the words say what moved
    ---------------------------------------------------------------------- */
 
+/** The most a repair line runs, the same cap every other violation line uses. */
+const READABLE_LINE = 320;
+
+function shortText(text: string, limit: number): string {
+  return text.length > limit ? text.slice(0, limit - 3) + "..." : text;
+}
+
+/** One value that moved between two beats, in the words the later note should use. */
+interface Move {
+  /** The watched name it belongs to. */
+  source: string;
+  /** The cell, key or name inside it, as the note should name it. */
+  name: string;
+  /** What it holds on the later beat. */
+  value: string;
+}
+
+/**
+ * What changed in the trace between two beats, named cell by cell. A repeated-note
+ * violation has to say what moved, or the model knows only that its sentence came
+ * back and still has to guess which of a hundred cells the beat was about.
+ */
+function movesBetween(
+  before: Record<string, TaggedValue>,
+  after: Record<string, TaggedValue>,
+): Move[] {
+  const out: Move[] = [];
+  const text = (value: TaggedValue): string => shortText(renderValue(value), 24);
+  const names = [...Object.keys(after), ...Object.keys(before).filter((k) => !(k in after))];
+  for (const source of names) {
+    const was = before[source];
+    const now = after[source];
+    if (now === undefined) {
+      out.push({ source, name: "`" + source + "`", value: "(gone)" });
+      continue;
+    }
+    if (was === undefined) {
+      out.push({ source, name: "`" + source + "`", value: text(now) });
+      continue;
+    }
+    if (was.t === "arr" && now.t === "arr") {
+      const cells = Math.max(was.items.length, now.items.length);
+      for (let cell = 0; cell < cells; cell += 1) {
+        const from = was.items[cell];
+        const to = now.items[cell];
+        if (from === undefined && to === undefined) continue;
+        const fromText = from === undefined ? "" : text(from);
+        const toText = to === undefined ? "" : text(to);
+        if (fromText === toText) continue;
+        out.push({
+          source,
+          name: source + "[" + String(cell) + "]",
+          value: toText === "" ? "(removed)" : toText,
+        });
+      }
+      continue;
+    }
+    if (was.t === "set" && now.t === "set") {
+      const beforeItems = was.items.map(text);
+      const afterItems = now.items.map(text);
+      for (const item of afterItems)
+        if (!beforeItems.includes(item)) out.push({ source, name: "the new value", value: item });
+      for (const item of beforeItems)
+        if (!afterItems.includes(item))
+          out.push({ source, name: "the value that left", value: item });
+      continue;
+    }
+    if (was.t === "map" && now.t === "map") {
+      const beforeMap = new Map(was.entries.map(([key, value]) => [text(key), text(value)]));
+      const afterMap = new Map(now.entries.map(([key, value]) => [text(key), text(value)]));
+      for (const [key, value] of afterMap)
+        if (beforeMap.get(key) !== value)
+          out.push({ source, name: 'key "' + key + '" of `' + source + "`", value });
+      for (const key of beforeMap.keys())
+        if (!afterMap.has(key))
+          out.push({ source, name: 'key "' + key + '" of `' + source + "`", value: "(removed)" });
+      continue;
+    }
+    const wasText = text(was);
+    const nowText = text(now);
+    if (wasText !== nowText) out.push({ source, name: "`" + source + "`", value: nowText });
+  }
+  return out;
+}
+
+/**
+ * The fix for a repeated note: what actually moved between the two beats, and the
+ * cell or value the later note should name instead. Built from the trace, so the
+ * sentence carries the model's own cell and its own numbers.
+ */
+function movedClause(
+  before: Record<string, TaggedValue>,
+  after: Record<string, TaggedValue>,
+): string {
+  const moves = movesBetween(before, after);
+  if (moves.length === 0)
+    return "; no watched value changed between them, so this beat needs a value of its own to name";
+  const first = moves[0];
+  if (first === undefined) return "";
+  const shown = moves.slice(0, 2).map((move) => move.name + " = " + move.value);
+  const instead =
+    first.value === "(removed)"
+      ? "so the later note should say that " + first.name + " is now empty"
+      : first.value === "(gone)"
+        ? "so the later note should say `" + first.source + "` is gone"
+        : "so the later note should name " + first.name + " and " + first.value;
+  return "; between them `" + first.source + "` changed: " + shown.join(", ") + ", " + instead;
+}
+
 /**
  * A note is a template the walk fills in. A value that never arrived leaves a hole
  * ("is  so far", "is ?", "{name}", "undefined"), and a note that is the previous
@@ -1200,7 +1309,13 @@ export function visibleGate(spec: DemoSpec): GateResult {
  */
 export function unfilledNotes(
   id: string,
-  steps: Array<{ i: number; marker: string; note: string }>,
+  steps: Array<{
+    i: number;
+    marker: string;
+    note: string;
+    /** What the beat recorded, when the caller has it: the fix names what moved. */
+    vars?: Record<string, TaggedValue>;
+  }>,
 ): string[] {
   const out: string[] = [];
   const holes: Array<[RegExp, string]> = [
@@ -1241,15 +1356,21 @@ export function unfilledNotes(
       shape(before.note) === shape(step.note) &&
       changedNumbers <= 1
     ) {
-      out.push(
+      const head =
         id +
-          ": steps " +
-          String(before.i) +
-          " and " +
-          String(step.i) +
-          " carry the same sentence with one number changed, so the note names no cell, letter or value that moved: " +
-          JSON.stringify(step.note.slice(0, 100)),
-      );
+        ": steps " +
+        String(before.i) +
+        " and " +
+        String(step.i) +
+        " carry the same sentence with one number changed, so the note names no cell, letter or value that moved: ";
+      const clause =
+        before.vars === undefined || step.vars === undefined
+          ? ""
+          : movedClause(before.vars, step.vars);
+      const quote = (limit: number): string => JSON.stringify(step.note.slice(0, limit));
+      let line = head + quote(100) + clause;
+      if (line.length > READABLE_LINE) line = head + quote(40) + clause;
+      out.push(line.length > READABLE_LINE ? line.slice(0, READABLE_LINE - 3) + "..." : line);
     }
   }
   return out;

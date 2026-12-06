@@ -16,6 +16,7 @@ import {
   expectedMarkerLine,
   runGates,
   examplesGate,
+  unfilledNotes,
   visibleGate,
   VIEW_VALUE_KEYS,
 } from "./gates-core";
@@ -530,6 +531,36 @@ describe("the gates that would have caught the 739 picture", () => {
     const gate = gateOf(repeated, "readable");
     expect(gate?.ok).toBe(false);
     expect(gate?.message).toContain("carry the same note");
+  });
+
+  it("names the cell and the value that moved when the note repeats", () => {
+    // The repair prompt promises every line carries the fix. A repeated-note line
+    // used to say only that the sentence came back, so the model had to guess which
+    // cell the beat was about. The line now reads the trace and names it.
+    const out = unfilledNotes("stack-walk", [
+      {
+        i: 0,
+        marker: "push",
+        note: "Stack depth 1 at this beat.",
+        vars: {
+          stack: { t: "arr", id: "stack", items: [{ t: "num", v: 3 }] },
+          i: { t: "num", v: 0 },
+        },
+      },
+      {
+        i: 1,
+        marker: "pop",
+        note: "Stack depth 2 at this beat.",
+        vars: {
+          stack: { t: "arr", id: "stack", items: [{ t: "num", v: 5 }] },
+          i: { t: "num", v: 1 },
+        },
+      },
+    ]);
+    expect(out.length).toBe(1);
+    expect(out[0]).toContain("between them `stack` changed: stack[0] = 5, `i` = 1");
+    expect(out[0]).toContain("so the later note should name stack[0] and 5");
+    expect(out[0]?.length ?? 0).toBeLessThanOrEqual(320);
   });
 
   it("catches an answer cell that changes without the note naming it", () => {
