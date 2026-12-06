@@ -1324,8 +1324,11 @@ export function unfilledNotes(
       (warnings ?? out).push(lineOf(head));
       continue;
     }
+    // A legacy or detail note has no derived part to compare, so a repeat is reported and
+    // not refused: the text may be all the folder ever wrote.
+    const soft = warnings ?? out;
     if (before.note === step.note) {
-      out.push(
+      soft.push(
         lineOf(
           id +
             ": steps " +
@@ -1352,7 +1355,7 @@ export function unfilledNotes(
         " and " +
         String(step.i) +
         " carry the same sentence with one number changed, so the note names no cell, letter or value that moved: ";
-      out.push(lineOf(head));
+      soft.push(lineOf(head));
     }
   }
   return out;
