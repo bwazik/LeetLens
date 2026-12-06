@@ -21,7 +21,8 @@
     "audit:context": "tsx scripts/spec/context-audit.ts",
     "facts:slugs": "tsx scripts/leetcode/refresh-slugs.ts",
     "seed:sql": "tsx scripts/seed-problems.ts",
-    "seed:remote": "tsx scripts/seed-remote.ts"
+    "seed:remote": "tsx scripts/seed-remote.ts",
+    "audit:spec": "tsx scripts/spec/audit.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

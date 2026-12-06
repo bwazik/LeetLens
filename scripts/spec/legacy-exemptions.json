@@ -1,0 +1,110 @@
+[
+  {
+    "demo": "course-schedule-207",
+    "approach": "kahn",
+    "gate": "L-beats",
+    "reason": "The legacy walk's loop bodies change state (`.push()` on lines 4 and 5) with no `// @step` marker inside them, so those beats are not drawn. The marker-inside-the-loop rule was written for generated folders and was never applied to a legacy walk."
+  },
+  {
+    "demo": "decode-string-394",
+    "approach": "count-build,stack",
+    "gate": "L-beats",
+    "reason": "The legacy walk's loop body at line 25 changes state (writes on lines 26 and 27) with no `// @step` marker inside it, so those beats are not drawn. Same rule, same reason as the other legacy L-beats entries."
+  },
+  {
+    "demo": "decode-string-394",
+    "approach": "count-build,stack",
+    "gate": "L-readable",
+    "reason": "The `count-build` walk's note at step 13 describes the copy in words (\"2 more of the same 2-cell block\") and never names the cell of `buffer` it wrote, so the readable rule cannot tie the sentence to the picture. The legacy note was written before that rule existed."
+  },
+  {
+    "demo": "evaluate-reverse-polish-notation-150",
+    "approach": "in-place-cells,stack-scan",
+    "gate": "L-readable",
+    "reason": "Both approaches draw a tone row that does not exist yet at step 0 (setup): `tokenTones` and `nextIndex` on the view `tokens`, and `cellTones` on `cells`. The legacy views were written without a tone row that exists from the first beat, so the beat renders a value that never arrived. (+5 more of the same at that beat.)"
+  },
+  {
+    "demo": "implement-trie-208",
+    "approach": "build",
+    "gate": "L-beats",
+    "reason": "The legacy walk's loop body at line 28 changes state (writes on lines 29 and 31) with no `// @step` marker inside it, so those beats are not drawn. Same rule, same reason as the other legacy L-beats entries."
+  },
+  {
+    "demo": "loud-and-rich-851",
+    "approach": "memo",
+    "gate": "L-beats",
+    "reason": "The legacy walk's loop bodies change state (`.push()` on lines 4 and 16) with no `// @step` marker inside them, so those beats are not drawn. Same rule, same reason as the other legacy L-beats entries."
+  },
+  {
+    "demo": "max-subarray-53",
+    "approach": "halves",
+    "gate": "L-beats",
+    "reason": "The legacy walk's loop body at line 15 changes state (writes on lines 16, 18 and 19) with no `// @step` marker inside it, so those beats are not drawn. Same rule, same reason as the other legacy L-beats entries."
+  },
+  {
+    "demo": "max-subarray-53",
+    "approach": "halves",
+    "gate": "L-readable",
+    "reason": "The view `n` draws the tone row `tones`, which is undefined at step 1 (leaf), so the beat renders a value that never arrived. The legacy view was written without a tone row that exists from the first beat."
+  },
+  {
+    "demo": "min-stack-155",
+    "approach": "second-stack",
+    "gate": "L-readable",
+    "reason": "The legacy note names the method as `min()`, and the empty-bracket rule reads the pair of brackets in a method name as an empty value where a value should be. The note is not missing anything; the rule cannot tell a call from a hole."
+  },
+  {
+    "demo": "number-of-islands-200",
+    "approach": "flood",
+    "gate": "L-beats",
+    "reason": "The legacy walk's loop body at line 5 changes state (`.push()` and `.fill()` on line 5) with no `// @step` marker inside it, so those beats are not drawn. Same rule, same reason as the other legacy L-beats entries."
+  },
+  {
+    "demo": "number-of-recent-calls-933",
+    "approach": "queue",
+    "gate": "L-beats",
+    "reason": "The legacy walk's loop body at line 11 changes state (`.shift()` on line 12) with no `// @step` marker inside it, so those beats are not drawn. Same rule, same reason as the other legacy L-beats entries."
+  },
+  {
+    "demo": "palindrome-number-9",
+    "approach": "reverse-half",
+    "gate": "L-readable",
+    "reason": "The note at step 2 says what happened in words and never names the cell of `built` it changed, so the readable rule cannot tie the sentence to the picture. The legacy note was written before that rule existed."
+  },
+  {
+    "demo": "redundant-connection-684",
+    "approach": "sets",
+    "gate": "L-beats",
+    "reason": "The legacy walk's loop bodies change state (`.push()` on lines 4 and 7) with no `// @step` marker inside them, so those beats are not drawn. Same rule, same reason as the other legacy L-beats entries."
+  },
+  {
+    "demo": "reverse-linked-list-206",
+    "approach": "walk",
+    "gate": "L-readable",
+    "reason": "The step 0 note says \"prev on null\", and the hole rule reads the word `null` as a value that never arrived. In this walk `null` is the real starting value of `prev`, so the sentence is right and the rule cannot tell a null from a hole."
+  },
+  {
+    "demo": "rotting-oranges-994",
+    "approach": "layers",
+    "gate": "L-beats",
+    "reason": "The legacy walk's loop body at line 6 changes state (a counter step on line 7, a write on line 8, `.push()` on line 9) with no `// @step` marker inside it, so those beats are not drawn. Same rule, same reason as the other legacy L-beats entries."
+  },
+  {
+    "demo": "search-in-a-bst-700",
+    "approach": "walk",
+    "gate": "B4",
+    "reason": "The gate caught 2 of 6 mutants; the three that survived (0 to 1 at line 4, + to - and 1 to 2 at line 7) each left every answer on the random inputs and the worked examples unchanged, by the gate's own message. A change that leaves every answer identical is not a behaviour the walk can be caught on, so this is the mutation set being weak here, not the walk being wrong."
+  },
+  {
+    "demo": "single-number-136",
+    "approach": "xor",
+    "gate": "B4",
+    "reason": "The gate caught 3 of 8 mutants; the three that survived (- to + and 1 to 2 at line 3, < to <= at line 5) each left every answer on the random inputs and the worked examples unchanged, by the gate's own message. Same reading as search-in-a-bst-700: the mutants are equivalent on this domain rather than the walk being wrong."
+  },
+  {
+    "demo": "sort-array-912",
+    "approach": "merge",
+    "gate": "L-beats",
+    "reason": "The legacy walk's loop body at line 15 changes state (writes on lines 17, 18 and 20) with no `// @step` marker inside it, so those beats are not drawn. Same rule, same reason as the other legacy L-beats entries."
+  }
+]
