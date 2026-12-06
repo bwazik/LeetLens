@@ -157,6 +157,7 @@ function approachOf(
       format: resultText,
     }),
     run: { source: walk.code.join("\n"), entry, watch: [], notes: {} },
+    ...(walk.notes && Object.keys(walk.notes).length > 0 ? { whys: walk.notes } : {}),
     ...(walk.beats ? { beats: walk.beats } : {}),
   };
   // `run.watch` and `state` come from the compile, so they are read on demand.

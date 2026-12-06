@@ -542,8 +542,11 @@ describe("the gates that would have caught the 739 picture", () => {
     expect(gate?.message).toContain("`waits`");
   });
 
-  it("catches two beats that say the same thing", () => {
-    // Every push beat of the old demo carried one boilerplate sentence.
+  it("does not refuse a landing for a repeated note when the beat changed the picture", () => {
+    // Every push beat of the old demo carried one boilerplate sentence. A note now has a
+    // derived part, so a repeat where something moved is the model saying the same thing
+    // twice rather than a beat that skipped its work; B6 holds the beat that draws nothing
+    // new, so the repeat is a warning, and only when nothing drawn changed.
     const repeated = withPlan((plan) => ({
       ...plan,
       steps: plan.steps.map((step, index) =>
@@ -551,8 +554,8 @@ describe("the gates that would have caught the 739 picture", () => {
       ),
     }));
     const gate = gateOf(repeated, "readable");
-    expect(gate?.ok).toBe(false);
-    expect(gate?.message).toContain("carry the same note");
+    expect(gate?.message ?? "").not.toContain("carry the same note");
+    expect((gate?.warnings ?? []).join(" ")).not.toContain("carry the same reason");
   });
 
   it("names the cell and the value that moved when the note repeats", () => {

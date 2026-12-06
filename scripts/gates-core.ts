@@ -16,6 +16,7 @@ import { initialValues } from "../src/lib/demo";
 import { scanStatements, statementBefore } from "../src/lib/trace/markers";
 import { stripMarker, type ViewSpec } from "../src/lib/plan";
 import { renderValue, type TaggedValue } from "../src/lib/trace/values";
+import { whatChanged } from "../src/lib/spec/notes";
 import { VIEWS_FOR_STRUCTURE } from "./generate/menu";
 import { runInSandbox } from "./sandbox";
 
@@ -26,6 +27,8 @@ export interface GateResult {
   /** The gate could not run here, and says why. Not a pass and not a failure. */
   skipped?: boolean;
   message: string;
+  /** Worth a look, and not a refusal: a line the gate reports without failing. */
+  warnings?: string[];
 }
 
 export interface GateOptions {
@@ -1341,9 +1344,15 @@ export function unfilledNotes(
     i: number;
     marker: string;
     note: string;
+    /** What the picture changed at this beat, derived from the snapshot. Set for a spec problem. */
+    what?: string;
+    /** The model's own reason for the beat, and nothing else. Absent on a legacy folder. */
+    why?: string;
     /** What the beat recorded, when the caller has it: the fix names what moved. */
     vars?: Record<string, TaggedValue>;
   }>,
+  /** Where a demoted line goes. A repeated reason is a warning, not a refusal. */
+  warnings?: string[],
 ): string[] {
   const out: string[] = [];
   const holes: Array<[RegExp, string]> = [
@@ -1354,35 +1363,116 @@ export function unfilledNotes(
     [/\s[.,;:](?:\s|$)/, "a value missing before the punctuation"],
     [/''|""|\(\)|\[\]/, "an empty quote or bracket where a value should be"],
   ];
+  // The reason is the only text the model writes. A number, a brace or an empty quote in
+  // it is the model doing the snapshot's job or leaving a template behind.
+  const whyHoles: Array<[RegExp, string]> = [
+    ...holes,
+    [/-?\d/, "a number (the numbers come off the run, so a reason carries none)"],
+    [/[{}]/, "a brace (a placeholder or code where a plain reason belongs)"],
+  ];
+  const WHY_LENGTH = 120;
   const shape = (note: string): string => note.replace(/-?\d+(?:\.\d+)?/g, "#");
+  const numbers = (note: string): string[] => note.match(/-?\d+(?:\.\d+)?/g) ?? [];
   for (let index = 0; index < steps.length; index += 1) {
     const step = steps[index];
     if (step === undefined) continue;
-    const hole = holes.find(([pattern]) => pattern.test(step.note));
-    if (hole !== undefined) {
-      out.push(
-        id +
-          ": step " +
-          String(step.i) +
-          " (" +
-          step.marker +
-          ") note has " +
-          hole[1] +
-          ": " +
-          JSON.stringify(step.note.slice(0, 100)),
-      );
+    if (step.why === undefined) {
+      // A legacy folder has no derived part: the whole note is what there is to check.
+      const hole = holes.find(([pattern]) => pattern.test(step.note));
+      if (hole !== undefined) {
+        out.push(
+          id +
+            ": step " +
+            String(step.i) +
+            " (" +
+            step.marker +
+            ") note has " +
+            hole[1] +
+            ": " +
+            JSON.stringify(step.note.slice(0, 100)),
+        );
+      }
+    } else {
+      // Gate only what the model authors. The derived line is built from the snapshot, so
+      // a hole in it is a bug here, held by notes.test.ts, never a model's mistake.
+      if (step.why.length > WHY_LENGTH) {
+        out.push(
+          id +
+            ": step " +
+            String(step.i) +
+            " (" +
+            step.marker +
+            ") reason is " +
+            String(step.why.length) +
+            " characters; a reason is one clause, at most " +
+            String(WHY_LENGTH) +
+            ": " +
+            JSON.stringify(step.why.slice(0, 100)),
+        );
+      }
+      const hole = whyHoles.find(([pattern]) => pattern.test(step.why ?? ""));
+      if (hole !== undefined) {
+        out.push(
+          id +
+            ": step " +
+            String(step.i) +
+            " (" +
+            step.marker +
+            ") reason has " +
+            hole[1] +
+            ": " +
+            JSON.stringify((step.why ?? "").slice(0, 100)),
+        );
+      }
     }
     const before = steps[index - 1];
-    const numbers = (note: string): string[] => note.match(/-?\d+(?:\.\d+)?/g) ?? [];
-    const changedNumbers =
-      before === undefined
-        ? 0
-        : numbers(before.note).filter((value, at) => value !== numbers(step.note)[at]).length;
+    if (before === undefined) continue;
+    const quote = (text: string, limit: number): string => JSON.stringify(text.slice(0, limit));
+    const clause =
+      before.vars === undefined || step.vars === undefined
+        ? ""
+        : movedClause(before.vars, step.vars);
+    const lineOf = (head: string): string => {
+      let line = head + quote(step.note, 100) + clause;
+      if (line.length > READABLE_LINE) line = head + quote(step.note, 40) + clause;
+      return readableLine(line);
+    };
+    if (step.why !== undefined && before.why !== undefined) {
+      // Once a note has a derived part, a repeat is only suspicious when neither beat's
+      // picture changed and the reason came back unchanged. B6 already refuses a beat
+      // that draws nothing new, so this is a warning, not a refusal.
+      if ((before.what ?? "") !== "" || (step.what ?? "") !== "") continue;
+      if (before.why !== step.why && shape(before.why) !== shape(step.why)) continue;
+      const head =
+        id +
+        ": steps " +
+        String(before.i) +
+        " and " +
+        String(step.i) +
+        " carry the same reason and nothing drawn changes between them, so the second says nothing about what it did: ";
+      (warnings ?? out).push(lineOf(head));
+      continue;
+    }
+    if (before.note === step.note) {
+      out.push(
+        lineOf(
+          id +
+            ": steps " +
+            String(before.i) +
+            " (" +
+            before.marker +
+            ") and " +
+            String(step.i) +
+            " (" +
+            step.marker +
+            ") carry the same note, so the second says nothing about what it did: ",
+        ),
+      );
+      continue;
+    }
     if (
-      before !== undefined &&
-      before.note !== step.note &&
       shape(before.note) === shape(step.note) &&
-      changedNumbers <= 1
+      numbers(before.note).filter((value, at) => value !== numbers(step.note)[at]).length <= 1
     ) {
       const head =
         id +
@@ -1391,14 +1481,7 @@ export function unfilledNotes(
         " and " +
         String(step.i) +
         " carry the same sentence with one number changed, so the note names no cell, letter or value that moved: ";
-      const clause =
-        before.vars === undefined || step.vars === undefined
-          ? ""
-          : movedClause(before.vars, step.vars);
-      const quote = (limit: number): string => JSON.stringify(step.note.slice(0, limit));
-      let line = head + quote(100) + clause;
-      if (line.length > READABLE_LINE) line = head + quote(40) + clause;
-      out.push(readableLine(line));
+      out.push(lineOf(head));
     }
   }
   return out;
@@ -1490,6 +1573,7 @@ export function emptyPanels(
 
 function readableGate(spec: DemoSpec, options: GateOptions): GateResult {
   const problems: string[] = [];
+  const warnings: string[] = [];
   const late: string[] = []; // the newer checks, listed after the older ones
   // Only generated folders are held to this: the problems written before the rule
   // draw a few values the note does not name, and rewriting them is its own work.
@@ -1548,27 +1632,26 @@ function readableGate(spec: DemoSpec, options: GateOptions): GateResult {
         );
       }
     }
-    for (let i = 1; i < plan.steps.length; i += 1) {
-      const before = plan.steps[i - 1];
-      const after = plan.steps[i];
-      if (before === undefined || after === undefined) continue;
-      if (before.note === after.note) {
-        problems.push(
-          approach.id +
-            ": steps " +
-            String(before.i) +
-            " (" +
-            before.marker +
-            ") and " +
-            String(after.i) +
-            " (" +
-            after.marker +
-            ") carry the same note, so the second says nothing about what it did: " +
-            JSON.stringify(before.note.slice(0, 80)),
-        );
-      }
-    }
-    late.push(...unfilledNotes(approach.id, plan.steps));
+    // The same steps, with the two halves of the note kept apart: what the picture
+    // changed, and the reason the model wrote.
+    late.push(
+      ...unfilledNotes(
+        approach.id,
+        plan.steps.map((step, at) => ({
+          i: step.i,
+          marker: step.marker,
+          note: step.note,
+          vars: step.vars,
+          ...(approach.whys === undefined
+            ? {}
+            : {
+                why: approach.whys[step.marker]?.why ?? "",
+                what: whatChanged(plan.steps[at - 1], step, plan.views, false),
+              }),
+        })),
+        warnings,
+      ),
+    );
     late.push(...emptyPanels(approach.id, plan));
     for (const view of plan.views) {
       if (view.kind !== "array") continue;
@@ -1627,6 +1710,7 @@ function readableGate(spec: DemoSpec, options: GateOptions): GateResult {
           " approaches draw real values, say something new each beat, and name every cell they change"
         : problems.slice(0, 3).join("; ") +
           (problems.length > 3 ? " (+" + String(problems.length - 3) + " more)" : ""),
+    ...(warnings.length ? { warnings } : {}),
   };
 }
 

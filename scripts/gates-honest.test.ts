@@ -14,6 +14,43 @@ describe("notes that are not filled in", () => {
     const out = unfilledNotes("a", [step(0, "Row 1 is filled."), step(1, "Row 2 is filled.")]);
     expect(out.length).toBe(1);
   });
+  it("checks the reason the model wrote, and not the line the code derived", () => {
+    // A derived line is built from the snapshot: a bracket in it is a bug here, not a
+    // model's mistake. Only the reason is the model's text.
+    const step = (i: number, note: string, why: string, what: string) => ({
+      i,
+      marker: "m",
+      note,
+      why,
+      what,
+    });
+    expect(
+      unfilledNotes("a", [step(0, "empty stack", "the stack emptied", "empty stack")]),
+    ).toEqual([]);
+    expect(unfilledNotes("a", [step(0, "x", "now 5 is the best", "x")]).length).toBe(1);
+    expect(unfilledNotes("a", [step(0, "x", "the {best} is kept", "x")]).length).toBe(1);
+    expect(unfilledNotes("a", [step(0, "x", "it holds ''", "x")]).length).toBe(1);
+    expect(
+      unfilledNotes("a", [
+        step(
+          0,
+          "x",
+          "a reason that runs on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on",
+          "x",
+        ),
+      ]).length,
+    ).toBe(1);
+  });
+  it("warns, without refusing, when nothing drawn changes and the reason repeats", () => {
+    const steps = [
+      { i: 0, marker: "m", note: "move left", why: "the window shrinks", what: "" },
+      { i: 1, marker: "m", note: "move left", why: "the window shrinks", what: "" },
+    ];
+    const warnings: string[] = [];
+    expect(unfilledNotes("a", steps, warnings)).toEqual([]);
+    expect(warnings.length).toBe(1);
+    expect(warnings[0]).toContain("carry the same reason");
+  });
   it("passes notes that name different values", () => {
     expect(
       unfilledNotes("a", [

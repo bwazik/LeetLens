@@ -97,6 +97,12 @@ export interface ApproachSpec {
   /** The source, entry, watch list and notes, so a gate can run it elsewhere. */
   run: RunSpec;
   /**
+   * Each beat's reason, keyed by marker, when the approach was written as a spec.
+   * A gate keeps the reason apart from the line the code derives, so it can check
+   * the words the model wrote without reading the ones it did not.
+   */
+  whys?: Record<string, { why?: string; detail?: string }>;
+  /**
    * The structures this approach keeps, each with the view that draws it.
    * Generated folders must declare it; the gate checks every entry against the
    * plan, and checks that no watched row is left undrawn.

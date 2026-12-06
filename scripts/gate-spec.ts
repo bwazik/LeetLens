@@ -53,6 +53,8 @@ export interface SpecGate {
   rule?: string;
   /** True when the check could not run yet. That is not a failure and not a pass. */
   skipped?: boolean;
+  /** Lines worth a look that do not refuse the landing. */
+  warnings?: string[];
 }
 
 const MIN_BEATS = 3;
@@ -296,6 +298,7 @@ function main(): void {
       ok: g.ok,
       message: g.message,
       ...(g.skipped ? { skipped: true } : {}),
+      ...(g.warnings === undefined ? {} : { warnings: g.warnings }),
     });
   if (noGolden)
     gates.push({

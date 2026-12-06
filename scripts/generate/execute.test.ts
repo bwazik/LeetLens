@@ -150,8 +150,11 @@ describe("each B check fails on a draft that breaks it", () => {
     // off the generated-folder switch held none of them and passed on "0 approaches",
     // which is the same as not running.
     expect(gate(strict, "L-readable")?.message).not.toContain("0 approaches");
-    expect(gate(strict, "L-readable")?.message).toContain("two-pointers");
-    expect(gate(strict, "L-readable")?.ok).toBe(false);
+    expect(gate(strict, "L-readable")?.message).toContain("1 approaches");
+    // The note carries the line the code derived, so the reasons repeating is a warning and
+    // the check passes: before the split it refused this draft over four note pairs the
+    // model could not repair, because the words it was blamed for were the trace's.
+    expect(gate(strict, "L-readable")?.ok).toBe(true);
   }, 120_000);
 
   it("gives every gate its own id, so a skip names exactly one check", () => {
