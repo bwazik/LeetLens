@@ -1200,6 +1200,11 @@ function shortText(text: string, limit: number): string {
   return text.length > limit ? text.slice(0, limit - 3) + "..." : text;
 }
 
+/** The line as the repair reads it: one violation, cut to the same cap as the rest. */
+function readableLine(line: string): string {
+  return line.length > READABLE_LINE ? line.slice(0, READABLE_LINE - 3) + "..." : line;
+}
+
 /** One value that moved between two beats, in the words the later note should use. */
 interface Move {
   /** The watched name it belongs to. */
@@ -1370,7 +1375,7 @@ export function unfilledNotes(
       const quote = (limit: number): string => JSON.stringify(step.note.slice(0, limit));
       let line = head + quote(100) + clause;
       if (line.length > READABLE_LINE) line = head + quote(40) + clause;
-      out.push(line.length > READABLE_LINE ? line.slice(0, READABLE_LINE - 3) + "..." : line);
+      out.push(readableLine(line));
     }
   }
   return out;
@@ -1493,19 +1498,30 @@ function readableGate(spec: DemoSpec, options: GateOptions): GateResult {
           (leaf) => leaf.t === "undef" || leaf.t === "nan" || leaf.t === "null",
         );
         if (bad === undefined) continue;
+        // The fix: what the drawn name holds at that beat, so the model can choose
+        // between moving the beat and dropping the view instead of guessing.
+        const holds = shortText(renderValue(value), 60);
         problems.push(
-          approach.id +
-            ": step " +
-            String(step.i) +
-            " (" +
-            step.marker +
-            ") draws `" +
-            name +
-            "` in the view `" +
-            view.id +
-            "` with " +
-            renderValue(bad) +
-            " in it; a beat never renders undefined, NaN or null",
+          readableLine(
+            approach.id +
+              ": step " +
+              String(step.i) +
+              " (" +
+              step.marker +
+              ") draws `" +
+              name +
+              "` in the view `" +
+              view.id +
+              "` with " +
+              renderValue(bad) +
+              " in it; a beat never renders undefined, NaN or null; at that beat `" +
+              name +
+              "` holds " +
+              holds +
+              ", so either move this beat to where the value exists or stop drawing `" +
+              view.id +
+              "`",
+          ),
         );
       }
     }

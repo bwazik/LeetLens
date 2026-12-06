@@ -500,6 +500,28 @@ describe("the gates that would have caught the 739 picture", () => {
     expect(gate?.message).toContain("`todayTemp`");
   });
 
+  it("says what the drawn name holds at the beat that draws a hole", () => {
+    // "a beat never renders undefined" left the model guessing whether to move the
+    // beat or stop drawing the view. The line now shows what the name holds there,
+    // so the choice is between two named options.
+    const holed = withPlan((plan) => ({
+      ...plan,
+      steps: plan.steps.map((step, index) => {
+        if (index !== 1) return step;
+        const waits = step.vars.waits;
+        if (waits === undefined || waits.t !== "arr") return step;
+        const items = waits.items.slice();
+        items[0] = { t: "undef" as const };
+        return { ...step, vars: { ...step.vars, waits: { ...waits, items } } };
+      }),
+    }));
+    const gate = gateOf(holed, "readable");
+    expect(gate?.ok).toBe(false);
+    expect(gate?.message).toContain("a beat never renders undefined, NaN or null");
+    expect(gate?.message).toContain("at that beat `waits` holds [undefined");
+    expect(gate?.message).toContain("or stop drawing `waits`");
+  });
+
   it("catches a hole in a drawn array", () => {
     // An answer array filled from the far end has empty slots at the start, and
     // forEach skipped them, so a hole read as a clean beat. #977 landed this
