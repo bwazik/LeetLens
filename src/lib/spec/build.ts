@@ -155,6 +155,18 @@ export function buildWalk(
     trace.steps.forEach((step, i) => {
       step.note = notes[i] ?? step.note;
     });
+    // A pointer whose index was never recorded would reach the plan as a missing value,
+    // and a missing index reads as 0: the arrow lands on the first cell and claims the
+    // run was there. -1 is the hidden position the renderer already knows.
+    for (const view of adapted.value.views) {
+      for (const pointer of "pointers" in view ? (view.pointers ?? []) : []) {
+        for (const step of trace.steps) {
+          const index = step.vars[pointer.indexSource];
+          if (index === undefined || index.t === "undef")
+            step.vars[pointer.indexSource] = { t: "num", v: -1 };
+        }
+      }
+    }
     const plan = toPlan(trace, {
       id: spec.id,
       views: adapted.value.views,

@@ -150,3 +150,30 @@ describe("view hints", () => {
     ).toBe(false);
   });
 });
+
+describe("a pointer index that never got recorded", () => {
+  it("maps to hidden instead of pointing at the first cell", () => {
+    // `left` is declared inside the loop, so it does not exist at the beat before it. A
+    // missing index reads as 0, which puts the arrow on the first cell and claims the run
+    // was there. -1 is the hidden position the renderer already knows.
+    const late: WalkSpec = {
+      ...water,
+      id: "late-pointer",
+      code: [
+        "function maxArea(height) {",
+        "  let best = 0;",
+        "  // @step init",
+        "  for (let i = 0; i < height.length; i++) {",
+        "    let left = 0;",
+        "    best = Math.max(best, height[i]);",
+        "    // @step seen",
+        "  }",
+        "  return best;",
+        "}",
+      ],
+      watch: [{ name: "height", overlays: [{ role: "pointer", var: "left" }] }, "best"],
+    };
+    const plan = run(late, [heights]);
+    expect(plan.steps[0]?.vars.left).toEqual({ t: "num", v: -1 });
+  });
+});
