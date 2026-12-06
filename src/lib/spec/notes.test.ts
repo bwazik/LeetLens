@@ -29,6 +29,22 @@ const note = (
   return noteFor(p, c, v, why);
 };
 
+describe("an empty container in a sentence", () => {
+  it("reads as empty, never as an empty bracket", () => {
+    // "stack [] -> [\")\"]" read as an empty bracket where a value should be, and the
+    // model does not write that text: the trace does.
+    const empty: unknown[] = [];
+    const one = [")"];
+    const label = () => "stack";
+    const push = sentence({ type: "set", view: "v", from: empty, to: one }, label);
+    expect(push).toContain("empty stack");
+    expect(push).not.toContain("[]");
+    const pop = sentence({ type: "set", view: "v", from: one, to: empty }, label);
+    expect(pop).toContain("empty stack");
+    expect(pop).not.toContain("[]");
+  });
+});
+
 describe("derived notes", () => {
   it("says what changed with the model's reason after it", () => {
     expect(

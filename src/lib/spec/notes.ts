@@ -29,15 +29,25 @@ export function inSentence(label: string): string {
 /** One event as one sentence. `label` turns a view id into the name the sentence uses: the title on screen. */
 export function sentence(event: Event, label: (view: string) => string): string {
   const name = label(event.view);
+  // An empty container reads as "empty stack", never as "[]": the hole rule reads an
+  // empty bracket as a value that never arrived, and a stack that has just emptied is
+  // a real value.
+  const change = (from: unknown, to: unknown): string => {
+    const before = show(from as never);
+    const after = show(to as never);
+    const left = before === "[]" || before === "{}" ? "empty " + name : name + " " + before;
+    const right = after === "[]" || after === "{}" ? "empty " + name : after;
+    return left + " → " + right;
+  };
   switch (event.type) {
     case "set":
       return event.from === undefined
         ? name + " = " + show(event.to)
-        : name + " " + show(event.from) + " → " + show(event.to);
+        : change(event.from, event.to);
     case "delta":
       return event.from === undefined
         ? name + " = " + show(event.to)
-        : name + " " + show(event.from) + " → " + show(event.to);
+        : change(event.from, event.to);
     // The structure's new contents are drawn, so they are not repeated: the
     // sentence says what went in or out, and of which structure.
     case "push":
