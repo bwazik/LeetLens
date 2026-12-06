@@ -143,6 +143,38 @@ describe("ProblemSpec and the draft reply", () => {
     );
   });
 
+  it("lints every string the model writes, with one set of rules", () => {
+    const withWhy = (why: string) => {
+      const next = structuredClone(draft);
+      next.approaches[0]!.notes = { init: { why } };
+      const out = DraftBundleSchema.safeParse(next);
+      return out.success ? "" : issuesOf(out.error).join(" ");
+    };
+    expect(withWhy("Start wide.")).toBe("");
+    expect(withWhy("Start at index 0.")).toContain("carries a digit");
+    expect(withWhy("Start with {wide}.")).toContain("carries a brace");
+    expect(withWhy("Start from ''.")).toContain("empty quote or bracket");
+    expect(withWhy("x".repeat(121))).toContain("the most is 120");
+    const titled = structuredClone(draft);
+    titled.approaches[0]!.label = "Two pointers 2";
+    const label = DraftBundleSchema.safeParse(titled);
+    expect(label.success ? [] : issuesOf(label.error).join(" ")).toContain(
+      "the approach label carries a digit",
+    );
+  });
+
+  it("rejects two beats that carry one reason", () => {
+    const twins = structuredClone(draft);
+    twins.approaches[0]!.notes = {
+      init: { why: "Start with the widest container." },
+      "move-left": { why: "Start with the widest container." },
+    };
+    const out = DraftBundleSchema.safeParse(twins);
+    expect(out.success ? [] : issuesOf(out.error).join(" ")).toContain(
+      "is the same as the reason for `init`",
+    );
+  });
+
   it("keeps accepting them in a legacy spec, which still has to be read", () => {
     const legacy = {
       ...specFromDraft(draft),

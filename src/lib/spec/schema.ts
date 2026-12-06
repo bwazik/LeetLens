@@ -190,6 +190,62 @@ export const DraftBundleSchema = ProblemSpecSchema.pick({
               "draw is not written in a new draft: code decides what is drawn, so watch the value as a plain name",
           });
       });
+      // One lint for every string the model writes, so the same trap cannot come back
+      // under another name: numbers come off the run, braces are templates, an empty
+      // quote or bracket is a value that never arrived, and a reason is one clause.
+      const authored = (text: string, path: (string | number)[], what: string, max: number) => {
+        if (/\d/.test(text))
+          ctx.addIssue({
+            code: "custom",
+            path,
+            message:
+              what + " carries a digit: numbers are read off the run, so write it without one",
+          });
+        if (/[{}]/.test(text))
+          ctx.addIssue({
+            code: "custom",
+            path,
+            message: what + " carries a brace: a template placeholder where plain words belong",
+          });
+        if (/''|""|\(\)|\[\]/.test(text))
+          ctx.addIssue({
+            code: "custom",
+            path,
+            message: what + " carries an empty quote or bracket: a value that never arrived",
+          });
+        if (text.length > max)
+          ctx.addIssue({
+            code: "custom",
+            path,
+            message:
+              what + " is " + String(text.length) + " characters; the most is " + String(max),
+          });
+      };
+      authored(a.label, ["approaches", i, "label"], "the approach label", 60);
+      authored(a.summary, ["approaches", i, "summary"], "the approach summary", 300);
+      const whys = new Map<string, string>();
+      Object.entries(a.notes ?? {}).forEach(([key, note]) => {
+        if (note.why === undefined) return;
+        authored(
+          note.why,
+          ["approaches", i, "notes", key, "why"],
+          "the reason for `" + key + "`",
+          120,
+        );
+        const twin = whys.get(note.why);
+        if (twin !== undefined)
+          ctx.addIssue({
+            code: "custom",
+            path: ["approaches", i, "notes", key, "why"],
+            message:
+              "the reason for `" +
+              key +
+              "` is the same as the reason for `" +
+              twin +
+              "`: each beat says why it happened, so two beats with one reason say nothing about either",
+          });
+        else whys.set(note.why, key);
+      });
       Object.entries(a.notes ?? {}).forEach(([key, note]) => {
         if (note.detail !== undefined)
           ctx.addIssue({
