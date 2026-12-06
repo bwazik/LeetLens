@@ -585,6 +585,41 @@ describe("the gates that would have caught the 739 picture", () => {
     expect(out[0]?.length ?? 0).toBeLessThanOrEqual(320);
   });
 
+  it("names the collection move, not a counter that also ticked", () => {
+    // #217 landed its suggestion on `i` going 0 to 1, when the set had gained a
+    // value: the reader needs the value, not the counter.
+    const out = unfilledNotes("hash-set", [
+      {
+        i: 1,
+        marker: "add",
+        note: "Seen 1 so far.",
+        vars: {
+          i: { t: "num", v: 0 },
+          seen: { t: "set", id: "seen", items: [{ t: "num", v: 2 }] },
+        },
+      },
+      {
+        i: 2,
+        marker: "add",
+        note: "Seen 2 so far.",
+        vars: {
+          i: { t: "num", v: 1 },
+          seen: {
+            t: "set",
+            id: "seen",
+            items: [
+              { t: "num", v: 2 },
+              { t: "num", v: 3 },
+            ],
+          },
+        },
+      },
+    ]);
+    expect(out.length).toBe(1);
+    expect(out[0]).toContain("between them `seen` changed: the new value = 3");
+    expect(out[0]).toContain("so the later note should name the new value and 3");
+  });
+
   it("catches an answer cell that changes without the note naming it", () => {
     // Two answer cells filled in one beat, and a note that says nothing about it:
     // the old pop was invisible in both the picture and the words.

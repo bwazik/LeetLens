@@ -1295,9 +1295,16 @@ function movedClause(
   const moves = movesBetween(before, after);
   if (moves.length === 0)
     return "; no watched value changed between them, so this beat needs a value of its own to name";
-  const first = moves[0];
+  // A counter that ticked is not what the reader needs to see: when the picture
+  // changed inside a collection, that is the move the later note has to name.
+  const inCollection = (move: Move): boolean => {
+    const value = after[move.source];
+    return value !== undefined && (value.t === "arr" || value.t === "set" || value.t === "map");
+  };
+  const ordered = [...moves.filter(inCollection), ...moves.filter((move) => !inCollection(move))];
+  const first = ordered[0];
   if (first === undefined) return "";
-  const shown = moves.slice(0, 2).map((move) => move.name + " = " + move.value);
+  const shown = ordered.slice(0, 2).map((move) => move.name + " = " + move.value);
   const instead =
     first.value === "(removed)"
       ? "so the later note should say that " + first.name + " is now empty"
