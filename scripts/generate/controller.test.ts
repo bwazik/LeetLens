@@ -288,43 +288,6 @@ describe("the loop", () => {
     }
   });
 
-  it("a repeated-note line reaches the repair prompt with its fix clause", async () => {
-    // A clause that only prints at landing is read by nobody. This pins the path the
-    // loop takes: the readable message, its fix clause, and the repair prompt the
-    // model is handed on the next call.
-    const line =
-      unfilledNotes("stack-walk", [
-        {
-          i: 0,
-          marker: "push",
-          note: "Stack depth 1 at this beat.",
-          vars: { stack: { t: "arr", id: "stack", items: [{ t: "num", v: 3 }] } },
-        },
-        {
-          i: 1,
-          marker: "pop",
-          note: "Stack depth 2 at this beat.",
-          vars: { stack: { t: "arr", id: "stack", items: [{ t: "num", v: 5 }] } },
-        },
-      ])[0] ?? "";
-    const readable: SpecReport = {
-      id: "x",
-      ok: false,
-      gates: [{ id: "L-readable", gate: "readable", ok: false, message: line }],
-      diagnosis: { kind: "good", findings: [] },
-    };
-    const client = scripted([{ text: good() }, { text: JSON.stringify({}) }]);
-    let seen = 0;
-    const out = await runLoop({
-      ...deps(client),
-      runChecks: () => (seen++ === 0 ? readable : passing),
-    });
-    expect(out.status).toBe("verified");
-    expect(client.calls[1]?.meta?.stage).toBe("repair");
-    expect(client.calls[1]?.prompt).toContain("between them `stack` changed: stack[0] = 5");
-    expect(client.calls[1]?.prompt).toContain("so the later note should name stack[0] and 5");
-  });
-
   it("a repair that fixes nothing stops at the shape ceiling", async () => {
     const client = scripted([
       { text: brokenA2(), tier: "t1" },
