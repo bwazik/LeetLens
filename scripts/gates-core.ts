@@ -75,6 +75,18 @@ function generator(seed: number): () => number {
 }
 
 /** Whether the state rules hold for this approach: a merge's own approaches predate them. */
+/**
+ * The approaches the readable check is held to. It answers to either switch: a
+ * generated folder at landing, or the draft loop asking for this rule alone. Reading
+ * it off `requireState` meant the loop held no approach at all and passed on zero.
+ */
+function holdsReadable(options: GateOptions, id: string): boolean {
+  return (
+    (Boolean(options.requireState) || Boolean(options.requireReadable)) &&
+    !(options.exempt ?? []).includes(id)
+  );
+}
+
 function holds(options: GateOptions, id: string): boolean {
   return Boolean(options.requireState) && !(options.exempt ?? []).includes(id);
 }
@@ -1492,7 +1504,7 @@ function readableGate(spec: DemoSpec, options: GateOptions): GateResult {
   const values = initialValues(spec);
   let checked = 0;
   for (const approach of spec.approaches) {
-    if (!holds(options, approach.id)) continue;
+    if (!holdsReadable(options, approach.id)) continue;
     let plan;
     try {
       plan = approach.build(values);

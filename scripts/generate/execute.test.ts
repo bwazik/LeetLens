@@ -146,6 +146,12 @@ describe("each B check fails on a draft that breaks it", () => {
     const strict = runWith(spec, facts, { readable: true });
     expect(gate(strict, "L-readable")?.skipped).toBeUndefined();
     expect(gate(strict, "L-beats")?.skipped).toBe(true);
+    // The check has to look at the approaches it was asked to hold. Reading the hold
+    // off the generated-folder switch held none of them and passed on "0 approaches",
+    // which is the same as not running.
+    expect(gate(strict, "L-readable")?.message).not.toContain("0 approaches");
+    expect(gate(strict, "L-readable")?.message).toContain("two-pointers");
+    expect(gate(strict, "L-readable")?.ok).toBe(false);
   }, 120_000);
 
   it("gives every gate its own id, so a skip names exactly one check", () => {
