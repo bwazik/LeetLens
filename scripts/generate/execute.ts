@@ -49,7 +49,7 @@ export function removeProblemDir(root: string, dir: string): void {
 export function executeSpec(
   root: string,
   dir: string,
-  options: { record?: boolean; timeoutMs?: number } = {},
+  options: { record?: boolean; readable?: boolean; timeoutMs?: number } = {},
 ): SpecReport {
   const run = spawnSync(
     process.execPath,
@@ -59,6 +59,7 @@ export function executeSpec(
       path.join(root, "scripts", "gate-spec.ts"),
       dir,
       ...(options.record ? ["--record"] : []),
+      ...(options.readable ? ["--readable"] : []),
     ],
     {
       cwd: root,

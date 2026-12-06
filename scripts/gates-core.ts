@@ -48,6 +48,10 @@ export interface GateOptions {
   /** Refuse an approach that declares no state. On for generated folders only, so
    *  the problems written before the rule keep passing. */
   requireState?: boolean;
+  /** Hold the readable check alone, without the other generated-folder rules. The
+   *  draft loop turns this on so a note that repeats is repaired while the model is
+   *  still in the loop, not refused after it has finished. */
+  requireReadable?: boolean;
   /** The state the proposal promised, by approach id. The demo must declare the same. */
   expectState?: Record<string, StateEntry[]>;
   /**
@@ -1477,7 +1481,7 @@ function readableGate(spec: DemoSpec, options: GateOptions): GateResult {
   const late: string[] = []; // the newer checks, listed after the older ones
   // Only generated folders are held to this: the problems written before the rule
   // draw a few values the note does not name, and rewriting them is its own work.
-  if (!options.requireState) {
+  if (!options.requireState && !options.requireReadable) {
     return {
       gate: "readable",
       ok: true,

@@ -21,9 +21,9 @@ afterEach(() => removeProblemDir(root, DIR));
 
 type Spec = typeof spec11;
 const clone = <T>(v: T): T => structuredClone(v);
-function runWith(spec: unknown, facts: unknown): SpecReport {
+function runWith(spec: unknown, facts: unknown, options: { readable?: boolean } = {}): SpecReport {
   writeProblemDir(root, DIR, spec, facts);
-  return executeSpec(root, DIR);
+  return executeSpec(root, DIR, options);
 }
 const gate = (r: SpecReport, id: string) => r.gates.find((g) => g.id === id);
 /** The #11 spec, relabelled so its facts and spec agree on number. */
@@ -136,6 +136,16 @@ describe("each B check fails on a draft that breaks it", () => {
     const held = runWith(marked, facts);
     expect(gate(held, "L-beats")?.skipped).toBeUndefined();
     expect(gate(held, "L-readable")?.skipped).toBeUndefined();
+  }, 120_000);
+
+  it("holds the draft loop to the readable check alone, and leaves the loop-body check skipped", () => {
+    // The draft loop asks for `readable` so a repeated note is repaired while the
+    // model is still there. The loop-body check stays where it is: turning it on in
+    // the loop would change what the loop refuses for a different reason.
+    const { spec, facts } = eleven();
+    const strict = runWith(spec, facts, { readable: true });
+    expect(gate(strict, "L-readable")?.skipped).toBeUndefined();
+    expect(gate(strict, "L-beats")?.skipped).toBe(true);
   }, 120_000);
 
   it("gives every gate its own id, so a skip names exactly one check", () => {

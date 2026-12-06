@@ -3,7 +3,7 @@
  * The B-tier for a spec problem, run in a child process with an empty environment
  * (the spec's code is a model's, and it runs here).
  *
- *   tsx scripts/gate-spec.ts <src/problems or .scratch>/<number>-<slug> [--record]
+ *   tsx scripts/gate-spec.ts <src/problems or .scratch>/<number>-<slug> [--record] [--readable]
  *   (a draft is checked in .scratch, which git ignores, and moves to src/problems only after it passes)
  *
  * It reads `spec.json` and `facts.json` from that folder, builds the same DemoSpec
@@ -36,9 +36,10 @@ import type { ProblemFacts } from "./leetcode/facts";
 
 const dir = process.argv[2] ?? "";
 const record = process.argv.includes("--record");
+const readable = process.argv.includes("--readable");
 if (!/^(src\/problems|\.scratch)\/[0-9]+-[a-z0-9-]+$/.test(dir)) {
   console.error(
-    "usage: tsx scripts/gate-spec.ts <src/problems|.scratch>/<number>-<slug> [--record]",
+    "usage: tsx scripts/gate-spec.ts <src/problems|.scratch>/<number>-<slug> [--record] [--readable]",
   );
   process.exit(2);
 }
@@ -282,7 +283,7 @@ function main(): void {
   // folder, and those checks skip.
   const generated = Boolean(problem.generated);
   const legacy: GateResult[] = [
-    ...runGates(demo, { requireState: generated }).filter(
+    ...runGates(demo, { requireState: generated, requireReadable: generated || readable }).filter(
       (g) => !REPLACED.has(g.gate) && !(noGolden && g.gate === "goldens"),
     ),
     mutationGate(demo),

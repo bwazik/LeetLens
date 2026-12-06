@@ -272,7 +272,10 @@ export async function runLoop(deps: ControllerDeps): Promise<Outcome> {
         facts,
       );
       try {
-        return executeSpec(deps.root, dir);
+        // The readable check runs here too: a note that repeats or a beat that draws
+        // a hole is repaired while the model is in the loop, instead of refusing the
+        // landing after the loop has already finished and no one can act on it.
+        return executeSpec(deps.root, dir, { readable: true });
       } finally {
         removeProblemDir(deps.root, dir);
       }
