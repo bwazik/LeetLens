@@ -420,6 +420,45 @@ describe("the gates that would have caught the 739 picture", () => {
     return runGates(spec, { requireState, samples: 1 }).find((gate) => gate.gate === name);
   }
 
+  /** The first pointer index the plan draws, so a test can break exactly that one. */
+  function pointerSource(plan: Plan): string {
+    for (const view of plan.views) {
+      const pointers = "pointers" in view ? (view.pointers ?? []) : [];
+      const first = pointers[0];
+      if (first !== undefined) return first.indexSource;
+    }
+    throw new Error("this plan draws no pointer");
+  }
+
+  it("refuses a pointer index that is not a whole number", () => {
+    // A string or a fraction cannot name a cell, and the renderer drops the arrow
+    // without saying so, which loses where the walk is with no line anywhere.
+    const broken = withPlan((plan) => {
+      const source = pointerSource(plan);
+      return {
+        ...plan,
+        steps: plan.steps.map((step, index) =>
+          index === 1
+            ? { ...step, vars: { ...step.vars, [source]: { t: "str" as const, v: "1" } } }
+            : step,
+        ),
+      };
+    });
+    const gate = gateOf(broken, "contract");
+    expect(gate?.ok).toBe(false);
+    expect(gate?.message).toContain("a pointer index is a whole number");
+  });
+
+  it("refuses an overlay that no beat ever defines", () => {
+    // The compile maps a missing index to -1 so the arrow hides, which is right for a
+    // beat before the pointer is set. A pointer that is never set is a different thing:
+    // the arrow is never drawn, and only the reach gate can say so after that mapping.
+    const hidden = withPlan((plan) => ({ ...plan, hiddenPointers: [pointerSource(plan)] }));
+    const gate = gateOf(hidden, "reach");
+    expect(gate?.ok).toBe(false);
+    expect(gate?.message).toContain("which no beat records a value for");
+  });
+
   it("catches the stack the picture never draws", () => {
     // The 739 defect: the code pushes and pops a stack, and no view shows it.
     const hidden = withPlan((plan) => ({

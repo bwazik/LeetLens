@@ -229,6 +229,38 @@ function contractGate(spec: DemoSpec): GateResult {
         lacking.set(name, entry);
       }
     }
+    // A pointer index has to be a whole number. A string, a fraction or a value of
+    // another kind cannot name a cell, and the renderer drops the arrow without saying
+    // why, so the picture silently loses where the walk is.
+    for (const view of plan.views) {
+      const pointers = "pointers" in view ? (view.pointers ?? []) : [];
+      for (const pointer of pointers) {
+        // An index that is absent or undefined is the case M6.39 already handles: the
+        // pointer has not been set yet, so the arrow hides (-1). Everything else that is
+        // not a whole number is a value that can never name a cell.
+        const bad = plan.steps.find((step) => {
+          const index = step.vars[pointer.indexSource];
+          if (index === undefined || index.t === "undef") return false;
+          return !(index.t === "num" && Number.isInteger(index.v));
+        });
+        const value = bad?.vars[pointer.indexSource];
+        if (bad === undefined || value === undefined) continue;
+        problems.push(
+          approach.id +
+            ": the pointer `" +
+            pointer.name +
+            "` on the view `" +
+            view.id +
+            "` reads `" +
+            pointer.indexSource +
+            "`, which holds " +
+            renderValue(value) +
+            " at step " +
+            String(bad.i) +
+            "; a pointer index is a whole number, so it can name a cell (-1 hides the arrow)",
+        );
+      }
+    }
     for (const [name, entry] of lacking) {
       problems.push(
         approach.id +
@@ -1652,6 +1684,33 @@ function reachGate(spec: DemoSpec, options: GateOptions): GateResult {
           ", so no run reaches it; a beat that can never fire is dead code, and its note is a promise nothing keeps",
       );
     });
+  }
+  // A pointer whose index no beat records cannot be drawn at all. The compile maps a
+  // missing index to -1 so the arrow hides, which is right for a beat before the
+  // pointer is set and wrong for one that is never set: the plan names the difference.
+  for (const approach of spec.approaches) {
+    let plan;
+    try {
+      plan = approach.build(initialValues(spec));
+    } catch {
+      continue; // a plan that cannot be built is the contract gate's finding
+    }
+    for (const view of plan.views) {
+      const pointers = "pointers" in view ? (view.pointers ?? []) : [];
+      for (const pointer of pointers) {
+        if (!(plan.hiddenPointers ?? []).includes(pointer.indexSource)) continue;
+        problems.push(
+          approach.id +
+            ": the pointer `" +
+            pointer.name +
+            "` on the view `" +
+            view.id +
+            "` reads `" +
+            pointer.indexSource +
+            "`, which no beat records a value for, so the arrow is never drawn; record the index the walk uses, or drop the pointer",
+        );
+      }
+    }
   }
   return {
     gate: "reach",

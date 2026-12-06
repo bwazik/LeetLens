@@ -209,6 +209,13 @@ export interface Plan {
   layout?: PlanLayout;
   views: ViewSpec[];
   steps: Step[];
+  /**
+   * Pointer index names the run never recorded a value for. The compile maps a missing
+   * index to -1 so the arrow hides instead of sitting on the first cell, which is right
+   * for a pointer that has not been set yet and wrong for one that is never set at all:
+   * this list is how the reach gate tells the two apart after that mapping.
+   */
+  hiddenPointers?: string[];
 }
 
 export function toPlan(

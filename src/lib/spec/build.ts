@@ -158,13 +158,18 @@ export function buildWalk(
     // A pointer whose index was never recorded would reach the plan as a missing value,
     // and a missing index reads as 0: the arrow lands on the first cell and claims the
     // run was there. -1 is the hidden position the renderer already knows.
+    const hiddenPointers: string[] = [];
     for (const view of adapted.value.views) {
       for (const pointer of "pointers" in view ? (view.pointers ?? []) : []) {
+        let seen = false;
         for (const step of trace.steps) {
           const index = step.vars[pointer.indexSource];
           if (index === undefined || index.t === "undef")
             step.vars[pointer.indexSource] = { t: "num", v: -1 };
+          else seen = true;
         }
+        if (!seen && !hiddenPointers.includes(pointer.indexSource))
+          hiddenPointers.push(pointer.indexSource);
       }
     }
     const plan = toPlan(trace, {
@@ -174,6 +179,9 @@ export function buildWalk(
       quote: input.quote ?? (typeof input.args[0] === "string" && typeof returned === "string"),
       ...(legend.length ? { legend } : {}),
     });
+    // A pointer no beat ever defines is not a pointer that has not been set yet: it is
+    // one that never will be, so the plan says so for the reach gate to name.
+    if (hiddenPointers.length > 0) plan.hiddenPointers = hiddenPointers;
     return {
       ok: true,
       plan,
