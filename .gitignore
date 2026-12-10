@@ -42,6 +42,10 @@ next-env.d.ts
 
 # keep the template
 !.env.example
+.env.local
 
 # generator working folder
 .generate-debug/
+
+# scratch authoring folders (publish-problem input, never committed)
+.authoring/

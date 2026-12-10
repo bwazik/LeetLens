@@ -1,0 +1,1102 @@
+{
+  "schema": 2,
+  "demo": "two-sum-167",
+  "input": "[1, 3, 5, 8, 11, 15], target = 19",
+  "result": "[4, 5]",
+  "steps": [
+    {
+      "i": 0,
+      "line": 4,
+      "marker": "init",
+      "note": "Start at both ends: l = 0, r = 5.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 0
+        },
+        "r": {
+          "t": "num",
+          "v": 5
+        },
+        "sum": {
+          "t": "num",
+          "v": 0
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "undef"
+        },
+        "b": {
+          "t": "undef"
+        },
+        "i1": {
+          "t": "undef"
+        },
+        "i2": {
+          "t": "undef"
+        },
+        "side": {
+          "t": "undef"
+        }
+      }
+    },
+    {
+      "i": 1,
+      "line": 10,
+      "marker": "compare",
+      "note": "sum = 1 + 15 = 16, less than 19.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 0
+        },
+        "r": {
+          "t": "num",
+          "v": 5
+        },
+        "sum": {
+          "t": "num",
+          "v": 16
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 1
+        },
+        "b": {
+          "t": "num",
+          "v": 15
+        },
+        "i1": {
+          "t": "num",
+          "v": 1
+        },
+        "i2": {
+          "t": "num",
+          "v": 6
+        },
+        "side": {
+          "t": "str",
+          "v": "less than"
+        }
+      }
+    },
+    {
+      "i": 2,
+      "line": 11,
+      "marker": "move-l",
+      "note": "16 is too small, so l moves right to 1.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 1
+        },
+        "r": {
+          "t": "num",
+          "v": 5
+        },
+        "sum": {
+          "t": "num",
+          "v": 16
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 3
+        },
+        "b": {
+          "t": "num",
+          "v": 15
+        },
+        "i1": {
+          "t": "num",
+          "v": 2
+        },
+        "i2": {
+          "t": "num",
+          "v": 6
+        },
+        "side": {
+          "t": "str",
+          "v": "less than"
+        }
+      }
+    },
+    {
+      "i": 3,
+      "line": 10,
+      "marker": "compare",
+      "note": "sum = 3 + 15 = 18, less than 19.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 1
+        },
+        "r": {
+          "t": "num",
+          "v": 5
+        },
+        "sum": {
+          "t": "num",
+          "v": 18
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 3
+        },
+        "b": {
+          "t": "num",
+          "v": 15
+        },
+        "i1": {
+          "t": "num",
+          "v": 2
+        },
+        "i2": {
+          "t": "num",
+          "v": 6
+        },
+        "side": {
+          "t": "str",
+          "v": "less than"
+        }
+      }
+    },
+    {
+      "i": 4,
+      "line": 11,
+      "marker": "move-l",
+      "note": "18 is too small, so l moves right to 2.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 2
+        },
+        "r": {
+          "t": "num",
+          "v": 5
+        },
+        "sum": {
+          "t": "num",
+          "v": 18
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 5
+        },
+        "b": {
+          "t": "num",
+          "v": 15
+        },
+        "i1": {
+          "t": "num",
+          "v": 3
+        },
+        "i2": {
+          "t": "num",
+          "v": 6
+        },
+        "side": {
+          "t": "str",
+          "v": "less than"
+        }
+      }
+    },
+    {
+      "i": 5,
+      "line": 10,
+      "marker": "compare",
+      "note": "sum = 5 + 15 = 20, more than 19.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 2
+        },
+        "r": {
+          "t": "num",
+          "v": 5
+        },
+        "sum": {
+          "t": "num",
+          "v": 20
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 5
+        },
+        "b": {
+          "t": "num",
+          "v": 15
+        },
+        "i1": {
+          "t": "num",
+          "v": 3
+        },
+        "i2": {
+          "t": "num",
+          "v": 6
+        },
+        "side": {
+          "t": "str",
+          "v": "more than"
+        }
+      }
+    },
+    {
+      "i": 6,
+      "line": 13,
+      "marker": "move-r",
+      "note": "20 is too big, so r moves left to 4.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 2
+        },
+        "r": {
+          "t": "num",
+          "v": 4
+        },
+        "sum": {
+          "t": "num",
+          "v": 20
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 5
+        },
+        "b": {
+          "t": "num",
+          "v": 11
+        },
+        "i1": {
+          "t": "num",
+          "v": 3
+        },
+        "i2": {
+          "t": "num",
+          "v": 5
+        },
+        "side": {
+          "t": "str",
+          "v": "more than"
+        }
+      }
+    },
+    {
+      "i": 7,
+      "line": 10,
+      "marker": "compare",
+      "note": "sum = 5 + 11 = 16, less than 19.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 2
+        },
+        "r": {
+          "t": "num",
+          "v": 4
+        },
+        "sum": {
+          "t": "num",
+          "v": 16
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 5
+        },
+        "b": {
+          "t": "num",
+          "v": 11
+        },
+        "i1": {
+          "t": "num",
+          "v": 3
+        },
+        "i2": {
+          "t": "num",
+          "v": 5
+        },
+        "side": {
+          "t": "str",
+          "v": "less than"
+        }
+      }
+    },
+    {
+      "i": 8,
+      "line": 11,
+      "marker": "move-l",
+      "note": "16 is too small, so l moves right to 3.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 3
+        },
+        "r": {
+          "t": "num",
+          "v": 4
+        },
+        "sum": {
+          "t": "num",
+          "v": 16
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": []
+        },
+        "a": {
+          "t": "num",
+          "v": 8
+        },
+        "b": {
+          "t": "num",
+          "v": 11
+        },
+        "i1": {
+          "t": "num",
+          "v": 4
+        },
+        "i2": {
+          "t": "num",
+          "v": 5
+        },
+        "side": {
+          "t": "str",
+          "v": "less than"
+        }
+      }
+    },
+    {
+      "i": 9,
+      "line": 7,
+      "marker": "found",
+      "note": "sum = 8 + 11 = 19 matches 19. Return the 1-based positions 4 and 5.",
+      "vars": {
+        "numbers": {
+          "t": "arr",
+          "id": "numbers",
+          "items": [
+            {
+              "t": "num",
+              "v": 1
+            },
+            {
+              "t": "num",
+              "v": 3
+            },
+            {
+              "t": "num",
+              "v": 5
+            },
+            {
+              "t": "num",
+              "v": 8
+            },
+            {
+              "t": "num",
+              "v": 11
+            },
+            {
+              "t": "num",
+              "v": 15
+            }
+          ]
+        },
+        "l": {
+          "t": "num",
+          "v": 3
+        },
+        "r": {
+          "t": "num",
+          "v": 4
+        },
+        "sum": {
+          "t": "num",
+          "v": 19
+        },
+        "target": {
+          "t": "num",
+          "v": 19
+        },
+        "window": {
+          "t": "arr",
+          "id": "window",
+          "items": [
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": "out"
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": ""
+            },
+            {
+              "t": "str",
+              "v": "out"
+            }
+          ]
+        },
+        "answer": {
+          "t": "arr",
+          "id": "answer",
+          "items": [
+            {
+              "t": "num",
+              "v": 4
+            },
+            {
+              "t": "num",
+              "v": 5
+            }
+          ]
+        },
+        "a": {
+          "t": "num",
+          "v": 8
+        },
+        "b": {
+          "t": "num",
+          "v": 11
+        },
+        "i1": {
+          "t": "num",
+          "v": 4
+        },
+        "i2": {
+          "t": "num",
+          "v": 5
+        },
+        "side": {
+          "t": "str",
+          "v": "equal to"
+        }
+      }
+    }
+  ]
+}

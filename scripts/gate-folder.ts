@@ -6,6 +6,12 @@
  * folder it loads was written by a model and its modules run when they are imported.
  *
  *   npm run gates:folder -- <folder> [--record]
+ *   npm run gates:folder -- <path/to/scratch-folder> [--record]
+ *
+ * A bare name means `src/demos/<name>` (the legacy registry layout); a path
+ * (containing a separator, or starting with `.`) is a scratch authoring
+ * folder anywhere under the repo — the publish flow's input, since demo
+ * folders no longer live in `src/demos/`.
  *
  * `--record` writes the golden trace for the folder's own id first, the way
  * `UPDATE_GOLDEN=1` does for a registered problem. Prints one JSON object on the
@@ -21,7 +27,12 @@ import { runGates } from "./gates-core";
 import { mutationGate } from "./generate/mutate";
 import { checkShape } from "./generate/shape";
 
-const folder = process.argv[2];
+const rawFolder = process.argv[2] ?? "";
+const pathMode = rawFolder.includes("/") || rawFolder.includes("\\") || rawFolder.startsWith(".");
+const folder = pathMode ? (rawFolder.split(/[\\/]/).filter(Boolean).pop() ?? "") : rawFolder;
+const folderAbs = pathMode
+  ? join(process.cwd(), rawFolder)
+  : join(process.cwd(), "src", "demos", rawFolder);
 const record = process.argv.includes("--record");
 const flagValue = (name: string) =>
   process.argv.find((arg) => arg.startsWith("--" + name + "="))?.slice(name.length + 3);
@@ -34,7 +45,7 @@ const expectedState = stateFlag ? JSON.parse(stateFlag) : undefined;
 /** Approaches the folder already had: a merge does not hold them to the state rules. */
 const exempt = (flagValue("exempt") ?? "").split(",").filter(Boolean);
 if (!folder || !/^[A-Za-z][A-Za-z0-9]*$/.test(folder)) {
-  console.error("usage: npm run gates:folder -- <folder> [--record]");
+  console.error("usage: npm run gates:folder -- <folder-or-path> [--record]");
   process.exit(2);
 }
 
@@ -83,11 +94,11 @@ function describeThrow(error: unknown, folderName: string): string {
 }
 
 /** The repo's own lint rules apply to what the model writes, so a lint error fails the folder here. */
-async function lintGate(folderName: string) {
+async function lintGate(dir: string) {
   try {
     const { ESLint } = await import("eslint");
     const eslint = new ESLint();
-    const results = await eslint.lintFiles([join("src", "demos", folderName, "*.ts")]);
+    const results = await eslint.lintFiles([join(dir, "*.ts")]);
     const found: string[] = [];
     for (const result of results) {
       for (const m of result.messages) {
@@ -121,13 +132,13 @@ async function lintGate(folderName: string) {
 }
 
 /** The repo runs `tsc --noEmit`; a type error in the model's folder fails it here the same way. */
-function typecheckGate(folderName: string) {
+function typecheckGate(prefixPath: string) {
   const run = spawnSync("npx", ["tsc", "--noEmit", "--pretty", "false"], {
     cwd: process.cwd(),
     encoding: "utf8",
     timeout: 90000,
   });
-  const prefix = "src/demos/" + folderName + "/";
+  const prefix = prefixPath;
   const mine = String(run.stdout || "")
     .split("\n")
     .filter((line) => line.startsWith(prefix))
@@ -150,7 +161,7 @@ function typecheckGate(folderName: string) {
 
 async function main() {
   try {
-    const modulePath = pathToFileURL(join(process.cwd(), "src", "demos", folder, "index.ts")).href;
+    const modulePath = pathToFileURL(join(folderAbs, "index.ts")).href;
     const { demo: spec } = (await import(modulePath)) as { demo: DemoSpec };
     if (!spec) {
       console.log(
@@ -198,7 +209,9 @@ async function main() {
     }
 
     if (record) {
-      const dir = join(process.cwd(), "src", "demos", "__golden__");
+      const dir = pathMode
+        ? join(folderAbs, "__golden__")
+        : join(process.cwd(), "src", "demos", "__golden__");
       mkdirSync(dir, { recursive: true });
       const values = initialValues(spec);
       for (const approach of spec.approaches) {
@@ -216,10 +229,20 @@ async function main() {
     }
 
     const gates = [
-      ...runGates(spec, { requireState: Boolean(expectedId), expectState: expectedState, exempt }),
+      ...runGates(spec, {
+        requireState: Boolean(expectedId) || pathMode,
+        expectState: expectedState,
+        exempt,
+        goldenDir: pathMode ? join(folderAbs, "__golden__") : undefined,
+      }),
       mutationGate(spec),
     ];
-    if (expectedId) gates.push(await lintGate(folder), typecheckGate(folder));
+    if (expectedId || pathMode) {
+      const prefix = pathMode
+        ? rawFolder.split(/[\\/]/).join("/") + "/"
+        : "src/demos/" + folder + "/";
+      gates.push(await lintGate(folderAbs), typecheckGate(prefix));
+    }
     const failed = gates.filter((gate) => !gate.ok);
     console.log(JSON.stringify({ id: spec.id, gates, ok: failed.length === 0 }));
   } catch (error) {

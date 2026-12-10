@@ -6,14 +6,14 @@ const ROOT = path.resolve(__dirname, "..");
 
 describe("the gate child on a shape failure", () => {
   it("reports the shape failure as its only result and runs nothing after it", () => {
-    // twoSum1 is a real folder whose id is not "wrongId", so the shape check fails.
+    // The fixture folder is real and its id is not "wrongId", so the shape check fails.
     const run = spawnSync(
       process.execPath,
       [
         "--import",
         "tsx",
         path.join(ROOT, "scripts", "gate-folder.ts"),
-        "twoSum1",
+        "scripts/seed/fixtures/twoSum167",
         "--id=wrongId",
         "--approaches=nope",
         "--fields=",
