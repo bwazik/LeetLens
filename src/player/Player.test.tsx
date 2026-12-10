@@ -4,33 +4,36 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import Player from "./Player";
 import { KeyboardModeContext } from "../components/problem/KeyboardMode";
 import { RailSplitContext } from "../components/problem/RailSplit";
-import { buildPlan } from "../demos/decodeString394/stack";
+import { buildPlan } from "../../scripts/seed/fixtures/twoSum167/two-pointers";
 
 const plan = buildPlan();
+const total = plan.steps.length;
+const counter = (n: number) => new RegExp(String(n) + "\\s*/\\s*" + String(total));
 
 describe("Player", () => {
   it("opens on step one and advances with Next", () => {
     render(<Player plan={plan} />);
-    expect(screen.getByTestId("counter").textContent).toMatch(/1\s*\/\s*11/);
+    expect(screen.getByTestId("counter").textContent).toMatch(counter(1));
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    expect(screen.getByTestId("counter").textContent).toMatch(/2\s*\/\s*11/);
-    expect(screen.getByTestId("note").textContent).toContain("number");
+    expect(screen.getByTestId("counter").textContent).toMatch(counter(2));
+    expect(screen.getByTestId("note").textContent.length).toBeGreaterThan(0);
   });
 
   it("steps with the arrow keys", () => {
     render(<Player plan={plan} />);
     fireEvent.keyDown(window, { key: "ArrowRight" });
     fireEvent.keyDown(window, { key: "ArrowRight" });
-    expect(screen.getByTestId("counter").textContent).toMatch(/3\s*\/\s*11/);
+    expect(screen.getByTestId("counter").textContent).toMatch(counter(3));
+    expect(screen.getByTestId("counter").textContent).toMatch(counter(3));
     fireEvent.keyDown(window, { key: "ArrowLeft" });
-    expect(screen.getByTestId("counter").textContent).toMatch(/2\s*\/\s*11/);
+    expect(screen.getByTestId("counter").textContent).toMatch(counter(2));
   });
 
   it("jumps with the scrubber and lands on the requested step", () => {
     render(<Player plan={plan} />);
     const scrub = screen.getByTestId("scrub") as HTMLInputElement;
     fireEvent.change(scrub, { target: { value: "7" } });
-    expect(screen.getByTestId("counter").textContent).toMatch(/8\s*\/\s*11/);
+    expect(screen.getByTestId("counter").textContent).toMatch(counter(8));
     expect(screen.getByTestId("note").textContent.length).toBeGreaterThan(10);
   });
 
@@ -61,9 +64,9 @@ describe("Player", () => {
     expect(strip.textContent).toContain("reset");
     expect(strip.textContent).toContain("leave keyboard mode");
     fireEvent.keyDown(window, { key: "ArrowRight" });
-    expect(screen.getByTestId("counter").textContent).toMatch(/2\s*\/\s*11/);
+    expect(screen.getByTestId("counter").textContent).toMatch(counter(2));
     fireEvent.keyDown(window, { key: "r" });
-    expect(screen.getByTestId("counter").textContent).toMatch(/1\s*\/\s*11/);
+    expect(screen.getByTestId("counter").textContent).toMatch(counter(1));
   });
 
   it("keeps the controls outside keyboard mode", () => {

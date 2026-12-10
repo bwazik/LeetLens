@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { PROBLEMS } from "../demos";
+import { demo as FIXTURE } from "../../scripts/seed/fixtures/twoSum167/index";
 import { initialValues } from "./demo";
 import { PLAN_SCHEMA, TRACE_SCHEMA, parsePlan, parseTrace } from "./schema";
 
-const problem = PROBLEMS[0];
+const problem = FIXTURE;
 const plan = problem.approaches[0].build(initialValues(problem));
 
 /** JSON as it crosses a thread, which is where a plan is actually checked. */

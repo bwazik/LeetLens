@@ -1,24 +1,16 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getDemo } from "@/lib/demos";
-import { approachOf } from "@/lib/demo";
-import { getProblem } from "@/lib/problems/queries";
+import { getProblem, getStoredBundles } from "@/lib/problems/queries";
 import { SolutionRows } from "@/components/problem/SolutionRows";
 import { SolutionsList } from "@/components/problem/SolutionsList";
 
-export default async function SolutionsTab({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function SolutionsTab({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const problem = await getProblem(slug);
   if (!problem) notFound();
 
-  const demo = getDemo(problem.slug);
-  const approaches = demo ? demo.approaches : [];
-
-  if (!demo || approaches.length === 0) {
+  const bundles = await getStoredBundles(problem.slug);
+  if (bundles.length === 0) {
     return (
       <div className="sol-empty">
         <p className="sol-empty__text">There aren&apos;t any solutions here yet.</p>
@@ -26,12 +18,12 @@ export default async function SolutionsTab({
     );
   }
 
-  const rows = approaches.map((approach) => ({
-    id: approach.id,
-    label: approach.label,
-    summary: approach.summary,
+  const rows = bundles.map((bundle) => ({
+    id: bundle.slug,
+    label: bundle.name,
+    summary: bundle.idea,
   }));
-  const fallbackId = approachOf(demo, demo.defaultApproach).id;
+  const fallbackId = bundles.find((bundle) => bundle.isDefault)?.slug ?? bundles[0]?.slug ?? "";
   const href = "/problems/" + problem.slug + "/solutions";
 
   return (

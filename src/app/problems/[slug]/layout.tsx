@@ -3,11 +3,13 @@ import { type ApproachOption } from "./visualization/ApproachViewer";
 import { CaseWorkbench, type CasePlan } from "@/components/problem/CaseWorkbench";
 import { Workbench } from "@/components/problem/Workbench";
 import { EmptyState } from "@/components/states/EmptyState";
-import { approachOf, initialValues } from "@/lib/demo";
-import { caseValues } from "@/lib/case-values";
-import { getDemo } from "@/lib/demos";
-import { getProblem, listProblemSlugs, listProblems } from "@/lib/problems/queries";
-import type { Plan } from "@/lib/plan";
+import {
+  getProblem,
+  getStoredBundles,
+  listProblemSlugs,
+  listProblems,
+  type StoredBundle,
+} from "@/lib/problems/queries";
 
 export const TABS = [
   { segment: "description", label: "Description" },
@@ -39,73 +41,55 @@ export default async function ProblemLayout({
   // "Pick a problem" points at one row chosen on the server, so it is a real link.
   const randomSlug = all.length > 0 ? all[(position + 7) % all.length].slug : null;
 
-  // The right pane plays the demo that already exists for this problem, once per
-  // case in the statement: each case's own input is what the trace runs on.
-  const demo = getDemo(problem.slug);
-  const defaults = demo ? initialValues(demo) : null;
+  // The right pane plays the published traces for this problem, once per
+  // stored case. Demo folders are authoring input only (never shipped); the
+  // seed publishes their finished plans and bundles into the database, and
+  // everything below — approaches, fields, cases — comes from there.
+  const bundles: StoredBundle[] = await getStoredBundles(problem.slug);
 
-  function plansFor(values: Record<string, string>): {
-    options: ApproachOption[];
-    failures: { label: string; message: string }[];
-  } {
-    const options: ApproachOption[] = [];
-    const failures: { label: string; message: string }[] = [];
-    if (!demo) return { options, failures };
-    for (const approach of demo.approaches) {
-      try {
-        const plan: Plan = approach.build(values);
-        options.push({ id: approach.id, label: approach.label, summary: approach.summary, plan });
-      } catch (error) {
-        // Said on the page, not skipped: an approach that cannot draw this input is a fact the visitor sees.
-        failures.push({
-          label: approach.label,
-          message: error instanceof Error ? error.message : "It could not be drawn.",
-        });
-      }
-    }
-    return { options, failures };
-  }
-
-  // Cases are the demo's own examples, already in the field format and checked
-  // against the reference by the gates. The statement's text is only the label,
-  // and only when it is the same case: same count, and where its text parses it
-  // gives the same values.
   const written = problem.content.examples;
-  const sameCount = demo ? written.length === demo.examples.length : false;
-  function sameCase(a: Record<string, string>, b: Record<string, string>): boolean {
-    return Object.keys(b).every((key) => (a[key] ?? "").replace(/\s+/g, "") === b[key].replace(/\s+/g, ""));
-  }
-  const cases: CasePlan[] = demo
-    ? demo.examples.map((example, position) => {
-        const values = { ...initialValues(demo), ...example.input };
-        const { options: approaches, failures } = plansFor(values);
-        const text = sameCount ? written[position] : undefined;
-        const parsed = text ? caseValues(text.input, demo) : null;
-        const useText = text !== undefined && (parsed === null || sameCase(parsed, values));
-        return {
-          input: useText
-            ? text.input
-            : demo.fields.map((field) => field.name + " = " + values[field.name]).join(", "),
-          output: useText ? text.output : example.result,
-          approaches,
-          failures,
-          initialId: approaches.length > 0 ? approachOf(demo, demo.defaultApproach).id : null,
-          values,
-        };
-      })
-    : written.map((example) => ({
-        input: example.input,
-        output: example.output,
-        approaches: [],
-        initialId: null,
-        values: null,
-      }));
-
-  // The page still needs one run even when no case parses: the demo's own default.
-  const fallbackRun = defaults ? plansFor(defaults) : { options: [], failures: [] };
-  const fallback = fallbackRun.options;
-  const shown: CasePlan[] = cases.length > 0 ? cases : [];
-  const fallbackId = demo && fallback.length > 0 ? approachOf(demo, demo.defaultApproach).id : null;
+  const cases: CasePlan[] =
+    bundles.length > 0
+      ? Array.from(
+          { length: Math.max(...bundles.map((bundle) => bundle.cases.length)) },
+          (_, position) => {
+            const approaches: ApproachOption[] = [];
+            const failures: { label: string; message: string }[] = [];
+            for (const bundle of bundles) {
+              const stored = bundle.cases[position];
+              if (stored) {
+                approaches.push({
+                  id: bundle.slug,
+                  label: bundle.name,
+                  summary: bundle.idea,
+                  plan: stored.plan,
+                });
+              } else {
+                failures.push({ label: bundle.name, message: "No stored trace for this case." });
+              }
+            }
+            const firstPlan = approaches[0]?.plan ?? bundles[0]?.cases[position]?.plan;
+            const defaultBundle = bundles.find((bundle) => bundle.isDefault);
+            return {
+              input: firstPlan?.input ?? "",
+              output: firstPlan?.result ?? "",
+              approaches,
+              failures,
+              initialId:
+                approaches.find((option) => option.id === defaultBundle?.slug)?.id ??
+                approaches[0]?.id ??
+                null,
+              values: bundles[0]?.cases[position]?.values ?? null,
+            };
+          },
+        )
+      : written.map((example) => ({
+          input: example.input,
+          output: example.output,
+          approaches: [],
+          initialId: null,
+          values: null,
+        }));
 
   return (
     <Workbench
@@ -116,25 +100,15 @@ export default async function ProblemLayout({
       nextSlug={nextSlug}
       randomSlug={randomSlug}
       left={children}
-      caseTrace={shown.map((item) => item.approaches.length > 0)}
+      caseTrace={cases.map((item) => item.approaches.length > 0)}
       right={
-        shown.some((item) => item.approaches.length > 0 || (item.failures?.length ?? 0) > 0) ||
-        fallback.length > 0 ||
-        fallbackRun.failures.length > 0 ? (
-          <CaseWorkbench
-            slug={problem.slug}
-            fields={demo ? demo.fields : null}
-            cases={
-              shown.length > 0
-                ? shown
-                : [{ input: "", output: "", approaches: fallback, failures: fallbackRun.failures, initialId: fallbackId, values: defaults }]
-            }
-          />
+        cases.some((item) => item.approaches.length > 0 || (item.failures?.length ?? 0) > 0) ? (
+          <CaseWorkbench slug={problem.slug} fields={bundles[0]?.fields ?? null} cases={cases} />
         ) : (
           <div className="work__card work__card--top">
             <EmptyState
               title="No trace yet"
-              body="This problem has no demo in the repo yet, so there is nothing to play."
+              body="This problem has no published trace yet, so there is nothing to play."
             />
           </div>
         )

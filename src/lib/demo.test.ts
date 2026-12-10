@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { approachOf, initialValues, showsApproachRow, type DemoSpec } from "./demo";
-import { PROBLEMS } from "../demos";
+import { demo as FIXTURE } from "../../scripts/seed/fixtures/twoSum167/index";
 import type { Plan } from "./plan";
 
 const spec: DemoSpec = {
@@ -55,8 +55,8 @@ describe("demo spec", () => {
     expect(showsApproachRow({ ...spec, approaches: [spec.approaches[0]] })).toBe(false);
   });
 
-  it("gives every problem a default approach that exists", () => {
-    for (const problem of PROBLEMS) {
+  it("gives the fixture problem a default approach that exists", () => {
+    for (const problem of [FIXTURE]) {
       const ids = problem.approaches.map((approach) => approach.id);
       expect(ids.length, problem.id).toBeGreaterThanOrEqual(1);
       expect(new Set(ids).size, problem.id).toBe(ids.length);
