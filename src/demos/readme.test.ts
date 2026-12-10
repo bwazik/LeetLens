@@ -62,8 +62,13 @@ describe("the README problem list", () => {
   });
 
   it("does not count or list a problem that has no row of its own yet", () => {
+    // A problem written as data beside a legacy folder for the same number is dark:
+    // it has no row of its own (see scripts/seed/rows.ts). The registry holds no such
+    // pair today, so the rule is proved on a made-up twin of the first problem, and
+    // checked against the registry as well whenever a pair comes back.
+    const twin = { ...PROBLEMS[0], id: PROBLEMS[0].id + "-written-as-data" };
+    expect(readmeBlock([...PROBLEMS, twin])).toBe(block);
     const dark = PROBLEMS.filter((p) => !reachable(PROBLEMS).includes(p));
-    expect(dark.length).toBeGreaterThan(0);
     for (const problem of dark) {
       const line = problem.label.replace("·", "").replace(/\s+/g, " ").trim();
       const hits = block.split(line).length - 1;

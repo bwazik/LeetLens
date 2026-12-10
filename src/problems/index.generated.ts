@@ -6,13 +6,5 @@
  * listed here.
  */
 import type { DemoSpec } from "../lib/demo";
-import { FactsSchema, ProblemSpecSchema } from "../lib/spec/schema";
-import { specToDemo } from "../lib/spec/specToDemo";
-import facts11 from "./11-container-with-most-water/facts.json";
-import spec11 from "./11-container-with-most-water/spec.json";
 
-export const specProblems: DemoSpec[] = [
-  specToDemo(ProblemSpecSchema.parse(spec11), FactsSchema.parse(facts11), {
-    verified: "2026-12-05",
-  }),
-];
+export const specProblems: DemoSpec[] = [];

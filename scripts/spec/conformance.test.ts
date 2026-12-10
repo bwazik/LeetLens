@@ -2,8 +2,6 @@ import { describe, expect, it } from "vitest";
 import { initialValues } from "../../src/lib/demo";
 import { PROBLEMS } from "../../src/demos";
 import { compileWalk } from "../../src/lib/spec/compile";
-import { specProblems } from "../../src/problems/index.generated";
-import spec11 from "../../src/problems/11-container-with-most-water/spec.json";
 import { conform } from "./conformance";
 import { CONVERSIONS, convertApproach, NOT_CONVERTED } from "./convert";
 
@@ -205,46 +203,5 @@ describe("11 says what the rejected area was, as legacy does", () => {
       });
     }
     expect(checked).toBeGreaterThan(3);
-  });
-});
-
-describe("11 written as data and adapted to the site", () => {
-  const demo = PROBLEMS.find((p) => p.id === "container-with-most-water-two-pointers-11")!;
-  const adapted = specProblems.find((p) => p.id === "container-with-most-water-11")!;
-
-  it("spec.json is exactly what the converter makes from the legacy approach", () => {
-    expect(spec11.approaches).toEqual(
-      JSON.parse(JSON.stringify(demo.approaches.map((a) => convertApproach(demo, a)))),
-    );
-  });
-
-  it("draws what legacy draws, on the default input and on every example", () => {
-    const legacyApproach = demo.approaches[0];
-    const adaptedApproach = adapted.approaches[0];
-    const inputs = [initialValues(demo), ...demo.examples.map((e) => e.input)];
-    expect(adapted.examples.map((e) => e.input)).toEqual(demo.examples.map((e) => e.input));
-    expect(adapted.examples.map((e) => e.result)).toEqual(demo.examples.map((e) => e.result));
-    expect(initialValues(adapted)).toEqual(initialValues(demo));
-    for (const values of inputs) {
-      const verdict = conform(
-        legacyApproach.build(values),
-        adaptedApproach.build(values),
-        CONVERSIONS["container-with-most-water-two-pointers-11/two-pointers"].ids,
-      );
-      expect(verdict.failures).toEqual([]);
-      expect(verdict.compared).toBeGreaterThan(3);
-    }
-  });
-
-  it("refuses an input that is not a LeetCode int[] with a sentence, so the caller keeps the last plan", () => {
-    expect(() => adapted.approaches[0].build({ height: "[1, x]" })).toThrow(/height/);
-    expect(() => adapted.approaches[0].build({ height: "" })).toThrow(/Type a value for height/);
-  });
-
-  it("checks a result against its own reference", () => {
-    expect(adapted.checkReference!({ height: "[1,8,6,2,5,4,8,3,7]" }, "49")).toBeNull();
-    expect(adapted.checkReference!({ height: "[1,8,6,2,5,4,8,3,7]" }, "48")).toMatch(
-      /reference says 49/,
-    );
   });
 });
