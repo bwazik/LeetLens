@@ -8,8 +8,6 @@ import { RailSplitContext } from "@/components/problem/RailSplit";
 import { TopLinks } from "@/components/problem/TopLinks";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { WorkFoot } from "@/components/problem/Attribution";
-import { AiPanel } from "@/components/problem/AiPanel";
-import { AiButton } from "@/components/site/AiButton";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 
 const ICON = {
@@ -84,7 +82,6 @@ export function Workbench({
   // strip, and the drawings take the room. Escape leaves it, and the button that
   // starts it says so while it is on.
   const [keys, setKeys] = useState(false);
-  const [aiOpen, setAiOpen] = useState(false);
   const [railSplit, setRailSplit] = useState<number | null>(null);
   useEffect(() => {
     if (!full && !keys) return;
@@ -122,7 +119,7 @@ export function Workbench({
     <FullscreenContext.Provider value={{ full, toggle: () => setFull((v) => !v) }}>
     <KeyboardModeContext.Provider value={{ keys, toggle: () => setKeys((v) => !v) }}>
     <RailSplitContext.Provider value={{ split: railSplit, setSplit: setRailSplit }}>
-    <div className={`work${full ? " work--full" : ""}${aiOpen ? " work--ai" : ""}`} data-tab={pathname.split("/").pop()} data-cases={caseTrace.map((ok) => (ok ? 1 : 0)).join("")}>
+    <div className={`work${full ? " work--full" : ""}`} data-tab={pathname.split("/").pop()} data-cases={caseTrace.map((ok) => (ok ? 1 : 0)).join("")}>
       <div className="work__bar">
         <Link href="/" className="work__logo" aria-label="LeetLens home">
           <svg viewBox="1 -1 41 41" width="24" height="24" aria-hidden="true">
@@ -176,7 +173,6 @@ export function Workbench({
         </div>
         <span className="work__spacer" />
         <span className="work__center">
-          <AiButton variant="icon" panelOpen={aiOpen} onPanelToggle={() => setAiOpen((v) => !v)} />
           <TopLinks url={leetcodeUrl} />
         </span>
         <ThemeToggle />
@@ -186,11 +182,7 @@ export function Workbench({
         className="work__split"
         ref={split}
         style={{
-          gridTemplateColumns: aiOpen
-            ? leftPct === null
-              ? "minmax(0, 1fr) 9px minmax(0, 1fr) 9px minmax(0, 1fr)"
-              : `calc(${leftPct}% * 0.6667) 9px minmax(0, 1fr) 9px 33.333%`
-            : `${leftPct === null ? "var(--work-split, 50%)" : `${leftPct}%`} 9px minmax(0, 1fr)`,
+          gridTemplateColumns: `${leftPct === null ? "var(--work-split, 50%)" : `${leftPct}%`} 9px minmax(0, 1fr)`,
         }}
       >
         <section className="work__left">
@@ -237,12 +229,6 @@ export function Workbench({
             <RightPane right={right} />
           </Suspense>
         </section>
-        {aiOpen ? (
-          <>
-            <div className="work__divider work__divider--static" aria-hidden="true" />
-            <AiPanel scope="approach" slug={slug} onClose={() => setAiOpen(false)} />
-          </>
-        ) : null}
       </div>
     </div>
     </RailSplitContext.Provider>
